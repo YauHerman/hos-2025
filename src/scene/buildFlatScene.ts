@@ -341,9 +341,9 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     metalness: 0.03,
   });
   const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
-    color: '#1c1c1c',
-    roughness: 0.36,
-    metalness: 0.6,
+    color: '#ba8556',
+    roughness: 0.48,
+    metalness: 0.03,
   });
   const tripleTrackMat = new THREE.MeshStandardMaterial({
     color: '#1a1a1a',
@@ -351,8 +351,8 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     metalness: 0.6,
   });
   const tripleKickOakMat = new THREE.MeshStandardMaterial({
-    color: '#c49268',
-    roughness: 0.54,
+    color: '#b57e4f',
+    roughness: 0.5,
     metalness: 0.03,
   });
 
@@ -532,15 +532,15 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     }
   }
 
-  // 6. INTERACTIVE DOORS (Hinged + Sliding + Noble Design 3-Section Door)
-  const buildArchedGridPanel = (panelWidthMm: number, panelHeightMm: number, thickMm: number): THREE.Group => {
+  // 6. INTERACTIVE DOORS (Hinged + Sliding + Warm Natural Wood 3-Section French Grid Door)
+  const buildWoodGridPanel = (panelWidthMm: number, panelHeightMm: number, thickMm: number): THREE.Group => {
     const grp = new THREE.Group();
     const wM = panelWidthMm / 1000;
     const hM = panelHeightMm / 1000;
     const tM = thickMm / 1000;
-    const stile = 0.055;
-    const topR = 0.065;
-    const kick = 0.42;
+    const stile = 0.064;
+    const topR = 0.075;
+    const botRail = 0.09;
 
     const addPart = (x: number, y: number, w: number, h: number, zD: number, mat: THREE.Material) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, zD), mat);
@@ -550,49 +550,20 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       grp.add(m);
     };
 
-    // Frame perimeter + warm honey-oak lower kick accent inside black aluminum frame
+    // Warm natural wood perimeter stiles, top rail & sleek bottom rail (crisp 90° corners)
     addPart(stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
     addPart(wM - stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
     addPart(wM / 2, hM - topR / 2, wM - 2 * stile, topR, tM, tripleDoorWoodMat);
-    addPart(wM / 2, kick / 2, wM - 2 * stile, kick, tM, tripleKickOakMat);
+    addPart(wM / 2, botRail / 2, wM - 2 * stile, botRail, tM, tripleKickOakMat);
 
-    // Double-glazed acoustic glass pane + thicker 2×4 French muntin grid
-    const gx1 = stile;
-    const gx2 = wM - stile;
-    const glassW = gx2 - gx1;
-    const glassH = hM - topR - kick;
-    addPart(wM / 2, kick + glassH / 2, glassW, glassH, 0.024, clearGlassMat);
-    addPart(wM / 2, kick + glassH / 2, 0.02, glassH, 0.026, tripleDoorWoodMat);
+    // Clear double-glazed glass pane + warm natural wood 2×4 rectangular muntin grid
+    const glassW = wM - 2 * stile;
+    const glassH = hM - topR - botRail;
+    addPart(wM / 2, botRail + glassH / 2, glassW, glassH, 0.02, clearGlassMat);
+    addPart(wM / 2, botRail + glassH / 2, 0.024, glassH, 0.032, tripleDoorWoodMat); // Center vertical muntin
     for (const frac of [0.25, 0.5, 0.75]) {
-      addPart(wM / 2, kick + glassH * frac, glassW, 0.02, 0.026, tripleDoorWoodMat);
+      addPart(wM / 2, botRail + glassH * frac, glassW, 0.024, 0.032, tripleDoorWoodMat); // 3 horizontal muntins
     }
-
-    // Concave arched top-corner spandrels (radius 105mm)
-    const r = 0.105;
-    const glassTopY = hM - topR;
-    const leftSp = new THREE.Shape();
-    leftSp.moveTo(gx1, glassTopY - r);
-    leftSp.lineTo(gx1, glassTopY);
-    leftSp.lineTo(gx1 + r, glassTopY);
-    leftSp.absarc(gx1 + r, glassTopY - r, r, Math.PI / 2, Math.PI, false);
-    leftSp.closePath();
-    const leftSpGeom = new THREE.ExtrudeGeometry(leftSp, { depth: tM, bevelEnabled: false });
-    leftSpGeom.translate(0, 0, -tM / 2);
-    const leftSpMesh = new THREE.Mesh(leftSpGeom, tripleDoorWoodMat);
-    leftSpMesh.castShadow = true;
-    grp.add(leftSpMesh);
-
-    const rightSp = new THREE.Shape();
-    rightSp.moveTo(gx2 - r, glassTopY);
-    rightSp.lineTo(gx2, glassTopY);
-    rightSp.lineTo(gx2, glassTopY - r);
-    rightSp.absarc(gx2 - r, glassTopY - r, r, 0, Math.PI / 2, false);
-    rightSp.closePath();
-    const rightSpGeom = new THREE.ExtrudeGeometry(rightSp, { depth: tM, bevelEnabled: false });
-    rightSpGeom.translate(0, 0, -tM / 2);
-    const rightSpMesh = new THREE.Mesh(rightSpGeom, tripleDoorWoodMat);
-    rightSpMesh.castShadow = true;
-    grp.add(rightSpMesh);
 
     return grp;
   };
@@ -606,19 +577,22 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       const zBase = d.zBottom ?? 350;
       const zCeil = zBase + d.height;
 
-      // Full-height acoustic 3-track frame flush to 2550mm ceiling (no open transom)
+      // Warm wood acoustic 3-track header pelmet flush to 2550mm ceiling + 3 slim recessed black track grooves
       root.add(makeBoxFromMm(d.x1, d.y1, d.x2, d.y1 + 18, zBase, zCeil, tripleDoorWoodMat));
       root.add(makeBoxFromMm(d.x1, d.y2 - 18, d.x2, d.y2, zBase, zCeil, tripleDoorWoodMat));
-      root.add(makeBoxFromMm(d.x1, d.y1, d.x2, d.y2, zCeil - 25, zCeil, tripleDoorWoodMat));
-      root.add(makeBoxFromMm(d.x1, d.y1 + 18, d.x2, d.y2 - 18, zBase, zBase + 8, tripleTrackMat));
+      root.add(makeBoxFromMm(d.x1, d.y1, d.x2, d.y2, zCeil - 32, zCeil, tripleDoorWoodMat));
+      for (const tx of [d.x1 + 30, d.x1 + 88, d.x1 + 146]) {
+        root.add(makeBoxFromMm(tx - 6, d.y1 + 18, tx + 6, d.y2 - 18, zCeil - 36, zCeil - 30, tripleTrackMat));
+      }
+      root.add(makeBoxFromMm(d.x1, d.y1 + 18, d.x2, d.y2 - 18, zBase, zBase + 8, tripleKickOakMat));
 
       const panelW = 654;
-      const panelH = (zCeil - 25) - (zBase + 8);
+      const panelH = (zCeil - 32) - (zBase + 8);
       const tM = d.thicknessMm / 1000;
       const hitMeshes: THREE.Object3D[] = [];
 
-      // Panel 1: North Fixed (Y: 268..922, X=d.x1 + 30, 52mm thick acoustic panel)
-      const fixedPanel = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      // Panel 1: North Fixed (Y: 268..922, X=d.x1 + 30)
+      const fixedPanel = buildWoodGridPanel(panelW, panelH, d.thicknessMm);
       fixedPanel.position.copy(planToWorld(d.x1 + 30, 268, zBase + 8));
       fixedPanel.rotation.y = -Math.PI / 2;
       fixedPanel.traverse((c) => {
@@ -626,12 +600,12 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       });
       root.add(fixedPanel);
 
-      // Panel 2: Middle Sliding (ratio 0.5, Y: 880..1534 closed, X=d.x1 + 88, 52mm thick)
-      const midGroup = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      // Panel 2: Middle Sliding (ratio 0.5, Y: 880..1534 closed, X=d.x1 + 88)
+      const midGroup = buildWoodGridPanel(panelW, panelH, d.thicknessMm);
       const baseMidPos = planToWorld(d.x1 + 88, 880, zBase + 8);
       midGroup.position.copy(baseMidPos);
       midGroup.rotation.y = -Math.PI / 2;
-      const midPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, tM + 0.022), darkMetalFrameMat);
+      const midPull = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.17, tM + 0.008), tripleTrackMat);
       midPull.position.set(0.032, 0.96, 0);
       midGroup.add(midPull);
       midGroup.traverse((c) => {
@@ -639,12 +613,12 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       });
       root.add(midGroup);
 
-      // Panel 3: South Sliding (ratio 1.0, Y: 1493..2147 closed, X=d.hingeX=5311, 52mm thick)
-      const pivotGroup = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      // Panel 3: South Sliding (ratio 1.0, Y: 1493..2147 closed, X=d.hingeX)
+      const pivotGroup = buildWoodGridPanel(panelW, panelH, d.thicknessMm);
       const baseWorldPos = planToWorld(d.hingeX, d.hingeY, zBase + 8);
       pivotGroup.position.copy(baseWorldPos);
       pivotGroup.rotation.y = -Math.PI / 2;
-      const southPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, tM + 0.022), darkMetalFrameMat);
+      const southPull = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.17, tM + 0.008), tripleTrackMat);
       southPull.position.set(0.032, 0.96, 0);
       pivotGroup.add(southPull);
       pivotGroup.traverse((c) => {
