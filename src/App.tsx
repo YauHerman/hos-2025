@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   Compass,
@@ -28,6 +28,7 @@ import {
   loadCameraAngles,
   resetCameraAngles,
   saveCameraAngles,
+  syncCameraAnglesToDevServer,
   type SavedCameraAngle,
 } from './scene/controls';
 import {
@@ -103,6 +104,13 @@ export default function App() {
   const [activeAngleId, setActiveAngleId] = useState<string | null>('dollhouse');
   const [newAngleName, setNewAngleName] = useState('');
   const [editingAngleId, setEditingAngleId] = useState<string | null>(null);
+
+  // Mirror localStorage camera angles to the local dev server for the "Update the renders" workflow
+  // Skip when ?hud=0 so automated capture tabs never overwrite saved angles.
+  useEffect(() => {
+    if (urlOpts.hideHud) return;
+    syncCameraAnglesToDevServer(planId, cameraAngles);
+  }, [planId, urlOpts.hideHud]);
   const [showStructuralColors, setShowStructuralColors] = useState(false);
   const [showDimensions, setShowDimensions] = useState(urlOpts.dims);
   const [showFurniture, setShowFurniture] = useState(true);
@@ -152,6 +160,7 @@ export default function App() {
       id: `cam-${Date.now().toString(36)}`,
       label,
       ...snap,
+      includeInRender: !snap.isOverview,
     };
     const next = [...cameraAngles, newAngle];
     setCameraAngles(next);
@@ -178,7 +187,7 @@ export default function App() {
 
   const handleEditAngleFields = (
     id: string,
-    patch: Partial<Pick<SavedCameraAngle, 'label' | 'posMm' | 'lookMm' | 'fov'>>
+    patch: Partial<Pick<SavedCameraAngle, 'label' | 'posMm' | 'lookMm' | 'fov' | 'includeInRender'>>
   ) => {
     let previewAngle: SavedCameraAngle | null = null;
     const next = cameraAngles.map((a) => {
@@ -693,6 +702,17 @@ export default function App() {
                             Done
                           </button>
                         </div>
+                        <label className="flex cursor-pointer items-center gap-1.5 pt-0.5 text-[10px] text-slate-300">
+                          <input
+                            type="checkbox"
+                            checked={angle.includeInRender ?? !angle.isOverview}
+                            onChange={(e) =>
+                              handleEditAngleFields(angle.id, { includeInRender: e.target.checked })
+                            }
+                            className="accent-amber-500"
+                          />
+                          Include in renders
+                        </label>
                       </div>
                     )}
                   </div>

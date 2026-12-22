@@ -37,6 +37,8 @@ export interface SavedCameraAngle {
   walkPitchRad?: number;
   /** True for elevated overview angles (e.g. Dollhouse / Top-Down) so selecting switches out of Walk mode */
   isOverview?: boolean;
+  /** Whether to include this angle when running the "Update the renders" workflow */
+  includeInRender?: boolean;
 }
 
 const DEFAULT_PRESET_ORDER: CameraPresetId[] = [
@@ -106,6 +108,9 @@ function isValidCameraAngle(v: unknown): v is SavedCameraAngle {
     o.walkPitchRad !== undefined &&
     (typeof o.walkPitchRad !== 'number' || !Number.isFinite(o.walkPitchRad))
   ) {
+    return false;
+  }
+  if (o.includeInRender !== undefined && typeof o.includeInRender !== 'boolean') {
     return false;
   }
   return true;
@@ -241,8 +246,28 @@ export function getDefaultCameraAngles(planId: PlanId): SavedCameraAngle[] {
       walkYawRad: p.walkYawRad,
       walkPitchRad: -0.05,
       isOverview: id === 'dollhouse' || id === 'top',
+      includeInRender: id !== 'dollhouse' && id !== 'top',
     };
   });
+}
+
+export function syncCameraAnglesToDevServer(planId: PlanId, angles: SavedCameraAngle[]): void {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return;
+  try {
+    void fetch('/__camera-angles', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        planId,
+        angles,
+        updatedAt: new Date().toISOString(),
+      }),
+    }).catch(() => {
+      // Ignore network errors (e.g. static preview or server restart)
+    });
+  } catch {
+    // Ignore
+  }
 }
 
 export function loadCameraAngles(planId: PlanId): SavedCameraAngle[] {
@@ -269,6 +294,7 @@ export function saveCameraAngles(planId: PlanId, angles: SavedCameraAngle[]): vo
   } catch {
     // Ignore storage quota or privacy mode errors
   }
+  syncCameraAnglesToDevServer(planId, angles);
 }
 
 export function resetCameraAngles(planId: PlanId): SavedCameraAngle[] {
@@ -280,6 +306,7 @@ export function resetCameraAngles(planId: PlanId): SavedCameraAngle[] {
   } catch {
     // Ignore
   }
+  syncCameraAnglesToDevServer(planId, defaults);
   return defaults;
 }
 
