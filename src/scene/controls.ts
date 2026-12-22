@@ -22,6 +22,95 @@ export interface CameraPreset {
   walkYawRad: number;
 }
 
+export interface SavedCameraAngle {
+  id: string;
+  label: string;
+  /** Camera position in plan coordinates (mm) */
+  posMm: [number, number, number];
+  /** Look-at target in plan coordinates (mm) */
+  lookMm: [number, number, number];
+  /** Perspective FOV in degrees (default 52) */
+  fov?: number;
+  /** First-person walk spawn point (mm) & orientation */
+  walkPosMm: { x: number; y: number };
+  walkYawRad: number;
+  walkPitchRad?: number;
+  /** True for elevated overview angles (e.g. Dollhouse / Top-Down) so selecting switches out of Walk mode */
+  isOverview?: boolean;
+}
+
+const DEFAULT_PRESET_ORDER: CameraPresetId[] = [
+  'dollhouse',
+  'top',
+  'entrance',
+  'living',
+  'bedroom3',
+  'bedroom1',
+  'bedroom2',
+  'kitchen',
+  'bathroom',
+];
+
+function cameraStorageKey(planId: PlanId): string {
+  return `wuihei-flat15-cameras-v1-${planId}`;
+}
+
+export function deriveWalkFromPosLook(
+  posMm: [number, number, number],
+  lookMm: [number, number, number]
+): Pick<SavedCameraAngle, 'walkPosMm' | 'walkYawRad' | 'walkPitchRad' | 'isOverview'> {
+  const posWorld = planToWorld(posMm[0], posMm[1], posMm[2]);
+  const lookWorld = planToWorld(lookMm[0], lookMm[1], lookMm[2]);
+  const dir = lookWorld.sub(posWorld);
+  if (dir.lengthSq() < 1e-6) {
+    dir.set(0, 0, -1);
+  } else {
+    dir.normalize();
+  }
+  const walkYawRad = Math.atan2(-dir.x, -dir.z);
+  const walkPitchRad = Math.asin(THREE.MathUtils.clamp(dir.y, -0.95, 0.95));
+  const isOverview = posMm[2] > 2800;
+  return {
+    walkPosMm: { x: Math.round(posMm[0]), y: Math.round(posMm[1]) },
+    walkYawRad,
+    walkPitchRad,
+    isOverview,
+  };
+}
+
+function isValidTriplet(v: unknown): v is [number, number, number] {
+  return (
+    Array.isArray(v) &&
+    v.length === 3 &&
+    v.every((n) => typeof n === 'number' && Number.isFinite(n))
+  );
+}
+
+function isValidCameraAngle(v: unknown): v is SavedCameraAngle {
+  if (!v || typeof v !== 'object') return false;
+  const o = v as Record<string, unknown>;
+  if (typeof o.id !== 'string' || !o.id) return false;
+  if (typeof o.label !== 'string' || !o.label) return false;
+  if (!isValidTriplet(o.posMm) || !isValidTriplet(o.lookMm)) return false;
+  if (o.fov !== undefined && (typeof o.fov !== 'number' || !Number.isFinite(o.fov))) return false;
+  if (
+    !o.walkPosMm ||
+    typeof o.walkPosMm !== 'object' ||
+    typeof (o.walkPosMm as Record<string, unknown>).x !== 'number' ||
+    typeof (o.walkPosMm as Record<string, unknown>).y !== 'number'
+  ) {
+    return false;
+  }
+  if (typeof o.walkYawRad !== 'number' || !Number.isFinite(o.walkYawRad)) return false;
+  if (
+    o.walkPitchRad !== undefined &&
+    (typeof o.walkPitchRad !== 'number' || !Number.isFinite(o.walkPitchRad))
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   dollhouse: {
     id: 'dollhouse',
@@ -134,6 +223,64 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
       walkYawRad: -Math.PI * 0.65,
     },
   };
+}
+
+export function getDefaultCameraAngles(planId: PlanId): SavedCameraAngle[] {
+  const presets = getCameraPresets(planId);
+  return DEFAULT_PRESET_ORDER.map((id) => {
+    const p = presets[id];
+    const posPlan = worldToPlan(p.position);
+    const lookPlan = worldToPlan(p.target);
+    return {
+      id: p.id,
+      label: p.label,
+      posMm: [Math.round(posPlan.xMm), Math.round(posPlan.yMm), Math.round(posPlan.zMm)],
+      lookMm: [Math.round(lookPlan.xMm), Math.round(lookPlan.yMm), Math.round(lookPlan.zMm)],
+      fov: 52,
+      walkPosMm: { x: p.walkPosMm.x, y: p.walkPosMm.y },
+      walkYawRad: p.walkYawRad,
+      walkPitchRad: -0.05,
+      isOverview: id === 'dollhouse' || id === 'top',
+    };
+  });
+}
+
+export function loadCameraAngles(planId: PlanId): SavedCameraAngle[] {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return getDefaultCameraAngles(planId);
+    }
+    const raw = window.localStorage.getItem(cameraStorageKey(planId));
+    if (!raw) return getDefaultCameraAngles(planId);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.every(isValidCameraAngle)) {
+      return getDefaultCameraAngles(planId);
+    }
+    return parsed;
+  } catch {
+    return getDefaultCameraAngles(planId);
+  }
+}
+
+export function saveCameraAngles(planId: PlanId, angles: SavedCameraAngle[]): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(cameraStorageKey(planId), JSON.stringify(angles));
+  } catch {
+    // Ignore storage quota or privacy mode errors
+  }
+}
+
+export function resetCameraAngles(planId: PlanId): SavedCameraAngle[] {
+  const defaults = getDefaultCameraAngles(planId);
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(cameraStorageKey(planId));
+    }
+  } catch {
+    // Ignore
+  }
+  return defaults;
 }
 
 /**

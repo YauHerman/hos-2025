@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
+  Camera,
   Compass,
+  Crosshair,
   DoorOpen,
   Eye,
   Footprints,
@@ -9,6 +11,9 @@ import {
   Orbit,
   PanelRightClose,
   PanelRightOpen,
+  Pencil,
+  Plus,
+  RotateCcw,
   Ruler,
   SlidersHorizontal,
   Sofa,
@@ -18,7 +23,13 @@ import {
 import { FLAT_METADATA } from './data/flat15';
 import { getPlanConfig, type PlanId } from './data/plans';
 import type { FinishMode } from './scene/buildFlatScene';
-import { CAMERA_PRESETS, type CameraPresetId } from './scene/controls';
+import {
+  deriveWalkFromPosLook,
+  loadCameraAngles,
+  resetCameraAngles,
+  saveCameraAngles,
+  type SavedCameraAngle,
+} from './scene/controls';
 import {
   FlatViewport3D,
   type CameraOverrideSpec,
@@ -57,6 +68,7 @@ export default function App() {
         hideHud: false,
         ceiling: false,
         dims: true,
+        doorsOpen: false,
         plan: 'planA' as PlanId,
         time: 9.5,
         cameraOverride: undefined as CameraOverrideSpec | undefined,
@@ -75,6 +87,7 @@ export default function App() {
       hideHud: qs.get('hud') === '0',
       ceiling: qs.get('ceiling') === '1',
       dims: qs.get('dims') !== '0',
+      doorsOpen: qs.get('doors') === 'open',
       plan,
       time,
       cameraOverride: pos && look ? { posMm: pos, lookMm: look, fov } : undefined,
@@ -85,7 +98,11 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('orbit');
   const [finishMode, setFinishMode] = useState<FinishMode>('oak');
   const [showCeiling, setShowCeiling] = useState(urlOpts.ceiling);
-  const [doorsOpenAll, setDoorsOpenAll] = useState(false);
+  const [doorsOpenAll, setDoorsOpenAll] = useState(urlOpts.doorsOpen);
+  const [cameraAngles, setCameraAngles] = useState<SavedCameraAngle[]>(() => loadCameraAngles(urlOpts.plan));
+  const [activeAngleId, setActiveAngleId] = useState<string | null>('dollhouse');
+  const [newAngleName, setNewAngleName] = useState('');
+  const [editingAngleId, setEditingAngleId] = useState<string | null>(null);
   const [showStructuralColors, setShowStructuralColors] = useState(false);
   const [showDimensions, setShowDimensions] = useState(urlOpts.dims);
   const [showFurniture, setShowFurniture] = useState(true);
@@ -116,14 +133,89 @@ export default function App() {
     setShowCeiling(mode === 'walk');
   };
 
-  const handlePreset = (id: CameraPresetId) => {
-    if (id === 'dollhouse' || id === 'top') {
-      if (viewMode === 'walk') {
-        setViewMode('orbit');
-        setShowCeiling(false);
-      }
+  const handleSelectAngle = (angle: SavedCameraAngle) => {
+    setActiveAngleId(angle.id);
+    if (angle.isOverview && viewMode === 'walk') {
+      setViewMode('orbit');
+      setShowCeiling(false);
+      requestAnimationFrame(() => viewportRef.current?.applyCameraAngle(angle));
+      return;
     }
-    viewportRef.current?.applyPreset(id);
+    viewportRef.current?.applyCameraAngle(angle);
+  };
+
+  const handleAddCameraAngle = () => {
+    const snap = viewportRef.current?.getCurrentCameraSnapshot();
+    if (!snap) return;
+    const label = newAngleName.trim() || `View ${cameraAngles.length + 1}`;
+    const newAngle: SavedCameraAngle = {
+      id: `cam-${Date.now().toString(36)}`,
+      label,
+      ...snap,
+    };
+    const next = [...cameraAngles, newAngle];
+    setCameraAngles(next);
+    saveCameraAngles(planId, next);
+    setNewAngleName('');
+    setActiveAngleId(newAngle.id);
+    showToast(`Saved camera angle: ${label}`);
+  };
+
+  const handleUpdateAngleFromCurrent = (id: string) => {
+    const snap = viewportRef.current?.getCurrentCameraSnapshot();
+    if (!snap) return;
+    let updatedLabel = '';
+    const next = cameraAngles.map((a) => {
+      if (a.id !== id) return a;
+      updatedLabel = a.label;
+      return { ...a, ...snap };
+    });
+    setCameraAngles(next);
+    saveCameraAngles(planId, next);
+    setActiveAngleId(id);
+    if (updatedLabel) showToast(`Updated '${updatedLabel}' to current view`);
+  };
+
+  const handleEditAngleFields = (
+    id: string,
+    patch: Partial<Pick<SavedCameraAngle, 'label' | 'posMm' | 'lookMm' | 'fov'>>
+  ) => {
+    let previewAngle: SavedCameraAngle | null = null;
+    const next = cameraAngles.map((a) => {
+      if (a.id !== id) return a;
+      const merged: SavedCameraAngle = { ...a, ...patch };
+      if (patch.posMm || patch.lookMm) {
+        const walkInfo = deriveWalkFromPosLook(merged.posMm, merged.lookMm);
+        Object.assign(merged, walkInfo);
+      }
+      if (patch.posMm || patch.lookMm || patch.fov !== undefined) {
+        previewAngle = merged;
+      }
+      return merged;
+    });
+    setCameraAngles(next);
+    saveCameraAngles(planId, next);
+    if (previewAngle) {
+      setActiveAngleId(id);
+      viewportRef.current?.applyCameraAngle(previewAngle);
+    }
+  };
+
+  const handleRemoveCameraAngle = (id: string) => {
+    const next = cameraAngles.filter((a) => a.id !== id);
+    setCameraAngles(next);
+    saveCameraAngles(planId, next);
+    if (editingAngleId === id) setEditingAngleId(null);
+    if (activeAngleId === id) setActiveAngleId(null);
+    showToast('Removed camera angle');
+  };
+
+  const handleResetCameraAngles = () => {
+    const defaults = resetCameraAngles(planId);
+    setCameraAngles(defaults);
+    setEditingAngleId(null);
+    setActiveAngleId(defaults[0]?.id ?? null);
+    showToast('Reset camera angles to default');
   };
 
   const handleToggleAllDoors = () => {
@@ -150,6 +242,7 @@ export default function App() {
         measureMode={measureMode}
         timeOfDay={timeOfDay}
         initialCameraOverride={urlOpts.cameraOverride}
+        initialDoorsOpen={urlOpts.doorsOpen}
         onMeasurementsChange={setMeasurements}
         onCameraMove={setCameraPose}
         onDoorToggled={(name, open) => showToast(`${name} ${open ? 'opened' : 'closed'}`)}
@@ -173,6 +266,8 @@ export default function App() {
                   key={pid}
                   onClick={() => {
                     setPlanId(pid);
+                    setCameraAngles(loadCameraAngles(pid));
+                    setEditingAngleId(null);
                     showToast(`Switched to ${pid === 'planA' ? 'Plan A' : 'Plan B'}`);
                   }}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
@@ -247,15 +342,26 @@ export default function App() {
           <div className="mx-0.5 h-5 w-px bg-slate-700/70" />
 
           {/* Camera Presets */}
-          {(Object.keys(CAMERA_PRESETS) as CameraPresetId[]).map((pid) => (
+          {cameraAngles.map((angle) => (
             <button
-              key={pid}
-              onClick={() => handlePreset(pid)}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800 hover:text-amber-300"
+              key={angle.id}
+              onClick={() => handleSelectAngle(angle)}
+              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+                activeAngleId === angle.id
+                  ? 'bg-amber-500/20 text-amber-300'
+                  : 'text-slate-200 hover:bg-slate-800 hover:text-amber-300'
+              }`}
             >
-              {CAMERA_PRESETS[pid].label}
+              {angle.label}
             </button>
           ))}
+          <button
+            onClick={() => setPanelOpen(true)}
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/70 text-slate-300 transition hover:border-amber-500/60 hover:text-amber-300"
+            title="Add or manage camera angles in Studio"
+          >
+            <Plus className="h-3.5 w-3.5" />
+          </button>
 
           <div className="mx-0.5 h-5 w-px bg-slate-700/70" />
 
@@ -430,6 +536,174 @@ export default function App() {
               <DoorOpen className="h-3.5 w-3.5 text-amber-400" />
               {doorsOpenAll ? 'Close All Doors' : 'Open All Doors'}
             </button>
+          </div>
+
+          {/* Camera Angles Manager */}
+          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
+                <Camera className="h-3.5 w-3.5 text-amber-400" />
+                Camera Angles ({cameraAngles.length})
+              </span>
+              <button
+                onClick={handleResetCameraAngles}
+                className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-slate-400 transition hover:bg-slate-800 hover:text-amber-300"
+                title="Reset camera angles to defaults"
+              >
+                <RotateCcw className="h-3 w-3" /> Reset
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <input
+                type="text"
+                value={newAngleName}
+                onChange={(e) => setNewAngleName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleAddCameraAngle();
+                }}
+                placeholder="New angle name..."
+                className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-100 placeholder-slate-500 outline-none focus:border-amber-500/70"
+              />
+              <button
+                onClick={handleAddCameraAngle}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-2 py-1 text-[11px] font-semibold text-slate-950 transition hover:bg-amber-400"
+                title="Save current 3D view as a new camera angle"
+              >
+                <Plus className="h-3 w-3" /> Add
+              </button>
+            </div>
+
+            <div className="max-h-56 space-y-1 overflow-y-auto pr-0.5">
+              {cameraAngles.map((angle) => {
+                const isEditing = editingAngleId === angle.id;
+                const isActive = activeAngleId === angle.id;
+                return (
+                  <div
+                    key={angle.id}
+                    className={`rounded-lg border transition ${
+                      isActive
+                        ? 'border-amber-500/40 bg-amber-500/10'
+                        : 'border-slate-800 bg-slate-900/70'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1 px-2 py-1">
+                      <button
+                        onClick={() => handleSelectAngle(angle)}
+                        className={`min-w-0 flex-1 truncate text-left text-[11px] font-medium transition ${
+                          isActive ? 'text-amber-300' : 'text-slate-200 hover:text-amber-300'
+                        }`}
+                        title={`Jump to ${angle.label}`}
+                      >
+                        {angle.label}
+                      </button>
+                      <button
+                        onClick={() => handleUpdateAngleFromCurrent(angle.id)}
+                        className="rounded p-1 text-slate-400 transition hover:bg-slate-800 hover:text-sky-300"
+                        title="Update this angle to current 3D view"
+                      >
+                        <Crosshair className="h-3 w-3" />
+                      </button>
+                      <button
+                        onClick={() => setEditingAngleId(isEditing ? null : angle.id)}
+                        className={`rounded p-1 transition hover:bg-slate-800 ${
+                          isEditing ? 'text-amber-300' : 'text-slate-400 hover:text-amber-300'
+                        }`}
+                        title="Adjust angle label, coordinates & FOV"
+                      >
+                        <Pencil className="h-3 w-3" />
+                      </button>
+                      <button
+                        onClick={() => handleRemoveCameraAngle(angle.id)}
+                        className="rounded p-1 text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
+                        title="Remove camera angle"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </div>
+
+                    {isEditing && (
+                      <div className="space-y-1.5 border-t border-slate-800/80 px-2 py-2 text-[10px]">
+                        <input
+                          type="text"
+                          value={angle.label}
+                          onChange={(e) => handleEditAngleFields(angle.id, { label: e.target.value })}
+                          className="w-full rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-100 outline-none focus:border-amber-500/70"
+                          placeholder="Angle name"
+                        />
+                        <div>
+                          <div className="mb-0.5 text-slate-400">Pos (mm) X / Y / Z</div>
+                          <div className="grid grid-cols-3 gap-1">
+                            {([0, 1, 2] as const).map((idx) => (
+                              <input
+                                key={idx}
+                                type="number"
+                                step={50}
+                                value={angle.posMm[idx]}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  if (!Number.isFinite(val)) return;
+                                  const nextPos: [number, number, number] = [...angle.posMm];
+                                  nextPos[idx] = val;
+                                  handleEditAngleFields(angle.id, { posMm: nextPos });
+                                }}
+                                className="w-full rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-[10px] text-slate-100 outline-none focus:border-amber-500/70"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <div>
+                          <div className="mb-0.5 text-slate-400">Look (mm) X / Y / Z</div>
+                          <div className="grid grid-cols-3 gap-1">
+                            {([0, 1, 2] as const).map((idx) => (
+                              <input
+                                key={idx}
+                                type="number"
+                                step={50}
+                                value={angle.lookMm[idx]}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  if (!Number.isFinite(val)) return;
+                                  const nextLook: [number, number, number] = [...angle.lookMm];
+                                  nextLook[idx] = val;
+                                  handleEditAngleFields(angle.id, { lookMm: nextLook });
+                                }}
+                                className="w-full rounded border border-slate-700 bg-slate-950 px-1 py-0.5 text-[10px] text-slate-100 outline-none focus:border-amber-500/70"
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="shrink-0 text-slate-400">FOV {angle.fov ?? 52}°</span>
+                          <input
+                            type="range"
+                            min={35}
+                            max={95}
+                            step={1}
+                            value={angle.fov ?? 52}
+                            onChange={(e) =>
+                              handleEditAngleFields(angle.id, { fov: Number(e.target.value) })
+                            }
+                            className="studio-slider flex-1"
+                          />
+                          <button
+                            onClick={() => setEditingAngleId(null)}
+                            className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 hover:bg-slate-700"
+                          >
+                            Done
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {cameraAngles.length === 0 && (
+                <div className="py-2 text-center text-[11px] text-slate-500">
+                  No saved angles. Click Add or Reset.
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Active Tape Measurements */}

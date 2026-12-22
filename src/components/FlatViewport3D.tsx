@@ -11,10 +11,12 @@ import {
 } from '../scene/buildFlatScene';
 import {
   CAMERA_PRESETS,
+  deriveWalkFromPosLook,
   getCameraPresets,
   getWalkEyeHeightMm,
   moveWithCollision,
   type CameraPresetId,
+  type SavedCameraAngle,
 } from '../scene/controls';
 import type { PlanId } from '../data/plans';
 import { TouchWalkControls } from './TouchWalkControls';
@@ -36,6 +38,8 @@ export interface CameraPoseInfo {
 
 export interface Viewport3DHandle {
   applyPreset: (id: CameraPresetId) => void;
+  applyCameraAngle: (angle: SavedCameraAngle) => void;
+  getCurrentCameraSnapshot: () => Omit<SavedCameraAngle, 'id' | 'label'> | null;
   teleportToMm: (xMm: number, yMm: number) => void;
   setAllDoorsOpen: (open: boolean) => void;
   clearMeasurements: () => void;
@@ -58,6 +62,7 @@ interface FlatViewport3DProps {
   measureMode: boolean;
   timeOfDay: number;
   initialCameraOverride?: CameraOverrideSpec;
+  initialDoorsOpen?: boolean;
   onMeasurementsChange: (items: MeasurementReadout[]) => void;
   onCameraMove?: (pose: CameraPoseInfo) => void;
   onDoorToggled?: (doorName: string, isOpen: boolean) => void;
@@ -119,6 +124,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       measureMode,
       timeOfDay,
       initialCameraOverride,
+      initialDoorsOpen,
       onMeasurementsChange,
       onCameraMove,
       onDoorToggled,
@@ -189,6 +195,77 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
             endTarget: preset.target.clone(),
           };
         }
+      },
+      applyCameraAngle: (angle: SavedCameraAngle) => {
+        const s = sceneRef.current;
+        if (!s) return;
+        const targetFov = angle.fov ?? 52;
+        if (Math.abs(s.camera.fov - targetFov) > 0.1) {
+          s.camera.fov = targetFov;
+          s.camera.updateProjectionMatrix();
+        }
+        if (viewModeRef.current === 'walk' && !angle.isOverview) {
+          const p = planToWorld(
+            angle.walkPosMm.x,
+            angle.walkPosMm.y,
+            getWalkEyeHeightMm(planIdRef.current, angle.walkPosMm.x, angle.walkPosMm.y)
+          );
+          s.camera.position.copy(p);
+          s.walkYaw = angle.walkYawRad;
+          s.walkPitch = angle.walkPitchRad ?? -0.05;
+        } else {
+          s.animPreset = {
+            active: true,
+            t: 0,
+            startPos: s.camera.position.clone(),
+            endPos: planToWorld(angle.posMm[0], angle.posMm[1], angle.posMm[2]),
+            startTarget: s.orbit.target.clone(),
+            endTarget: planToWorld(angle.lookMm[0], angle.lookMm[1], angle.lookMm[2]),
+          };
+        }
+      },
+      getCurrentCameraSnapshot: () => {
+        const s = sceneRef.current;
+        if (!s) return null;
+        const posPlan = worldToPlan(s.camera.position);
+        const posMm: [number, number, number] = [
+          Math.round(posPlan.xMm),
+          Math.round(posPlan.yMm),
+          Math.round(posPlan.zMm),
+        ];
+        if (viewModeRef.current === 'walk') {
+          const dir = new THREE.Vector3();
+          s.camera.getWorldDirection(dir);
+          const lookWorld = s.camera.position.clone().addScaledVector(dir, 2.0);
+          const lookPlan = worldToPlan(lookWorld);
+          const lookMm: [number, number, number] = [
+            Math.round(lookPlan.xMm),
+            Math.round(lookPlan.yMm),
+            Math.round(lookPlan.zMm),
+          ];
+          return {
+            posMm,
+            lookMm,
+            fov: Math.round(s.camera.fov),
+            walkPosMm: { x: posMm[0], y: posMm[1] },
+            walkYawRad: s.walkYaw,
+            walkPitchRad: s.walkPitch,
+            isOverview: false,
+          };
+        }
+        const lookPlan = worldToPlan(s.orbit.target);
+        const lookMm: [number, number, number] = [
+          Math.round(lookPlan.xMm),
+          Math.round(lookPlan.yMm),
+          Math.round(lookPlan.zMm),
+        ];
+        const walkInfo = deriveWalkFromPosLook(posMm, lookMm);
+        return {
+          posMm,
+          lookMm,
+          fov: Math.round(s.camera.fov),
+          ...walkInfo,
+        };
       },
       teleportToMm: (xMm: number, yMm: number) => {
         const s = sceneRef.current;
@@ -280,14 +357,41 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         orbit.target.copy(planToWorld(...initialCameraOverride.lookMm));
         orbit.update();
       } else {
-        orbit.maxPolarAngle = Math.PI * 0.49;
-        orbit.minDistance = 0.8;
-        orbit.maxDistance = 18;
+        orbit.maxPolarAngle = Math.PI * 0.92;
+        orbit.minDistance = 0.15;
+        orbit.maxDistance = 24;
         orbit.target.copy(CAMERA_PRESETS.dollhouse.target);
         orbit.update();
       }
 
       const built = buildFlatScene(planIdRef.current);
+      if (initialDoorsOpen) {
+        for (const d of built.interactiveDoors) {
+          d.isOpen = true;
+          const isSliding = d.spec.slideAxis !== undefined && d.spec.slideDeltaMm !== undefined;
+          if (isSliding) {
+            const deltaM = (d.spec.slideDeltaMm ?? 0) / 1000;
+            d.targetSlideM = deltaM;
+            d.currentSlideM = deltaM;
+            if (d.spec.slideAxis === 'x') {
+              d.pivotGroup.position.x = d.baseWorldPos.x + deltaM;
+              d.extraSlides?.forEach((es) => {
+                es.group.position.x = es.baseWorldPos.x + deltaM * es.ratio;
+              });
+            } else {
+              d.pivotGroup.position.z = d.baseWorldPos.z + deltaM;
+              d.extraSlides?.forEach((es) => {
+                es.group.position.z = es.baseWorldPos.z + deltaM * es.ratio;
+              });
+            }
+          } else {
+            const openAngle = d.spec.closedAngle + d.spec.openDelta;
+            d.targetAngle = openAngle;
+            d.currentAngle = openAngle;
+            d.pivotGroup.rotation.y = -openAngle;
+          }
+        }
+      }
       scene.add(built.root);
 
       const measureGroup = new THREE.Group();
