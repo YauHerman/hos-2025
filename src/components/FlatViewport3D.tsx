@@ -769,7 +769,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           }`}
         />
         {viewMode === 'walk' && (
-          <div className="pointer-events-none absolute bottom-20 left-4 sm:bottom-52 sm:left-4 z-20">
+          <div className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom,0px)+5.25rem)] sm:bottom-52 left-4 sm:left-4 z-20">
             <TouchWalkControls
               onMove={(vec) => {
                 touchMoveRef.current = vec;

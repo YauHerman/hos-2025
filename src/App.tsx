@@ -98,7 +98,7 @@ export default function App() {
   const activePlan = getPlanConfig(planId);
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-slate-950 text-slate-100">
+    <div className="fixed inset-0 h-dvh w-full overflow-hidden bg-slate-950 text-slate-100">
       {/* FULL-BLEED 3D VIEWPORT */}
       <FlatViewport3D
         ref={viewportRef}
@@ -117,8 +117,8 @@ export default function App() {
       />
 
       {/* TOP-LEFT HEADER BADGE + PLAN SWITCHER */}
-      <div className="pointer-events-auto absolute top-4 left-4 z-20 flex flex-col gap-2">
-        <div className="rounded-2xl border border-slate-700/70 bg-slate-900/80 px-4 py-3 shadow-2xl backdrop-blur-md">
+      <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:right-auto z-20 flex flex-col gap-2">
+        <div className="rounded-2xl border border-slate-700/70 bg-slate-900/80 px-4 py-3 pr-24 sm:pr-4 shadow-2xl backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
@@ -166,7 +166,7 @@ export default function App() {
       </div>
 
       {/* BOTTOM-LEFT MINI-MAP */}
-      <div className="pointer-events-auto absolute bottom-4 left-4 z-20 hidden sm:block">
+      <div className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-4 z-20 hidden sm:block">
         <MiniMap
           planId={planId}
           pose={cameraPose}
@@ -175,7 +175,7 @@ export default function App() {
       </div>
 
       {/* BOTTOM-CENTER CONTROL DOCK */}
-      <div className="pointer-events-auto absolute bottom-4 left-1/2 z-20 max-w-[calc(100vw-1rem)] -translate-x-1/2">
+      <div className="pointer-events-auto absolute bottom-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] sm:bottom-4 left-1/2 z-20 w-max max-w-[calc(100vw-1rem)] -translate-x-1/2">
         <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-1.5 overflow-x-auto whitespace-nowrap rounded-2xl border border-slate-700/75 bg-slate-900/85 p-1.5 shadow-2xl backdrop-blur-md">
           {/* Navigation Mode Switcher */}
           <div className="flex items-center rounded-xl bg-slate-950/70 p-0.5">
@@ -254,7 +254,7 @@ export default function App() {
 
       {/* COLLAPSIBLE RIGHT STUDIO INSPECTOR */}
       {panelOpen && (
-        <aside className="pointer-events-auto absolute top-16 right-4 z-20 flex max-h-[calc(100vh-7rem)] w-72 flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-700/70 bg-slate-900/85 p-3.5 shadow-2xl backdrop-blur-md">
+        <aside className="pointer-events-auto absolute top-16 right-4 z-20 flex max-h-[calc(100dvh-9rem)] sm:max-h-[calc(100dvh-7rem)] w-72 flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-700/70 bg-slate-900/85 p-3.5 shadow-2xl backdrop-blur-md">
           {/* Sunlight / Time of Day */}
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
             <div className="mb-2 flex items-center justify-between">
@@ -448,7 +448,7 @@ export default function App() {
 
       {/* SUBTLE TOAST NOTIFICATION */}
       {toast && (
-        <div className="pointer-events-none absolute top-20 right-80 z-30 rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-1.5 text-xs font-medium text-slate-100 shadow-lg backdrop-blur">
+        <div className="pointer-events-none absolute top-20 right-4 sm:right-80 z-30 rounded-full border border-slate-700 bg-slate-900/90 px-3.5 py-1.5 text-xs font-medium text-slate-100 shadow-lg backdrop-blur">
           {toast}
         </div>
       )}

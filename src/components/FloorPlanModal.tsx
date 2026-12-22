@@ -28,7 +28,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl"
+        className="relative flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-3.5">
@@ -119,7 +119,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
               <img
                 src={plan.floorPlanPng}
                 alt={`Wui Hei Court Block A 4/F Flat 15 ${plan.shortLabel}`}
-                className="block max-h-[72vh] w-auto rounded-lg shadow-md"
+                className="block max-h-[72dvh] w-auto rounded-lg shadow-md"
               />
               {showOriginalOverlay && (
                 <img
