@@ -9,7 +9,7 @@ import {
 } from './flat15';
 import { FURNITURE_ITEMS as PLAN_A_FURNITURE, type FurnitureItem } from './furniture';
 
-export type PlanId = 'planA' | 'planB';
+export type PlanId = 'planA' | 'planB' | 'planC';
 
 export interface PlanAreas {
   livingAndFoyerSqm: number;
@@ -515,9 +515,107 @@ export const PLAN_B: FlatPlanConfig = {
   downloadName: 'WuiHeiCourt-BlockA-4F-Flat15-PlanB.png',
 };
 
+const PLAN_C_FURNITURE: FurnitureItem[] = [
+  ...PLAN_A_FURNITURE.filter(
+    (f) =>
+      f.id !== 'living-air-purifier' &&
+      f.id !== 'living-soundbar-shelf' &&
+      f.id !== 'living-cab1-wardrobe' &&
+      f.id !== 'living-cab2-desk' &&
+      f.id !== 'living-tv-console' &&
+      f.id !== 'living-yamaha-p125' &&
+      f.id !== 'living-switch2'
+  ),
+  {
+    id: 'living-tv-console',
+    name: 'Raised TV Cabinet (H76 × D37 cm) + Direct Soundbar & Top Piano Drawer',
+    room: 'living',
+    category: 'storage',
+    x1: 1900,
+    y1: 2320,
+    x2: 4020,
+    y2: 2690,
+    zBottom: 0,
+    zTop: 760,
+    color: '#f8fafc',
+    notes: '2,120 × 370 × 760 mm raised TV cabinet with Q950T soundbar directly on top + raised 55" LG CX OLED',
+  },
+  {
+    id: 'living-yamaha-p125',
+    name: 'Yamaha P-125 Digital Piano (Top TV Cabinet Pull-Out Drawer)',
+    room: 'living',
+    category: 'decor',
+    x1: 2635,
+    y1: 2335,
+    x2: 4005,
+    y2: 2655,
+    zBottom: 548,
+    zTop: 740,
+    color: '#14161b',
+    notes: 'Yamaha P-125 (1,326 × 295 × 166 mm) inside top half-hidden drawer of TV cabinet, opening North',
+  },
+  {
+    id: 'living-tv-boardgame-cabinet',
+    name: 'Upper Board-Game Glass Cabinet + Switch 2 Cubby (Above Left TV Cab)',
+    room: 'living',
+    category: 'storage',
+    x1: 1900,
+    y1: 2320,
+    x2: 2615,
+    y2: 2690,
+    zBottom: 760,
+    zTop: 2550,
+    color: '#eae4d8',
+    notes: '715 × 370 × 1,790 mm cabinet above left TV cab (open Switch 2 cubby Z:760–980 + 4-tier glass board-game cab Z:980–2550)',
+  },
+  {
+    id: 'living-switch2',
+    name: 'Nintendo Switch 2 (Docked in Lower Cubby)',
+    room: 'living',
+    category: 'appliance',
+    x1: 2120,
+    y1: 2445,
+    x2: 2392,
+    y2: 2515,
+    zBottom: 760,
+    zTop: 876,
+    color: '#1e293b',
+    notes: 'Nintendo Switch 2 console + dock inside open cubby under board-game cabinet',
+  },
+  {
+    id: 'living-wardrobe-study-tower',
+    name: 'Zone W — Wardrobe & 60cm Study Tower (D50 cm)',
+    room: 'living',
+    category: 'storage',
+    x1: 4130,
+    y1: 255,
+    x2: 4995,
+    y2: 755,
+    zBottom: 0,
+    zTop: 2550,
+    color: '#f1ede5',
+    notes: '865 × 500 × 2,550 mm tower (left 265mm slim wardrobe + right 600mm study desk w/ pull-out KB tray, laptop & upper cab)',
+  },
+];
+
+export const PLAN_C: FlatPlanConfig = {
+  id: 'planC',
+  shortLabel: 'Plan C',
+  name: 'Plan C — Daylight Glass Wall + Piano TV Console + Study Tower',
+  subtitle: 'Air purifier removed · Raised H76 TV cab w/ P-125 drawer & board-game cab · Zone W wardrobe + 60cm desk',
+  rooms: PLAN_A_ROOMS,
+  doors: PLAN_A_DOORS,
+  wallBoxes: PLAN_A_WALL_BOXES,
+  furniture: PLAN_C_FURNITURE,
+  areas: { ...FLAT_METADATA.areas },
+  floorPlanPng: `${BASE_URL}flat15-floorplan-planC.png`,
+  downloadName: 'WuiHeiCourt-BlockA-4F-Flat15-PlanC.png',
+};
+
 export const PLANS: Record<PlanId, FlatPlanConfig> = {
   planA: PLAN_A,
   planB: PLAN_B,
+  planC: PLAN_C,
 };
 
 export function getPlanConfig(planId: PlanId): FlatPlanConfig {

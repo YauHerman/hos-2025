@@ -39,7 +39,9 @@ function cameraAnglesSyncPlugin(): Plugin {
                 updatedAt?: string;
               };
               if (
-                (payload.planId !== 'planA' && payload.planId !== 'planB') ||
+                (payload.planId !== 'planA' &&
+                  payload.planId !== 'planB' &&
+                  payload.planId !== 'planC') ||
                 !Array.isArray(payload.angles)
               ) {
                 res.statusCode = 400;

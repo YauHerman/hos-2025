@@ -69,6 +69,7 @@ function renderPlan(planId: PlanId, fileSuffix: string): string {
 
 const planAPath = renderPlan('planA', 'planA');
 const planBPath = renderPlan('planB', 'planB');
+const planCPath = renderPlan('planC', 'planC');
 
 // Also keep flat15-floorplan.png pointing to latest Plan A (default plan)
 fs.copyFileSync(planAPath, path.resolve('flat15-floorplan.png'));
@@ -78,3 +79,4 @@ fs.copyFileSync(planAPath, path.join(brainDir, 'flat15-floorplan.png'));
 console.log('Generated floor plan PNGs:');
 console.log(' - Plan A:', planAPath);
 console.log(' - Plan B:', planBPath);
+console.log(' - Plan C:', planCPath);

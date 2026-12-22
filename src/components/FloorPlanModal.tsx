@@ -43,7 +43,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950 p-0.5 text-xs">
-              {(['planA', 'planB'] as PlanId[]).map((pid) => (
+              {(['planA', 'planB', 'planC'] as PlanId[]).map((pid) => (
                 <button
                   key={pid}
                   onClick={() => onSelectPlan(pid)}
@@ -53,7 +53,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {pid === 'planA' ? 'Plan A' : 'Plan B'}
+                  {pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}
                 </button>
               ))}
             </div>

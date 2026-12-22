@@ -421,7 +421,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
   },
   {
     id: 'br1-underloft-desk',
-    name: 'Under-Loft Gaming Desk + Dual Monitors, Under-Desk PC & Gaming Chair',
+    name: 'Under-Loft Gaming Desk + 2×24" Monitors (H+V), Under-Desk PC & Gaming Chair',
     room: 'bedroom1',
     category: 'desk',
     x1: 3550,
@@ -431,11 +431,11 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 0,
     zTop: 745,
     color: '#f8fafc',
-    notes: '600 × 1,050 mm desk with dual monitors, under-desk gaming PC tower & racing gaming chair',
+    notes: '600 × 1,050 mm open-leg desk (no under-desk cabinet) with 24" landscape + 24" vertical monitors, PC tower & gaming chair',
   },
   {
     id: 'br1-underloft-wardrobe',
-    name: 'Under-Loft 2-Door Wardrobe (Right · 50cm Deep)',
+    name: 'Under-Loft Sliding-Door Wardrobe (Right · 50cm Deep)',
     room: 'bedroom1',
     category: 'storage',
     x1: 4995,
@@ -445,7 +445,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 0,
     zTop: 1480,
     color: '#f8fafc',
-    notes: '500 × 1,050 × 1,480 mm west-facing wardrobe under right side of loft',
+    notes: '500 × 1,050 × 1,480 mm west-facing sliding-door wardrobe under right side of loft',
   },
 
   // KITCHEN APPLIANCES & U-SHAPED CABINETS (Plan A)

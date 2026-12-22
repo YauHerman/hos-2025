@@ -168,23 +168,22 @@
 <text x="1379.05" y="805.42" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE</text>
 <text x="1379.05" y="821.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle">(500×610)</text>
 <rect x="942.25" y="1038.45" width="117" height="204.75" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<rect x="962.73" y="1051.13" width="9.36" height="81.9" rx="2" transform="rotate(8 967.4 1092.08)" fill="#0f172a"/>
-<rect x="962.73" y="1148.63" width="9.36" height="81.9" rx="2" transform="rotate(-8 967.4 1189.58)" fill="#0f172a"/>
+<rect x="964.87" y="1056.97" width="9.36" height="105.3" rx="2" transform="rotate(5 969.55 1109.63)" fill="#0f172a"/>
+<rect x="966.82" y="1166.76" width="9.36" height="61.43" rx="2" transform="rotate(-10 971.5 1197.38)" fill="#0f172a"/>
 <rect x="1008.55" y="1091.1" width="24.38" height="70.2" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
 <rect x="1013.43" y="1174.95" width="18.53" height="12.68" rx="3" fill="#1e293b"/>
 <rect x="950.05" y="1189.58" width="89.7" height="42.9" rx="3" fill="#e2e8f0" fill-opacity="0.55" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4 2"/>
 <text x="994.9" y="1213.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">PC</text>
-<text x="988.08" y="1130.1" transform="rotate(-90 988.08 1130.1)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.6" font-weight="800" fill="#475569" text-anchor="middle">DESK · 2×MON</text>
+<text x="990.02" y="1130.1" transform="rotate(-90 990.02 1130.1)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#475569" text-anchor="middle">DESK · 2×24&quot; (H+V)</text>
 <rect x="1068.03" y="1097.93" width="78.98" height="85.8" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.3"/>
 <rect x="1068.03" y="1097.93" width="78.98" height="10.14" rx="2" fill="#dc2626"/>
 <rect x="1068.03" y="1173.59" width="78.98" height="10.14" rx="2" fill="#dc2626"/>
 <rect x="1131.4" y="1105.72" width="14.63" height="70.2" rx="2" fill="#dc2626"/>
 <rect x="1224.03" y="1038.45" width="97.5" height="204.75" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-<line x1="1227.93" y1="1038.45" x2="1227.93" y2="1243.2" stroke="#334155" stroke-width="1.2"/>
-<line x1="1224.03" y1="1140.83" x2="1227.93" y2="1140.83" stroke="#334155" stroke-width="1.2"/>
-<line x1="1227.93" y1="1038.45" x2="1321.53" y2="1243.2" stroke="#cbd5e1" stroke-width="1.1"/>
-<line x1="1321.53" y1="1038.45" x2="1227.93" y2="1243.2" stroke="#cbd5e1" stroke-width="1.1"/>
-<text x="1274.73" y="1140.83" transform="rotate(-90 1274.73 1140.83)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE (500×1050)</text>
+<rect x="1226.56" y="1041.57" width="2.73" height="102.96" fill="#cbd5e1" stroke="#334155" stroke-width="1.1"/>
+<rect x="1223.05" y="1137.12" width="2.73" height="102.96" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>
+<text x="1275.7" y="1131.08" transform="rotate(-90 1275.7 1131.08)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE (500×1050)</text>
+<text x="1295.2" y="1131.08" transform="rotate(-90 1295.2 1131.08)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">SLIDING DOORS</text>
 <rect x="943.23" y="1021.88" width="74.1" height="15.6" fill="#ede7dc" stroke="#334155" stroke-width="1.4"/>
 <line x1="958.05" y1="1021.88" x2="958.05" y2="1037.47" stroke="#334155" stroke-width="1.2"/>
 <line x1="972.87" y1="1021.88" x2="972.87" y2="1037.47" stroke="#334155" stroke-width="1.2"/>
@@ -694,7 +693,7 @@
 
         <text x="26" y="246" font-weight="700" fill="#1e293b">Bedroom 1 — Bunk Loft (睡房 1 · 靠左牆)</text>
         <text x="509" y="246" font-weight="700" fill="#0f172a" text-anchor="end">2.93 m² (31.5 ft²)</text>
-        <text x="26" y="266" font-size="12" fill="#64748b">Loft bunk (1900×1060), left desk &amp; right 50cm wardrobe + 650mm door</text>
+        <text x="26" y="266" font-size="12" fill="#64748b">Loft bunk (1900×1060), 2×24&quot; H+V desk &amp; sliding wardrobe + 650mm door</text>
 
         <text x="26" y="300" font-weight="700" fill="#1e293b">Kitchen (廚房) &amp; Bathroom (浴室)</text>
         <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">6.40 m² (68.8 ft²)</text>

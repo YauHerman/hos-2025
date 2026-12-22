@@ -83,7 +83,8 @@ export default function App() {
     const timeRaw = qs.get('time');
     const time = timeRaw && Number.isFinite(Number(timeRaw)) ? Number(timeRaw) : 9.5;
     const planParam = qs.get('plan');
-    const plan: PlanId = planParam === 'planB' ? 'planB' : 'planA';
+    const plan: PlanId =
+      planParam === 'planB' ? 'planB' : planParam === 'planC' ? 'planC' : 'planA';
     return {
       hideHud: qs.get('hud') === '0',
       ceiling: qs.get('ceiling') === '1',
@@ -270,14 +271,14 @@ export default function App() {
               </h1>
             </div>
             <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950/90 p-0.5 text-[11px]">
-              {(['planA', 'planB'] as PlanId[]).map((pid) => (
+              {(['planA', 'planB', 'planC'] as PlanId[]).map((pid) => (
                 <button
                   key={pid}
                   onClick={() => {
                     setPlanId(pid);
                     setCameraAngles(loadCameraAngles(pid));
                     setEditingAngleId(null);
-                    showToast(`Switched to ${pid === 'planA' ? 'Plan A' : 'Plan B'}`);
+                    showToast(`Switched to ${pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}`);
                   }}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     planId === pid
@@ -285,7 +286,7 @@ export default function App() {
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {pid === 'planA' ? 'Plan A' : 'Plan B'}
+                  {pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}
                 </button>
               ))}
             </div>
@@ -523,14 +524,14 @@ export default function App() {
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm bg-red-500" /> Structural RC (Do not alter)
                 </div>
-                {planId === 'planA' && (
+                {planId !== 'planB' && (
                   <div className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-sm bg-rose-600" /> Kitchen &amp; Bath Walls (Non-alterable)
                   </div>
                 )}
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />{' '}
-                  {planId === 'planA' ? '75 mm Bedroom Partition (Alterable)' : '85 mm Partition (Removable)'}
+                  {planId !== 'planB' ? '75 mm Bedroom Partition (Alterable)' : '85 mm Partition (Removable)'}
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 100 mm Flat 16 Party Wall

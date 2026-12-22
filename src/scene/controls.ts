@@ -192,7 +192,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
 };
 
 export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraPreset> {
-  if (planId === 'planA') return CAMERA_PRESETS;
+  if (planId === 'planA' || planId === 'planC') return CAMERA_PRESETS;
   return {
     ...CAMERA_PRESETS,
     living: {
@@ -357,7 +357,7 @@ export function collidesWithFlat(
 
 export function getWalkEyeHeightMm(planId: PlanId, xMm: number, yMm: number): number {
   if (
-    planId === 'planA' &&
+    (planId === 'planA' || planId === 'planC') &&
     ((xMm >= 5160 && yMm <= 2165) || (xMm >= 6110 && yMm <= 2780))
   ) {
     return 1650 + 350;
