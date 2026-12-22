@@ -510,8 +510,8 @@ export const WALL_BOXES: WallBoxSpec[] = [
 
 export const EXTERIOR_FEATURES: ExteriorFeatureSpec[] = [
   { id: 'ext-fin-top', label: 'Structural Top Wall Extension', kind: 'fin', x1: 6615, y1: 0, x2: 7140, y2: 250, zBottom: 0, zTop: H },
-  { id: 'ext-ac-top', label: 'Upper A/C Platform / Hood', kind: 'ac_hood', x1: 6615, y1: 250, x2: 7330, y2: 1150, zBottom: 0, zTop: 650 },
-  { id: 'ext-ac-bot', label: 'Lower A/C Platform / Hood', kind: 'ac_hood', x1: 6615, y1: 3830, x2: 7140, y2: 4585, zBottom: 0, zTop: 650 },
+  { id: 'ext-ac-top', label: 'Upper A/C Platform / Hood', kind: 'ac_hood', x1: 6615, y1: 250, x2: 7330, y2: 1150, zBottom: 1790, zTop: 1880 },
+  { id: 'ext-ac-bot', label: 'Lower A/C Platform / Hood', kind: 'ac_hood', x1: 6615, y1: 3830, x2: 7140, y2: 4585, zBottom: 1790, zTop: 1880 },
   { id: 'ext-fin-bot', label: 'Architectural Feature Fin', kind: 'fin', x1: 6615, y1: 4775, x2: 7140, y2: 5025, zBottom: 0, zTop: H },
 ];
 

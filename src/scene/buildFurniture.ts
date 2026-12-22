@@ -312,6 +312,44 @@ export function buildNobleFurniture(
     return mesh;
   };
 
+  // Detailed outdoor split-type A/C condenser mounted on high transom concrete hood (Z: 1880..2460)
+  const addOutdoorCondenser = (x1: number, y1: number, x2: number, y2: number, zBottom: number) => {
+    const midY = (y1 + y2) / 2;
+    const zBody1 = zBottom + 25;
+    const zBody2 = zBottom + 580;
+    // Mounting feet
+    g.add(box(x1 + 20, y1 + 45, x2 - 20, y1 + 95, zBottom, zBody1, darkGreyMetal));
+    g.add(box(x1 + 20, y2 - 95, x2 - 20, y2 - 45, zBottom, zBody1, darkGreyMetal));
+    // White painted steel casing
+    g.add(box(x1, y1, x2, y2, zBody1, zBody2, whiteAppliance));
+    // Top cap overhang
+    g.add(box(x1 - 6, y1 - 6, x2 + 6, y2 + 6, zBody2, zBody2 + 16, whiteAppliance));
+    // Recessed circular exhaust fan grille on east (+X) face
+    const fanZ = (zBody1 + zBody2) / 2;
+    const fanY = y1 + (y2 - y1) * 0.4;
+    const outerRing = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.018, 28), darkGreyMetal);
+    outerRing.rotation.z = Math.PI / 2;
+    outerRing.position.copy(p2w(x2 + 6, fanY, fanZ));
+    g.add(outerRing);
+    const fanInner = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.02, 24), matteBlack);
+    fanInner.rotation.z = Math.PI / 2;
+    fanInner.position.copy(p2w(x2 + 8, fanY, fanZ));
+    g.add(fanInner);
+    const fanHub = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.026, 18), darkGreyMetal);
+    fanHub.rotation.z = Math.PI / 2;
+    fanHub.position.copy(p2w(x2 + 10, fanY, fanZ));
+    g.add(fanHub);
+    // Horizontal side grille slats on east service panel
+    for (let sz = zBody1 + 90; sz < zBody2 - 60; sz += 60) {
+      g.add(box(x2, y2 - 140, x2 + 8, y2 - 30, sz, sz + 18, darkGreyMetal));
+    }
+    // Rear louvered heat-exchanger fins facing west (-X)
+    g.add(box(x1 - 8, y1 + 35, x1, y2 - 35, zBody1 + 35, zBody2 - 35, darkGreyMetal));
+    // Twin insulated refrigerant pipes entering cleanly above window transom
+    g.add(tube(x1 + 40, midY + 120, zBody1 + 120, 6610, midY + 120, zBody1 + 290, 12, matteBlack));
+    g.add(tube(x1 + 40, midY + 165, zBody1 + 145, 6610, midY + 165, zBody1 + 315, 10, matteBlack));
+  };
+
   if (planId === 'planB') {
     // 1. FOYER (Plan B): Full-height shoe & display cabinet (380 × 1860 × 2550 mm)
     g.add(box(255, 420, 635, 2280, 0, 860, matteWhite));
@@ -1345,9 +1383,8 @@ export function buildNobleFurniture(
   g.add(box(5210, 260, 6400, 276, 1220, 1236, warmLed, false, false)); // Concealed warm linear LED
   // Split-Type Indoor Air Conditioner #2 — Bedroom 3 (top wall above headboard, facing South +Y)
   addSplitAC(5405, 252, 6205, 457, 2150, 2440, 'south');
-  // Outdoor Multi-Split Condenser Unit on Upper A/C Platform
-  g.add(box(6660, 350, 7220, 1050, 650, 1350, matteWhite));
-  g.add(box(7220, 410, 7232, 990, 710, 1290, darkGreyMetal));
+  // Outdoor Multi-Split Condenser Unit on Upper A/C Hood (topmost window transom Z: 1880..2460)
+  addOutdoorCondenser(6665, 480, 7035, 1110, 1880);
 
   // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L" · Dusty Blush-Pink Accent)
   // Raised storage platform single bed (910 × 1900 mm along right window)
@@ -1422,9 +1459,8 @@ export function buildNobleFurniture(
   }
   // Split-Type Indoor Air Conditioner #4 — Bedroom 2 (south wall, facing North -Y)
   addSplitAC(5590, 4568, 6390, 4773, 2150, 2440, 'north');
-  // Outdoor Multi-Split Condenser Unit on Lower A/C Platform
-  g.add(box(6660, 3910, 7080, 4510, 650, 1350, matteWhite));
-  g.add(box(7080, 3970, 7092, 4450, 710, 1290, darkGreyMetal));
+  // Outdoor Multi-Split Condenser Unit on Lower A/C Hood (topmost window transom Z: 1880..2460)
+  addOutdoorCondenser(6665, 3870, 7035, 4500, 1880);
 
   // 5. BEDROOM 1 (Bunk / Loft Bed 1900 × 1060 mm against Bathroom wall + Left Desk & Right 50cm Wardrobe — Warm Honey-Oak Style)
   // Split-Type Indoor Air Conditioner #3 — Bedroom 1 (north wall/lintel, facing South +Y)
