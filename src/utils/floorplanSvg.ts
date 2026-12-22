@@ -414,46 +414,46 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(2120)}" height="${sc(370)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
-    // Left upper Wood Board-Game Cabinet footprint (X: 1900..2515, 615mm wide, Z: 760..2550)
+    // Left upper Wood Board-Game Cabinet footprint (X: 1900..2215, 315mm wide, Z: 760..2550)
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(615)}" height="${sc(370)}" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>`
+      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(315)}" height="${sc(370)}" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(2515)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
+      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(2215)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
     );
     svgParts.push(
-      `<line x1="${px(2515)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
+      `<line x1="${px(2215)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
     );
-    // Docked Nintendo Switch 2 inside open lower cubby
+    // Docked Nintendo Switch 2 centered inside open lower cubby (X: 1922..2194)
     svgParts.push(
-      `<rect x="${px(2072)}" y="${py(2445)}" width="${sc(272)}" height="${sc(70)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
-    );
-    svgParts.push(
-      `<rect x="${px(2072)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#38bdf8"/>`
+      `<rect x="${px(1922)}" y="${py(2445)}" width="${sc(272)}" height="${sc(70)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
     );
     svgParts.push(
-      `<rect x="${px(2310)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#fb7185"/>`
+      `<rect x="${px(1922)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#38bdf8"/>`
     );
     svgParts.push(
-      `<text x="${px(2208)}" y="${py(2405)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WOOD GAMES CAB</text>`
+      `<rect x="${px(2160)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#fb7185"/>`
     );
     svgParts.push(
-      `<text x="${px(2208)}" y="${py(2585)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="700" fill="#475569" text-anchor="middle">615×370 · SWITCH 2</text>`
+      `<text x="${px(2058)}" y="${py(2395)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">WOOD GAMES</text>`
+    );
+    svgParts.push(
+      `<text x="${px(2058)}" y="${py(2585)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">315×370</text>`
     );
 
-    // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2535..3905)
+    // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2425..3795, centered at X=3110)
     svgParts.push(
-      `<rect x="${px(2535)}" y="${py(2335)}" width="${sc(1370)}" height="${sc(320)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
+      `<rect x="${px(2425)}" y="${py(2335)}" width="${sc(1370)}" height="${sc(320)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
     );
-    // Direct-mounted Q950T soundbar on top of raised TV cabinet + wall-mounted 55" LG CX (centered at X=3235)
+    // Direct-mounted Q950T soundbar on top of raised TV cabinet + wall-mounted 55" LG CX (centered at X=3110)
     svgParts.push(
-      `<rect x="${px(2619)}" y="${py(2445)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
-    );
-    svgParts.push(
-      `<rect x="${px(2621)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
+      `<rect x="${px(2494)}" y="${py(2445)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(3235)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>`
+      `<rect x="${px(2496)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
+    );
+    svgParts.push(
+      `<text x="${px(3110)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>`
     );
 
     // Full-height corner cabinet pocket (connected to raised TV cab)
@@ -657,9 +657,17 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(6110)}" y="${py(2165)}" width="${sc(305)}" height="${sc(615)}" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.4"/>`
   );
-  // Double Mattress directly on elevated floor (1220 × 1900 mm)
+  // Double Mattress directly on elevated floor (1220 × 1900 mm, flush into east window recess X=6465)
+  const br3MatPoly = [
+    `${px(5195)},${py(255)}`,
+    `${px(6415)},${py(255)}`,
+    `${px(6415)},${py(450)}`,
+    `${px(6465)},${py(450)}`,
+    `${px(6465)},${py(2155)}`,
+    `${px(5195)},${py(2155)}`,
+  ].join(' ');
   svgParts.push(
-    `<rect x="${px(5195)}" y="${py(255)}" width="${sc(1220)}" height="${sc(1900)}" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>`
+    `<polygon points="${br3MatPoly}" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>`
   );
   svgParts.push(
     `<rect x="${px(5265)}" y="${py(315)}" width="${sc(480)}" height="${sc(250)}" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>`
@@ -668,7 +676,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(5865)}" y="${py(315)}" width="${sc(480)}" height="${sc(250)}" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>`
   );
   svgParts.push(
-    `<line x1="${px(5195)}" y1="${py(820)}" x2="${px(6415)}" y2="${py(820)}" stroke="#94a3b8" stroke-width="1.2"/>`
+    `<line x1="${px(5195)}" y1="${py(820)}" x2="${px(6465)}" y2="${py(820)}" stroke="#94a3b8" stroke-width="1.2"/>`
   );
   svgParts.push(
     `<text x="${px(5805)}" y="${py(1440)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">MATTRESS (1220×1900)</text>`
@@ -727,12 +735,12 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(3676)}" y="${py(4368)}" width="${sc(48)}" height="${sc(315)}" rx="2" transform="rotate(-10 ${px(3700)} ${py(4525)})" fill="#0f172a"/>`
   );
-  // Keyboard & mouse schematic
+  // Keyboard & mouse schematic (full-size 160×445 keyboard, 130×75 mouse)
   svgParts.push(
-    `<rect x="${px(3890)}" y="${py(3980)}" width="${sc(125)}" height="${sc(360)}" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>`
+    `<rect x="${px(3860)}" y="${py(3890)}" width="${sc(160)}" height="${sc(445)}" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>`
   );
   svgParts.push(
-    `<rect x="${px(3915)}" y="${py(4410)}" width="${sc(95)}" height="${sc(65)}" rx="3" fill="#1e293b"/>`
+    `<rect x="${px(3885)}" y="${py(4415)}" width="${sc(130)}" height="${sc(75)}" rx="3" fill="#1e293b"/>`
   );
   // Dashed under-desk PC tower
   svgParts.push(
@@ -986,7 +994,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<text x="${px(1822)}" y="${py(4820)}" transform="rotate(-90 ${px(1822)} ${py(4820)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">150 mm</text>`
     );
 
-    // L-Shaped Countertop Corner Open Shelf (between sink and induction cooktop)
+    // Wall-Mounted L-Shaped Corner Open Shelf (between sink and induction cooktop)
     const shelfPoly = [
       `${px(235)},${py(5465)}`,
       `${px(455)},${py(5465)}`,
@@ -999,7 +1007,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<polygon points="${shelfPoly}" fill="#e8d5bc" fill-opacity="0.72" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 2"/>`
     );
     svgParts.push(
-      `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#78350f" text-anchor="middle">L-SHELF</text>`
+      `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">WALL L-SHELF</text>`
     );
   }
 
