@@ -2,16 +2,16 @@
 
   <defs>
     <pattern id="woodPlanks" width="60" height="14" patternUnits="userSpaceOnUse">
-      <rect width="60" height="14" fill="#f2ebe1"/>
-      <path d="M0 14 H60 M30 0 V14" stroke="#e4d8c8" stroke-width="0.8"/>
+      <rect width="60" height="14" fill="#efe7da"/>
+      <path d="M0 14 H60 M30 0 V14" stroke="#dfd2bd" stroke-width="0.8"/>
     </pattern>
     <pattern id="bathTiles" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect width="24" height="24" fill="#cfd6de"/>
-      <path d="M24 0 V24 M0 24 H24" stroke="#b3bec9" stroke-width="0.9"/>
+      <rect width="24" height="24" fill="#e4ddd0"/>
+      <path d="M24 0 V24 M0 24 H24" stroke="#cfc6b4" stroke-width="0.9"/>
     </pattern>
     <pattern id="kitTiles" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#dfe4e8"/>
-      <path d="M26 0 V26 M0 26 H26" stroke="#c7cfd6" stroke-width="0.9"/>
+      <rect width="26" height="26" fill="#dbd2c3"/>
+      <path d="M26 0 V26 M0 26 H26" stroke="#c5b9a6" stroke-width="0.9"/>
     </pattern>
     <pattern id="partitionHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="8" height="8" fill="#64748b"/>
@@ -156,7 +156,7 @@
 <text x="1381.98" y="595.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">MATTRESS (1220×1900)</text>
 <text x="1381.98" y="618.23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">ON +350mm STORAGE FLOOR</text>
 <rect x="1331.28" y="873.68" width="177.45" height="370.5" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-<rect x="1337.13" y="881.48" width="163.8" height="354.9" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>
+<rect x="1337.13" y="881.48" width="163.8" height="354.9" rx="4" fill="#f7e9e7" stroke="#8d6e63" stroke-width="1.4"/>
 <rect x="1372.23" y="887.33" width="95.55" height="56.55" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
 <line x1="1337.13" y1="1003.35" x2="1500.92" y2="1003.35" stroke="#94a3b8" stroke-width="1.2"/>
 <text x="1419.03" y="1124.25" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">BED (910×1900)</text>
@@ -192,6 +192,18 @@
 <line x1="1002.5" y1="1021.88" x2="1002.5" y2="1037.47" stroke="#334155" stroke-width="1.2"/>
 <rect x="941.27" y="1037.47" width="380.25" height="206.7" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 5"/>
 <text x="1131.4" y="1068.68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">BUNK / LOFT BED (1900×1060 · Z+1480)</text>
+<rect x="815.5" y="364.73" width="175.5" height="40.95" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="822.33" y1="397.88" x2="984.18" y2="397.88" stroke="#0369a1" stroke-width="1.3"/>
+<text x="903.25" y="387.93" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
+<rect x="1303.98" y="364.73" width="156" height="39" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="1310.8" y1="395.93" x2="1453.15" y2="395.93" stroke="#0369a1" stroke-width="1.3"/>
+<text x="1381.98" y="386.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
+<rect x="967.6" y="905.85" width="156" height="39" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="974.43" y1="937.05" x2="1116.78" y2="937.05" stroke="#0369a1" stroke-width="1.3"/>
+<text x="1045.6" y="928.08" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
+<rect x="1340.05" y="1206.15" width="156" height="39" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="1346.88" y1="1213.95" x2="1489.23" y2="1213.95" stroke="#0369a1" stroke-width="1.3"/>
+<text x="1418.05" y="1228.38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
 <polygon points="637.08,1080.38 738.48,1080.38 802.83,1144.72 802.83,1246.13 637.08,1246.13" fill="#bcc7d2" stroke="#334155" stroke-width="2"/>
 <circle cx="699.48" cy="1183.72" r="7" fill="none" stroke="#475569" stroke-width="1.8"/>
 <circle cx="699.48" cy="1183.72" r="2" fill="#475569"/>
@@ -204,7 +216,7 @@
 <rect x="804.77" y="870.75" width="117" height="87.75" fill="#cbd5e1" fill-opacity="0.7" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
 <rect x="766.75" y="857.49" width="37.05" height="101.01" fill="#f3eadc" fill-opacity="0.7" stroke="#78350f" stroke-width="1.1" stroke-dasharray="4 2"/>
 <rect x="638.63" y="857.49" width="128.12" height="40.95" fill="#f3eadc" fill-opacity="0.7" stroke="#78350f" stroke-width="1.1" stroke-dasharray="4 2"/>
-<polygon points="638.63,856.51 923.14,856.51 923.14,961.43 766.75,961.43 766.75,900.39 638.63,900.39" fill="#ffffff" fill-opacity="0.62" stroke="#334155" stroke-width="2"/>
+<polygon points="638.63,856.51 923.14,856.51 923.14,961.43 766.75,961.43 766.75,900.39 638.63,900.39" fill="#e8dfd3" fill-opacity="0.72" stroke="#5a3e2a" stroke-width="2"/>
 <rect x="814.52" y="875.63" width="97.5" height="72.15" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
 <rect x="820.38" y="881.48" width="85.8" height="60.45" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1"/>
 <circle cx="863.27" cy="866.85" r="3.6" fill="#334155"/>
@@ -302,8 +314,8 @@
 <rect x="717.03" y="1246.13" width="46.8" height="43.88" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
 <line x1="717.03" y1="1246.13" x2="763.83" y2="1290" stroke="#0f172a" stroke-width="1.6"/>
 <line x1="763.83" y1="1246.13" x2="717.03" y2="1290" stroke="#0f172a" stroke-width="1.6"/>
-<rect x="298.75" y="957.52" width="175.5" height="8.78" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
-<path d="M 298.75 790.8 A 175.5 175.5 0 0 1 474.25 966.3" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="298.75" y="957.52" width="175.5" height="8.78" fill="#6d7074" stroke="#334155" stroke-width="1.5"/>
+<path d="M 298.75 790.8 A 175.5 175.5 0 0 1 474.25 966.3" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4"/>
 
       <g transform="translate(382.6, 900)">
         <rect x="-55" y="-9.5" width="110" height="19" rx="4" fill="#fffbeb" fill-opacity="0.95" stroke="#d97706" stroke-width="1.2"/>
@@ -326,11 +338,11 @@
         <text x="0" y="3.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">SLIDING 720 mm</text>
       </g>
     
-<rect x="1225.97" y="363.75" width="34.13" height="373.43" fill="#f8fafc" fill-opacity="0.7" stroke="#8f623e" stroke-width="1.5"/>
-<rect x="1226.76" y="367.26" width="10.14" height="127.53" fill="#bae6fd" stroke="#8f623e" stroke-width="1.8"/>
-<rect x="1238.07" y="486.6" width="10.14" height="127.53" fill="#bae6fd" stroke="#8f623e" stroke-width="1.8"/>
-<rect x="1249.38" y="606.13" width="10.14" height="127.53" fill="#bae6fd" stroke="#8f623e" stroke-width="1.8"/>
-<line x1="1254.45" y1="627" x2="1254.45" y2="708.9" stroke="#3b2e26" stroke-width="1.6"/>
+<rect x="1225.97" y="363.75" width="34.13" height="373.43" fill="#f8fafc" fill-opacity="0.7" stroke="#1e293b" stroke-width="1.5"/>
+<rect x="1226.76" y="367.26" width="10.14" height="127.53" fill="#dbeafe" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="1238.07" y="486.6" width="10.14" height="127.53" fill="#dbeafe" stroke="#1e293b" stroke-width="1.8"/>
+<rect x="1249.38" y="606.13" width="10.14" height="127.53" fill="#dbeafe" stroke="#1e293b" stroke-width="1.8"/>
+<line x1="1254.45" y1="627" x2="1254.45" y2="708.9" stroke="#1e293b" stroke-width="1.6"/>
 
       <g transform="translate(1173.33, 667.95)">
         <rect x="-48.6" y="-9.5" width="97.2" height="19" rx="4" fill="#f0f9ff" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.2"/>
@@ -386,7 +398,7 @@
       </g>
     
 
-      <g transform="translate(1046.58, 964.35)">
+      <g transform="translate(1046.58, 977.02)">
         <rect x="-54" y="-30" width="108" height="60" rx="7" fill="#ffffff" fill-opacity="0.88" stroke="#cbd5e1" stroke-width="1"/>
         <text x="0" y="-9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">BEDROOM 1</text>
         <text x="0" y="8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">睡房 1 (高架床)</text>
@@ -482,13 +494,13 @@
       <text x="780.405" y="999.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">1470</text>
     
 
-      <line x1="940.3" y1="1009.2" x2="940.3" y2="1017.2" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
-      <line x1="1176.25" y1="1009.2" x2="1176.25" y2="1017.2" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
-      <line x1="940.3" y1="1009.2" x2="1176.25" y2="1009.2" stroke="#b91c1c" stroke-width="1.5"/>
-      <line x1="936.3" y1="1013.2" x2="944.3" y2="1005.2" stroke="#b91c1c" stroke-width="1.8"/>
-      <line x1="1172.25" y1="1013.2" x2="1180.25" y2="1005.2" stroke="#b91c1c" stroke-width="1.8"/>
-      <rect x="1035.275" y="988.2" width="46" height="16" rx="3" fill="#faf8f4" fill-opacity="0.88"/>
-      <text x="1058.275" y="1001.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">1210</text>
+      <line x1="940.3" y1="1014.08" x2="940.3" y2="1022.08" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
+      <line x1="1176.25" y1="1014.08" x2="1176.25" y2="1022.08" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
+      <line x1="940.3" y1="1014.08" x2="1176.25" y2="1014.08" stroke="#b91c1c" stroke-width="1.5"/>
+      <line x1="936.3" y1="1018.08" x2="944.3" y2="1010.08" stroke="#b91c1c" stroke-width="1.8"/>
+      <line x1="1172.25" y1="1018.08" x2="1180.25" y2="1010.08" stroke="#b91c1c" stroke-width="1.8"/>
+      <rect x="1035.275" y="1019.0799999999999" width="46" height="16" rx="3" fill="#faf8f4" fill-opacity="0.88"/>
+      <text x="1058.275" y="1032.08" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">1210</text>
     
 
       <line x1="1329.33" y1="970.2" x2="1329.33" y2="978.2" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>

@@ -47,55 +47,55 @@ export function buildNobleFurniture(
 ): THREE.Group {
   const g = new THREE.Group();
 
-  const matteWhite = new THREE.MeshStandardMaterial({ color: '#f4f4f0', roughness: 0.45, metalness: 0.04 });
-  const creamPanel = new THREE.MeshStandardMaterial({ color: '#ede7dc', roughness: 0.52, metalness: 0.03 });
-  const greigeMat = new THREE.MeshStandardMaterial({ color: '#cfc6b8', roughness: 0.55, metalness: 0.04 });
-  const taupeFabric = new THREE.MeshStandardMaterial({ color: '#a59b8d', roughness: 0.88, metalness: 0.02 });
-  const beddingLight = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.85 });
-  const beddingAccent = new THREE.MeshStandardMaterial({ color: '#c8bfb2', roughness: 0.82 });
-  const lilacWall = new THREE.MeshStandardMaterial({ color: '#c9c4d6', roughness: 0.85 });
-  const oakSlatMat = new THREE.MeshStandardMaterial({ color: '#b58d63', roughness: 0.55 });
-  const darkBronzeFrame = new THREE.MeshStandardMaterial({ color: '#3b2e26', roughness: 0.38, metalness: 0.55 });
+  const matteWhite = new THREE.MeshStandardMaterial({ color: '#f1ede5', roughness: 0.48, metalness: 0.02 });
+  const creamPanel = new THREE.MeshStandardMaterial({ color: '#eae4d8', roughness: 0.52, metalness: 0.02 });
+  const greigeMat = new THREE.MeshStandardMaterial({ color: '#cfc4b6', roughness: 0.55, metalness: 0.03 });
+  const taupeFabric = new THREE.MeshStandardMaterial({ color: '#c4b6a6', roughness: 0.88, metalness: 0.02 });
+  const beddingLight = new THREE.MeshStandardMaterial({ color: '#f3ede3', roughness: 0.85 });
+  const beddingAccent = new THREE.MeshStandardMaterial({ color: '#d6cbbd', roughness: 0.82 });
+  const lilacWall = new THREE.MeshStandardMaterial({ color: '#c49268', roughness: 0.58 }); // Warm honey-oak accent wall panel
+  const oakSlatMat = new THREE.MeshStandardMaterial({ color: '#c49268', roughness: 0.55 });
+  const darkBronzeFrame = new THREE.MeshStandardMaterial({ color: '#1e1e1e', roughness: 0.36, metalness: 0.55 });
   const darkGreyMetal = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.35, metalness: 0.65 });
   const blackGlass = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.15, metalness: 0.45 });
   const smokedGlass = new THREE.MeshPhysicalMaterial({
-    color: '#1e293b',
+    color: '#262423',
     transparent: true,
-    opacity: 0.52,
-    roughness: 0.12,
-    metalness: 0.1,
+    opacity: 0.65,
+    roughness: 0.16,
+    metalness: 0.15,
     side: THREE.DoubleSide,
   });
   const clearGlass = new THREE.MeshPhysicalMaterial({
-    color: '#dbeafe',
+    color: '#eef4f8',
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.28,
     roughness: 0.08,
     metalness: 0.1,
     side: THREE.DoubleSide,
   });
   const warmLed = new THREE.MeshStandardMaterial({
     color: '#fff7ed',
-    emissive: '#fbbf24',
-    emissiveIntensity: 1.3,
+    emissive: '#ffb85c',
+    emissiveIntensity: 1.45,
     roughness: 0.2,
   });
   const coolLed = new THREE.MeshStandardMaterial({
-    color: '#ffffff',
-    emissive: '#e0f2fe',
-    emissiveIntensity: 1.1,
-    roughness: 0.2,
+    color: '#fffdf8',
+    emissive: '#ffe9c7',
+    emissiveIntensity: 1.05,
+    roughness: 0.22,
   });
-  const stoneWhite = new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.3, metalness: 0.06 });
-  const chrome = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.18, metalness: 0.9 });
-  const ashWood = new THREE.MeshStandardMaterial({ color: '#c4a882', roughness: 0.48, metalness: 0.03 });
+  const stoneWhite = new THREE.MeshStandardMaterial({ color: '#f6f5f0', roughness: 0.28, metalness: 0.04 });
+  const chrome = new THREE.MeshStandardMaterial({ color: '#c2c6c9', roughness: 0.22, metalness: 0.85 });
+  const ashWood = new THREE.MeshStandardMaterial({ color: '#c99d6e', roughness: 0.5, metalness: 0.02 });
   const bikeCarbon = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.3, metalness: 0.4 });
   const bikeTire = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.85 });
   const bikeAccent = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.35, metalness: 0.3 });
   const lgSilver = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.28, metalness: 0.78 });
   const oledScreen = new THREE.MeshStandardMaterial({ color: '#05070b', roughness: 0.06, metalness: 0.25 });
-  const platformOak = new THREE.MeshStandardMaterial({ color: '#e2cba8', roughness: 0.56, metalness: 0.03 });
-  const platformTrim = new THREE.MeshStandardMaterial({ color: '#cbb089', roughness: 0.58, metalness: 0.04 });
+  const platformOak = new THREE.MeshStandardMaterial({ color: '#c29064', roughness: 0.54, metalness: 0.03 });
+  const platformTrim = new THREE.MeshStandardMaterial({ color: '#a97b55', roughness: 0.56, metalness: 0.03 });
   const pianoBlack = new THREE.MeshStandardMaterial({ color: '#14161b', roughness: 0.25, metalness: 0.2 });
   const pianoKeys = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.2, metalness: 0.04 });
   const laptopScreenMat = new THREE.MeshStandardMaterial({
@@ -108,8 +108,8 @@ export function buildNobleFurniture(
   const accentBlue = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.72 });
   const accentGreen = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.72 });
   const accentGold = new THREE.MeshStandardMaterial({ color: '#a16207', roughness: 0.72 });
-  const naggenBeige = new THREE.MeshStandardMaterial({ color: '#d8cfc0', roughness: 0.88, metalness: 0.02 });
-  const pineFrame = new THREE.MeshStandardMaterial({ color: '#d4b282', roughness: 0.52, metalness: 0.03 });
+  const naggenBeige = new THREE.MeshStandardMaterial({ color: '#c4b6a6', roughness: 0.88, metalness: 0.02 });
+  const pineFrame = new THREE.MeshStandardMaterial({ color: '#c99d6e', roughness: 0.52, metalness: 0.02 });
   const switchBlue = new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.35, metalness: 0.1 });
   const switchCoral = new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.35, metalness: 0.1 });
   const soundbarCloth = new THREE.MeshStandardMaterial({ color: '#1e242b', roughness: 0.78, metalness: 0.12 });
@@ -119,8 +119,8 @@ export function buildNobleFurniture(
     emissiveIntensity: 0.55,
     roughness: 0.15,
   });
-  const bissaOak = new THREE.MeshStandardMaterial({ color: '#cfb28b', roughness: 0.54, metalness: 0.03 });
-  const fridgeSilver = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.28, metalness: 0.52 });
+  const bissaOak = new THREE.MeshStandardMaterial({ color: '#f1ede5', roughness: 0.5, metalness: 0.02 });
+  const fridgeSilver = new THREE.MeshStandardMaterial({ color: '#f2f2f0', roughness: 0.28, metalness: 0.12 });
   const shoeLeather = new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.7 });
   const shoeWhite = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.65 });
   const rgbCyan = new THREE.MeshStandardMaterial({
@@ -139,6 +139,35 @@ export function buildNobleFurniture(
   const plantGreen = new THREE.MeshStandardMaterial({ color: '#166534', roughness: 0.78 });
   const dogmaMatteBlack = new THREE.MeshStandardMaterial({ color: '#111317', roughness: 0.64, metalness: 0.16 });
   const dogmaGlossBlack = new THREE.MeshStandardMaterial({ color: '#07090c', roughness: 0.12, metalness: 0.42 });
+  const walnutWood = new THREE.MeshStandardMaterial({ color: '#6f4e35', roughness: 0.56, metalness: 0.03 });
+  const espressoCap = new THREE.MeshStandardMaterial({ color: '#5a3e2a', roughness: 0.42, metalness: 0.05 });
+  const blushPanel = new THREE.MeshStandardMaterial({ color: '#d6b1b3', roughness: 0.85, metalness: 0.02 });
+  const blushBedding = new THREE.MeshStandardMaterial({ color: '#e5c2be', roughness: 0.84, metalness: 0.02 });
+  const headboardTaupe = new THREE.MeshStandardMaterial({ color: '#8d837b', roughness: 0.88, metalness: 0.02 });
+  const flutedDarkGlass = new THREE.MeshPhysicalMaterial({
+    color: '#262423',
+    transparent: true,
+    opacity: 0.72,
+    roughness: 0.18,
+    metalness: 0.25,
+    side: THREE.DoubleSide,
+  });
+  const flutedBronzeGlass = new THREE.MeshPhysicalMaterial({
+    color: '#7b5d47',
+    transparent: true,
+    opacity: 0.42,
+    roughness: 0.16,
+    metalness: 0.12,
+    side: THREE.DoubleSide,
+  });
+  const whiteAppliance = new THREE.MeshStandardMaterial({ color: '#f2f2f0', roughness: 0.28, metalness: 0.12 });
+  const matteBlack = new THREE.MeshStandardMaterial({ color: '#1b1b1b', roughness: 0.35, metalness: 0.45 });
+  const acCoolDot = new THREE.MeshStandardMaterial({
+    color: '#bae6fd',
+    emissive: '#38bdf8',
+    emissiveIntensity: 0.9,
+    roughness: 0.2,
+  });
 
   disposables.push(
     matteWhite,
@@ -188,8 +217,45 @@ export function buildNobleFurniture(
     ceramicCream,
     plantGreen,
     dogmaMatteBlack,
-    dogmaGlossBlack
+    dogmaGlossBlack,
+    walnutWood,
+    espressoCap,
+    blushPanel,
+    blushBedding,
+    headboardTaupe,
+    flutedDarkGlass,
+    flutedBronzeGlass,
+    whiteAppliance,
+    matteBlack,
+    acCoolDot
   );
+
+  // Detailed wall-mounted split-type indoor air conditioner (Plan A)
+  const addSplitAC = (
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    z1: number,
+    z2: number,
+    facing: 'south' | 'north'
+  ) => {
+    g.add(box(x1, y1, x2, y2, z1, z2, whiteAppliance));
+    const midX = (x1 + x2) / 2;
+    if (facing === 'south') {
+      g.add(box(x1 + 10, y1 + 18, x2 - 10, y2 - 16, z2 - 16, z2 + 2, matteBlack)); // Top intake grille
+      g.add(box(x1 + 16, y2 - 12, x2 - 16, y2 + 4, z1 + 10, z1 + 42, whiteAppliance)); // Lower motorized vane
+      g.add(box(x1 + 18, y2 - 6, x2 - 18, y2 + 2, z1 + 42, z1 + 54, matteBlack)); // Air discharge slot
+      g.add(box(x2 - 135, y2 - 2, x2 - 48, y2 + 3, z1 + 115, z1 + 145, blackGlass)); // Temp display bezel
+      g.add(box(x2 - 64, y2 + 2, x2 - 56, y2 + 5, z1 + 126, z1 + 134, acCoolDot)); // Power dot
+    } else {
+      g.add(box(x1 + 10, y1 + 16, x2 - 10, y2 - 18, z2 - 16, z2 + 2, matteBlack)); // Top intake grille
+      g.add(box(x1 + 16, y1 - 4, x2 - 16, y1 + 12, z1 + 10, z1 + 42, whiteAppliance)); // Lower motorized vane
+      g.add(box(x1 + 18, y1 - 2, x2 - 18, y1 + 6, z1 + 42, z1 + 54, matteBlack)); // Air discharge slot
+      g.add(box(midX + 265, y1 - 3, midX + 352, y1 + 2, z1 + 115, z1 + 145, blackGlass)); // Temp display bezel
+      g.add(box(midX + 336, y1 - 5, midX + 344, y1 - 2, z1 + 126, z1 + 134, acCoolDot)); // Power dot
+    }
+  };
 
   const addLocalBox = (
     parent: THREE.Group,
@@ -264,96 +330,114 @@ export function buildNobleFurniture(
 
     g.add(box(1900, 2350, 2260, 2685, 0, 2550, matteWhite));
     g.add(box(1910, 2330, 2250, 2350, 40, 2510, darkBronzeFrame));
-    g.add(box(1930, 2324, 2230, 2329, 60, 2490, clearGlass, false, false));
+    g.add(box(1930, 2324, 2230, 2329, 60, 2490, flutedBronzeGlass, false, false));
 
-    g.add(box(2260, 2310, 3950, 2685, 0, 420, matteWhite));
+    // TV Console: fluted honey-oak doors + center dark fluted glass door + pure white quartz top
+    g.add(box(2260, 2310, 3950, 2685, 0, 390, oakSlatMat));
+    g.add(box(2260, 2306, 3950, 2685, 390, 420, stoneWhite));
+    g.add(box(2260, 2304, 3950, 2320, 6, 20, warmLed, false, false)); // Under-console LED glow
+    g.add(box(2825, 2304, 3385, 2312, 40, 378, flutedDarkGlass, false, false)); // Center dark fluted glass
     g.add(box(2260, 2650, 3950, 2685, 420, 2020, oakSlatMat));
+    // Vertical honey-oak slats across TV feature wall
+    for (let sx = 2300; sx < 3930; sx += 95) {
+      g.add(box(sx, 2642, sx + 32, 2650, 420, 2020, platformTrim));
+    }
     g.add(box(2280, 2620, 3930, 2645, 1995, 2020, warmLed, false, false));
     g.add(box(2260, 2350, 3950, 2685, 2020, 2550, matteWhite));
     g.add(box(2480, 2605, 3680, 2645, 840, 1520, blackGlass));
 
-    g.add(box(950, 1450, 1670, 2000, 710, 745, stoneWhite));
+    g.add(box(950, 1450, 1670, 2000, 710, 745, ashWood));
     for (const lx of [980, 1610]) {
       for (const ly of [1480, 1940]) {
-        g.add(box(lx, ly, lx + 30, ly + 30, 0, 710, chrome));
+        g.add(box(lx, ly, lx + 30, ly + 30, 0, 710, ashWood));
       }
     }
     for (const cy of [1310, 2030]) {
-      g.add(box(1150, cy, 1470, cy + 140, 420, 455, greigeMat));
-      g.add(box(1290, cy + 50, 1330, cy + 90, 0, 420, chrome));
+      g.add(box(1150, cy, 1470, cy + 140, 420, 455, taupeFabric));
+      g.add(box(1290, cy + 50, 1330, cy + 90, 0, 420, ashWood));
     }
 
     // 3. BEDROOM 3 (Along Upper Windows: 1220 × 1980 mm Bed + South-Facing Wardrobe + Alcove Cabinet)
-    g.add(box(5195, 255, 6415, 2235, 0, 380, matteWhite));
+    g.add(box(5195, 255, 6415, 2235, 0, 380, platformOak));
+    g.add(box(5192, 255, 5198, 2235, 12, 24, warmLed, false, false)); // Under-bed LED strip
     g.add(box(5225, 315, 6385, 2195, 380, 560, beddingLight));
     g.add(box(5225, 840, 6385, 2200, 561, 595, beddingAccent));
-    g.add(box(5195, 255, 6415, 315, 560, 1220, taupeFabric));
+    g.add(box(5195, 255, 6415, 315, 560, 1220, headboardTaupe)); // Taupe padded headboard
+    g.add(box(5205, 260, 6405, 278, 1220, 1236, warmLed, false, false)); // Headboard linear LED
     g.add(box(5195, 255, 6415, 580, 1860, 2550, matteWhite));
     g.add(box(4630, 255, 5185, 855, 0, 2550, matteWhite)); // South-facing wardrobe
+    g.add(box(4900, 855, 4920, 862, 650, 1450, platformTrim)); // Recessed oak vertical pull
     g.add(box(5765, 2255, 6405, 2680, 620, 2550, matteWhite)); // Foot-of-bed alcove overhead cabinet
-    g.add(box(6440, 500, 6680, 1080, 1880, 2230, stoneWhite));
+    g.add(box(6440, 500, 6680, 1080, 1880, 2230, whiteAppliance));
 
-    // 4. BEDROOM 2 (Along Lower Windows: 910 × 1980 mm Bed + Desk + Shelf above Desk)
-    g.add(box(5505, 2785, 6415, 4765, 0, 380, matteWhite));
-    g.add(box(5535, 2825, 6385, 4725, 380, 540, beddingLight));
-    g.add(box(5535, 3480, 6385, 4725, 541, 575, beddingAccent));
+    // 4. BEDROOM 2 (Along Lower Windows: 910 × 1980 mm Bed + Dusty Blush Accent + Desk + Shelf)
+    g.add(box(5505, 2785, 6415, 4765, 0, 380, platformOak));
+    g.add(box(5502, 2785, 5508, 4765, 12, 24, warmLed, false, false)); // Under-bed LED strip
+    g.add(box(5535, 2825, 6385, 4725, 380, 540, blushBedding));
+    g.add(box(5535, 3480, 6385, 4725, 541, 575, beddingLight));
+    g.add(box(5505, 2770, 6415, 2825, 540, 1180, blushPanel)); // Dusty blush-pink padded headboard
+    g.add(box(5510, 2770, 6410, 2788, 1180, 1196, warmLed, false, false));
     g.add(box(5505, 2770, 6415, 3120, 1860, 2550, matteWhite));
-    g.add(box(5045, 4000, 5495, 4760, 710, 745, matteWhite));
+    g.add(box(5045, 4000, 5495, 4760, 710, 745, platformOak));
     g.add(box(5045, 4000, 5495, 4035, 0, 710, matteWhite));
     g.add(box(5045, 4000, 5305, 4760, 1250, 2400, matteWhite));
-    g.add(box(6440, 2920, 6680, 3440, 1880, 2230, stoneWhite));
+    g.add(box(6440, 2920, 6680, 3440, 1880, 2230, whiteAppliance));
 
-    // 5. BEDROOM 1 (Rotated 90° Vertical Bunk / Loft: 760 × 1980 mm Against Bath Wall)
+    // 5. BEDROOM 1 (Rotated 90° Vertical Bunk / Loft: 760 × 1980 mm Against Bath Wall — Warm Honey-Oak Panel)
     g.add(box(3542, 2770, 3552, 4770, 1580, 2550, lilacWall, false, true));
     g.add(box(3553, 4760, 4960, 4770, 1580, 2550, lilacWall, false, true));
     // Vertical Loft Deck (760 × 1980 mm along left wall, Z: 1480..1580)
-    g.add(box(3545, 2785, 4305, 4765, 1480, 1580, creamPanel));
+    g.add(box(3545, 2785, 4305, 4765, 1480, 1580, platformOak));
+    g.add(box(3555, 2795, 4305, 4755, 1465, 1480, warmLed, false, false)); // Under-loft warm linear LED
     g.add(box(3575, 2825, 4270, 4725, 1580, 1730, beddingLight));
     g.add(box(3575, 3440, 4270, 4725, 1731, 1760, beddingAccent));
     // Guardrail on right side of bunk (X: 4270..4305) split around ladder at Y: 3920..4300
-    g.add(box(4270, 2785, 4305, 3900, 1580, 2000, creamPanel));
-    g.add(box(4270, 4320, 4305, 4765, 1580, 2000, creamPanel));
+    g.add(box(4270, 2785, 4305, 3900, 1580, 2000, oakSlatMat));
+    g.add(box(4270, 4320, 4305, 4765, 1580, 2000, oakSlatMat));
     // 5-slot slatted panel at foot/head end (Y: 2785..2820)
     for (let i = 0; i < 5; i++) {
       const sx = 3575 + i * 145;
-      g.add(box(sx, 2785, sx + 64, 2820, 1580, 2550, creamPanel));
+      g.add(box(sx, 2785, sx + 64, 2820, 1580, 2550, oakSlatMat));
     }
     // 5-Step Loft Ladder on east side of bunk (X: 4270..4350, Y: 3920..4300)
-    g.add(box(4270, 3920, 4350, 3955, 0, 1620, creamPanel));
-    g.add(box(4270, 4265, 4350, 4300, 0, 1620, creamPanel));
+    g.add(box(4270, 3920, 4350, 3955, 0, 1620, oakSlatMat));
+    g.add(box(4270, 4265, 4350, 4300, 0, 1620, oakSlatMat));
     for (let s = 1; s <= 5; s++) {
       const sz = s * 280;
-      g.add(box(4270, 3955, 4350, 4265, sz, sz + 30, creamPanel));
+      g.add(box(4270, 3955, 4350, 4265, sz, sz + 30, oakSlatMat));
     }
     // Under-loft Wardrobe (Y: 2785..3500) + Study Desk (Y: 3520..4760) + Chair
     g.add(box(3550, 2785, 4070, 3500, 0, 1480, matteWhite));
-    g.add(box(3550, 3520, 4070, 4760, 710, 745, matteWhite));
+    g.add(box(4070, 3132, 4078, 3154, 620, 1180, platformTrim)); // Recessed oak vertical pull
+    g.add(box(3550, 3520, 4070, 4760, 710, 745, platformOak));
     g.add(box(3550, 3520, 4070, 3555, 0, 710, matteWhite));
     g.add(box(3550, 4725, 4070, 4760, 0, 710, matteWhite));
-    g.add(box(4110, 4050, 4430, 4400, 430, 465, greigeMat));
-    g.add(box(4250, 4205, 4290, 4245, 0, 430, chrome));
+    g.add(box(4110, 4050, 4430, 4400, 430, 465, taupeFabric));
+    g.add(box(4250, 4205, 4290, 4245, 0, 430, matteBlack));
     // Ceiling LED ring fan
     const fanRingB = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.024, 12, 32), coolLed);
     fanRingB.rotation.x = Math.PI / 2;
     fanRingB.position.copy(p2w(4600, 3950, 2510));
     g.add(fanRingB);
 
-    // 6. KITCHEN & 7. BATHROOM
+    // 6. KITCHEN (Walnut lower cabinets + white quartz + warm off-white uppers + matte black hob & hood) & 7. BATHROOM
     g.add(box(230, 4350, 755, 5550, 820, 855, stoneWhite));
     g.add(box(235, 4370, 745, 4960, 0, 820, darkGreyMetal));
     const drumB = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 24), blackGlass);
     drumB.rotation.z = Math.PI / 2;
     drumB.position.copy(p2w(755, 4665, 430));
     g.add(drumB);
-    g.add(box(235, 4970, 745, 5545, 0, 820, matteWhite));
+    g.add(box(235, 4970, 745, 5545, 0, 820, walnutWood));
     g.add(box(235, 5120, 385, 5400, 960, 1280, stoneWhite));
     g.add(box(230, 4350, 560, 5550, 1650, 2400, matteWhite));
-    g.add(box(780, 5640, 1200, 6080, 850, 875, blackGlass));
-    g.add(box(760, 5780, 1895, 6145, 1520, 1580, blackGlass));
-    g.add(box(760, 5820, 1895, 6145, 1580, 2400, greigeMat));
+    g.add(box(250, 4370, 550, 5530, 1638, 1650, warmLed, false, false)); // Under-cabinet warm LED strip
+    g.add(box(780, 5640, 1200, 6080, 850, 875, matteBlack));
+    g.add(box(760, 5780, 1895, 6145, 1520, 1580, matteBlack));
+    g.add(box(760, 5820, 1895, 6145, 1580, 2400, matteWhite));
     g.add(box(1990, 3680, 2300, 3915, 0, 2400, matteWhite));
-    g.add(box(3315, 3175, 3325, 3205, 1180, 1920, coolLed, false, false));
-    g.add(box(3315, 3715, 3325, 3745, 1180, 1920, coolLed, false, false));
+    g.add(box(2300, 3785, 2308, 3808, 860, 1480, platformTrim));
+    g.add(box(3315, 3175, 3325, 3205, 1180, 1920, warmLed, false, false));
+    g.add(box(3315, 3715, 3325, 3745, 1180, 1920, warmLed, false, false));
 
     return g;
   }
@@ -428,7 +512,7 @@ export function buildNobleFurniture(
       hitMeshes.push(addLocalBox(parent, gx, gy, gz, 725, y2 - 24, 750, y2, 1498, 2002, darkBronzeFrame, id));
       hitMeshes.push(addLocalBox(parent, gx, gy, gz, 725, y1 + 24, 750, y2 - 24, 1498, 1522, darkBronzeFrame, id));
       hitMeshes.push(addLocalBox(parent, gx, gy, gz, 725, y1 + 24, 750, y2 - 24, 1978, 2002, darkBronzeFrame, id));
-      hitMeshes.push(addLocalBox(parent, gx, gy, gz, 734, y1 + 24, 742, y2 - 24, 1522, 1978, clearGlass, id));
+      hitMeshes.push(addLocalBox(parent, gx, gy, gz, 734, y1 + 24, 742, y2 - 24, 1522, 1978, flutedBronzeGlass, id));
       hitMeshes.push(addLocalBox(parent, gx, gy, gz, 750, pullY, 758, pullY + 12, 1650, 1810, darkBronzeFrame, id));
     };
     const northDoor = new THREE.Group();
@@ -736,12 +820,12 @@ export function buildNobleFurniture(
     });
   }
 
-  // 1d. Location C — Small 15 cm Deep Cabinet aligned with kitchen right U-counter (X = 1750, H = 850 mm)
+  // 1d. Location C — Small 15 cm Deep Walnut Cabinet aligned with kitchen right U-counter (X = 1750, H = 850 mm)
   g.add(box(1755, 3665, 1900, 3995, 2, 30, platformTrim)); // Plinth
-  g.add(box(1755, 3665, 1900, 3995, 30, 815, matteWhite)); // Body
-  g.add(box(1748, 3670, 1755, 3990, 36, 810, creamPanel)); // West door fascia
-  g.add(box(1742, 3695, 1748, 3712, 590, 740, darkBronzeFrame)); // Handle
-  g.add(box(1746, 3665, 1900, 3995, 815, 850, stoneWhite)); // Countertop flush with kitchen (850 mm)
+  g.add(box(1755, 3665, 1900, 3995, 30, 815, walnutWood)); // Body
+  g.add(box(1748, 3670, 1755, 3990, 36, 810, walnutWood)); // West door fascia
+  g.add(box(1742, 3695, 1748, 3712, 590, 740, matteBlack)); // Handle
+  g.add(box(1746, 3665, 1900, 3995, 815, 850, stoneWhite)); // White quartz countertop flush with kitchen (850 mm)
 
   // 2. LIVING / DINING (TÖRNSBORG sofa-bed, Q950T, Air Purifier, extended TV + Corner Cab, Switch 2, ÅLHULT)
   // 2a. Interactive IKEA TÖRNSBORG 2-Seat Sofa-Bed (605.861.02 · 1540×950 folded -> 1540×1950 extended)
@@ -852,23 +936,36 @@ export function buildNobleFurniture(
   oledDial.position.copy(p2w(4292, 557, 515));
   g.add(oledDial);
 
-  // 2c. Extended TV Cabinet (H40 × D35 cm, X: 1900..4020) + Full-Height Corner Cabinet + Wall-Mounted 55" LG CX + Soundbar Shelf + Switch 2
-  // Continuous wood-slat feature wall across Bath north wall AND corner cabinet front (Y: 2665..2690)
-  g.add(box(1900, 2665, 4020, 2690, 400, 2550, oakSlatMat));
-  g.add(box(1915, 2650, 4005, 2665, 2525, 2548, warmLed, false, false)); // Top ceiling cove LED
+  // 2a-mid. Split-Type Indoor Air Conditioner #1 — Living Room (above sofa, top wall, facing South +Y)
+  addSplitAC(2900, 252, 3800, 467, 2145, 2440, 'south');
 
-  // Continuous TV Cabinet Top Cap & Base Plinth (X: 1900..4020, Y: 2340..2665)
+  // 2c. Extended TV Cabinet (H40 × D35 cm, X: 1900..4020) + Fluted Honey-Oak Feature Wall + Wall-Mounted 55" LG CX + Soundbar Shelf + Switch 2
+  // Continuous honey-oak wood-slat feature wall across Bath north wall AND corner cabinet front (Y: 2665..2690)
+  g.add(box(1900, 2665, 4020, 2690, 400, 2550, oakSlatMat));
+  // 3D vertical honey-oak slats across TV feature wall (modern wood style)
+  for (let sx = 1940; sx < 4000; sx += 95) {
+    g.add(box(sx, 2656, sx + 32, 2665, 400, 2550, platformTrim));
+  }
+  g.add(box(1915, 2642, 4005, 2656, 2525, 2548, warmLed, false, false)); // Top ceiling cove LED
+  g.add(box(1915, 2345, 4005, 2360, 6, 20, warmLed, false, false)); // Under-cabinet concealed warm LED
+
+  // Continuous TV Cabinet Top Cap (Pure White Quartz) & Base Plinth (X: 1900..4020, Y: 2340..2665)
   g.add(box(1900, 2340, 4020, 2665, 382, 400, stoneWhite));
   g.add(box(1900, 2350, 4020, 2665, 2, 30, platformTrim));
-  // Left/Center TV Cabinet Body (X: 1900..3540) with 3 flush drawer fascias
-  g.add(box(1900, 2340, 3540, 2665, 30, 382, matteWhite));
-  for (const [dx1, dx2] of [
+  // Left/Center TV Cabinet Body (X: 1900..3540) with fluted honey-oak side drawers & center dark fluted glass
+  g.add(box(1900, 2340, 3540, 2665, 30, 382, oakSlatMat));
+  for (const [idx, [dx1, dx2]] of ([
     [1905, 2445],
     [2450, 2990],
     [2995, 3535],
-  ] as const) {
-    g.add(box(dx1, 2337, dx2, 2340, 36, 378, creamPanel));
-    g.add(box((dx1 + dx2) / 2 - 70, 2332, (dx1 + dx2) / 2 + 70, 2337, 342, 358, darkBronzeFrame));
+  ] as const).entries()) {
+    g.add(box(dx1, 2337, dx2, 2340, 36, 378, idx === 1 ? flutedDarkGlass : oakSlatMat));
+    if (idx !== 1) {
+      for (let fx = dx1 + 28; fx < dx2 - 20; fx += 44) {
+        g.add(box(fx, 2334, fx + 14, 2337, 42, 372, platformTrim));
+      }
+    }
+    g.add(box((dx1 + dx2) / 2 - 70, 2331, (dx1 + dx2) / 2 + 70, 2336, 342, 358, matteBlack));
   }
 
   // Full-Height Corner Cabinet Carcass (X: 3540..4020, Y: 2665..2945, Z: 0..2550)
@@ -1034,18 +1131,19 @@ export function buildNobleFurniture(
     });
   }
 
-  // 2e. CUSTOM CABINETS 1 & 2 (50cm deep, shifted west -160mm for BR3 122×190 bed, X: 4495..4995)
+  // 2e. CUSTOM CABINETS 1 & 2 (50cm deep, shifted west -160mm for BR3 122×190 bed, X: 4495..4995 — ALL functions preserved)
   // Carcass outer panels (1360 mm total span Y: 255..1615 -> 1330 mm clear piano bay Y: 270..1600)
-  g.add(box(4495, 255, 4995, 270, 0, 2550, creamPanel)); // North side panel
-  g.add(box(4495, 1600, 4995, 1615, 0, 1125, creamPanel)); // South side panel (Cab 2)
+  g.add(box(4495, 255, 4995, 270, 0, 2550, matteWhite)); // North side panel
+  g.add(box(4495, 1600, 4995, 1615, 0, 1125, matteWhite)); // South side panel (Cab 2)
   g.add(box(4495, 270, 4995, 1600, 2, 30, platformTrim)); // Base plinth
   g.add(box(4495, 270, 4979, 1600, 765, 785, platformOak)); // Shared divider below P-125
   g.add(box(4495, 270, 4979, 1600, 975, 995, platformOak)); // Shared divider above P-125
-  g.add(box(4495, 928, 4979, 942, 30, 765, creamPanel)); // Center divider (lower)
-  g.add(box(4495, 928, 4979, 942, 995, 2530, creamPanel)); // Cab 1 South wardrobe wall
+  g.add(box(4495, 928, 4979, 942, 30, 765, matteWhite)); // Center divider (lower)
+  g.add(box(4495, 928, 4979, 942, 995, 2530, matteWhite)); // Cab 1 South wardrobe wall
   // East back panels (Cab 1 full height, shared piano bay back, Cab 2 open above Z 995 for KB drawer)
-  g.add(box(4979, 270, 4995, 942, 30, 2550, creamPanel));
-  g.add(box(4979, 942, 4995, 1600, 30, 995, creamPanel));
+  g.add(box(4979, 270, 4995, 942, 30, 2550, matteWhite));
+  g.add(box(4979, 942, 4995, 1600, 30, 995, oakSlatMat)); // Honey-oak slatted back in board-game shelf bay
+  g.add(box(4510, 960, 4526, 1580, 752, 765, warmLed, false, false)); // Warm LED accent inside shelf bay
   // Cab 1 top cap, interior top shelf, rod & garments
   g.add(box(4495, 270, 4979, 942, 2530, 2550, creamPanel));
   g.add(box(4515, 272, 4979, 928, 2220, 2238, matteWhite));
@@ -1101,14 +1199,14 @@ export function buildNobleFurniture(
     const northBase = p2w(4505, 270, 995);
     northGroup.position.copy(northBase);
     hitMeshes.push(addLocalBox(northGroup, 4505, 270, 995, 4495, 270, 4515, 597, 998, 2528, matteWhite, 'cab1-wardrobe-doors'));
-    hitMeshes.push(addLocalBox(northGroup, 4505, 270, 995, 4486, 560, 4495, 580, 1250, 1460, darkBronzeFrame, 'cab1-wardrobe-doors'));
+    hitMeshes.push(addLocalBox(northGroup, 4505, 270, 995, 4486, 560, 4495, 580, 1250, 1460, platformTrim, 'cab1-wardrobe-doors'));
     g.add(northGroup);
 
     const southGroup = new THREE.Group();
     const southBase = p2w(4505, 928, 995);
     southGroup.position.copy(southBase);
     hitMeshes.push(addLocalBox(southGroup, 4505, 928, 995, 4495, 601, 4515, 928, 998, 2528, matteWhite, 'cab1-wardrobe-doors'));
-    hitMeshes.push(addLocalBox(southGroup, 4505, 928, 995, 4486, 618, 4495, 638, 1250, 1460, darkBronzeFrame, 'cab1-wardrobe-doors'));
+    hitMeshes.push(addLocalBox(southGroup, 4505, 928, 995, 4486, 618, 4495, 638, 1250, 1460, platformTrim, 'cab1-wardrobe-doors'));
     g.add(southGroup);
 
     interactiveFurniture.push({
@@ -1237,20 +1335,29 @@ export function buildNobleFurniture(
   g.add(box(4996, 1620, 5000, 2145, 32, 335, platformTrim));
   g.add(box(4995, 1640, 4998, 2125, 315, 330, darkBronzeFrame));
   g.add(box(4995, 1620, 5000, 2145, 10, 22, warmLed, false, false));
-  // Double mattress (1220 × 1900 mm) & headboard placed directly on the +350 mm elevated floor
+  // Double mattress (1220 × 1900 mm) & vertical-channel taupe headboard placed directly on the +350 mm elevated floor
   g.add(box(5195, 255, 6415, 2155, 351, 550, beddingLight));
   g.add(box(5195, 820, 6415, 2150, 551, 585, beddingAccent));
   g.add(box(5265, 315, 5745, 565, 551, 635, stoneWhite)); // Left pillow
   g.add(box(5865, 315, 6345, 565, 551, 635, stoneWhite)); // Right pillow
-  g.add(box(5195, 255, 6415, 305, 351, 1150, taupeFabric)); // Upholstered headboard
-  // Window AC
-  g.add(box(6440, 500, 6680, 1080, 1880, 2230, stoneWhite));
+  g.add(box(5195, 255, 6415, 272, 351, 1220, oakSlatMat)); // Half-height warm honey-oak backing panel
+  g.add(box(5215, 272, 6395, 305, 540, 1140, headboardTaupe)); // Vertical-channel taupe padded headboard
+  g.add(box(5210, 260, 6400, 276, 1220, 1236, warmLed, false, false)); // Concealed warm linear LED
+  // Split-Type Indoor Air Conditioner #2 — Bedroom 3 (top wall above headboard, facing South +Y)
+  addSplitAC(5405, 252, 6205, 457, 2150, 2440, 'south');
+  // Outdoor Multi-Split Condenser Unit on Upper A/C Platform
+  g.add(box(6660, 350, 7220, 1050, 650, 1350, matteWhite));
+  g.add(box(7220, 410, 7232, 990, 710, 1290, darkGreyMetal));
 
-  // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L")
+  // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L" · Dusty Blush-Pink Accent)
   // Raised storage platform single bed (910 × 1900 mm along right window)
-  g.add(box(5545, 2865, 6455, 4765, 0, 380, matteWhite));
-  g.add(box(5575, 2905, 6415, 4725, 380, 540, beddingLight));
-  g.add(box(5575, 3530, 6415, 4725, 541, 575, beddingAccent));
+  g.add(box(5545, 2865, 6455, 4765, 0, 380, platformOak));
+  g.add(box(5542, 2865, 5548, 4765, 12, 24, warmLed, false, false)); // Under-bed warm linear LED
+  g.add(box(5575, 2905, 6415, 4725, 380, 540, blushBedding));
+  g.add(box(5575, 3530, 6415, 4725, 541, 575, beddingLight));
+  g.add(box(5550, 2865, 6450, 2890, 540, 1180, oakSlatMat)); // Honey-oak backing panel
+  g.add(box(5570, 2890, 6430, 2925, 550, 1120, blushPanel)); // Dusty blush-pink padded headboard
+  g.add(box(5560, 2875, 6440, 2892, 1180, 1196, warmLed, false, false)); // Headboard linear warm LED
   // Detailed Interactive Full-Height 2-Door Wardrobe (500 × 610 × 2550 mm, west-facing)
   g.add(box(6012, 2245, 6030, 2855, 0, 2550, creamPanel)); // East back panel
   g.add(box(5550, 2245, 6012, 2262, 0, 2550, creamPanel)); // North cheek
@@ -1288,7 +1395,7 @@ export function buildNobleFurniture(
     hitMeshes.push(addLocalBox(northDoor, 5540, 2248, 38, 5530, 2248, 5550, 2547, 38, 2544, matteWhite, id));
     hitMeshes.push(addLocalBox(northDoor, 5540, 2248, 38, 5527, 2274, 5530, 2521, 90, 2090, creamPanel, id));
     hitMeshes.push(addLocalBox(northDoor, 5540, 2248, 38, 5527, 2274, 5530, 2521, 2125, 2505, creamPanel, id));
-    hitMeshes.push(addLocalBox(northDoor, 5540, 2248, 38, 5522, 2515, 5530, 2532, 960, 1360, darkBronzeFrame, id));
+    hitMeshes.push(addLocalBox(northDoor, 5540, 2248, 38, 5522, 2515, 5530, 2532, 960, 1360, platformTrim, id));
     g.add(northDoor);
 
     const southDoor = new THREE.Group();
@@ -1297,7 +1404,7 @@ export function buildNobleFurniture(
     hitMeshes.push(addLocalBox(southDoor, 5540, 2852, 38, 5530, 2553, 5550, 2852, 38, 2544, matteWhite, id));
     hitMeshes.push(addLocalBox(southDoor, 5540, 2852, 38, 5527, 2579, 5530, 2826, 90, 2090, creamPanel, id));
     hitMeshes.push(addLocalBox(southDoor, 5540, 2852, 38, 5527, 2579, 5530, 2826, 2125, 2505, creamPanel, id));
-    hitMeshes.push(addLocalBox(southDoor, 5540, 2852, 38, 5522, 2568, 5530, 2585, 960, 1360, darkBronzeFrame, id));
+    hitMeshes.push(addLocalBox(southDoor, 5540, 2852, 38, 5522, 2568, 5530, 2585, 960, 1360, platformTrim, id));
     g.add(southDoor);
 
     interactiveFurniture.push({
@@ -1313,33 +1420,39 @@ export function buildNobleFurniture(
       ],
     });
   }
-  // Window AC
-  g.add(box(6440, 2920, 6680, 3440, 1880, 2230, stoneWhite));
+  // Split-Type Indoor Air Conditioner #4 — Bedroom 2 (south wall, facing North -Y)
+  addSplitAC(5590, 4568, 6390, 4773, 2150, 2440, 'north');
+  // Outdoor Multi-Split Condenser Unit on Lower A/C Platform
+  g.add(box(6660, 3910, 7080, 4510, 650, 1350, matteWhite));
+  g.add(box(7080, 3970, 7092, 4450, 710, 1290, darkGreyMetal));
 
-  // 5. BEDROOM 1 (Bunk / Loft Bed 1900 × 1060 mm against Bathroom wall + Left Desk & Right 50cm Wardrobe)
-  // Lilac upper wall cladding along left wall & south wall
+  // 5. BEDROOM 1 (Bunk / Loft Bed 1900 × 1060 mm against Bathroom wall + Left Desk & Right 50cm Wardrobe — Warm Honey-Oak Style)
+  // Split-Type Indoor Air Conditioner #3 — Bedroom 1 (north wall/lintel, facing South +Y)
+  addSplitAC(3680, 3027, 4480, 3232, 2150, 2440, 'south');
+  // Warm honey-oak upper wall cladding along left wall & south wall
   g.add(box(3542, 3705, 3552, 4770, 1580, 2550, lilacWall, false, true));
   g.add(box(3553, 4760, 5495, 4770, 1580, 2550, lilacWall, false, true));
   // Upper Loft Sleeping Deck (1900 × 1060 mm horizontal along X, Z: 1480..1580)
-  g.add(box(3545, 3705, 5495, 4765, 1480, 1580, creamPanel));
+  g.add(box(3545, 3705, 5495, 4765, 1480, 1580, platformOak));
+  g.add(box(3555, 3715, 5485, 3732, 1465, 1480, warmLed, false, false)); // Under-loft warm linear LED
   g.add(box(3580, 3745, 5455, 4730, 1580, 1730, beddingLight));
   g.add(box(4130, 3745, 5455, 4730, 1731, 1760, beddingAccent));
   // Safety guardrail east of left-mounted ladder (X: 3955..5495)
-  g.add(box(3955, 3705, 5495, 3745, 1580, 2000, creamPanel));
+  g.add(box(3955, 3705, 5495, 3745, 1580, 2000, oakSlatMat));
   // 5-slot slatted partition panel at right end (X: 5460..5495)
   for (let i = 0; i < 5; i++) {
     const sy = 3755 + i * 195;
-    g.add(box(5460, sy, 5495, sy + 85, 1580, 2550, creamPanel));
+    g.add(box(5460, sy, 5495, sy + 85, 1580, 2550, oakSlatMat));
   }
   // 5-Step Loft Ladder on LEFT side at X: 3555..3935, Y: 3625..3705
-  g.add(box(3555, 3625, 3590, 3705, 0, 1620, creamPanel));
-  g.add(box(3900, 3625, 3935, 3705, 0, 1620, creamPanel));
+  g.add(box(3555, 3625, 3590, 3705, 0, 1620, oakSlatMat));
+  g.add(box(3900, 3625, 3935, 3705, 0, 1620, oakSlatMat));
   for (let s = 1; s <= 5; s++) {
     const sz = s * 280;
-    g.add(box(3590, 3625, 3900, 3705, sz, sz + 30, creamPanel));
+    g.add(box(3590, 3625, 3900, 3705, sz, sz + 30, oakSlatMat));
   }
   // Under-loft LEFT Gaming Desk (600 × 1050 mm) + Dual Monitors + Under-Desk PC + Racing Gaming Chair
-  g.add(box(3550, 3710, 4150, 4760, 710, 745, matteWhite));
+  g.add(box(3550, 3710, 4150, 4760, 710, 745, platformOak));
   g.add(box(3550, 3710, 4150, 3745, 0, 710, matteWhite));
   g.add(box(3550, 4725, 4150, 4760, 0, 710, matteWhite));
   g.add(box(3550, 3745, 3568, 4725, 420, 710, creamPanel)); // Modesty cable panel
@@ -1458,7 +1571,7 @@ export function buildNobleFurniture(
     northDoor.position.copy(northBase);
     hitMeshes.push(addLocalBox(northDoor, 5005, 3716, 512, 4995, 3716, 5015, 4232, 512, 1474, matteWhite, id));
     hitMeshes.push(addLocalBox(northDoor, 5005, 3716, 512, 4992, 3748, 4995, 4200, 550, 1435, creamPanel, id));
-    hitMeshes.push(addLocalBox(northDoor, 5005, 3716, 512, 4987, 4195, 4995, 4212, 860, 1180, darkBronzeFrame, id));
+    hitMeshes.push(addLocalBox(northDoor, 5005, 3716, 512, 4987, 4195, 4995, 4212, 860, 1180, platformTrim, id));
     g.add(northDoor);
 
     const southDoor = new THREE.Group();
@@ -1466,7 +1579,7 @@ export function buildNobleFurniture(
     southDoor.position.copy(southBase);
     hitMeshes.push(addLocalBox(southDoor, 5005, 4754, 512, 4995, 4238, 5015, 4754, 512, 1474, matteWhite, id));
     hitMeshes.push(addLocalBox(southDoor, 5005, 4754, 512, 4992, 4270, 4995, 4722, 550, 1435, creamPanel, id));
-    hitMeshes.push(addLocalBox(southDoor, 5005, 4754, 512, 4987, 4258, 4995, 4275, 860, 1180, darkBronzeFrame, id));
+    hitMeshes.push(addLocalBox(southDoor, 5005, 4754, 512, 4987, 4258, 4995, 4275, 860, 1180, platformTrim, id));
     g.add(southDoor);
 
     interactiveFurniture.push({
@@ -1488,26 +1601,26 @@ export function buildNobleFurniture(
   fanRing.position.copy(p2w(4420, 3850, 2510));
   g.add(fanRing);
 
-  // 6. KITCHEN U-SHAPED COUNTER (Plan A: Left 60cm DW+Sink, Bottom 60cm Centered Dual Induction+Oven, Right 15cm Slim Counter)
-  // Base plinths & lower base cabinets
-  g.add(box(235, 4700, 820, 5550, 2, 30, platformTrim)); // Left under-sink plinth
-  g.add(box(235, 4700, 820, 5550, 30, 815, matteWhite)); // Left under-sink cabinet
-  g.add(box(820, 4708, 826, 5115, 36, 810, creamPanel)); // Sink door N
-  g.add(box(820, 5125, 826, 5542, 36, 810, creamPanel)); // Sink door S
-  g.add(box(826, 5085, 832, 5100, 620, 765, darkBronzeFrame)); // Handle N
-  g.add(box(826, 5140, 832, 5155, 620, 765, darkBronzeFrame)); // Handle S
+  // 6. KITCHEN U-SHAPED COUNTER (Plan A: Walnut lower cabinets + pure white quartz + matte black cooktop & hood)
+  // Base plinths & lower base cabinets (medium-dark walnut wood grain)
+  g.add(box(235, 4700, 820, 5550, 2, 30, espressoCap)); // Left under-sink plinth
+  g.add(box(235, 4700, 820, 5550, 30, 815, walnutWood)); // Left under-sink cabinet
+  g.add(box(820, 4708, 826, 5115, 36, 810, walnutWood)); // Sink door N
+  g.add(box(820, 5125, 826, 5542, 36, 810, walnutWood)); // Sink door S
+  g.add(box(826, 5085, 832, 5100, 620, 765, matteBlack)); // Handle N
+  g.add(box(826, 5140, 832, 5155, 620, 765, matteBlack)); // Handle S
 
-  g.add(box(235, 5565, 1895, 6140, 2, 30, platformTrim)); // South base plinth
-  g.add(box(235, 5560, 985, 6140, 30, 815, matteWhite)); // South-west cabinet
-  g.add(box(1595, 5560, 1895, 6140, 30, 815, matteWhite)); // South-east cabinet
-  g.add(box(1595, 5554, 1745, 5560, 36, 810, creamPanel)); // SE door fascia
+  g.add(box(235, 5565, 1895, 6140, 2, 30, espressoCap)); // South base plinth
+  g.add(box(235, 5560, 985, 6140, 30, 815, walnutWood)); // South-west cabinet
+  g.add(box(1595, 5560, 1895, 6140, 30, 815, walnutWood)); // South-east cabinet
+  g.add(box(1595, 5554, 1745, 5560, 36, 810, walnutWood)); // SE door fascia
 
-  g.add(box(1755, 4090, 1895, 5550, 2, 30, platformTrim)); // Right 15cm plinth
-  g.add(box(1755, 4090, 1895, 5550, 30, 815, matteWhite)); // Right 15cm spice/pantry cabinet
-  g.add(box(1749, 4100, 1755, 4815, 36, 810, creamPanel)); // Slim door N
-  g.add(box(1749, 4825, 1755, 5540, 36, 810, creamPanel)); // Slim door S
-  g.add(box(1743, 4780, 1749, 4796, 620, 765, darkBronzeFrame));
-  g.add(box(1743, 4844, 1749, 4860, 620, 765, darkBronzeFrame));
+  g.add(box(1755, 4090, 1895, 5550, 2, 30, espressoCap)); // Right 15cm plinth
+  g.add(box(1755, 4090, 1895, 5550, 30, 815, walnutWood)); // Right 15cm spice/pantry cabinet
+  g.add(box(1749, 4100, 1755, 4815, 36, 810, walnutWood)); // Slim door N
+  g.add(box(1749, 4825, 1755, 5540, 36, 810, walnutWood)); // Slim door S
+  g.add(box(1743, 4780, 1749, 4796, 620, 765, matteBlack));
+  g.add(box(1743, 4844, 1749, 4860, 620, 765, matteBlack));
 
   // Continuous U-Shaped Stone Countertop (Z: 815..850) with recessed cutout for Sink at Location B
   g.add(box(230, 4090, 830, 4840, 815, 850, stoneWhite)); // Left arm north of sink
@@ -1551,21 +1664,22 @@ export function buildNobleFurniture(
   g.add(box(995, 5554, 1585, 5560, 715, 770, pianoBlack)); // Control strip
   g.add(box(995, 5555, 1585, 5560, 36, 170, creamPanel)); // Lower warming drawer
 
-  // Open Wall Shelves & Sleek Range Hood (replacing top kitchen cabinets)
-  g.add(box(890, 5760, 1690, 6145, 1520, 1590, blackGlass)); // Range hood
-  g.add(box(1165, 5940, 1415, 6145, 1590, 2550, darkGreyMetal)); // Chimney duct
+  // Open Wall Shelves & Sleek Matte-Black Range Hood (replacing top kitchen cabinets)
+  g.add(box(890, 5760, 1690, 6145, 1520, 1590, matteBlack)); // Matte black range hood
+  g.add(box(1165, 5940, 1415, 6145, 1590, 2550, matteBlack)); // Chimney duct
   for (const sz of [1540, 1920]) {
     // Left wall floating oak open shelf (X: 235..505, Y: 4120..5855)
     g.add(box(235, 4120, 505, 5855, sz, sz + 28, ashWood));
     for (const by of [4320, 4980, 5640]) {
-      g.add(box(235, by, 445, by + 22, sz - 65, sz, darkGreyMetal));
+      g.add(box(235, by, 445, by + 22, sz - 65, sz, matteBlack));
     }
     // South wall floating oak open shelf left of range hood (X: 235..875, Y: 5855..6140)
     g.add(box(235, 5855, 875, 6140, sz, sz + 28, ashWood));
     for (const bx of [410, 760]) {
-      g.add(box(bx, 5920, bx + 22, 6140, sz - 65, sz, darkGreyMetal));
+      g.add(box(bx, 5920, bx + 22, 6140, sz - 65, sz, matteBlack));
     }
   }
+  g.add(box(245, 4140, 268, 5835, 1528, 1540, warmLed, false, false)); // Under-shelf warm LED strip
   // Open shelf kitchenware props (plates, mugs, spice jars, canisters, cookbooks)
   for (const [py, zTop, h] of [
     [4380, 1568, 95],
@@ -1633,37 +1747,39 @@ export function buildNobleFurniture(
   drumGlass.position.copy(p2w(3145, 3307, 415));
   g.add(drumGlass);
 
-  // Continuous Stone Platform on top of washer extending all the way behind 65 cm door (Z: 855..895)
-  g.add(box(2650, 2777, 3452, 3315, 855, 895, stoneWhite)); // Deep right span over washer & deep cab
-  g.add(box(1993, 2777, 2650, 3002, 855, 895, stoneWhite)); // Slim left span behind open 65 cm door
-  g.add(box(1993, 2777, 3452, 2795, 895, 945, stoneWhite)); // North backsplash curb
+  // Continuous Espresso Wood Platform on top of washer extending all the way behind 65 cm door (Z: 855..895)
+  g.add(box(2650, 2777, 3452, 3315, 855, 895, espressoCap)); // Deep right span over washer & deep cab
+  g.add(box(1993, 2777, 2650, 3002, 855, 895, espressoCap)); // Slim left span behind open 65 cm door
+  g.add(box(1993, 2777, 3452, 2795, 895, 945, espressoCap)); // North backsplash curb
 
-  // Top-Mounted Recessed Countertop Sink Basin + Chrome Mixer Faucet above washer
-  g.add(box(2895, 2875, 3395, 3245, 895, 920, matteWhite)); // Basin floor
-  g.add(box(2895, 2875, 3395, 2905, 920, 1020, matteWhite)); // North rim
-  g.add(box(2895, 3215, 3395, 3245, 920, 1020, matteWhite)); // South rim
-  g.add(box(2895, 2905, 2925, 3215, 920, 1020, matteWhite)); // West rim
-  g.add(box(3365, 2905, 3395, 3215, 920, 1020, matteWhite)); // East rim
-  g.add(box(3130, 2815, 3160, 2845, 895, 1115, chrome)); // Faucet stem
-  g.add(box(3134, 2835, 3156, 2945, 1085, 1105, chrome)); // Faucet spout
+  // Crisp White Rectangular Countertop Vessel Sink Basin + Matte Black Mixer Faucet above washer
+  g.add(box(2895, 2875, 3395, 3245, 895, 920, ceramicCream)); // Basin floor
+  g.add(box(2895, 2875, 3395, 2905, 920, 1020, ceramicCream)); // North rim
+  g.add(box(2895, 3215, 3395, 3245, 920, 1020, ceramicCream)); // South rim
+  g.add(box(2895, 2905, 2925, 3215, 920, 1020, ceramicCream)); // West rim
+  g.add(box(3365, 2905, 3395, 3215, 920, 1020, ceramicCream)); // East rim
+  g.add(box(3130, 2815, 3160, 2845, 895, 1115, matteBlack)); // Matte black faucet stem
+  g.add(box(3134, 2835, 3156, 2945, 1085, 1105, matteBlack)); // Matte black faucet spout
 
-  // North-Wall LED Mirror Cabinet above Platform
-  g.add(box(2630, 2782, 3450, 2895, 1220, 1980, matteWhite));
-  g.add(box(2635, 2895, 3445, 2902, 1225, 1975, chrome));
-  g.add(box(2636, 2902, 2654, 2908, 1235, 1965, coolLed, false, false));
-  g.add(box(3426, 2902, 3444, 2908, 1235, 1965, coolLed, false, false));
+  // North-Wall LED Mirror Cabinet with Integrated Warm Oak Open Shelf Niche
+  g.add(box(2630, 2782, 3450, 2895, 1220, 1980, platformTrim));
+  g.add(box(2635, 2895, 3255, 2902, 1225, 1975, chrome)); // Main mirror leaf
+  g.add(box(3258, 2790, 3442, 2895, 1228, 1972, oakSlatMat)); // Open warm oak shelf niche
+  g.add(box(3264, 2795, 3438, 2890, 1590, 1608, platformTrim)); // Niche mid shelf
+  g.add(box(2636, 2902, 2654, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip
+  g.add(box(3426, 2902, 3444, 2908, 1235, 1965, warmLed, false, false)); // Right 3000K LED strip
 
-  // Under-Platform Storage Cabinet (using all empty space under platform)
-  g.add(box(1993, 2782, 2840, 2990, 2, 30, platformTrim)); // Base plinth (rear slim)
-  g.add(box(2650, 2990, 2840, 3295, 2, 30, platformTrim)); // Base plinth (deep side)
-  g.add(box(2650, 2782, 2840, 3300, 30, 855, matteWhite)); // Deep cabinet beside washer
-  g.add(box(2654, 3300, 2836, 3306, 36, 850, creamPanel)); // Deep cab south fascia
-  g.add(box(2670, 3306, 2686, 3312, 620, 770, darkBronzeFrame)); // Handle
-  g.add(box(1993, 2782, 2650, 2992, 30, 855, matteWhite)); // Slim cabinet behind 65 cm door
-  g.add(box(1998, 2992, 2318, 2998, 36, 850, creamPanel)); // Slim door L
-  g.add(box(2324, 2992, 2646, 2998, 36, 850, creamPanel)); // Slim door R
-  g.add(box(2290, 2998, 2304, 3004, 620, 760, darkBronzeFrame)); // Pull L
-  g.add(box(2338, 2998, 2352, 3004, 620, 760, darkBronzeFrame)); // Pull R
+  // Under-Platform Walnut Storage Cabinet (using all empty space under platform)
+  g.add(box(1993, 2782, 2840, 2990, 2, 30, espressoCap)); // Base plinth (rear slim)
+  g.add(box(2650, 2990, 2840, 3295, 2, 30, espressoCap)); // Base plinth (deep side)
+  g.add(box(2650, 2782, 2840, 3300, 30, 855, walnutWood)); // Deep cabinet beside washer
+  g.add(box(2654, 3300, 2836, 3306, 36, 850, walnutWood)); // Deep cab south fascia
+  g.add(box(2670, 3306, 2686, 3312, 620, 770, matteBlack)); // Handle
+  g.add(box(1993, 2782, 2650, 2992, 30, 855, walnutWood)); // Slim cabinet behind 65 cm door
+  g.add(box(1998, 2992, 2318, 2998, 36, 850, walnutWood)); // Slim door L
+  g.add(box(2324, 2992, 2646, 2998, 36, 850, walnutWood)); // Slim door R
+  g.add(box(2290, 2998, 2304, 3004, 620, 760, matteBlack)); // Pull L
+  g.add(box(2338, 2998, 2352, 3004, 620, 760, matteBlack)); // Pull R
 
   return g;
 }

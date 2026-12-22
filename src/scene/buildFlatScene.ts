@@ -10,6 +10,7 @@ import { getPlanConfig, type PlanId } from '../data/plans';
 import { buildNobleFurniture } from './buildFurniture';
 import {
   createConcreteScreedTexture,
+  createMarbleTileTexture,
   createOakFloorTexture,
   createTileTexture,
   createWallPlasterTexture,
@@ -173,18 +174,19 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   const furnitureGroup = new THREE.Group();
   const disposables: Array<{ dispose: () => void }> = [];
 
-  // Textures & Materials
+  // Textures & Materials (HouseKing HK Modern Wood Style / 現代木系風格)
   const oakTex = createOakFloorTexture();
-  const bathTileTex = createTileTexture('#4a5460', '#333b44', 4, 2.2);
-  const kitTileTex = createTileTexture('#969fa8', '#78828c', 4, 2.4);
+  const bathTileTex = createTileTexture('#d7cebc', '#beb4a1', 4, 2.2);
+  const kitTileTex = createTileTexture('#c2b59f', '#a89b86', 4, 2.4);
+  const kitWallMarbleTex = createMarbleTileTexture(2.6, 2.2);
   const concreteTex = createConcreteScreedTexture();
   const plasterTex = createWallPlasterTexture();
-  disposables.push(oakTex, bathTileTex, kitTileTex, concreteTex, plasterTex);
+  disposables.push(oakTex, bathTileTex, kitTileTex, kitWallMarbleTex, concreteTex, plasterTex);
 
   const livingOakMat = new THREE.MeshStandardMaterial({
     map: oakTex,
-    roughness: 0.58,
-    metalness: 0.04,
+    roughness: 0.62,
+    metalness: 0.02,
   });
   const livingBareMat = new THREE.MeshStandardMaterial({
     map: concreteTex,
@@ -193,25 +195,33 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   });
   const bathTileMat = new THREE.MeshStandardMaterial({
     map: bathTileTex,
-    roughness: 0.45,
-    metalness: 0.05,
+    roughness: 0.56,
+    metalness: 0.03,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
   const kitTileMat = new THREE.MeshStandardMaterial({
     map: kitTileTex,
-    roughness: 0.48,
-    metalness: 0.05,
+    roughness: 0.58,
+    metalness: 0.03,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const kitWallMarbleMat = new THREE.MeshStandardMaterial({
+    map: kitWallMarbleTex,
+    roughness: 0.32,
+    metalness: 0.04,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
   const wallNormalMat = new THREE.MeshStandardMaterial({
     map: plasterTex,
-    color: '#f7f4ec',
-    roughness: 0.88,
-    metalness: 0.02,
+    color: '#f3efe6',
+    roughness: 0.9,
+    metalness: 0.01,
   });
   const wallBareMat = new THREE.MeshStandardMaterial({
     map: concreteTex,
@@ -220,9 +230,9 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     metalness: 0.02,
   });
   const woodPartitionMat = new THREE.MeshStandardMaterial({
-    color: '#b58d63',
-    roughness: 0.62,
-    metalness: 0.04,
+    color: '#c49268',
+    roughness: 0.58,
+    metalness: 0.03,
   });
   const wallStructHighlightMat = new THREE.MeshStandardMaterial({
     color: '#ef4444',
@@ -251,84 +261,99 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     metalness: 0.04,
   });
   const baseboardMat = new THREE.MeshStandardMaterial({
-    color: '#e6dfd3',
-    roughness: 0.5,
-    metalness: 0.04,
+    color: '#dfd2be',
+    roughness: 0.55,
+    metalness: 0.02,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
   const aluminumFrameMat = new THREE.MeshStandardMaterial({
-    color: '#334155',
+    color: '#d8dce0',
     roughness: 0.35,
-    metalness: 0.75,
+    metalness: 0.45,
   });
   const clearGlassMat = new THREE.MeshPhysicalMaterial({
-    color: '#cbeafe',
+    color: '#eef6fc',
     transparent: true,
-    opacity: 0.32,
+    opacity: 0.28,
     roughness: 0.08,
     metalness: 0.1,
     reflectivity: 0.9,
     side: THREE.DoubleSide,
   });
   const frostedGlassMat = new THREE.MeshPhysicalMaterial({
-    color: '#e2e8f0',
+    color: '#e8e4dc',
     transparent: true,
     opacity: 0.72,
     roughness: 0.65,
-    metalness: 0.05,
+    metalness: 0.04,
     side: THREE.DoubleSide,
   });
   const doorWoodMat = new THREE.MeshStandardMaterial({
-    color: '#8f623e',
-    roughness: 0.55,
-    metalness: 0.05,
+    color: '#f1efea',
+    roughness: 0.52,
+    metalness: 0.02,
   });
   const entranceDoorMat = new THREE.MeshStandardMaterial({
-    color: '#f1f5f9',
-    roughness: 0.45,
-    metalness: 0.05,
-  });
-  const darkMetalFrameMat = new THREE.MeshStandardMaterial({
-    color: '#3b2e26',
-    roughness: 0.35,
-    metalness: 0.65,
-  });
-  const beigeDoorFrameMat = new THREE.MeshStandardMaterial({
-    color: '#c7bbae',
-    roughness: 0.45,
-    metalness: 0.25,
-  });
-  const chromeMat = new THREE.MeshStandardMaterial({
-    color: '#e2e8f0',
-    roughness: 0.2,
-    metalness: 0.88,
-  });
-  const porcelainMat = new THREE.MeshStandardMaterial({
-    color: '#f8fafc',
-    roughness: 0.22,
-    metalness: 0.05,
-  });
-  const cabinetMat = new THREE.MeshStandardMaterial({
-    color: '#e2e8f0',
-    roughness: 0.52,
-    metalness: 0.06,
-  });
-  const countertopMat = new THREE.MeshStandardMaterial({
-    color: '#f1f5f9',
-    roughness: 0.32,
+    color: '#74787c',
+    roughness: 0.55,
     metalness: 0.08,
   });
-  const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
-    color: '#d6b58d',
-    roughness: 0.5,
+  const darkMetalFrameMat = new THREE.MeshStandardMaterial({
+    color: '#1c1c1c',
+    roughness: 0.38,
+    metalness: 0.6,
+  });
+  const beigeDoorFrameMat = new THREE.MeshStandardMaterial({
+    color: '#ba885e',
+    roughness: 0.48,
+    metalness: 0.08,
+  });
+  const chromeMat = new THREE.MeshStandardMaterial({
+    color: '#c2c6c9',
+    roughness: 0.24,
+    metalness: 0.85,
+  });
+  const porcelainMat = new THREE.MeshStandardMaterial({
+    color: '#f8f8f6',
+    roughness: 0.22,
     metalness: 0.04,
   });
-  const tripleTrackMat = new THREE.MeshStandardMaterial({
-    color: '#bfa078',
+  const cabinetMat = new THREE.MeshStandardMaterial({
+    color: '#694931',
+    roughness: 0.56,
+    metalness: 0.04,
+  });
+  const countertopMat = new THREE.MeshStandardMaterial({
+    color: '#f7f6f2',
+    roughness: 0.3,
+    metalness: 0.05,
+  });
+  const espressoCapMat = new THREE.MeshStandardMaterial({
+    color: '#5a3e2a',
     roughness: 0.42,
-    metalness: 0.15,
+    metalness: 0.05,
+  });
+  const warmOakTrimMat = new THREE.MeshStandardMaterial({
+    color: '#ad7d54',
+    roughness: 0.52,
+    metalness: 0.03,
+  });
+  const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
+    color: '#1c1c1c',
+    roughness: 0.36,
+    metalness: 0.6,
+  });
+  const tripleTrackMat = new THREE.MeshStandardMaterial({
+    color: '#1a1a1a',
+    roughness: 0.36,
+    metalness: 0.6,
+  });
+  const tripleKickOakMat = new THREE.MeshStandardMaterial({
+    color: '#c49268',
+    roughness: 0.54,
+    metalness: 0.03,
   });
 
   disposables.push(
@@ -336,6 +361,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     livingBareMat,
     bathTileMat,
     kitTileMat,
+    kitWallMarbleMat,
     wallNormalMat,
     wallBareMat,
     woodPartitionMat,
@@ -356,8 +382,11 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     porcelainMat,
     cabinetMat,
     countertopMat,
+    espressoCapMat,
+    warmOakTrimMat,
     tripleDoorWoodMat,
-    tripleTrackMat
+    tripleTrackMat,
+    tripleKickOakMat
   );
 
   // 1. STRUCTURAL BASE SLAB & EXTERIOR GROUND CONTEXT
@@ -521,11 +550,11 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       grp.add(m);
     };
 
-    // Frame perimeter + solid wood lower kick panel
+    // Frame perimeter + warm honey-oak lower kick accent inside black aluminum frame
     addPart(stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
     addPart(wM - stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
     addPart(wM / 2, hM - topR / 2, wM - 2 * stile, topR, tM, tripleDoorWoodMat);
-    addPart(wM / 2, kick / 2, wM - 2 * stile, kick, tM, tripleDoorWoodMat);
+    addPart(wM / 2, kick / 2, wM - 2 * stile, kick, tM, tripleKickOakMat);
 
     // Double-glazed acoustic glass pane + thicker 2×4 French muntin grid
     const gx1 = stile;
@@ -714,9 +743,9 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       hitMeshes.push(leaf);
     }
 
-    // Handle
+    // Matte black lever handle / pull
     const handleGeom = new THREE.BoxGeometry(isSliding ? 0.03 : 0.12, isSliding ? 0.16 : 0.025, tM + 0.06);
-    const handle = new THREE.Mesh(handleGeom, chromeMat);
+    const handle = new THREE.Mesh(handleGeom, darkMetalFrameMat);
     handle.position.set(isSliding ? 0.09 : wM - 0.09, 1.02, 0);
     pivotGroup.add(handle);
     hitMeshes.push(handle);
@@ -768,17 +797,29 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   showerBase.receiveShadow = true;
   root.add(showerBase);
 
-  // Shower glass screen panels (north face + chamfered diagonal + east face)
+  // Shower glass screen panels (north face + chamfered diagonal + east face) with matte black aluminum framing
   const glassH = 1950;
   root.add(makeBoxFromMm(sh.x1, sh.y1, sh.x2 - ch, sh.y1 + 14, 60, glassH, clearGlassMat, false, false));
   root.add(makeBoxFromMm(sh.x2 - 14, sh.y1 + ch, sh.x2, sh.y2, 60, glassH, clearGlassMat, false, false));
-  // Chamfered glass door
+  // Matte black top, bottom & corner frame rails
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, glassH - 22, glassH + 6, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, 58, 78, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, glassH - 22, glassH + 6, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, 58, 78, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x1 + 22, sh.y1 + 18, 60, glassH, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - ch - 12, sh.y1 - 4, sh.x2 - ch + 10, sh.y1 + 18, 60, glassH, darkMetalFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch - 10, sh.x2 + 4, sh.y1 + ch + 12, 60, glassH, darkMetalFrameMat));
+  // Chamfered glass door + slim black top/bottom rails
   const diagLen = Math.hypot(ch, ch) / 1000;
   const diagMesh = new THREE.Mesh(new THREE.BoxGeometry(diagLen, (glassH - 60) / 1000, 0.012), clearGlassMat);
   const diagMid = planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, (60 + glassH) / 2);
   diagMesh.position.copy(diagMid);
   diagMesh.rotation.y = -Math.PI / 4;
   root.add(diagMesh);
+  const diagTop = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.028, 0.024), darkMetalFrameMat);
+  diagTop.position.copy(planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, glassH - 8));
+  diagTop.rotation.y = -Math.PI / 4;
+  root.add(diagTop);
   // Chrome shower riser & showerhead on west wall
   root.add(makeBoxFromMm(sh.x1 + 20, sh.y1 + 380, sh.x1 + 45, sh.y1 + 405, 950, 2050, chromeMat));
   root.add(makeBoxFromMm(sh.x1 + 45, sh.y1 + 320, sh.x1 + 240, sh.y1 + 465, 2020, 2050, chromeMat));
@@ -798,10 +839,14 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   if (planId === 'planB') {
     const van = FIXTURES.vanity;
     root.add(makeBoxFromMm(van.rightX - van.depthMm, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 520, van.heightMm, cabinetMat));
-    root.add(makeBoxFromMm(van.rightX - van.depthMm - 10, van.centerY - van.widthMm / 2 - 10, van.rightX, van.centerY + van.widthMm / 2 + 10, van.heightMm, van.heightMm + 35, porcelainMat));
-    root.add(makeBoxFromMm(van.rightX - 110, van.centerY - 20, van.rightX - 40, van.centerY + 20, van.heightMm + 35, van.heightMm + 165, chromeMat));
-    // Mirror cabinet above vanity
-    root.add(makeBoxFromMm(van.rightX - 130, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 1150, 1950, chromeMat));
+    root.add(makeBoxFromMm(van.rightX - van.depthMm - 10, van.centerY - van.widthMm / 2 - 10, van.rightX, van.centerY + van.widthMm / 2 + 10, van.heightMm, van.heightMm + 35, espressoCapMat));
+    // Crisp white rectangular vessel basin + matte black mixer tap
+    root.add(makeBoxFromMm(van.rightX - van.depthMm + 50, van.centerY - 210, van.rightX - 95, van.centerY + 210, van.heightMm + 35, van.heightMm + 145, porcelainMat));
+    root.add(makeBoxFromMm(van.rightX - 85, van.centerY - 18, van.rightX - 45, van.centerY + 18, van.heightMm + 35, van.heightMm + 185, darkMetalFrameMat));
+    root.add(makeBoxFromMm(van.rightX - 180, van.centerY - 14, van.rightX - 60, van.centerY + 14, van.heightMm + 165, van.heightMm + 185, darkMetalFrameMat));
+    // Mirror cabinet with warm oak open shelf trim
+    root.add(makeBoxFromMm(van.rightX - 130, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 1150, 1950, warmOakTrimMat));
+    root.add(makeBoxFromMm(van.rightX - 138, van.centerY - van.widthMm / 2 + 16, van.rightX - 130, van.centerY + van.widthMm / 2 - 16, 1170, 1930, chromeMat));
   }
 
   // 7d. Kitchen Built-in Counter + Sink + Faucet (Plan B only; Plan A uses U-shaped kitchen remodel)
@@ -809,50 +854,120 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     const kc = FIXTURES.kitchenCounter;
     root.add(makeBoxFromMm(kc.x1, kc.y1, kc.x2, kc.y2, 0, kc.heightMm - 35, cabinetMat));
     root.add(makeBoxFromMm(kc.x1 - 15, kc.y1 - 15, kc.x2, kc.y2, kc.heightMm - 35, kc.heightMm, countertopMat));
-    // Recessed stainless sink bowl + chrome tap
+    // Recessed stainless sink bowl + brushed stainless tap
     root.add(makeBoxFromMm(kc.sinkCenterX - 230, kc.sinkCenterY - 190, kc.sinkCenterX + 230, kc.sinkCenterY + 190, kc.heightMm - 15, kc.heightMm + 6, chromeMat));
     root.add(makeBoxFromMm(kc.sinkCenterX - 20, kc.y2 - 90, kc.sinkCenterX + 20, kc.y2 - 50, kc.heightMm, kc.heightMm + 250, chromeMat));
     root.add(makeBoxFromMm(kc.sinkCenterX - 15, kc.y2 - 170, kc.sinkCenterX + 15, kc.y2 - 60, kc.heightMm + 225, kc.heightMm + 250, chromeMat));
   }
-  // Kitchen ceramic wall tiling on south & west lower walls (2..7mm proud of wall faces)
-  root.add(makeBoxFromMm(233, 6143, 1900, 6148, 2, 2400, kitTileMat, false, true));
-  root.add(makeBoxFromMm(227, 4085, 232, 6148, 2, 2400, kitTileMat, false, true));
+  // Kitchen large-format white & warm-grey marble wall tiling on south & west walls (2..7mm proud of wall faces)
+  root.add(makeBoxFromMm(233, 6143, 1900, 6148, 2, 2400, kitWallMarbleMat, false, true));
+  root.add(makeBoxFromMm(227, 4085, 232, 6148, 2, 2400, kitWallMarbleMat, false, true));
 
-  // 8. CEILING SLAB & RECESSED LED DOWNLIGHTS (2mm above walls, non-overlapping slabs)
-  const ceilMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.9, side: THREE.DoubleSide });
-  disposables.push(ceilMat);
+  // 8. CEILING SLAB & HOUSEKING HK LIGHTING SUITE (soft off-white ceiling, track light, 3 amber pendants, round BR lamps)
+  const ceilMat = new THREE.MeshStandardMaterial({ color: '#f6f4ee', roughness: 0.92, side: THREE.DoubleSide });
+  const matteBlackTrackMat = new THREE.MeshStandardMaterial({ color: '#1e1e1e', roughness: 0.42, metalness: 0.5 });
+  const espressoBarMat = new THREE.MeshStandardMaterial({ color: '#3a2b22', roughness: 0.48, metalness: 0.35 });
+  const amberPendantGlassMat = new THREE.MeshStandardMaterial({
+    color: '#e6a856',
+    emissive: '#d98a2b',
+    emissiveIntensity: 0.85,
+    transparent: true,
+    opacity: 0.88,
+    roughness: 0.18,
+    metalness: 0.08,
+  });
+  const warmTrackLedMat = new THREE.MeshStandardMaterial({
+    color: '#fff7e8',
+    emissive: '#ffcf87',
+    emissiveIntensity: 0.9,
+    roughness: 0.25,
+  });
+  const whiteFixtureMat = new THREE.MeshStandardMaterial({ color: '#f5f5f3', roughness: 0.4, metalness: 0.06 });
+  disposables.push(ceilMat, matteBlackTrackMat, espressoBarMat, amberPendantGlassMat, warmTrackLedMat, whiteFixtureMat);
+
   const ceilMain = makeBoxFromMm(0, 0, 6615, 5025, FLAT_METADATA.clearCeilingMm + 2, FLAT_METADATA.floorToFloorMm, ceilMat, true, false);
   const ceilKit = makeBoxFromMm(0, 5025, 2050, 6250, FLAT_METADATA.clearCeilingMm + 2, FLAT_METADATA.floorToFloorMm, ceilMat, true, false);
   ceilingGroup.add(ceilMain, ceilKit);
 
-  const downlightPositions =
+  const downlightEmissiveMats: THREE.MeshStandardMaterial[] = [amberPendantGlassMat, warmTrackLedMat];
+  const interiorPointLights: THREE.PointLight[] = [];
+
+  // Living Room Matte-Black Linear Magnetic Track Light + 2 Linear Warm LED Modules
+  ceilingGroup.add(makeBoxFromMm(2450, 1720, 4250, 1765, 2525, 2548, matteBlackTrackMat, false, false));
+  ceilingGroup.add(makeBoxFromMm(2620, 1726, 3140, 1759, 2516, 2525, warmTrackLedMat, false, false));
+  ceilingGroup.add(makeBoxFromMm(3560, 1726, 4080, 1759, 2516, 2525, warmTrackLedMat, false, false));
+
+  // 3 Vintage Amber Ribbed-Glass Dining Pendants on dark espresso-bronze linear bar
+  if (planId === 'planB') {
+    ceilingGroup.add(makeBoxFromMm(1020, 1695, 1600, 1755, 2525, 2548, espressoBarMat, false, false));
+    for (const px of [1090, 1310, 1530]) {
+      ceilingGroup.add(makeBoxFromMm(px - 4, 1721, px + 4, 1729, 1920, 2525, matteBlackTrackMat, false, false));
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.092, 0.14, 18), amberPendantGlassMat);
+      shade.position.copy(planToWorld(px, 1725, 1850));
+      ceilingGroup.add(shade);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.036, 0.03, 14), espressoBarMat);
+      cap.position.copy(planToWorld(px, 1725, 1930));
+      ceilingGroup.add(cap);
+    }
+  } else {
+    ceilingGroup.add(makeBoxFromMm(1495, 480, 1555, 1230, 2525, 2548, espressoBarMat, false, false));
+    for (const py of [555, 855, 1155]) {
+      ceilingGroup.add(makeBoxFromMm(1521, py - 4, 1529, py + 4, 1920, 2525, matteBlackTrackMat, false, false));
+      const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.092, 0.14, 18), amberPendantGlassMat);
+      shade.position.copy(planToWorld(1525, py, 1850));
+      ceilingGroup.add(shade);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.036, 0.03, 14), espressoBarMat);
+      cap.position.copy(planToWorld(1525, py, 1930));
+      ceilingGroup.add(cap);
+    }
+  }
+
+  // Foyer Dual-Head Square White Surface-Mounted Spotlight
+  ceilingGroup.add(makeBoxFromMm(1360, 2760, 1440, 2840, 2495, 2548, whiteFixtureMat, false, false));
+  ceilingGroup.add(makeBoxFromMm(1372, 2772, 1396, 2828, 2490, 2495, warmTrackLedMat, false, false));
+  ceilingGroup.add(makeBoxFromMm(1404, 2772, 1428, 2828, 2490, 2495, warmTrackLedMat, false, false));
+
+  // Bedrooms 1, 2, 3 Slim Round White Ceiling Lamps (~3500K halo)
+  const brLampPositions =
     planId === 'planB'
       ? [
-          { x: 2600, y: 1550 },
           { x: 5500, y: 1200 },
           { x: 5720, y: 3400 },
           { x: 4560, y: 3950 },
-          { x: 1100, y: 3350 },
-          { x: 2720, y: 3450 },
-          { x: 1060, y: 5000 },
         ]
       : [
-          { x: 2650, y: 1550 },
           { x: 5520, y: 1200 },
           { x: 5800, y: 3200 },
           { x: 4420, y: 3950 },
-          { x: 1100, y: 3350 },
-          { x: 2720, y: 3450 },
-          { x: 1060, y: 5000 },
         ];
-  const downlightEmissiveMats: THREE.MeshStandardMaterial[] = [];
-  const interiorPointLights: THREE.PointLight[] = [];
+  for (const bp of brLampPositions) {
+    const emMat = new THREE.MeshStandardMaterial({
+      color: '#fffdf8',
+      emissive: '#ffe9c7',
+      emissiveIntensity: 0.45,
+      roughness: 0.3,
+    });
+    downlightEmissiveMats.push(emMat);
+    disposables.push(emMat);
 
-  for (const dp of downlightPositions) {
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.036, 24), whiteFixtureMat);
+    rim.position.copy(planToWorld(bp.x, bp.y, FLAT_METADATA.clearCeilingMm - 16));
+    ceilingGroup.add(rim);
+    const diffuser = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.012, 24), emMat);
+    diffuser.position.copy(planToWorld(bp.x, bp.y, FLAT_METADATA.clearCeilingMm - 36));
+    ceilingGroup.add(diffuser);
+  }
+
+  // Kitchen & Bathroom Recessed Round White Downlights (~4000K)
+  const utilDownlights = [
+    { x: 2720, y: 3450 },
+    { x: 1060, y: 5000 },
+  ];
+  for (const dp of utilDownlights) {
     const emMat = new THREE.MeshStandardMaterial({
       color: '#ffffff',
-      emissive: '#fef3c7',
-      emissiveIntensity: 0.35,
+      emissive: '#f5f1e6',
+      emissiveIntensity: 0.4,
       roughness: 0.3,
     });
     downlightEmissiveMats.push(emMat);
@@ -863,29 +978,29 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     ceilingGroup.add(disc);
   }
 
-  // Interior warm point lights (living, foyer, bath, kitchen, BR1, BR2, BR3)
+  // Interior point lights (3000K warm '#ffe8cc' in Living/Foyer/BRs, neutral '#fff6ea' in Kitchen/Bath)
   const ptCenters =
     planId === 'planB'
       ? [
-          { x: 2600, y: 1550, intensity: 0.55 },
-          { x: 5500, y: 1200, intensity: 0.45 },
-          { x: 5720, y: 3400, intensity: 0.45 },
-          { x: 4560, y: 3950, intensity: 0.45 },
-          { x: 1100, y: 3350, intensity: 0.32 },
-          { x: 2720, y: 3500, intensity: 0.35 },
-          { x: 1060, y: 5100, intensity: 0.35 },
+          { x: 2600, y: 1550, intensity: 0.6, color: '#ffe8cc' },
+          { x: 5500, y: 1200, intensity: 0.48, color: '#ffe8cc' },
+          { x: 5720, y: 3400, intensity: 0.48, color: '#ffe8cc' },
+          { x: 4560, y: 3950, intensity: 0.48, color: '#ffe8cc' },
+          { x: 1100, y: 3350, intensity: 0.36, color: '#ffe8cc' },
+          { x: 2720, y: 3500, intensity: 0.38, color: '#fff6ea' },
+          { x: 1060, y: 5100, intensity: 0.38, color: '#fff6ea' },
         ]
       : [
-          { x: 2650, y: 1550, intensity: 0.55 },
-          { x: 5520, y: 1200, intensity: 0.45 },
-          { x: 5800, y: 3200, intensity: 0.45 },
-          { x: 4420, y: 3950, intensity: 0.45 },
-          { x: 1100, y: 3350, intensity: 0.32 },
-          { x: 2720, y: 3500, intensity: 0.35 },
-          { x: 1060, y: 5100, intensity: 0.35 },
+          { x: 2650, y: 1550, intensity: 0.6, color: '#ffe8cc' },
+          { x: 5520, y: 1200, intensity: 0.48, color: '#ffe8cc' },
+          { x: 5800, y: 3200, intensity: 0.48, color: '#ffe8cc' },
+          { x: 4420, y: 3950, intensity: 0.48, color: '#ffe8cc' },
+          { x: 1100, y: 3350, intensity: 0.36, color: '#ffe8cc' },
+          { x: 2720, y: 3500, intensity: 0.38, color: '#fff6ea' },
+          { x: 1060, y: 5100, intensity: 0.38, color: '#fff6ea' },
         ];
   for (const pt of ptCenters) {
-    const pLight = new THREE.PointLight('#ffedd5', pt.intensity, 6.5, 1.8);
+    const pLight = new THREE.PointLight(pt.color, pt.intensity, 6.5, 1.8);
     pLight.position.copy(planToWorld(pt.x, pt.y, FLAT_METADATA.clearCeilingMm - 180));
     root.add(pLight);
     interiorPointLights.push(pLight);

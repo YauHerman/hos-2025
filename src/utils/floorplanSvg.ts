@@ -29,16 +29,16 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
   <defs>
     <pattern id="woodPlanks" width="60" height="14" patternUnits="userSpaceOnUse">
-      <rect width="60" height="14" fill="#f2ebe1"/>
-      <path d="M0 14 H60 M30 0 V14" stroke="#e4d8c8" stroke-width="0.8"/>
+      <rect width="60" height="14" fill="#efe7da"/>
+      <path d="M0 14 H60 M30 0 V14" stroke="#dfd2bd" stroke-width="0.8"/>
     </pattern>
     <pattern id="bathTiles" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect width="24" height="24" fill="#cfd6de"/>
-      <path d="M24 0 V24 M0 24 H24" stroke="#b3bec9" stroke-width="0.9"/>
+      <rect width="24" height="24" fill="#e4ddd0"/>
+      <path d="M24 0 V24 M0 24 H24" stroke="#cfc6b4" stroke-width="0.9"/>
     </pattern>
     <pattern id="kitTiles" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#dfe4e8"/>
-      <path d="M26 0 V26 M0 26 H26" stroke="#c7cfd6" stroke-width="0.9"/>
+      <rect width="26" height="26" fill="#dbd2c3"/>
+      <path d="M26 0 V26 M0 26 H26" stroke="#c5b9a6" stroke-width="0.9"/>
     </pattern>
     <pattern id="partitionHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <rect width="8" height="8" fill="#64748b"/>
@@ -199,7 +199,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(5505)}" y="${py(2785)}" width="${sc(910)}" height="${sc(1980)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<rect x="${px(5535)}" y="${py(2825)}" width="${sc(850)}" height="${sc(1900)}" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>`
+      `<rect x="${px(5535)}" y="${py(2825)}" width="${sc(850)}" height="${sc(1900)}" rx="4" fill="#f7e9e7" stroke="#8d6e63" stroke-width="1.4"/>`
     );
     svgParts.push(
       `<rect x="${px(5715)}" y="${py(2855)}" width="${sc(490)}" height="${sc(290)}" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>`
@@ -543,12 +543,12 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(5805)}" y="${py(1555)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">ON +350mm STORAGE FLOOR</text>`
   );
 
-  // 2e. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L", 910 × 1900 mm)
+  // 2e. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L", 910 × 1900 mm · Blush Accent)
   svgParts.push(
     `<rect x="${px(5545)}" y="${py(2865)}" width="${sc(910)}" height="${sc(1900)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
   );
   svgParts.push(
-    `<rect x="${px(5575)}" y="${py(2905)}" width="${sc(840)}" height="${sc(1820)}" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.4"/>`
+    `<rect x="${px(5575)}" y="${py(2905)}" width="${sc(840)}" height="${sc(1820)}" rx="4" fill="#f7e9e7" stroke="#8d6e63" stroke-width="1.4"/>`
   );
   svgParts.push(
     `<rect x="${px(5755)}" y="${py(2935)}" width="${sc(490)}" height="${sc(290)}" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>`
@@ -659,6 +659,25 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(4520)}" y="${py(3865)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">BUNK / LOFT BED (1900×1060 · Z+1480)</text>`
   );
 
+  // 2g. Plan A: 4 Wall-Mounted Split-Type Air Conditioners (overhead dashed symbols)
+  const drawSplitAC = (x1: number, y1: number, x2: number, y2: number, ventY: number) => {
+    const cx = (x1 + x2) / 2;
+    const cy = (y1 + y2) / 2;
+    svgParts.push(
+      `<rect x="${px(x1)}" y="${py(y1)}" width="${sc(x2 - x1)}" height="${sc(y2 - y1)}" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>`
+    );
+    svgParts.push(
+      `<line x1="${px(x1 + 35)}" y1="${py(ventY)}" x2="${px(x2 - 35)}" y2="${py(ventY)}" stroke="#0369a1" stroke-width="1.3"/>`
+    );
+    svgParts.push(
+      `<text x="${px(cx)}" y="${py(cy + 14)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>`
+    );
+  };
+  drawSplitAC(2900, 255, 3800, 465, 425); // Living room top wall (above sofa)
+  drawSplitAC(5405, 255, 6205, 455, 415); // Bedroom 3 top wall (above headboard)
+  drawSplitAC(3680, 3030, 4480, 3230, 3190); // Bedroom 1 north wall (above door lintel)
+  drawSplitAC(5590, 4570, 6390, 4770, 4610); // Bedroom 2 south wall
+
   } // end planA vs planB furniture
 
   // 2h. BATHROOM FIXTURES + Tall White Storage Cabinet
@@ -719,7 +738,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<rect x="${px(1993)}" y="${py(2782)}" width="${sc(657)}" height="${sc(210)}" fill="#f3eadc" fill-opacity="0.7" stroke="#78350f" stroke-width="1.1" stroke-dasharray="4 2"/>`
     );
-    // Continuous L-shaped stone platform extending all the way behind the 65 cm door
+    // Continuous L-shaped walnut/espresso platform extending all the way behind the 65 cm door
     const platPoly = [
       `${px(1993)},${py(2777)}`,
       `${px(3452)},${py(2777)}`,
@@ -729,7 +748,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `${px(1993)},${py(3002)}`,
     ].join(' ');
     svgParts.push(
-      `<polygon points="${platPoly}" fill="#ffffff" fill-opacity="0.62" stroke="#334155" stroke-width="2"/>`
+      `<polygon points="${platPoly}" fill="#e8dfd3" fill-opacity="0.72" stroke="#5a3e2a" stroke-width="2"/>`
     );
     // Countertop sink basin & chrome faucet over washer
     svgParts.push(
@@ -930,13 +949,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `);
   };
 
-  // 5a. Main Entrance (bottom-hinged at 250, 3340 swinging inward +X per Booklet p.6)
+  // 5a. Main Entrance (bottom-hinged at 250, 3340 swinging inward +X per Booklet p.6 — slate grey finish)
   {
     const hx = px(250);
     const hy = py(3340);
     const r = sc(900);
-    svgParts.push(`<rect x="${hx}" y="${hy - sc(45)}" width="${r}" height="${sc(45)}" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>`);
-    svgParts.push(`<path d="M ${hx} ${hy - r} A ${r} ${r} 0 0 1 ${hx + r} ${hy}" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>`);
+    svgParts.push(`<rect x="${hx}" y="${hy - sc(45)}" width="${r}" height="${sc(45)}" fill="#6d7074" stroke="#334155" stroke-width="1.5"/>`);
+    svgParts.push(`<path d="M ${hx} ${hy - r} A ${r} ${r} 0 0 1 ${hx + r} ${hy}" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4"/>`);
     drawDoorTag(680, 3000, 'ENTRANCE 900 mm', 'wood');
   }
   // 5b. Bathroom Door (Plan B: 800mm at 2860; Plan A: 650mm at 3010)
@@ -1000,9 +1019,9 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       drawDoorTag(4685, 2975, '560 mm', 'glass');
     }
   } else {
-    // 5d. Bedroom 3 Full-Height 52mm Thick Acoustic 3-Section Sliding Door on +350mm floor (X: 5005..5180)
+    // 5d. Bedroom 3 Full-Height 52mm Thick Matte-Black Aluminum Acoustic 3-Section Sliding Door on +350mm floor (X: 5005..5180)
     svgParts.push(
-      `<rect x="${px(5005)}" y="${py(250)}" width="${sc(175)}" height="${sc(1915)}" fill="#f8fafc" fill-opacity="0.7" stroke="#8f623e" stroke-width="1.5"/>`
+      `<rect x="${px(5005)}" y="${py(250)}" width="${sc(175)}" height="${sc(1915)}" fill="#f8fafc" fill-opacity="0.7" stroke="#1e293b" stroke-width="1.5"/>`
     );
     for (const [tx, py1] of [
       [5009, 268],
@@ -1010,11 +1029,11 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       [5125, 1493],
     ]) {
       svgParts.push(
-        `<rect x="${px(tx)}" y="${py(py1)}" width="${sc(52)}" height="${sc(654)}" fill="#bae6fd" stroke="#8f623e" stroke-width="1.8"/>`
+        `<rect x="${px(tx)}" y="${py(py1)}" width="${sc(52)}" height="${sc(654)}" fill="#dbeafe" stroke="#1e293b" stroke-width="1.8"/>`
       );
     }
     svgParts.push(
-      `<line x1="${px(5151)}" y1="${py(1600)}" x2="${px(5151)}" y2="${py(2020)}" stroke="#3b2e26" stroke-width="1.6"/>`
+      `<line x1="${px(5151)}" y1="${py(1600)}" x2="${px(5151)}" y2="${py(2020)}" stroke="#1e293b" stroke-width="1.6"/>`
     );
     drawDoorTag(4735, 1810, '3-SEC 1915 mm', 'glass');
     // 5e. Bedroom 2 Frosted-Glass Hinged Door (top-hinged at 4825, 2270, width 650mm, swings +X)
@@ -1063,7 +1082,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     drawRoomLabel(1320, 3560, 'FOYER', '玄關', '2.16 m² · 23.3 ft²', 120);
     drawRoomLabel(5805, 980, 'BEDROOM 3', '睡房 3 (地台房)', '3.01 m² · 32.4 ft²', 106);
     drawRoomLabel(5180, 3250, 'BEDROOM 2', '睡房 2', '3.06 m² · 33.0 ft²', 100);
-    drawRoomLabel(4085, 3330, 'BEDROOM 1', '睡房 1 (高架床)', '2.93 m² · 31.5 ft²', 108);
+    drawRoomLabel(4085, 3395, 'BEDROOM 1', '睡房 1 (高架床)', '2.93 m² · 31.5 ft²', 108);
     drawRoomLabel(2930, 3660, 'BATH', '浴室', '2.94 m² · 31.6 ft²', 126);
     drawRoomLabel(1290, 4880, 'KIT', '廚房', '3.46 m² · 37.2 ft²', 118);
   }
@@ -1123,7 +1142,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     // Foyer, Bath, TV Cab, BR1 & BR2 horizontal widths
     drawHDim(250, 1900, 3190, 3190, '1650', false);
     drawHDim(1985, 3455, 3420, 3420, '1470', false);
-    drawHDim(3540, 4750, 3560, 3560, '1210');
+    drawHDim(3540, 4750, 3585, 3585, '1210', false);
     drawHDim(5535, 6465, 3360, 3360, '930', false);
   }
 

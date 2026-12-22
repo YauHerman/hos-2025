@@ -24,15 +24,15 @@ function finalizeTexture(
   return tex;
 }
 
-/** Warm engineered oak wood planks for Living / Dining / Foyer */
+/** Light warm natural oak / pale sandy beige straight planks (Modern Wood Style) */
 export function createOakFloorTexture(): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
-  ctx.fillStyle = '#c8a882';
+  ctx.fillStyle = '#dfd1ba';
   ctx.fillRect(0, 0, 512, 512);
 
   const plankRows = 6;
   const plankH = 512 / plankRows;
-  const tones = ['#c9a980', '#bfa076', '#d2b48d', '#b8966b', '#ccb089', '#c2a278'];
+  const tones = ['#dfd1ba', '#d9c9b0', '#e3d7c3', '#d4c2a5', '#ddd0b8', '#d7c6aa'];
 
   for (let r = 0; r < plankRows; r++) {
     const y = r * plankH;
@@ -43,25 +43,77 @@ export function createOakFloorTexture(): THREE.CanvasTexture {
       ctx.fillStyle = tone;
       ctx.fillRect(x, y, 256, plankH);
 
-      // Subtle wood grain lines
-      ctx.strokeStyle = 'rgba(110, 78, 46, 0.14)';
+      // Soft low-contrast natural wood grain lines
+      ctx.strokeStyle = 'rgba(130, 102, 72, 0.09)';
       ctx.lineWidth = 1;
       for (let g = 0; g < 10; g++) {
         const gy = y + 5 + (g * (plankH - 10)) / 10;
         ctx.beginPath();
         ctx.moveTo(x, gy);
-        ctx.bezierCurveTo(x + 80, gy + ((g % 3) - 1) * 2, x + 170, gy - ((g % 2) - 0.5) * 2, x + 256, gy);
+        ctx.bezierCurveTo(x + 80, gy + ((g % 3) - 1) * 1.6, x + 170, gy - ((g % 2) - 0.5) * 1.6, x + 256, gy);
         ctx.stroke();
       }
 
-      // Plank seams
-      ctx.strokeStyle = 'rgba(72, 48, 28, 0.35)';
-      ctx.lineWidth = 1.5;
+      // Fine subtle plank seams
+      ctx.strokeStyle = 'rgba(110, 88, 62, 0.22)';
+      ctx.lineWidth = 1.2;
       ctx.strokeRect(x, y, 256, plankH);
     }
   }
 
   return finalizeTexture(canvas, 3.2, 2.8, true);
+}
+
+/** Large-format satin white ceramic wall tiles with subtle warm-grey marble veining */
+export function createMarbleTileTexture(repeatX = 2.6, repeatY = 2.2): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(512, 512);
+  ctx.fillStyle = '#f0efea';
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Subtle tile-to-tile tonal variance (2×2 large-format slabs)
+  const step = 256;
+  for (let gx = 0; gx < 2; gx++) {
+    for (let gy = 0; gy < 2; gy++) {
+      const alpha = ((gx * 3 + gy * 5) % 3) * 0.012;
+      ctx.fillStyle = `rgba(200, 196, 189, ${alpha})`;
+      ctx.fillRect(gx * step, gy * step, step, step);
+    }
+  }
+
+  // Soft diagonal warm-grey marble veins
+  ctx.lineCap = 'round';
+  const veins: Array<{ x1: number; y1: number; cx1: number; cy1: number; cx2: number; cy2: number; x2: number; y2: number; w: number; a: number }> = [
+    { x1: 0, y1: 90, cx1: 140, cy1: 160, cx2: 260, cy2: 60, x2: 512, y2: 195, w: 3.5, a: 0.22 },
+    { x1: 40, y1: 240, cx1: 180, cy1: 190, cx2: 330, cy2: 310, x2: 512, y2: 255, w: 2.2, a: 0.17 },
+    { x1: 0, y1: 410, cx1: 160, cy1: 350, cx2: 350, cy2: 470, x2: 512, y2: 380, w: 3.0, a: 0.2 },
+    { x1: 120, y1: 0, cx1: 190, cy1: 130, cx2: 270, cy2: 240, x2: 360, y2: 512, w: 1.6, a: 0.14 },
+    { x1: 340, y1: 0, cx1: 310, cy1: 120, cx2: 430, cy2: 230, x2: 480, y2: 512, w: 1.3, a: 0.12 },
+  ];
+  for (const v of veins) {
+    ctx.strokeStyle = `rgba(200, 196, 189, ${v.a})`;
+    ctx.lineWidth = v.w;
+    ctx.beginPath();
+    ctx.moveTo(v.x1, v.y1);
+    ctx.bezierCurveTo(v.cx1, v.cy1, v.cx2, v.cy2, v.x2, v.y2);
+    ctx.stroke();
+  }
+
+  // Fine grout seams
+  ctx.strokeStyle = '#d6d2c9';
+  ctx.lineWidth = 2.5;
+  for (let i = 0; i <= 2; i++) {
+    const pos = i * step;
+    ctx.beginPath();
+    ctx.moveTo(pos, 0);
+    ctx.lineTo(pos, 512);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, pos);
+    ctx.lineTo(512, pos);
+    ctx.stroke();
+  }
+
+  return finalizeTexture(canvas, repeatX, repeatY, true);
 }
 
 /** Matte ceramic floor/wall tiles for Kitchen and Bathroom */
@@ -119,10 +171,10 @@ export function createConcreteScreedTexture(): THREE.CanvasTexture {
   return finalizeTexture(canvas, 4, 4, true);
 }
 
-/** Fine warm matte wall plaster grain */
+/** Fine warm off-white / soft cream matte wall plaster grain */
 export function createWallPlasterTexture(): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(256, 256);
-  ctx.fillStyle = '#f4f1ea';
+  ctx.fillStyle = '#f3efe6';
   ctx.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 1800; i++) {
     const x = (i * 131) % 256;

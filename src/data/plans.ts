@@ -286,7 +286,7 @@ const PLAN_B_FURNITURE: FurnitureItem[] = [
     y2: 1025,
     zBottom: 0,
     zTop: 780,
-    color: '#a89f91',
+    color: '#c4b6a6',
   },
   {
     id: 'pb-living-display',
@@ -381,7 +381,7 @@ const PLAN_B_FURNITURE: FurnitureItem[] = [
     y2: 4765,
     zBottom: 0,
     zTop: 540,
-    color: '#f1f5f9',
+    color: '#e5c2be',
     notes: '910 × 1,980 mm (3ft × 6.5ft)',
   },
   {
