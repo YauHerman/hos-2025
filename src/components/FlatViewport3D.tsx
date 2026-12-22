@@ -1,0 +1,790 @@
+import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import {
+  buildFlatScene,
+  planToWorld,
+  updateTimeOfDayLighting,
+  worldToPlan,
+  type BuiltFlatScene,
+  type FinishMode,
+} from '../scene/buildFlatScene';
+import {
+  CAMERA_PRESETS,
+  getCameraPresets,
+  getWalkEyeHeightMm,
+  moveWithCollision,
+  type CameraPresetId,
+} from '../scene/controls';
+import type { PlanId } from '../data/plans';
+import { TouchWalkControls } from './TouchWalkControls';
+
+export type ViewMode = 'orbit' | 'walk';
+
+export interface MeasurementReadout {
+  id: string;
+  distanceMm: number;
+  p1Mm: { x: number; y: number; z: number };
+  p2Mm: { x: number; y: number; z: number };
+}
+
+export interface CameraPoseInfo {
+  xMm: number;
+  yMm: number;
+  yawDeg: number;
+}
+
+export interface Viewport3DHandle {
+  applyPreset: (id: CameraPresetId) => void;
+  teleportToMm: (xMm: number, yMm: number) => void;
+  setAllDoorsOpen: (open: boolean) => void;
+  clearMeasurements: () => void;
+}
+
+interface FlatViewport3DProps {
+  planId: PlanId;
+  viewMode: ViewMode;
+  finishMode: FinishMode;
+  showCeiling: boolean;
+  showStructuralColors: boolean;
+  showDimensions: boolean;
+  showFurniture: boolean;
+  measureMode: boolean;
+  timeOfDay: number;
+  onMeasurementsChange: (items: MeasurementReadout[]) => void;
+  onCameraMove?: (pose: CameraPoseInfo) => void;
+  onDoorToggled?: (doorName: string, isOpen: boolean) => void;
+}
+
+interface ActiveMeasureVisual {
+  id: string;
+  line: THREE.Line;
+  m1: THREE.Mesh;
+  m2: THREE.Mesh;
+  label: THREE.Sprite;
+  data: MeasurementReadout;
+}
+
+function makeMeasureLabel(distMm: number): THREE.Sprite {
+  const cm = (distMm / 10).toFixed(1);
+  const totalIn = distMm / 25.4;
+  const ft = Math.floor(totalIn / 12);
+  const inch = Math.round(totalIn % 12);
+  const text = `${Math.round(distMm)} mm  (${cm} cm · ${ft}'${inch}")`;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 420;
+  canvas.height = 76;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+  ctx.beginPath();
+  ctx.roundRect(6, 6, 408, 64, 14);
+  ctx.fill();
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '700 22px Inter, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 210, 39);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(1.15, 0.21, 1);
+  sprite.renderOrder = 20;
+  return sprite;
+}
+
+export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DProps>(
+  function FlatViewport3D(props, ref) {
+    const {
+      planId,
+      viewMode,
+      finishMode,
+      showCeiling,
+      showStructuralColors,
+      showDimensions,
+      showFurniture,
+      measureMode,
+      timeOfDay,
+      onMeasurementsChange,
+      onCameraMove,
+      onDoorToggled,
+    } = props;
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [pendingStart, setPendingStart] = useState(false);
+    const touchMoveRef = useRef({ x: 0, y: 0 });
+
+    // Refs synced with React state for animation loop
+    const planIdRef = useRef(planId);
+    planIdRef.current = planId;
+    const viewModeRef = useRef(viewMode);
+    viewModeRef.current = viewMode;
+    const measureModeRef = useRef(measureMode);
+    measureModeRef.current = measureMode;
+
+    const sceneRef = useRef<{
+      scene: THREE.Scene;
+      camera: THREE.PerspectiveCamera;
+      renderer: THREE.WebGLRenderer;
+      orbit: OrbitControls;
+      built: BuiltFlatScene;
+      measureGroup: THREE.Group;
+      pendingPoint: THREE.Vector3 | null;
+      pendingDot: THREE.Mesh | null;
+      measurements: ActiveMeasureVisual[];
+      walkYaw: number;
+      walkPitch: number;
+      animPreset: {
+        active: boolean;
+        t: number;
+        startPos: THREE.Vector3;
+        endPos: THREE.Vector3;
+        startTarget: THREE.Vector3;
+        endTarget: THREE.Vector3;
+      } | null;
+    } | null>(null);
+
+    const onMeasurementsChangeRef = useRef(onMeasurementsChange);
+    onMeasurementsChangeRef.current = onMeasurementsChange;
+    const onCameraMoveRef = useRef(onCameraMove);
+    onCameraMoveRef.current = onCameraMove;
+    const onDoorToggledRef = useRef(onDoorToggled);
+    onDoorToggledRef.current = onDoorToggled;
+
+    useImperativeHandle(ref, () => ({
+      applyPreset: (id: CameraPresetId) => {
+        const s = sceneRef.current;
+        if (!s) return;
+        const preset = getCameraPresets(planIdRef.current)[id];
+        if (viewModeRef.current === 'walk') {
+          const p = planToWorld(
+            preset.walkPosMm.x,
+            preset.walkPosMm.y,
+            getWalkEyeHeightMm(planIdRef.current, preset.walkPosMm.x, preset.walkPosMm.y)
+          );
+          s.camera.position.copy(p);
+          s.walkYaw = preset.walkYawRad;
+          s.walkPitch = -0.05;
+        } else {
+          s.animPreset = {
+            active: true,
+            t: 0,
+            startPos: s.camera.position.clone(),
+            endPos: preset.position.clone(),
+            startTarget: s.orbit.target.clone(),
+            endTarget: preset.target.clone(),
+          };
+        }
+      },
+      teleportToMm: (xMm: number, yMm: number) => {
+        const s = sceneRef.current;
+        if (!s) return;
+        const p = planToWorld(xMm, yMm, getWalkEyeHeightMm(planIdRef.current, xMm, yMm));
+        if (viewModeRef.current === 'walk') {
+          s.camera.position.copy(p);
+        } else {
+          s.orbit.target.copy(planToWorld(xMm, yMm, 900));
+          s.camera.position.copy(p.clone().add(new THREE.Vector3(-1.4, 2.2, 1.8)));
+        }
+      },
+      setAllDoorsOpen: (open: boolean) => {
+        const s = sceneRef.current;
+        if (!s) return;
+        for (const d of s.built.interactiveDoors) {
+          d.isOpen = open;
+          const isSliding = d.spec.slideAxis !== undefined && d.spec.slideDeltaMm !== undefined;
+          if (isSliding) {
+            d.targetSlideM = open ? (d.spec.slideDeltaMm ?? 0) / 1000 : 0;
+          } else {
+            d.targetAngle = open ? d.spec.closedAngle + d.spec.openDelta : d.spec.closedAngle;
+          }
+        }
+      },
+      clearMeasurements: () => {
+        const s = sceneRef.current;
+        if (!s) return;
+        for (const m of s.measurements) {
+          s.measureGroup.remove(m.line, m.m1, m.m2, m.label);
+          m.line.geometry.dispose();
+          m.m1.geometry.dispose();
+          m.m2.geometry.dispose();
+          m.label.material.map?.dispose();
+          m.label.material.dispose();
+        }
+        s.measurements = [];
+        if (s.pendingDot) {
+          s.measureGroup.remove(s.pendingDot);
+          s.pendingDot.geometry.dispose();
+          s.pendingDot = null;
+        }
+        s.pendingPoint = null;
+        setPendingStart(false);
+        onMeasurementsChangeRef.current([]);
+      },
+    }));
+
+    // Main Three.js setup (mount once)
+    useEffect(() => {
+      const container = containerRef.current;
+      if (!container) return;
+
+      const scene = new THREE.Scene();
+      const bg = new THREE.Color('#132138');
+      scene.background = bg;
+      scene.fog = new THREE.Fog('#132138', 18, 42);
+
+      const camera = new THREE.PerspectiveCamera(
+        52,
+        container.clientWidth / container.clientHeight,
+        0.08,
+        45
+      );
+      camera.position.copy(CAMERA_PRESETS.dollhouse.position);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.domElement.style.touchAction = 'none';
+      container.appendChild(renderer.domElement);
+
+      const orbit = new OrbitControls(camera, renderer.domElement);
+      orbit.enableDamping = true;
+      orbit.dampingFactor = 0.08;
+      orbit.maxPolarAngle = Math.PI * 0.49;
+      orbit.minDistance = 0.8;
+      orbit.maxDistance = 18;
+      orbit.target.copy(CAMERA_PRESETS.dollhouse.target);
+      orbit.update();
+
+      const built = buildFlatScene(planIdRef.current);
+      scene.add(built.root);
+
+      const measureGroup = new THREE.Group();
+      scene.add(measureGroup);
+
+      const state = {
+        scene,
+        camera,
+        renderer,
+        orbit,
+        built,
+        measureGroup,
+        pendingPoint: null as THREE.Vector3 | null,
+        pendingDot: null as THREE.Mesh | null,
+        measurements: [] as ActiveMeasureVisual[],
+        walkYaw: -Math.PI * 0.35,
+        walkPitch: -0.05,
+        animPreset: null as {
+          active: boolean;
+          t: number;
+          startPos: THREE.Vector3;
+          endPos: THREE.Vector3;
+          startTarget: THREE.Vector3;
+          endTarget: THREE.Vector3;
+        } | null,
+      };
+      sceneRef.current = state;
+
+      // Keyboard state for walkthrough mode
+      const keys = new Set<string>();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName ?? '')) return;
+        keys.add(e.code);
+      };
+      const onKeyUp = (e: KeyboardEvent) => keys.delete(e.code);
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+
+      // Pointer / Multi-touch drag look-around in walkthrough + tap detection for doors & tape measure
+      let lookPointerId: number | null = null;
+      let lookPointerType = 'mouse';
+      let tapPointerId: number | null = null;
+      let downX = 0;
+      let downY = 0;
+      let lastX = 0;
+      let lastY = 0;
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNdc = new THREE.Vector2();
+
+      const onPointerDown = (e: PointerEvent) => {
+        if (e.pointerType !== 'touch' && e.button !== 0) return;
+        if (tapPointerId === null) {
+          tapPointerId = e.pointerId;
+          downX = e.clientX;
+          downY = e.clientY;
+        }
+        if (viewModeRef.current === 'walk' && lookPointerId === null) {
+          lookPointerId = e.pointerId;
+          lookPointerType = e.pointerType;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+      };
+
+      const onPointerMove = (e: PointerEvent) => {
+        if (viewModeRef.current === 'walk' && lookPointerId === e.pointerId) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          const sensYaw = lookPointerType === 'touch' ? 0.0052 : 0.0042;
+          const sensPitch = lookPointerType === 'touch' ? 0.0046 : 0.0038;
+          state.walkYaw -= dx * sensYaw;
+          state.walkPitch = Math.max(-1.1, Math.min(1.1, state.walkPitch - dy * sensPitch));
+        }
+      };
+
+      const onPointerCancel = (e: PointerEvent) => {
+        if (e.pointerId === lookPointerId) {
+          lookPointerId = null;
+        }
+        if (e.pointerId === tapPointerId) {
+          tapPointerId = null;
+        }
+      };
+
+      const onPointerUp = (e: PointerEvent) => {
+        if (e.pointerId === lookPointerId) {
+          lookPointerId = null;
+        }
+        if (e.pointerId !== tapPointerId) return;
+        tapPointerId = null;
+
+        const moveDist = Math.hypot(e.clientX - downX, e.clientY - downY);
+        const maxTapDist = e.pointerType === 'touch' ? 12 : 6;
+        if (moveDist > maxTapDist) return;
+        if (e.pointerType !== 'touch' && e.button !== 0) return;
+
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointerNdc, camera);
+
+        // 1. Tape Measure Mode
+        if (measureModeRef.current) {
+          const hits = raycaster.intersectObjects(state.built.root.children, true);
+          const validHit = hits.find((h) => h.object instanceof THREE.Mesh && h.object.visible);
+          if (!validHit) return;
+
+          const hitPt = validHit.point.clone();
+          if (!state.pendingPoint) {
+            state.pendingPoint = hitPt;
+            const dot = new THREE.Mesh(
+              new THREE.SphereGeometry(0.045, 16, 16),
+              new THREE.MeshBasicMaterial({ color: '#38bdf8' })
+            );
+            dot.position.copy(hitPt);
+            measureGroup.add(dot);
+            state.pendingDot = dot;
+            setPendingStart(true);
+          } else {
+            const p1 = state.pendingPoint;
+            const p2 = hitPt;
+            const distMm = p1.distanceTo(p2) * 1000;
+
+            const m1 = state.pendingDot!;
+            const m2 = new THREE.Mesh(
+              new THREE.SphereGeometry(0.045, 16, 16),
+              new THREE.MeshBasicMaterial({ color: '#38bdf8' })
+            );
+            m2.position.copy(p2);
+            const line = new THREE.Line(
+              new THREE.BufferGeometry().setFromPoints([p1, p2]),
+              new THREE.LineBasicMaterial({ color: '#38bdf8', depthTest: false })
+            );
+            line.renderOrder = 15;
+            const label = makeMeasureLabel(distMm);
+            label.position.copy(p1).lerp(p2, 0.5).add(new THREE.Vector3(0, 0.14, 0));
+
+            measureGroup.add(m2, line, label);
+            const id = `m-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            const p1Plan = worldToPlan(p1);
+            const p2Plan = worldToPlan(p2);
+            const visual: ActiveMeasureVisual = {
+              id,
+              line,
+              m1,
+              m2,
+              label,
+              data: {
+                id,
+                distanceMm: distMm,
+                p1Mm: { x: Math.round(p1Plan.xMm), y: Math.round(p1Plan.yMm), z: Math.round(p1Plan.zMm) },
+                p2Mm: { x: Math.round(p2Plan.xMm), y: Math.round(p2Plan.yMm), z: Math.round(p2Plan.zMm) },
+              },
+            };
+            state.measurements.push(visual);
+            state.pendingPoint = null;
+            state.pendingDot = null;
+            setPendingStart(false);
+            onMeasurementsChangeRef.current(state.measurements.map((m) => m.data));
+          }
+          return;
+        }
+
+        // 2. Interactive Door & Custom Cabinet Click
+        const doorTargets = state.built.interactiveDoors.flatMap((d) => d.hitMeshes);
+        const furnitureTargets = state.built.interactiveFurniture.flatMap((f) => f.hitMeshes);
+        const clickHits = raycaster.intersectObjects([...doorTargets, ...furnitureTargets], false);
+        if (clickHits.length > 0) {
+          const hitObj = clickHits[0].object;
+          const hitDoorId = hitObj.userData?.doorId;
+          const hitFurnId = hitObj.userData?.furnitureId;
+          if (hitDoorId) {
+            const handle = state.built.interactiveDoors.find((d) => d.spec.id === hitDoorId);
+            if (handle) {
+              handle.isOpen = !handle.isOpen;
+              const isSliding =
+                handle.spec.slideAxis !== undefined && handle.spec.slideDeltaMm !== undefined;
+              if (isSliding) {
+                handle.targetSlideM = handle.isOpen ? (handle.spec.slideDeltaMm ?? 0) / 1000 : 0;
+              } else {
+                handle.targetAngle = handle.isOpen
+                  ? handle.spec.closedAngle + handle.spec.openDelta
+                  : handle.spec.closedAngle;
+              }
+              onDoorToggledRef.current?.(handle.spec.name, handle.isOpen);
+            }
+          } else if (hitFurnId) {
+            const furn = state.built.interactiveFurniture.find((f) => f.id === hitFurnId);
+            if (furn) {
+              furn.isOpen = !furn.isOpen;
+              furn.targetT = furn.isOpen ? 1 : 0;
+              onDoorToggledRef.current?.(furn.name, furn.isOpen);
+            }
+          }
+        }
+      };
+
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointermove', onPointerMove);
+      window.addEventListener('pointerup', onPointerUp);
+      window.addEventListener('pointercancel', onPointerCancel);
+
+      // ResizeObserver
+      const ro = new ResizeObserver(() => {
+        if (!container) return;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+      ro.observe(container);
+
+      // Animation loop
+      let rafId = 0;
+      let prevTime = performance.now();
+      let poseReportTimer = 0;
+
+      const animate = (now: number) => {
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+
+        // Animate interactive doors (hinged + sliding) smoothly
+        for (const d of state.built.interactiveDoors) {
+          const isSliding = d.spec.slideAxis !== undefined && d.spec.slideDeltaMm !== undefined;
+          if (isSliding) {
+            const sDiff = d.targetSlideM - d.currentSlideM;
+            if (Math.abs(sDiff) > 0.001) {
+              d.currentSlideM += sDiff * Math.min(1, dt * 10);
+              if (d.spec.slideAxis === 'x') {
+                d.pivotGroup.position.x = d.baseWorldPos.x + d.currentSlideM;
+                d.extraSlides?.forEach((es) => {
+                  es.group.position.x = es.baseWorldPos.x + d.currentSlideM * es.ratio;
+                });
+              } else {
+                d.pivotGroup.position.z = d.baseWorldPos.z + d.currentSlideM;
+                d.extraSlides?.forEach((es) => {
+                  es.group.position.z = es.baseWorldPos.z + d.currentSlideM * es.ratio;
+                });
+              }
+            }
+          } else {
+            const diff = d.targetAngle - d.currentAngle;
+            if (Math.abs(diff) > 0.002) {
+              d.currentAngle += diff * Math.min(1, dt * 10);
+              d.pivotGroup.rotation.y = -d.currentAngle;
+            }
+          }
+        }
+
+        // Animate interactive cabinets (wardrobe doors & drawers)
+        for (const f of state.built.interactiveFurniture) {
+          const diff = f.targetT - f.currentT;
+          if (Math.abs(diff) > 0.002) {
+            f.currentT += diff * Math.min(1, dt * 10);
+            for (const p of f.parts) {
+              if (p.kind === 'slide' && p.slideOffsetWorld) {
+                p.group.position.copy(p.basePos).addScaledVector(p.slideOffsetWorld, f.currentT);
+              } else if (p.kind === 'hinge' && p.closedRotY !== undefined && p.openRotY !== undefined) {
+                p.group.rotation.y = THREE.MathUtils.lerp(p.closedRotY, p.openRotY, f.currentT);
+              } else if (p.kind === 'hingeX' && p.closedRotX !== undefined && p.openRotX !== undefined) {
+                p.group.rotation.x = THREE.MathUtils.lerp(p.closedRotX, p.openRotX, f.currentT);
+              } else if (p.kind === 'hingeZ' && p.closedRotZ !== undefined && p.openRotZ !== undefined) {
+                p.group.rotation.z = THREE.MathUtils.lerp(p.closedRotZ, p.openRotZ, f.currentT);
+              }
+            }
+          }
+        }
+
+        if (viewModeRef.current === 'orbit') {
+          if (state.animPreset && state.animPreset.active) {
+            state.animPreset.t = Math.min(1, state.animPreset.t + dt * 2.4);
+            const ease = 1 - Math.pow(1 - state.animPreset.t, 3);
+            camera.position.lerpVectors(state.animPreset.startPos, state.animPreset.endPos, ease);
+            orbit.target.lerpVectors(state.animPreset.startTarget, state.animPreset.endTarget, ease);
+            if (state.animPreset.t >= 1) state.animPreset.active = false;
+          }
+          orbit.update();
+        } else {
+          // First-Person Walkthrough movement
+          const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 3.2 : 1.9;
+          const forward = new THREE.Vector3(-Math.sin(state.walkYaw), 0, -Math.cos(state.walkYaw));
+          const right = new THREE.Vector3(Math.cos(state.walkYaw), 0, -Math.sin(state.walkYaw));
+
+          let moveX = 0;
+          let moveZ = 0;
+          let kbForward = 0;
+          let kbRight = 0;
+          if (keys.has('KeyW') || keys.has('ArrowUp')) kbForward += 1;
+          if (keys.has('KeyS') || keys.has('ArrowDown')) kbForward -= 1;
+          if (keys.has('KeyD') || keys.has('ArrowRight')) kbRight += 1;
+          if (keys.has('KeyA') || keys.has('ArrowLeft')) kbRight -= 1;
+
+          const inputForward = kbForward + touchMoveRef.current.y;
+          const inputRight = kbRight + touchMoveRef.current.x;
+
+          if (inputForward !== 0 || inputRight !== 0) {
+            moveX = forward.x * inputForward + right.x * inputRight;
+            moveZ = forward.z * inputForward + right.z * inputRight;
+            const inputMag = Math.hypot(inputForward, inputRight);
+            const len = Math.hypot(moveX, moveZ);
+            if (len > 0) {
+              const step = speed * Math.min(1, inputMag) * dt;
+              const nextPos = moveWithCollision(
+                camera.position,
+                (moveX / len) * step,
+                (moveZ / len) * step,
+                state.built.interactiveDoors,
+                planIdRef.current
+              );
+              camera.position.copy(nextPos);
+            }
+          }
+
+          const lookDir = new THREE.Vector3(
+            -Math.sin(state.walkYaw) * Math.cos(state.walkPitch),
+            Math.sin(state.walkPitch),
+            -Math.cos(state.walkYaw) * Math.cos(state.walkPitch)
+          );
+          camera.lookAt(camera.position.clone().add(lookDir));
+        }
+
+        // Report live camera pose to mini-map ~15 Hz
+        poseReportTimer += dt;
+        if (poseReportTimer > 0.065) {
+          poseReportTimer = 0;
+          const planPos = worldToPlan(camera.position);
+          const dir = new THREE.Vector3();
+          camera.getWorldDirection(dir);
+          const yawDeg = (Math.atan2(dir.x, -dir.z) * 180) / Math.PI;
+          onCameraMoveRef.current?.({
+            xMm: planPos.xMm,
+            yMm: planPos.yMm,
+            yawDeg,
+          });
+        }
+
+        renderer.render(scene, camera);
+      };
+
+      rafId = requestAnimationFrame(animate);
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        ro.disconnect();
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
+        dom.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
+        orbit.dispose();
+        state.built.dispose();
+        renderer.dispose();
+        if (dom.parentNode === container) {
+          container.removeChild(dom);
+        }
+        sceneRef.current = null;
+      };
+    }, []);
+
+    // Rebuild 3D flat geometry seamlessly when switching between Plan A and Plan B
+    const mountedPlanRef = useRef<PlanId | null>(null);
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      if (mountedPlanRef.current === null) {
+        mountedPlanRef.current = planId;
+        return;
+      }
+      if (mountedPlanRef.current === planId) return;
+      mountedPlanRef.current = planId;
+
+      s.scene.remove(s.built.root);
+      s.built.dispose();
+
+      const nextBuilt = buildFlatScene(planId);
+      s.built = nextBuilt;
+      s.scene.add(nextBuilt.root);
+
+      // Re-apply active visual settings to newly built scene
+      nextBuilt.ceilingGroup.visible = showCeiling;
+      nextBuilt.dimensionsGroup.visible = showDimensions;
+      nextBuilt.furnitureGroup.visible = showFurniture;
+      const fs = nextBuilt.finishSwappables;
+      const isBare = finishMode === 'bare';
+      fs.livingFloorMeshes.forEach((m) => (m.material = isBare ? fs.livingBareMat : fs.livingOakMat));
+      fs.baseboardMeshes.forEach((m) => (m.visible = !isBare));
+      for (const wm of nextBuilt.wallMeshes) {
+        wm.mesh.material = showStructuralColors ? wm.structuralMat : isBare ? fs.wallBareMat : wm.normalMat;
+      }
+      const bg = s.scene.background as THREE.Color;
+      updateTimeOfDayLighting(nextBuilt.lighting, timeOfDay, bg);
+    }, [planId, showCeiling, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay]);
+
+    // Sync viewMode transitions (skip overriding initial Dollhouse preset on first mount)
+    const mountedModeRef = useRef(false);
+    useEffect(() => {
+      if (viewMode !== 'walk') {
+        touchMoveRef.current = { x: 0, y: 0 };
+      }
+      if (!mountedModeRef.current) {
+        mountedModeRef.current = true;
+        return;
+      }
+      const s = sceneRef.current;
+      if (!s) return;
+      if (viewMode === 'walk') {
+        s.orbit.enabled = false;
+        s.animPreset = null;
+        // Move camera inside flat at eye height if currently outside
+        const p = worldToPlan(s.camera.position);
+        const inside = p.xMm > 350 && p.xMm < 6300 && p.yMm > 350 && p.yMm < 6000;
+        if (!inside) {
+          const preset = CAMERA_PRESETS.entrance;
+          s.camera.position.copy(planToWorld(preset.walkPosMm.x, preset.walkPosMm.y, 1650));
+          s.walkYaw = preset.walkYawRad;
+          s.walkPitch = -0.04;
+        } else {
+          s.camera.position.y = 1.65;
+        }
+      } else {
+        s.orbit.enabled = true;
+        // Pull back cleanly to Dollhouse overview if returning from close walkthrough
+        const preset = CAMERA_PRESETS.dollhouse;
+        s.animPreset = {
+          active: true,
+          t: 0,
+          startPos: s.camera.position.clone(),
+          endPos: preset.position.clone(),
+          startTarget: s.orbit.target.clone(),
+          endTarget: preset.target.clone(),
+        };
+      }
+    }, [viewMode]);
+
+    // Sync ceiling visibility
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      s.built.ceilingGroup.visible = showCeiling;
+    }, [showCeiling]);
+
+    // Sync 3D dimensions
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      s.built.dimensionsGroup.visible = showDimensions;
+    }, [showDimensions]);
+
+    // Sync video furniture visibility
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      s.built.furnitureGroup.visible = showFurniture;
+    }, [showFurniture]);
+
+    // Sync finish mode (Modern Oak vs HOS Bare Handover) & structural wall highlighting
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      const fs = s.built.finishSwappables;
+
+      const isBare = finishMode === 'bare';
+      fs.livingFloorMeshes.forEach((m) => (m.material = isBare ? fs.livingBareMat : fs.livingOakMat));
+      fs.baseboardMeshes.forEach((m) => (m.visible = !isBare));
+
+      for (const wm of s.built.wallMeshes) {
+        if (showStructuralColors) {
+          wm.mesh.material = wm.structuralMat;
+        } else {
+          wm.mesh.material = isBare ? fs.wallBareMat : wm.normalMat;
+        }
+      }
+    }, [finishMode, showStructuralColors]);
+
+    // Sync time-of-day ESE sunlight
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      const bg = s.scene.background as THREE.Color;
+      updateTimeOfDayLighting(s.built.lighting, timeOfDay, bg);
+      if (s.scene.fog instanceof THREE.Fog) {
+        s.scene.fog.color.copy(bg);
+      }
+    }, [timeOfDay]);
+
+    return (
+      <div className="relative w-full h-full touch-none select-none">
+        <div
+          ref={containerRef}
+          className={`w-full h-full touch-none select-none ${
+            measureMode ? 'cursor-crosshair' : viewMode === 'walk' ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
+          }`}
+        />
+        {viewMode === 'walk' && (
+          <div className="pointer-events-none absolute bottom-20 left-4 sm:bottom-52 sm:left-4 z-20">
+            <TouchWalkControls
+              onMove={(vec) => {
+                touchMoveRef.current = vec;
+              }}
+            />
+          </div>
+        )}
+        {measureMode && (
+          <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-20 rounded-full bg-sky-500/90 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-lg backdrop-blur">
+            {pendingStart
+              ? 'Tape Measure: Click second point to complete measurement'
+              : 'Tape Measure Active: Click any point on floor, wall, or fixture'}
+          </div>
+        )}
+      </div>
+    );
+  }
+);

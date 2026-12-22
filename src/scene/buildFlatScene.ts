@@ -1,0 +1,1053 @@
+import * as THREE from 'three';
+import {
+  EXTERIOR_FEATURES,
+  FIXTURES,
+  FLAT_METADATA,
+  WINDOWS,
+  type DoorSpec,
+} from '../data/flat15';
+import { getPlanConfig, type PlanId } from '../data/plans';
+import { buildNobleFurniture } from './buildFurniture';
+import {
+  createConcreteScreedTexture,
+  createOakFloorTexture,
+  createTileTexture,
+  createWallPlasterTexture,
+} from './textures';
+
+export type FinishMode = 'oak' | 'bare';
+
+export interface InteractiveDoorHandle {
+  spec: DoorSpec;
+  pivotGroup: THREE.Group;
+  hitMeshes: THREE.Object3D[];
+  isOpen: boolean;
+  currentAngle: number;
+  targetAngle: number;
+  baseWorldPos: THREE.Vector3;
+  currentSlideM: number;
+  targetSlideM: number;
+  extraSlides?: Array<{
+    group: THREE.Group;
+    baseWorldPos: THREE.Vector3;
+    ratio: number;
+  }>;
+}
+
+export interface InteractiveFurniturePart {
+  group: THREE.Group;
+  kind: 'slide' | 'hinge' | 'hingeX' | 'hingeZ';
+  basePos: THREE.Vector3;
+  slideOffsetWorld?: THREE.Vector3;
+  closedRotY?: number;
+  openRotY?: number;
+  closedRotX?: number;
+  openRotX?: number;
+  closedRotZ?: number;
+  openRotZ?: number;
+}
+
+export interface InteractiveFurnitureHandle {
+  id: string;
+  name: string;
+  hitMeshes: THREE.Object3D[];
+  isOpen: boolean;
+  currentT: number;
+  targetT: number;
+  parts: InteractiveFurniturePart[];
+}
+
+export interface BuiltFlatScene {
+  root: THREE.Group;
+  ceilingGroup: THREE.Group;
+  dimensionsGroup: THREE.Group;
+  furnitureGroup: THREE.Group;
+  interactiveDoors: InteractiveDoorHandle[];
+  interactiveFurniture: InteractiveFurnitureHandle[];
+  wallMeshes: Array<{
+    mesh: THREE.Mesh;
+    kind: 'structural' | 'non_alterable' | 'partition' | 'party';
+    normalMat: THREE.MeshStandardMaterial;
+    structuralMat: THREE.MeshStandardMaterial;
+  }>;
+  /** Floor meshes whose material swaps between Modern Oak and HOS Bare Handover */
+  finishSwappables: {
+    livingFloorMeshes: THREE.Mesh[];
+    livingOakMat: THREE.MeshStandardMaterial;
+    livingBareMat: THREE.MeshStandardMaterial;
+    bathFloorMeshes: THREE.Mesh[];
+    bathTileMat: THREE.MeshStandardMaterial;
+    kitFloorMeshes: THREE.Mesh[];
+    kitTileMat: THREE.MeshStandardMaterial;
+    bareMat: THREE.MeshStandardMaterial;
+    baseboardMeshes: THREE.Mesh[];
+    wallNormalMat: THREE.MeshStandardMaterial;
+    wallBareMat: THREE.MeshStandardMaterial;
+  };
+  lighting: {
+    sunLight: THREE.DirectionalLight;
+    hemiLight: THREE.HemisphereLight;
+    fillLight: THREE.PointLight;
+    downlightEmissiveMats: THREE.MeshStandardMaterial[];
+    interiorPointLights: THREE.PointLight[];
+    skyBgColor: THREE.Color;
+  };
+  /** Convert plan (X mm, Y mm, height mm) to Three.js world Vector3 (meters) */
+  planToWorld: (xMm: number, yMm: number, zMm?: number) => THREE.Vector3;
+  /** Convert Three.js world Vector3 back to plan (X mm, Y mm, zMm) */
+  worldToPlan: (v: THREE.Vector3) => { xMm: number; yMm: number; zMm: number };
+  dispose: () => void;
+}
+
+const CX = FLAT_METADATA.boundsMm.centerX; // 3350 mm
+const CY = FLAT_METADATA.boundsMm.centerY; // 2950 mm
+
+export function planToWorld(xMm: number, yMm: number, zMm = 0): THREE.Vector3 {
+  return new THREE.Vector3((xMm - CX) / 1000, zMm / 1000, (yMm - CY) / 1000);
+}
+
+export function worldToPlan(v: THREE.Vector3): { xMm: number; yMm: number; zMm: number } {
+  return {
+    xMm: v.x * 1000 + CX,
+    yMm: v.z * 1000 + CY,
+    zMm: v.y * 1000,
+  };
+}
+
+function makeBoxFromMm(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  zBottom: number,
+  zTop: number,
+  material: THREE.Material,
+  castShadow = true,
+  receiveShadow = true
+): THREE.Mesh {
+  const w = Math.abs(x2 - x1) / 1000;
+  const d = Math.abs(y2 - y1) / 1000;
+  const h = Math.abs(zTop - zBottom) / 1000;
+  const geom = new THREE.BoxGeometry(w, h, d);
+  const mesh = new THREE.Mesh(geom, material);
+  const pos = planToWorld((x1 + x2) / 2, (y1 + y2) / 2, (zBottom + zTop) / 2);
+  mesh.position.copy(pos);
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = receiveShadow;
+  return mesh;
+}
+
+function createTextSprite(text: string, color = '#f8fafc', bg = 'rgba(15, 23, 42, 0.85)'): THREE.Sprite {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.roundRect(8, 8, 240, 48, 12);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = color;
+  ctx.font = '700 24px Inter, Segoe UI, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 128, 33);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(0.75, 0.19, 1);
+  sprite.renderOrder = 10;
+  return sprite;
+}
+
+export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
+  const plan = getPlanConfig(planId);
+  const root = new THREE.Group();
+  const ceilingGroup = new THREE.Group();
+  const dimensionsGroup = new THREE.Group();
+  const furnitureGroup = new THREE.Group();
+  const disposables: Array<{ dispose: () => void }> = [];
+
+  // Textures & Materials
+  const oakTex = createOakFloorTexture();
+  const bathTileTex = createTileTexture('#4a5460', '#333b44', 4, 2.2);
+  const kitTileTex = createTileTexture('#969fa8', '#78828c', 4, 2.4);
+  const concreteTex = createConcreteScreedTexture();
+  const plasterTex = createWallPlasterTexture();
+  disposables.push(oakTex, bathTileTex, kitTileTex, concreteTex, plasterTex);
+
+  const livingOakMat = new THREE.MeshStandardMaterial({
+    map: oakTex,
+    roughness: 0.58,
+    metalness: 0.04,
+  });
+  const livingBareMat = new THREE.MeshStandardMaterial({
+    map: concreteTex,
+    roughness: 0.92,
+    metalness: 0.02,
+  });
+  const bathTileMat = new THREE.MeshStandardMaterial({
+    map: bathTileTex,
+    roughness: 0.45,
+    metalness: 0.05,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const kitTileMat = new THREE.MeshStandardMaterial({
+    map: kitTileTex,
+    roughness: 0.48,
+    metalness: 0.05,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const wallNormalMat = new THREE.MeshStandardMaterial({
+    map: plasterTex,
+    color: '#f7f4ec',
+    roughness: 0.88,
+    metalness: 0.02,
+  });
+  const wallBareMat = new THREE.MeshStandardMaterial({
+    map: concreteTex,
+    color: '#cbd5e1',
+    roughness: 0.95,
+    metalness: 0.02,
+  });
+  const woodPartitionMat = new THREE.MeshStandardMaterial({
+    color: '#b58d63',
+    roughness: 0.62,
+    metalness: 0.04,
+  });
+  const wallStructHighlightMat = new THREE.MeshStandardMaterial({
+    color: '#ef4444',
+    roughness: 0.7,
+    metalness: 0.05,
+  });
+  const wallNonAlterableHighlightMat = new THREE.MeshStandardMaterial({
+    color: '#e11d48',
+    roughness: 0.7,
+    metalness: 0.05,
+  });
+  const wallPartitionHighlightMat = new THREE.MeshStandardMaterial({
+    color: '#38bdf8',
+    roughness: 0.7,
+    metalness: 0.05,
+  });
+  const wallPartyHighlightMat = new THREE.MeshStandardMaterial({
+    color: '#f59e0b',
+    roughness: 0.7,
+    metalness: 0.05,
+  });
+
+  const exteriorConcreteMat = new THREE.MeshStandardMaterial({
+    color: '#cbd5e1',
+    roughness: 0.85,
+    metalness: 0.04,
+  });
+  const baseboardMat = new THREE.MeshStandardMaterial({
+    color: '#e6dfd3',
+    roughness: 0.5,
+    metalness: 0.04,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const aluminumFrameMat = new THREE.MeshStandardMaterial({
+    color: '#334155',
+    roughness: 0.35,
+    metalness: 0.75,
+  });
+  const clearGlassMat = new THREE.MeshPhysicalMaterial({
+    color: '#cbeafe',
+    transparent: true,
+    opacity: 0.32,
+    roughness: 0.08,
+    metalness: 0.1,
+    reflectivity: 0.9,
+    side: THREE.DoubleSide,
+  });
+  const frostedGlassMat = new THREE.MeshPhysicalMaterial({
+    color: '#e2e8f0',
+    transparent: true,
+    opacity: 0.72,
+    roughness: 0.65,
+    metalness: 0.05,
+    side: THREE.DoubleSide,
+  });
+  const doorWoodMat = new THREE.MeshStandardMaterial({
+    color: '#8f623e',
+    roughness: 0.55,
+    metalness: 0.05,
+  });
+  const entranceDoorMat = new THREE.MeshStandardMaterial({
+    color: '#f1f5f9',
+    roughness: 0.45,
+    metalness: 0.05,
+  });
+  const darkMetalFrameMat = new THREE.MeshStandardMaterial({
+    color: '#3b2e26',
+    roughness: 0.35,
+    metalness: 0.65,
+  });
+  const beigeDoorFrameMat = new THREE.MeshStandardMaterial({
+    color: '#c7bbae',
+    roughness: 0.45,
+    metalness: 0.25,
+  });
+  const chromeMat = new THREE.MeshStandardMaterial({
+    color: '#e2e8f0',
+    roughness: 0.2,
+    metalness: 0.88,
+  });
+  const porcelainMat = new THREE.MeshStandardMaterial({
+    color: '#f8fafc',
+    roughness: 0.22,
+    metalness: 0.05,
+  });
+  const cabinetMat = new THREE.MeshStandardMaterial({
+    color: '#e2e8f0',
+    roughness: 0.52,
+    metalness: 0.06,
+  });
+  const countertopMat = new THREE.MeshStandardMaterial({
+    color: '#f1f5f9',
+    roughness: 0.32,
+    metalness: 0.08,
+  });
+  const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
+    color: '#d6b58d',
+    roughness: 0.5,
+    metalness: 0.04,
+  });
+  const tripleTrackMat = new THREE.MeshStandardMaterial({
+    color: '#bfa078',
+    roughness: 0.42,
+    metalness: 0.15,
+  });
+
+  disposables.push(
+    livingOakMat,
+    livingBareMat,
+    bathTileMat,
+    kitTileMat,
+    wallNormalMat,
+    wallBareMat,
+    woodPartitionMat,
+    wallStructHighlightMat,
+    wallNonAlterableHighlightMat,
+    wallPartitionHighlightMat,
+    wallPartyHighlightMat,
+    exteriorConcreteMat,
+    baseboardMat,
+    aluminumFrameMat,
+    clearGlassMat,
+    frostedGlassMat,
+    doorWoodMat,
+    entranceDoorMat,
+    darkMetalFrameMat,
+    beigeDoorFrameMat,
+    chromeMat,
+    porcelainMat,
+    cabinetMat,
+    countertopMat,
+    tripleDoorWoodMat,
+    tripleTrackMat
+  );
+
+  // 1. STRUCTURAL BASE SLAB & EXTERIOR GROUND CONTEXT
+  const slabUnder = makeBoxFromMm(-40, -40, 6660, 5060, -200, -10, exteriorConcreteMat, false, true);
+  const slabKitUnder = makeBoxFromMm(-40, 5060, 2080, 6260, -200, -10, exteriorConcreteMat, false, true);
+  root.add(slabUnder, slabKitUnder);
+
+  // Distant ground plane 12m below (4/F elevation feel)
+  const groundMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.95 });
+  const groundPlane = new THREE.Mesh(new THREE.CircleGeometry(35, 48), groundMat);
+  groundPlane.rotation.x = -Math.PI / 2;
+  groundPlane.position.y = -11.0;
+  groundPlane.receiveShadow = true;
+  root.add(groundPlane);
+  disposables.push(groundMat);
+
+  // 2. ROOM FLOORS
+  const livingFloorMeshes: THREE.Mesh[] = [];
+  const bathFloorMeshes: THREE.Mesh[] = [];
+  const kitFloorMeshes: THREE.Mesh[] = [];
+
+  for (const room of plan.rooms) {
+    const mat =
+      room.floorType === 'oak'
+        ? livingOakMat
+        : room.floorType === 'tile_bath'
+          ? bathTileMat
+          : kitTileMat;
+    for (const r of room.rects) {
+      const m = makeBoxFromMm(r.x1, r.y1, r.x2, r.y2, -8, 2, mat, false, true);
+      root.add(m);
+      if (room.floorType === 'oak') livingFloorMeshes.push(m);
+      else if (room.floorType === 'tile_bath') bathFloorMeshes.push(m);
+      else kitFloorMeshes.push(m);
+    }
+  }
+
+  // 3. WALLS (with Structural vs Partition highlighting support)
+  const wallMeshes: BuiltFlatScene['wallMeshes'] = [];
+  for (const wb of plan.wallBoxes) {
+    const baseWallMat = wb.finish === 'wood' ? woodPartitionMat : wallNormalMat;
+    const mesh = makeBoxFromMm(wb.x1, wb.y1, wb.x2, wb.y2, wb.zBottom, wb.zTop, baseWallMat, true, true);
+    mesh.userData = { wallKind: wb.kind, label: wb.label };
+    root.add(mesh);
+    const highlightMat =
+      wb.kind === 'structural'
+        ? wallStructHighlightMat
+        : wb.kind === 'non_alterable'
+          ? wallNonAlterableHighlightMat
+          : wb.kind === 'party'
+            ? wallPartyHighlightMat
+            : wallPartitionHighlightMat;
+    wallMeshes.push({
+      mesh,
+      kind: wb.kind,
+      normalMat: baseWallMat,
+      structuralMat: highlightMat,
+    });
+  }
+
+  // Interior ceramic wall cladding overlays in Bathroom (inset 2..7mm proud of wall faces, non-overlapping corners)
+  const bathDoorY1 = planId === 'planB' ? 2860 : 3010;
+  const bathTilePanels = [
+    makeBoxFromMm(1987, 2783, 1992, bathDoorY1, 2, 2400, bathTileMat, false, true), // West wall nib
+    makeBoxFromMm(1987, bathDoorY1, 1992, 3660, 2050, 2400, bathTileMat, false, true), // West wall door lintel
+    makeBoxFromMm(1987, 3660, 1992, 4767, 2, 2400, bathTileMat, false, true), // West wall lower
+    makeBoxFromMm(3448, 2783, 3453, 4767, 2, 2400, bathTileMat, false, true), // East wall
+    makeBoxFromMm(1987, 2777, 3453, 2782, 2, 2400, bathTileMat, false, true), // North wall full width
+    makeBoxFromMm(1987, 4768, 2955, 4773, 2, 2400, bathTileMat, false, true), // South wall left of window
+  ];
+  bathTilePanels.forEach((p) => root.add(p));
+
+  // Subtle baseboards in Living/Dining & Foyer (1mm proud of walls, zBottom: 2 above floor, non-overlapping corners)
+  const baseboardMeshes: THREE.Mesh[] =
+    planId === 'planB'
+      ? [
+          makeBoxFromMm(266, 251, 4550, 266, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(251, 251, 266, 2440, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(251, 3340, 266, 3984, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(251, 3984, 1030, 3999, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(1884, 2690, 1899, 2860, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(1884, 3660, 1899, 4000, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(1901, 2674, 4389, 2689, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4390, 2690, 4405, 3070, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4534, 266, 4549, 1080, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4550, 1956, 4949, 1971, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4949, 1956, 4964, 2345, 2, 92, baseboardMat, false, true),
+        ]
+      : [
+          makeBoxFromMm(266, 251, 4999, 266, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(251, 251, 266, 2440, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(885, 3984, 1030, 3999, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4750, 2149, 4999, 2164, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(4734, 2165, 4749, 2270, 2, 92, baseboardMat, false, true),
+        ];
+  baseboardMeshes.forEach((b) => root.add(b));
+
+  // 4. EXTERIOR ARCHITECTURAL FEATURES & A/C HOODS
+  for (const ext of EXTERIOR_FEATURES) {
+    const mesh = makeBoxFromMm(ext.x1, ext.y1, ext.x2, ext.y2, ext.zBottom, ext.zTop, exteriorConcreteMat, true, true);
+    root.add(mesh);
+  }
+  // Middle 375mm architectural feature louver/cornice frame (keeps windows clear)
+  root.add(makeBoxFromMm(6615, 1150, 6990, 3830, 0, 60, exteriorConcreteMat, true, true));
+  root.add(makeBoxFromMm(6615, 1150, 6990, 3830, 2490, 2550, exteriorConcreteMat, true, true));
+  root.add(makeBoxFromMm(6955, 2610, 6990, 2870, 60, 2490, exteriorConcreteMat, true, true));
+
+  // 5. WINDOWS (Aluminum frames, mullions, glass panes, sills — inset so never coplanar with wall faces)
+  for (const win of WINDOWS) {
+    const x1 = win.x1, x2 = win.x2, y1 = win.y1, y2 = win.y2;
+    const z1 = win.sillHeight, z2 = win.headHeight;
+    const frameThick = 45;
+    const glassMat = win.frosted ? frostedGlassMat : clearGlassMat;
+
+    if (win.orientation === 'east') {
+      // Outer top & bottom horizontal rails inset 3mm from facade piers and 1mm from Y jamb edges
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z1, z1 + frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z2 - frameThick, z2, aluminumFrameMat));
+      // Top & bottom jambs strictly between horizontal rails
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y1 + frameThick, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 3, y2 - frameThick, x2 - 3, y2 - 1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      // Transom rail at 1880mm
+      if (win.hasTransom) {
+        root.add(makeBoxFromMm(x1 + 28, y1 + frameThick, x2 - 28, y2 - frameThick, 1850, 1895, aluminumFrameMat));
+      }
+      // Vertical mullions between panels (between horizontal rails)
+      for (let i = 1; i < win.panels; i++) {
+        const ym = y1 + ((y2 - y1) * i) / win.panels;
+        root.add(makeBoxFromMm(x1 + 20, ym - 22, x2 - 20, ym + 22, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      }
+      // Glass pane
+      const gx = (x1 + x2) / 2;
+      root.add(makeBoxFromMm(gx - 8, y1 + frameThick, gx + 8, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+    } else {
+      // South windows: outer horizontal rails inset 3mm from wall faces and 1mm from X edges
+      root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
+      // Left & right jambs strictly between horizontal rails
+      root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      const gy = (y1 + y2) / 2;
+      root.add(makeBoxFromMm(x1 + frameThick, gy - 8, x2 - frameThick, gy + 8, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+    }
+  }
+
+  // 6. INTERACTIVE DOORS (Hinged + Sliding + Noble Design 3-Section Door)
+  const buildArchedGridPanel = (panelWidthMm: number, panelHeightMm: number, thickMm: number): THREE.Group => {
+    const grp = new THREE.Group();
+    const wM = panelWidthMm / 1000;
+    const hM = panelHeightMm / 1000;
+    const tM = thickMm / 1000;
+    const stile = 0.055;
+    const topR = 0.065;
+    const kick = 0.42;
+
+    const addPart = (x: number, y: number, w: number, h: number, zD: number, mat: THREE.Material) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, zD), mat);
+      m.position.set(x, y, 0);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      grp.add(m);
+    };
+
+    // Frame perimeter + solid wood lower kick panel
+    addPart(stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
+    addPart(wM - stile / 2, hM / 2, stile, hM, tM, tripleDoorWoodMat);
+    addPart(wM / 2, hM - topR / 2, wM - 2 * stile, topR, tM, tripleDoorWoodMat);
+    addPart(wM / 2, kick / 2, wM - 2 * stile, kick, tM, tripleDoorWoodMat);
+
+    // Double-glazed acoustic glass pane + thicker 2×4 French muntin grid
+    const gx1 = stile;
+    const gx2 = wM - stile;
+    const glassW = gx2 - gx1;
+    const glassH = hM - topR - kick;
+    addPart(wM / 2, kick + glassH / 2, glassW, glassH, 0.024, clearGlassMat);
+    addPart(wM / 2, kick + glassH / 2, 0.02, glassH, 0.026, tripleDoorWoodMat);
+    for (const frac of [0.25, 0.5, 0.75]) {
+      addPart(wM / 2, kick + glassH * frac, glassW, 0.02, 0.026, tripleDoorWoodMat);
+    }
+
+    // Concave arched top-corner spandrels (radius 105mm)
+    const r = 0.105;
+    const glassTopY = hM - topR;
+    const leftSp = new THREE.Shape();
+    leftSp.moveTo(gx1, glassTopY - r);
+    leftSp.lineTo(gx1, glassTopY);
+    leftSp.lineTo(gx1 + r, glassTopY);
+    leftSp.absarc(gx1 + r, glassTopY - r, r, Math.PI / 2, Math.PI, false);
+    leftSp.closePath();
+    const leftSpGeom = new THREE.ExtrudeGeometry(leftSp, { depth: tM, bevelEnabled: false });
+    leftSpGeom.translate(0, 0, -tM / 2);
+    const leftSpMesh = new THREE.Mesh(leftSpGeom, tripleDoorWoodMat);
+    leftSpMesh.castShadow = true;
+    grp.add(leftSpMesh);
+
+    const rightSp = new THREE.Shape();
+    rightSp.moveTo(gx2 - r, glassTopY);
+    rightSp.lineTo(gx2, glassTopY);
+    rightSp.lineTo(gx2, glassTopY - r);
+    rightSp.absarc(gx2 - r, glassTopY - r, r, 0, Math.PI / 2, false);
+    rightSp.closePath();
+    const rightSpGeom = new THREE.ExtrudeGeometry(rightSp, { depth: tM, bevelEnabled: false });
+    rightSpGeom.translate(0, 0, -tM / 2);
+    const rightSpMesh = new THREE.Mesh(rightSpGeom, tripleDoorWoodMat);
+    rightSpMesh.castShadow = true;
+    grp.add(rightSpMesh);
+
+    return grp;
+  };
+
+  const interactiveDoors: InteractiveDoorHandle[] = [];
+  for (const d of plan.doors) {
+    const isSliding = d.slideAxis !== undefined && d.slideDeltaMm !== undefined;
+    const style = d.style ?? 'wood';
+
+    if (style === 'triple_sliding') {
+      const zBase = d.zBottom ?? 350;
+      const zCeil = zBase + d.height;
+
+      // Full-height acoustic 3-track frame flush to 2550mm ceiling (no open transom)
+      root.add(makeBoxFromMm(d.x1, d.y1, d.x2, d.y1 + 18, zBase, zCeil, tripleDoorWoodMat));
+      root.add(makeBoxFromMm(d.x1, d.y2 - 18, d.x2, d.y2, zBase, zCeil, tripleDoorWoodMat));
+      root.add(makeBoxFromMm(d.x1, d.y1, d.x2, d.y2, zCeil - 25, zCeil, tripleDoorWoodMat));
+      root.add(makeBoxFromMm(d.x1, d.y1 + 18, d.x2, d.y2 - 18, zBase, zBase + 8, tripleTrackMat));
+
+      const panelW = 654;
+      const panelH = (zCeil - 25) - (zBase + 8);
+      const tM = d.thicknessMm / 1000;
+      const hitMeshes: THREE.Object3D[] = [];
+
+      // Panel 1: North Fixed (Y: 268..922, X=d.x1 + 30, 52mm thick acoustic panel)
+      const fixedPanel = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      fixedPanel.position.copy(planToWorld(d.x1 + 30, 268, zBase + 8));
+      fixedPanel.rotation.y = -Math.PI / 2;
+      fixedPanel.traverse((c) => {
+        if (c instanceof THREE.Mesh) hitMeshes.push(c);
+      });
+      root.add(fixedPanel);
+
+      // Panel 2: Middle Sliding (ratio 0.5, Y: 880..1534 closed, X=d.x1 + 88, 52mm thick)
+      const midGroup = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      const baseMidPos = planToWorld(d.x1 + 88, 880, zBase + 8);
+      midGroup.position.copy(baseMidPos);
+      midGroup.rotation.y = -Math.PI / 2;
+      const midPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, tM + 0.022), darkMetalFrameMat);
+      midPull.position.set(0.032, 0.96, 0);
+      midGroup.add(midPull);
+      midGroup.traverse((c) => {
+        if (c instanceof THREE.Mesh) hitMeshes.push(c);
+      });
+      root.add(midGroup);
+
+      // Panel 3: South Sliding (ratio 1.0, Y: 1493..2147 closed, X=d.hingeX=5311, 52mm thick)
+      const pivotGroup = buildArchedGridPanel(panelW, panelH, d.thicknessMm);
+      const baseWorldPos = planToWorld(d.hingeX, d.hingeY, zBase + 8);
+      pivotGroup.position.copy(baseWorldPos);
+      pivotGroup.rotation.y = -Math.PI / 2;
+      const southPull = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.18, tM + 0.022), darkMetalFrameMat);
+      southPull.position.set(0.032, 0.96, 0);
+      pivotGroup.add(southPull);
+      pivotGroup.traverse((c) => {
+        if (c instanceof THREE.Mesh) hitMeshes.push(c);
+      });
+      root.add(pivotGroup);
+
+      const isOpen = !!d.defaultOpen;
+      const initSlideM = isOpen ? (d.slideDeltaMm ?? 0) / 1000 : 0;
+      const extraSlides = [{ group: midGroup, baseWorldPos: baseMidPos, ratio: 0.5 }];
+      pivotGroup.position.z = baseWorldPos.z + initSlideM;
+      midGroup.position.z = baseMidPos.z + initSlideM * 0.5;
+
+      hitMeshes.forEach((hm) => {
+        hm.userData = { doorId: d.id };
+      });
+      interactiveDoors.push({
+        spec: d,
+        pivotGroup,
+        hitMeshes,
+        isOpen,
+        currentAngle: d.closedAngle,
+        targetAngle: d.closedAngle,
+        baseWorldPos,
+        currentSlideM: initSlideM,
+        targetSlideM: initSlideM,
+        extraSlides,
+      });
+      continue;
+    }
+
+    const frameMat =
+      style === 'frosted_hinged' || style === 'clear_sliding' || style === 'frosted_sliding'
+        ? darkMetalFrameMat
+        : style === 'kitchen_sliding'
+          ? beigeDoorFrameMat
+          : style === 'entrance'
+            ? entranceDoorMat
+            : doorWoodMat;
+
+    // Door frame jambs & head (proud 4mm of wall face and inset 1mm from wall opening edges)
+    const frameThick = 35;
+    if (d.wallAxis === 'y') {
+      root.add(makeBoxFromMm(d.x1 - 4, d.y1 + 1, d.x2 + 4, d.y1 + frameThick, 0, d.height - frameThick, frameMat));
+      root.add(makeBoxFromMm(d.x1 - 4, d.y2 - frameThick, d.x2 + 4, d.y2 - 1, 0, d.height - frameThick, frameMat));
+      root.add(makeBoxFromMm(d.x1 - 4, d.y1 + 1, d.x2 + 4, d.y2 - 1, d.height - frameThick, d.height, frameMat));
+    } else {
+      root.add(makeBoxFromMm(d.x1 + 1, d.y1 - 4, d.x1 + frameThick, d.y2 + 4, 0, d.height - frameThick, frameMat));
+      root.add(makeBoxFromMm(d.x2 - frameThick, d.y1 - 4, d.x2 - 1, d.y2 + 4, 0, d.height - frameThick, frameMat));
+      root.add(makeBoxFromMm(d.x1 + 1, d.y1 - 4, d.x2 - 1, d.y2 + 4, d.height - frameThick, d.height, frameMat));
+    }
+
+    const pivotGroup = new THREE.Group();
+    const baseWorldPos = planToWorld(d.hingeX, d.hingeY, 0);
+    pivotGroup.position.copy(baseWorldPos);
+
+    const wM = d.widthMm / 1000;
+    const hM = d.height / 1000;
+    const tM = d.thicknessMm / 1000;
+    const hitMeshes: THREE.Object3D[] = [];
+
+    if (style === 'kitchen_sliding') {
+      // Beige upper panel + clear glass lower panel
+      const topPanel = new THREE.Mesh(new THREE.BoxGeometry(wM, 0.9, tM), beigeDoorFrameMat);
+      topPanel.position.set(wM / 2, hM - 0.45, 0);
+      const stileL = new THREE.Mesh(new THREE.BoxGeometry(0.06, hM, tM), beigeDoorFrameMat);
+      stileL.position.set(0.03, hM / 2, 0);
+      const stileR = new THREE.Mesh(new THREE.BoxGeometry(0.06, hM, tM), beigeDoorFrameMat);
+      stileR.position.set(wM - 0.03, hM / 2, 0);
+      const botRail = new THREE.Mesh(new THREE.BoxGeometry(wM, 0.08, tM), beigeDoorFrameMat);
+      botRail.position.set(wM / 2, 0.04, 0);
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(wM - 0.12, hM - 0.98, 0.012), clearGlassMat);
+      glassPane.position.set(wM / 2, 0.08 + (hM - 0.98) / 2, 0);
+      pivotGroup.add(topPanel, stileL, stileR, botRail, glassPane);
+      hitMeshes.push(topPanel, stileL, stileR, botRail, glassPane);
+    } else if (style === 'frosted_hinged' || style === 'frosted_sliding' || style === 'clear_sliding') {
+      const glassMat = style === 'clear_sliding' ? clearGlassMat : frostedGlassMat;
+      const stileL = new THREE.Mesh(new THREE.BoxGeometry(0.05, hM, tM), darkMetalFrameMat);
+      stileL.position.set(0.025, hM / 2, 0);
+      const stileR = new THREE.Mesh(new THREE.BoxGeometry(0.05, hM, tM), darkMetalFrameMat);
+      stileR.position.set(wM - 0.025, hM / 2, 0);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(wM, 0.05, tM), darkMetalFrameMat);
+      topRail.position.set(wM / 2, hM - 0.025, 0);
+      const botRail = new THREE.Mesh(new THREE.BoxGeometry(wM, 0.06, tM), darkMetalFrameMat);
+      botRail.position.set(wM / 2, 0.03, 0);
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(wM - 0.1, hM - 0.11, 0.012), glassMat);
+      glassPane.position.set(wM / 2, hM / 2, 0);
+      pivotGroup.add(stileL, stileR, topRail, botRail, glassPane);
+      hitMeshes.push(stileL, stileR, topRail, botRail, glassPane);
+    } else {
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(wM, hM, tM), frameMat);
+      leaf.position.set(wM / 2, hM / 2, 0);
+      leaf.castShadow = true;
+      leaf.receiveShadow = true;
+      pivotGroup.add(leaf);
+      hitMeshes.push(leaf);
+    }
+
+    // Handle
+    const handleGeom = new THREE.BoxGeometry(isSliding ? 0.03 : 0.12, isSliding ? 0.16 : 0.025, tM + 0.06);
+    const handle = new THREE.Mesh(handleGeom, chromeMat);
+    handle.position.set(isSliding ? 0.09 : wM - 0.09, 1.02, 0);
+    pivotGroup.add(handle);
+    hitMeshes.push(handle);
+
+    const isOpen = !!d.defaultOpen;
+    const initAngle = isSliding ? d.closedAngle : isOpen ? d.closedAngle + d.openDelta : d.closedAngle;
+    const initSlideM = isSliding && isOpen ? (d.slideDeltaMm ?? 0) / 1000 : 0;
+    pivotGroup.rotation.y = -initAngle;
+    if (isSliding) {
+      if (d.slideAxis === 'x') pivotGroup.position.x = baseWorldPos.x + initSlideM;
+      else pivotGroup.position.z = baseWorldPos.z + initSlideM;
+    }
+
+    hitMeshes.forEach((hm) => {
+      hm.userData = { doorId: d.id };
+    });
+
+    root.add(pivotGroup);
+    interactiveDoors.push({
+      spec: d,
+      pivotGroup,
+      hitMeshes,
+      isOpen,
+      currentAngle: initAngle,
+      targetAngle: initAngle,
+      baseWorldPos,
+      currentSlideM: initSlideM,
+      targetSlideM: initSlideM,
+    });
+  }
+
+  // 7. FIXED BATHROOM & KITCHEN FIXTURES
+  // 7a. Bathroom Neo-Angle Corner Shower
+  const sh = FIXTURES.shower;
+  const ch = sh.chamferMm;
+  const curbShape = new THREE.Shape();
+  // Shape in plan (X, Y) -> extruded vertically
+  curbShape.moveTo(0, 0);
+  curbShape.lineTo((sh.x2 - sh.x1 - ch) / 1000, 0);
+  curbShape.lineTo((sh.x2 - sh.x1) / 1000, ch / 1000);
+  curbShape.lineTo((sh.x2 - sh.x1) / 1000, (sh.y2 - sh.y1) / 1000);
+  curbShape.lineTo(0, (sh.y2 - sh.y1) / 1000);
+  curbShape.closePath();
+  const showerBaseGeom = new THREE.ExtrudeGeometry(curbShape, { depth: 0.06, bevelEnabled: false });
+  showerBaseGeom.rotateX(Math.PI / 2);
+  const showerBase = new THREE.Mesh(showerBaseGeom, porcelainMat);
+  const shOrigin = planToWorld(sh.x1, sh.y1, 62);
+  showerBase.position.copy(shOrigin);
+  showerBase.receiveShadow = true;
+  root.add(showerBase);
+
+  // Shower glass screen panels (north face + chamfered diagonal + east face)
+  const glassH = 1950;
+  root.add(makeBoxFromMm(sh.x1, sh.y1, sh.x2 - ch, sh.y1 + 14, 60, glassH, clearGlassMat, false, false));
+  root.add(makeBoxFromMm(sh.x2 - 14, sh.y1 + ch, sh.x2, sh.y2, 60, glassH, clearGlassMat, false, false));
+  // Chamfered glass door
+  const diagLen = Math.hypot(ch, ch) / 1000;
+  const diagMesh = new THREE.Mesh(new THREE.BoxGeometry(diagLen, (glassH - 60) / 1000, 0.012), clearGlassMat);
+  const diagMid = planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, (60 + glassH) / 2);
+  diagMesh.position.copy(diagMid);
+  diagMesh.rotation.y = -Math.PI / 4;
+  root.add(diagMesh);
+  // Chrome shower riser & showerhead on west wall
+  root.add(makeBoxFromMm(sh.x1 + 20, sh.y1 + 380, sh.x1 + 45, sh.y1 + 405, 950, 2050, chromeMat));
+  root.add(makeBoxFromMm(sh.x1 + 45, sh.y1 + 320, sh.x1 + 240, sh.y1 + 465, 2020, 2050, chromeMat));
+
+  // 7b. Bathroom Toilet (WC)
+  const wc = FIXTURES.toilet;
+  root.add(makeBoxFromMm(wc.centerX - 185, wc.backY - 190, wc.centerX + 185, wc.backY - 10, 410, 770, porcelainMat));
+  root.add(makeBoxFromMm(wc.centerX - 140, wc.backY - 220, wc.centerX + 140, wc.backY - 20, 0, 410, porcelainMat));
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.14, 0.4, 24), porcelainMat);
+  bowl.position.copy(planToWorld(wc.centerX, wc.backY - 380, 200));
+  bowl.scale.set(1, 1, 1.25);
+  bowl.castShadow = true;
+  bowl.receiveShadow = true;
+  root.add(bowl);
+
+  // 7c. Bathroom Wall-hung Vanity + Mirror Cabinet (East wall — Plan B only; Plan A uses sink over washer)
+  if (planId === 'planB') {
+    const van = FIXTURES.vanity;
+    root.add(makeBoxFromMm(van.rightX - van.depthMm, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 520, van.heightMm, cabinetMat));
+    root.add(makeBoxFromMm(van.rightX - van.depthMm - 10, van.centerY - van.widthMm / 2 - 10, van.rightX, van.centerY + van.widthMm / 2 + 10, van.heightMm, van.heightMm + 35, porcelainMat));
+    root.add(makeBoxFromMm(van.rightX - 110, van.centerY - 20, van.rightX - 40, van.centerY + 20, van.heightMm + 35, van.heightMm + 165, chromeMat));
+    // Mirror cabinet above vanity
+    root.add(makeBoxFromMm(van.rightX - 130, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 1150, 1950, chromeMat));
+  }
+
+  // 7d. Kitchen Built-in Counter + Sink + Faucet (Plan B only; Plan A uses U-shaped kitchen remodel)
+  if (planId === 'planB') {
+    const kc = FIXTURES.kitchenCounter;
+    root.add(makeBoxFromMm(kc.x1, kc.y1, kc.x2, kc.y2, 0, kc.heightMm - 35, cabinetMat));
+    root.add(makeBoxFromMm(kc.x1 - 15, kc.y1 - 15, kc.x2, kc.y2, kc.heightMm - 35, kc.heightMm, countertopMat));
+    // Recessed stainless sink bowl + chrome tap
+    root.add(makeBoxFromMm(kc.sinkCenterX - 230, kc.sinkCenterY - 190, kc.sinkCenterX + 230, kc.sinkCenterY + 190, kc.heightMm - 15, kc.heightMm + 6, chromeMat));
+    root.add(makeBoxFromMm(kc.sinkCenterX - 20, kc.y2 - 90, kc.sinkCenterX + 20, kc.y2 - 50, kc.heightMm, kc.heightMm + 250, chromeMat));
+    root.add(makeBoxFromMm(kc.sinkCenterX - 15, kc.y2 - 170, kc.sinkCenterX + 15, kc.y2 - 60, kc.heightMm + 225, kc.heightMm + 250, chromeMat));
+  }
+  // Kitchen ceramic wall tiling on south & west lower walls (2..7mm proud of wall faces)
+  root.add(makeBoxFromMm(233, 6143, 1900, 6148, 2, 2400, kitTileMat, false, true));
+  root.add(makeBoxFromMm(227, 4085, 232, 6148, 2, 2400, kitTileMat, false, true));
+
+  // 8. CEILING SLAB & RECESSED LED DOWNLIGHTS (2mm above walls, non-overlapping slabs)
+  const ceilMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.9, side: THREE.DoubleSide });
+  disposables.push(ceilMat);
+  const ceilMain = makeBoxFromMm(0, 0, 6615, 5025, FLAT_METADATA.clearCeilingMm + 2, FLAT_METADATA.floorToFloorMm, ceilMat, true, false);
+  const ceilKit = makeBoxFromMm(0, 5025, 2050, 6250, FLAT_METADATA.clearCeilingMm + 2, FLAT_METADATA.floorToFloorMm, ceilMat, true, false);
+  ceilingGroup.add(ceilMain, ceilKit);
+
+  const downlightPositions =
+    planId === 'planB'
+      ? [
+          { x: 2600, y: 1550 },
+          { x: 5500, y: 1200 },
+          { x: 5720, y: 3400 },
+          { x: 4560, y: 3950 },
+          { x: 1100, y: 3350 },
+          { x: 2720, y: 3450 },
+          { x: 1060, y: 5000 },
+        ]
+      : [
+          { x: 2650, y: 1550 },
+          { x: 5520, y: 1200 },
+          { x: 5800, y: 3200 },
+          { x: 4420, y: 3950 },
+          { x: 1100, y: 3350 },
+          { x: 2720, y: 3450 },
+          { x: 1060, y: 5000 },
+        ];
+  const downlightEmissiveMats: THREE.MeshStandardMaterial[] = [];
+  const interiorPointLights: THREE.PointLight[] = [];
+
+  for (const dp of downlightPositions) {
+    const emMat = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      emissive: '#fef3c7',
+      emissiveIntensity: 0.35,
+      roughness: 0.3,
+    });
+    downlightEmissiveMats.push(emMat);
+    disposables.push(emMat);
+
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 16), emMat);
+    disc.position.copy(planToWorld(dp.x, dp.y, FLAT_METADATA.clearCeilingMm - 5));
+    ceilingGroup.add(disc);
+  }
+
+  // Interior warm point lights (living, foyer, bath, kitchen, BR1, BR2, BR3)
+  const ptCenters =
+    planId === 'planB'
+      ? [
+          { x: 2600, y: 1550, intensity: 0.55 },
+          { x: 5500, y: 1200, intensity: 0.45 },
+          { x: 5720, y: 3400, intensity: 0.45 },
+          { x: 4560, y: 3950, intensity: 0.45 },
+          { x: 1100, y: 3350, intensity: 0.32 },
+          { x: 2720, y: 3500, intensity: 0.35 },
+          { x: 1060, y: 5100, intensity: 0.35 },
+        ]
+      : [
+          { x: 2650, y: 1550, intensity: 0.55 },
+          { x: 5520, y: 1200, intensity: 0.45 },
+          { x: 5800, y: 3200, intensity: 0.45 },
+          { x: 4420, y: 3950, intensity: 0.45 },
+          { x: 1100, y: 3350, intensity: 0.32 },
+          { x: 2720, y: 3500, intensity: 0.35 },
+          { x: 1060, y: 5100, intensity: 0.35 },
+        ];
+  for (const pt of ptCenters) {
+    const pLight = new THREE.PointLight('#ffedd5', pt.intensity, 6.5, 1.8);
+    pLight.position.copy(planToWorld(pt.x, pt.y, FLAT_METADATA.clearCeilingMm - 180));
+    root.add(pLight);
+    interiorPointLights.push(pLight);
+  }
+  root.add(ceilingGroup);
+
+  // 9. TOGGLEABLE 3D DIMENSION CALLOUTS
+  const dimLineMat = new THREE.LineBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.9 });
+  disposables.push(dimLineMat);
+  const dimPairs: Array<{ x1: number; y1: number; x2: number; y2: number; label: string; z?: number }> =
+    planId === 'planB'
+      ? [
+          { x1: 250, y1: 1200, x2: 4550, y2: 1200, label: 'LIV 4,300 mm' },
+          { x1: 4625, y1: 1700, x2: 6415, y2: 1700, label: 'BR3 1,790 mm' },
+          { x1: 5505, y1: 2785, x2: 5505, y2: 4765, label: 'BR2 1,980 mm' },
+          { x1: 3540, y1: 3650, x2: 4965, y2: 3650, label: 'BR1 1,425 mm' },
+          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
+          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
+          { x1: 225, y1: 4550, x2: 1900, y2: 4550, label: '1,675 mm' },
+        ]
+      : [
+          { x1: 250, y1: 2040, x2: 5000, y2: 2040, label: 'LIV 4,750 mm' },
+          { x1: 5180, y1: 1850, x2: 6465, y2: 1850, z: 395, label: 'BR3 1,285 mm' },
+          { x1: 5545, y1: 2865, x2: 5545, y2: 4765, label: 'BR2 1,900 mm' },
+          { x1: 3540, y1: 3500, x2: 5500, y2: 3500, label: 'BR1 1,960 mm' },
+          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
+          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
+          { x1: 225, y1: 4550, x2: 1900, y2: 4550, label: '1,675 mm' },
+        ];
+  for (const dp of dimPairs) {
+    const dimZ = dp.z ?? 45;
+    const p1 = planToWorld(dp.x1, dp.y1, dimZ);
+    const p2 = planToWorld(dp.x2, dp.y2, dimZ);
+    const lineGeom = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+    const line = new THREE.Line(lineGeom, dimLineMat);
+    const sprite = createTextSprite(dp.label);
+    sprite.position.copy(p1).lerp(p2, 0.5).add(new THREE.Vector3(0, 0.18, 0));
+    dimensionsGroup.add(line, sprite);
+  }
+  root.add(dimensionsGroup);
+
+  // 10. NOBLE DESIGN VIDEO FURNITURE LAYER
+  const interactiveFurniture: InteractiveFurnitureHandle[] = [];
+  furnitureGroup.add(buildNobleFurniture(disposables, planId, interactiveFurniture));
+  root.add(furnitureGroup);
+
+  // 11. DIRECTIONAL SUNLIGHT (True ESE Hong Kong Sun) & AMBIENT LIGHTING
+  const hemiLight = new THREE.HemisphereLight('#dbeafe', '#475569', 0.68);
+  root.add(hemiLight);
+
+  const sunLight = new THREE.DirectionalLight('#fff7ed', 2.2);
+  sunLight.position.set(10, 8, 2);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.shadow.camera.near = 1;
+  sunLight.shadow.camera.far = 30;
+  sunLight.shadow.camera.left = -8;
+  sunLight.shadow.camera.right = 8;
+  sunLight.shadow.camera.top = 8;
+  sunLight.shadow.camera.bottom = -8;
+  sunLight.shadow.bias = -0.0002;
+  sunLight.shadow.normalBias = 0.025;
+  root.add(sunLight);
+
+  const fillLight = new THREE.PointLight('#e0f2fe', 0.3, 20);
+  fillLight.position.set(-4, 5, 3);
+  root.add(fillLight);
+
+  return {
+    root,
+    ceilingGroup,
+    dimensionsGroup,
+    furnitureGroup,
+    interactiveDoors,
+    interactiveFurniture,
+    wallMeshes,
+    finishSwappables: {
+      livingFloorMeshes,
+      livingOakMat,
+      livingBareMat,
+      bathFloorMeshes,
+      bathTileMat,
+      kitFloorMeshes,
+      kitTileMat,
+      bareMat: livingBareMat,
+      baseboardMeshes,
+      wallNormalMat,
+      wallBareMat,
+    },
+    lighting: {
+      sunLight,
+      hemiLight,
+      fillLight,
+      downlightEmissiveMats,
+      interiorPointLights,
+      skyBgColor: new THREE.Color('#0f172a'),
+    },
+    planToWorld,
+    worldToPlan,
+    dispose: () => {
+      root.traverse((obj) => {
+        if (obj instanceof THREE.Mesh || obj instanceof THREE.Line) {
+          obj.geometry.dispose();
+        }
+      });
+      disposables.forEach((d) => d.dispose());
+    },
+  };
+}
+
+/**
+ * Updates sun position, color temperature, and interior artificial lights based on hour of day (6..22).
+ * Flat 15's main windows face ESE (+X in scene).
+ */
+export function updateTimeOfDayLighting(
+  lighting: BuiltFlatScene['lighting'],
+  hour: number,
+  sceneBg: THREE.Color
+): void {
+  // Clamp 6..22
+  const h = Math.max(6, Math.min(22, hour));
+
+  if (h >= 6 && h <= 18.5) {
+    // Daylight arc: morning (6..11) shines directly from +X (ESE) into the Living/Dining windows!
+    const t = (h - 6) / 12.5; // 0 at sunrise, 0.5 around 12:15, 1 at sunset
+    const elevation = Math.sin(t * Math.PI); // 0..1..0
+    const sunX = 12 * Math.cos(t * Math.PI * 0.85); // +12 (east morning) -> -10 (west afternoon)
+    const sunY = 2.5 + 14 * elevation;
+    const sunZ = 4.5 - 3 * t;
+
+    lighting.sunLight.position.set(sunX, sunY, sunZ);
+    lighting.sunLight.intensity = 0.6 + 2.1 * elevation;
+
+    // Warm golden morning/evening vs crisp midday white
+    const warmth = 1 - elevation;
+    lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.14, 0.92 - warmth * 0.28);
+    lighting.hemiLight.intensity = 0.45 + 0.45 * elevation;
+
+    // Sky background shifts from soft dawn -> crisp daylight -> twilight
+    sceneBg.setHSL(0.6, 0.35, 0.12 + 0.16 * elevation);
+
+    // Interior lights dim during bright daylight
+    const artBoost = Math.max(0.2, 1 - elevation * 0.75);
+    lighting.interiorPointLights.forEach((pl, idx) => {
+      const base = idx === 0 ? 0.6 : 0.35;
+      pl.intensity = base * artBoost;
+    });
+    lighting.downlightEmissiveMats.forEach((m) => {
+      m.emissiveIntensity = 0.25 + 0.5 * artBoost;
+    });
+  } else {
+    // Evening / Night mode (18.5 .. 22): cozy interior downlights
+    lighting.sunLight.intensity = 0.15;
+    lighting.sunLight.color.set('#64748b');
+    lighting.hemiLight.intensity = 0.25;
+    sceneBg.set('#090e1a');
+
+    lighting.interiorPointLights.forEach((pl, idx) => {
+      pl.intensity = idx === 0 ? 1.15 : 0.75;
+    });
+    lighting.downlightEmissiveMats.forEach((m) => {
+      m.emissiveIntensity = 1.4;
+    });
+  }
+}
