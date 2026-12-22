@@ -41,6 +41,12 @@ export interface Viewport3DHandle {
   clearMeasurements: () => void;
 }
 
+export interface CameraOverrideSpec {
+  posMm: [number, number, number];
+  lookMm: [number, number, number];
+  fov?: number;
+}
+
 interface FlatViewport3DProps {
   planId: PlanId;
   viewMode: ViewMode;
@@ -51,6 +57,7 @@ interface FlatViewport3DProps {
   showFurniture: boolean;
   measureMode: boolean;
   timeOfDay: number;
+  initialCameraOverride?: CameraOverrideSpec;
   onMeasurementsChange: (items: MeasurementReadout[]) => void;
   onCameraMove?: (pose: CameraPoseInfo) => void;
   onDoorToggled?: (doorName: string, isOpen: boolean) => void;
@@ -111,6 +118,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       showFurniture,
       measureMode,
       timeOfDay,
+      initialCameraOverride,
       onMeasurementsChange,
       onCameraMove,
       onDoorToggled,
@@ -260,11 +268,24 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       const orbit = new OrbitControls(camera, renderer.domElement);
       orbit.enableDamping = true;
       orbit.dampingFactor = 0.08;
-      orbit.maxPolarAngle = Math.PI * 0.49;
-      orbit.minDistance = 0.8;
-      orbit.maxDistance = 18;
-      orbit.target.copy(CAMERA_PRESETS.dollhouse.target);
-      orbit.update();
+      if (initialCameraOverride) {
+        orbit.maxPolarAngle = Math.PI * 0.95;
+        orbit.minDistance = 0.1;
+        orbit.maxDistance = 24;
+        if (initialCameraOverride.fov) {
+          camera.fov = initialCameraOverride.fov;
+          camera.updateProjectionMatrix();
+        }
+        camera.position.copy(planToWorld(...initialCameraOverride.posMm));
+        orbit.target.copy(planToWorld(...initialCameraOverride.lookMm));
+        orbit.update();
+      } else {
+        orbit.maxPolarAngle = Math.PI * 0.49;
+        orbit.minDistance = 0.8;
+        orbit.maxDistance = 18;
+        orbit.target.copy(CAMERA_PRESETS.dollhouse.target);
+        orbit.update();
+      }
 
       const built = buildFlatScene(planIdRef.current);
       scene.add(built.root);
@@ -668,16 +689,16 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       updateTimeOfDayLighting(nextBuilt.lighting, timeOfDay, bg);
     }, [planId, showCeiling, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay]);
 
-    // Sync viewMode transitions (skip overriding initial Dollhouse preset on first mount)
-    const mountedModeRef = useRef(false);
+    // Sync viewMode transitions (skip overriding initial camera preset on first mount / StrictMode remount)
+    const prevViewModeRef = useRef<ViewMode>(viewMode);
     useEffect(() => {
       if (viewMode !== 'walk') {
         touchMoveRef.current = { x: 0, y: 0 };
       }
-      if (!mountedModeRef.current) {
-        mountedModeRef.current = true;
+      if (prevViewModeRef.current === viewMode) {
         return;
       }
+      prevViewModeRef.current = viewMode;
       const s = sceneRef.current;
       if (!s) return;
       if (viewMode === 'walk') {

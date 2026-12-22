@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   Compass,
   DoorOpen,
@@ -21,6 +21,7 @@ import type { FinishMode } from './scene/buildFlatScene';
 import { CAMERA_PRESETS, type CameraPresetId } from './scene/controls';
 import {
   FlatViewport3D,
+  type CameraOverrideSpec,
   type CameraPoseInfo,
   type MeasurementReadout,
   type ViewMode,
@@ -40,21 +41,58 @@ function formatHour(h: number): string {
   return `${hh}:${mm} Evening Lights`;
 }
 
+function parseTriplet(raw: string | null): [number, number, number] | null {
+  if (!raw) return null;
+  const nums = raw.split(',').map((s) => Number(s.trim()));
+  if (nums.length !== 3 || nums.some((n) => !Number.isFinite(n))) return null;
+  return [nums[0], nums[1], nums[2]];
+}
+
 export default function App() {
   const viewportRef = useRef<Viewport3DHandle>(null);
 
-  const [planId, setPlanId] = useState<PlanId>('planA');
+  const urlOpts = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return {
+        hideHud: false,
+        ceiling: false,
+        dims: true,
+        plan: 'planA' as PlanId,
+        time: 9.5,
+        cameraOverride: undefined as CameraOverrideSpec | undefined,
+      };
+    }
+    const qs = new URLSearchParams(window.location.search);
+    const pos = parseTriplet(qs.get('pos'));
+    const look = parseTriplet(qs.get('look'));
+    const fovRaw = qs.get('fov');
+    const fov = fovRaw && Number.isFinite(Number(fovRaw)) ? Number(fovRaw) : undefined;
+    const timeRaw = qs.get('time');
+    const time = timeRaw && Number.isFinite(Number(timeRaw)) ? Number(timeRaw) : 9.5;
+    const planParam = qs.get('plan');
+    const plan: PlanId = planParam === 'planB' ? 'planB' : 'planA';
+    return {
+      hideHud: qs.get('hud') === '0',
+      ceiling: qs.get('ceiling') === '1',
+      dims: qs.get('dims') !== '0',
+      plan,
+      time,
+      cameraOverride: pos && look ? { posMm: pos, lookMm: look, fov } : undefined,
+    };
+  }, []);
+
+  const [planId, setPlanId] = useState<PlanId>(urlOpts.plan);
   const [viewMode, setViewMode] = useState<ViewMode>('orbit');
   const [finishMode, setFinishMode] = useState<FinishMode>('oak');
-  const [showCeiling, setShowCeiling] = useState(false);
+  const [showCeiling, setShowCeiling] = useState(urlOpts.ceiling);
   const [doorsOpenAll, setDoorsOpenAll] = useState(false);
   const [showStructuralColors, setShowStructuralColors] = useState(false);
-  const [showDimensions, setShowDimensions] = useState(true);
+  const [showDimensions, setShowDimensions] = useState(urlOpts.dims);
   const [showFurniture, setShowFurniture] = useState(true);
   const [measureMode, setMeasureMode] = useState(false);
-  const [timeOfDay, setTimeOfDay] = useState(9.5);
+  const [timeOfDay, setTimeOfDay] = useState(urlOpts.time);
   const [panelOpen, setPanelOpen] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+    urlOpts.hideHud ? false : typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
   const [planModalOpen, setPlanModalOpen] = useState(false);
   const [measurements, setMeasurements] = useState<MeasurementReadout[]>([]);
@@ -111,11 +149,14 @@ export default function App() {
         showFurniture={showFurniture}
         measureMode={measureMode}
         timeOfDay={timeOfDay}
+        initialCameraOverride={urlOpts.cameraOverride}
         onMeasurementsChange={setMeasurements}
         onCameraMove={setCameraPose}
         onDoorToggled={(name, open) => showToast(`${name} ${open ? 'opened' : 'closed'}`)}
       />
 
+      {!urlOpts.hideHud && (
+        <>
       {/* TOP-LEFT HEADER BADGE + PLAN SWITCHER */}
       <div className="pointer-events-auto absolute top-4 left-4 right-4 sm:right-auto z-20 flex flex-col gap-2">
         <div className="rounded-2xl border border-slate-700/70 bg-slate-900/80 px-4 py-3 pr-24 sm:pr-4 shadow-2xl backdrop-blur-md">
@@ -460,6 +501,8 @@ export default function App() {
         open={planModalOpen}
         onClose={() => setPlanModalOpen(false)}
       />
+        </>
+      )}
     </div>
   );
 }
