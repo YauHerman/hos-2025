@@ -342,7 +342,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   );
 
   // 2b. Living/Dining: IKEA TÖRNSBORG Sofa-Bed (+ extended outline; Plan C shifted -240mm left)
-  const sfx = isPlanC ? -240 : 0;
+  const sfx = isPlanC ? 250 : 0;
   // Dashed extended sofa-bed outline
   svgParts.push(
     `<rect x="${px(2580 + sfx)}" y="${py(1205)}" width="${sc(1540)}" height="${sc(1000)}" rx="5" fill="#f5f0e6" fill-opacity="0.38" stroke="#b45309" stroke-width="1.6" stroke-dasharray="7 5"/>`
@@ -414,46 +414,43 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(2120)}" height="${sc(370)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
-    // Left upper Wood Board-Game Cabinet footprint (X: 1900..2215, 315mm wide, Z: 760..2550)
+    // Left 500mm Board-Game + Middle Study Cabinet footprint (X: 1900..2400, 500mm wide, Z: 0..2550)
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(315)}" height="${sc(370)}" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>`
+      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(370)}" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(2215)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
+      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(2400)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
     );
     svgParts.push(
-      `<line x1="${px(2215)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
+      `<line x1="${px(2400)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
     );
-    // Docked Nintendo Switch 2 centered inside open lower cubby (X: 1922..2194)
+    // Open laptop indicator inside middle study niche + Switch 2 shelf indicator
     svgParts.push(
-      `<rect x="${px(1922)}" y="${py(2445)}" width="${sc(272)}" height="${sc(70)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
-    );
-    svgParts.push(
-      `<rect x="${px(1922)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#38bdf8"/>`
+      `<rect x="${px(1995)}" y="${py(2425)}" width="${sc(310)}" height="${sc(200)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
     );
     svgParts.push(
-      `<rect x="${px(2160)}" y="${py(2457)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#fb7185"/>`
+      `<text x="${px(2150)}" y="${py(2390)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.1" font-weight="800" fill="#5a3e2a" text-anchor="middle">GAMES / STUDY</text>`
     );
     svgParts.push(
-      `<text x="${px(2058)}" y="${py(2395)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">WOOD GAMES</text>`
+      `<text x="${px(2150)}" y="${py(2545)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · KB</text>`
     );
     svgParts.push(
-      `<text x="${px(2058)}" y="${py(2585)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">315×370</text>`
+      `<text x="${px(2150)}" y="${py(2645)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>`
     );
 
-    // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2425..3795, centered at X=3110)
+    // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2585..3955, centered at X=3270)
     svgParts.push(
-      `<rect x="${px(2425)}" y="${py(2335)}" width="${sc(1370)}" height="${sc(320)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
+      `<rect x="${px(2585)}" y="${py(2335)}" width="${sc(1370)}" height="${sc(320)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
     );
-    // Direct-mounted Q950T soundbar on top of raised TV cabinet + wall-mounted 55" LG CX (centered at X=3110)
+    // Direct-mounted Q950T soundbar on top of raised TV cabinet + wall-mounted 55" LG CX (centered at X=3270)
     svgParts.push(
-      `<rect x="${px(2494)}" y="${py(2445)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
-    );
-    svgParts.push(
-      `<rect x="${px(2496)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
+      `<rect x="${px(2654)}" y="${py(2445)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(3110)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>`
+      `<rect x="${px(2656)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
+    );
+    svgParts.push(
+      `<text x="${px(3270)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>`
     );
 
     // Full-height corner cabinet pocket (connected to raised TV cab)
@@ -568,46 +565,38 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<text x="${px(1525)}" y="${py(930)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>`
   );
+  if (isPlanC) {
+    // Q950T Wireless Subwoofer tucked underneath the north end of the ÅLHULT dining table (X: 1420..1630, Y: 270..673)
+    svgParts.push(
+      `<rect x="${px(1420)}" y="${py(270)}" width="${sc(210)}" height="${sc(403)}" rx="4" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 2"/>`
+    );
+    svgParts.push(
+      `<text x="${px(1525)}" y="${py(471)}" transform="rotate(-90 ${px(1525)} ${py(471)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>`
+    );
+  }
 
   if (isPlanC) {
-    // 2c2 (Plan C). Zone "W" — Widened Wardrobe (495mm) + 60 cm Study Tower w/ Under-Desk Subwoofer (X: 3900..4995, Y: 255..755, D=500 mm)
-    // Left 495mm full-height wardrobe
+    // 2c2 (Plan C). Zone "W" — Full-Height 60 × 60 cm Wardrobe flush next to Bedroom 3 (X: 4395..4995, Y: 255..855)
     svgParts.push(
-      `<rect x="${px(3900)}" y="${py(255)}" width="${sc(495)}" height="${sc(500)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
+      `<rect x="${px(4395)}" y="${py(255)}" width="${sc(600)}" height="${sc(600)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(3900)}" y1="${py(255)}" x2="${px(4395)}" y2="${py(755)}" stroke="#cbd5e1" stroke-width="1.1"/>`
+      `<line x1="${px(4395)}" y1="${py(255)}" x2="${px(4995)}" y2="${py(855)}" stroke="#cbd5e1" stroke-width="1.1"/>`
     );
     svgParts.push(
-      `<line x1="${px(4395)}" y1="${py(255)}" x2="${px(3900)}" y2="${py(755)}" stroke="#cbd5e1" stroke-width="1.1"/>`
+      `<line x1="${px(4995)}" y1="${py(255)}" x2="${px(4395)}" y2="${py(855)}" stroke="#cbd5e1" stroke-width="1.1"/>`
     );
     svgParts.push(
-      `<text x="${px(4148)}" y="${py(480)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#334155" text-anchor="middle">WARDROBE</text>`
+      `<line x1="${px(4395)}" y1="${py(835)}" x2="${px(4995)}" y2="${py(835)}" stroke="#334155" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<text x="${px(4148)}" y="${py(570)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#475569" text-anchor="middle">495×500</text>`
-    );
-    // Right 600mm study tower (desk + laptop + pull-out KB tray + under-desk Q950T subwoofer)
-    svgParts.push(
-      `<rect x="${px(4395)}" y="${py(255)}" width="${sc(600)}" height="${sc(500)}" fill="#f3eadc" stroke="#57412b" stroke-width="1.8"/>`
+      `<line x1="${px(4695)}" y1="${py(835)}" x2="${px(4695)}" y2="${py(855)}" stroke="#334155" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<rect x="${px(4755)}" y="${py(295)}" width="${sc(210)}" height="${sc(403)}" rx="3" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="4 2"/>`
+      `<text x="${px(4695)}" y="${py(530)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">WARDROBE</text>`
     );
     svgParts.push(
-      `<text x="${px(4860)}" y="${py(500)}" transform="rotate(-90 ${px(4860)} ${py(500)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>`
-    );
-    svgParts.push(
-      `<rect x="${px(4440)}" y="${py(385)}" width="${sc(290)}" height="${sc(210)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>`
-    );
-    svgParts.push(
-      `<text x="${px(4600)}" y="${py(330)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">STUDY 600</text>`
-    );
-    svgParts.push(
-      `<text x="${px(4585)}" y="${py(500)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP</text>`
-    );
-    svgParts.push(
-      `<text x="${px(4590)}" y="${py(690)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#57412b" text-anchor="middle">KB · STOOL</text>`
+      `<text x="${px(4695)}" y="${py(625)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×600</text>`
     );
   } else {
   // 2c2. Custom Cabinets 1 & 2 (50cm deep, shifted west -160mm for BR3 122×190 bed, X: 4495..4995)
@@ -812,7 +801,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<text x="${px(cx)}" y="${py(cy + 14)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>`
     );
   };
-  drawSplitAC(isPlanC ? 2660 : 2900, 255, isPlanC ? 3560 : 3800, 465, 425); // Living room top wall (above sofa)
+  drawSplitAC(isPlanC ? 3150 : 2900, 255, isPlanC ? 4050 : 3800, 465, 425); // Living room top wall (above sofa)
   drawSplitAC(5405, 255, 6205, 455, 415); // Bedroom 3 top wall (above headboard)
   drawSplitAC(3680, 3030, 4480, 3230, 3190); // Bedroom 1 north wall (above door lintel)
   drawSplitAC(5590, 4570, 6390, 4770, 4610); // Bedroom 2 south wall

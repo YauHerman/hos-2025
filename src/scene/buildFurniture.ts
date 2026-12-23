@@ -852,8 +852,8 @@ export function buildNobleFurniture(
       hits.push(m);
     };
 
-    // Static outer clear-lacquered pine frame (Plan C shifts 240mm left to widen Zone W wardrobe)
-    const sx = isPlanC ? -240 : 0;
+    // Static outer clear-lacquered pine frame (Plan C shifts 250mm right to give extra dining chair space)
+    const sx = isPlanC ? 250 : 0;
     addStatic(2580 + sx, 255, 4120 + sx, 305, 110, 375, pineFrame); // Rear rail
     // Left pine side frame & armrest
     addStatic(2580 + sx, 255, 2650 + sx, 325, 0, 590, pineFrame); // Rear leg
@@ -921,9 +921,9 @@ export function buildNobleFurniture(
     });
   }
 
-  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: tucked under Zone W study desk)
-  const subX = isPlanC ? 4755 : 2335;
-  const subY = isPlanC ? 295 : 270;
+  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: tucked under ÅLHULT dining table)
+  const subX = isPlanC ? 1420 : 2335;
+  const subY = 270;
   g.add(box(subX + 10, subY + 10, subX + 200, subY + 393, 0, 12, bikeTire)); // Rubber feet base
   g.add(box(subX, subY, subX + 210, subY + 403, 12, 403, soundbarCloth)); // Main cabinet
   const subRing = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.014, 28), darkGreyMetal);
@@ -955,40 +955,31 @@ export function buildNobleFurniture(
   }
 
   // 2a-mid. Split-Type Indoor Air Conditioner #1 — Living Room (above sofa, top wall, facing South +Y)
-  addSplitAC(isPlanC ? 2660 : 2900, 252, isPlanC ? 3560 : 3800, 467, 2145, 2440, 'south');
+  addSplitAC(isPlanC ? 3150 : 2900, 252, isPlanC ? 4050 : 3800, 467, 2145, 2440, 'south');
 
   if (isPlanC) {
-    // 2c (Plan C). Raised TV Cabinet (H76 × D37 cm, X: 1900..4020, Y: 2320..2690) + Top Piano Drawer + Direct Soundbar + Narrower Wood Board-Game Cabinet (X: 1900..2215)
-    g.add(box(2215, 2665, 4020, 2690, 760, 2550, oakSlatMat)); // Widened honey-oak feature wall behind raised TV (1805 mm)
-    for (let sx = 2255; sx < 4000; sx += 95) {
+    // 2c (Plan C). Raised TV Cabinet (H76 × D37 cm, X: 2400..4020, Y: 2320..2690) + Top Piano Drawer + Direct Soundbar + 50cm Board-Game & Middle Study Cabinet (X: 1900..2400)
+    g.add(box(2400, 2665, 4020, 2690, 760, 2550, oakSlatMat)); // Honey-oak feature wall behind raised TV (1620 mm)
+    for (let sx = 2440; sx < 4000; sx += 95) {
       g.add(box(sx, 2656, sx + 32, 2665, 760, 2550, platformTrim));
     }
-    g.add(box(2230, 2642, 4005, 2656, 2525, 2548, warmLed, false, false)); // Top ceiling cove LED
+    g.add(box(2415, 2642, 4005, 2656, 2525, 2548, warmLed, false, false)); // Top ceiling cove LED
     g.add(box(1915, 2325, 4005, 2340, 6, 20, warmLed, false, false)); // Under-cabinet concealed warm LED
 
-    // Base plinth & continuous white quartz top slab (Z: 742..760)
+    // Base plinth & continuous white quartz / study desk top slab (Z: 742..760)
     g.add(box(1900, 2332, 4020, 2665, 2, 30, platformTrim));
     g.add(box(1900, 2320, 4020, 2665, 742, 760, stoneWhite));
     // Horizontal divider under piano drawer (Z: 532..548)
-    g.add(box(2215, 2320, 4020, 2665, 532, 548, platformOak));
+    g.add(box(2400, 2320, 4020, 2665, 532, 548, platformOak));
 
-    // Left lower TV cabinet (X: 1900..2215, 315 mm wide, Z: 30..742) with single fluted honey-oak door
-    g.add(box(1900, 2320, 2215, 2665, 30, 742, oakSlatMat));
-    g.add(box(1906, 2317, 2209, 2320, 36, 736, oakSlatMat));
-    for (let fx = 1930; fx < 2191; fx += 44) {
-      g.add(box(fx, 2314, fx + 14, 2317, 44, 728, platformTrim));
-    }
-    g.add(box(2176, 2309, 2188, 2314, 520, 665, matteBlack));
-
-    // Center lower TV cabinet below piano drawer (X: 2215..3540, Z: 30..532) — 3 balanced bays
-    g.add(box(2215, 2320, 3540, 2665, 30, 532, oakSlatMat));
+    // Center lower TV cabinet below piano drawer (X: 2400..3540, Z: 30..532) — 2 balanced bays
+    g.add(box(2400, 2320, 3540, 2665, 30, 532, oakSlatMat));
     for (const [idx, [dx1, dx2]] of ([
-      [2220, 2655],
-      [2661, 3095],
-      [3101, 3535],
+      [2406, 2968],
+      [2974, 3535],
     ] as const).entries()) {
-      g.add(box(dx1, 2317, dx2, 2320, 36, 526, idx === 1 ? flutedDarkGlass : oakSlatMat));
-      if (idx !== 1) {
+      g.add(box(dx1, 2317, dx2, 2320, 36, 526, idx === 0 ? flutedDarkGlass : oakSlatMat));
+      if (idx !== 0) {
         for (let fx = dx1 + 26; fx < dx2 - 18; fx += 44) {
           g.add(box(fx, 2314, fx + 14, 2317, 44, 518, platformTrim));
         }
@@ -1049,36 +1040,36 @@ export function buildNobleFurniture(
       });
     }
 
-    // Interactive Top-Section Half-Hidden Pull-Out Yamaha P-125 Piano Drawer (X: 2425..3795, centered at X=3110, Z: 550..740, opens North -Y)
+    // Interactive Top-Section Half-Hidden Pull-Out Yamaha P-125 Piano Drawer (X: 2585..3955, centered at X=3270, Z: 550..740, opens North -Y)
     {
       const id = 'tvcab-piano-drawer';
       const pGroup = new THREE.Group();
-      const basePos = p2w(3110, 2320, 550);
+      const basePos = p2w(3270, 2320, 550);
       pGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
       const addP = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
-        hits.push(addLocalBox(pGroup, 3110, 2320, 550, x1, y1, x2, y2, z1, z2, mat, id));
+        hits.push(addLocalBox(pGroup, 3270, 2320, 550, x1, y1, x2, y2, z1, z2, mat, id));
       };
       // Tray base & half-hidden front fascia (reveals upper keys neatly)
-      addP(2425, 2320, 3795, 2650, 550, 566, matteWhite);
-      addP(2425, 2320, 3795, 2340, 550, 640, platformTrim);
-      addP(3005, 2314, 3215, 2320, 622, 637, darkBronzeFrame);
+      addP(2585, 2320, 3955, 2650, 550, 566, matteWhite);
+      addP(2585, 2320, 3955, 2340, 550, 640, platformTrim);
+      addP(3165, 2314, 3375, 2320, 622, 637, darkBronzeFrame);
       // Yamaha P-125 (1326 × 295 × 166 mm, keys facing North -Y into Living Room)
-      addP(2447, 2495, 3773, 2645, 566, 730, pianoBlack); // Rear main housing
-      addP(2447, 2350, 2480, 2495, 566, 684, pianoBlack); // West cheek block
-      addP(3740, 2350, 3773, 2495, 566, 684, pianoBlack); // East cheek block
-      addP(2480, 2350, 3740, 2495, 566, 617, pianoBlack); // Lower keybed rail
-      addP(2480, 2492, 3740, 2498, 667, 678, chrome); // Silver accent stripe
-      addP(2500, 2535, 2800, 2625, 730, 734, darkGreyMetal); // Left speaker grille
-      addP(3420, 2535, 3720, 2625, 730, 734, darkGreyMetal); // Right speaker grille
-      addP(2875, 2525, 3035, 2565, 730, 735, lgSilver); // Control buttons
-      addP(2480, 2352, 3740, 2494, 617, 650, pianoKeys); // 88-key white keybed
+      addP(2607, 2495, 3933, 2645, 566, 730, pianoBlack); // Rear main housing
+      addP(2607, 2350, 2640, 2495, 566, 684, pianoBlack); // West cheek block
+      addP(3900, 2350, 3933, 2495, 566, 684, pianoBlack); // East cheek block
+      addP(2640, 2350, 3900, 2495, 566, 617, pianoBlack); // Lower keybed rail
+      addP(2640, 2492, 3900, 2498, 667, 678, chrome); // Silver accent stripe
+      addP(2660, 2535, 2960, 2625, 730, 734, darkGreyMetal); // Left speaker grille
+      addP(3580, 2535, 3880, 2625, 730, 734, darkGreyMetal); // Right speaker grille
+      addP(3035, 2525, 3195, 2565, 730, 735, lgSilver); // Control buttons
+      addP(2640, 2352, 3900, 2494, 617, 650, pianoKeys); // 88-key white keybed
       const blackOffsets = [1, 2, 4, 5, 6];
       const semiW = 1260 / 52;
       for (let oct = 0; oct < 7; oct++) {
         for (const k of blackOffsets) {
-          const kx = 2503 + (oct * 7 + k) * semiW;
-          if (kx + 12 <= 3735) {
+          const kx = 2663 + (oct * 7 + k) * semiW;
+          if (kx + 12 <= 3895) {
             addP(kx, 2398, kx + 12, 2492, 650, 666, pianoBlack);
           }
         }
@@ -1095,87 +1086,181 @@ export function buildNobleFurniture(
       });
     }
 
-    // Samsung HW-Q950T Soundbar sitting DIRECTLY on the raised TV cabinet quartz top (X: 2494..3726, centered at X=3110, Z: 760..830)
-    g.add(box(2494, 2445, 3726, 2583, 760, 830, soundbarCloth));
-    g.add(box(2590, 2470, 2840, 2555, 830, 833, darkGreyMetal));
-    g.add(box(3380, 2470, 3630, 2555, 830, 833, darkGreyMetal));
-    g.add(box(3580, 2443, 3620, 2445, 787, 800, coolLed, false, false));
+    // Samsung HW-Q950T Soundbar sitting DIRECTLY on the raised TV cabinet quartz top (X: 2654..3886, centered at X=3270, Z: 760..830)
+    g.add(box(2654, 2445, 3886, 2583, 760, 830, soundbarCloth));
+    g.add(box(2750, 2470, 3000, 2555, 830, 833, darkGreyMetal));
+    g.add(box(3540, 2470, 3790, 2555, 830, 833, darkGreyMetal));
+    g.add(box(3740, 2443, 3780, 2445, 787, 800, coolLed, false, false));
 
-    // Wall-Mounted 55" LG CX OLED TV centered above soundbar (X: 2496..3724, centered at X=3110, Z: 900..1606)
-    g.add(box(2910, 2645, 3310, 2665, 1070, 1330, darkGreyMetal));
-    g.add(box(2572, 2616, 3648, 2651, 900, 1188, darkGreyMetal));
-    g.add(box(2500, 2612, 3720, 2616, 902, 1604, darkGreyMetal));
-    g.add(box(2496, 2606, 3724, 2612, 900, 1606, oledScreen));
+    // Wall-Mounted 55" LG CX OLED TV centered above soundbar (X: 2656..3884, centered at X=3270, Z: 900..1606)
+    g.add(box(3070, 2645, 3470, 2665, 1070, 1330, darkGreyMetal));
+    g.add(box(2732, 2616, 3808, 2651, 900, 1188, darkGreyMetal));
+    g.add(box(2660, 2612, 3880, 2616, 902, 1604, darkGreyMetal));
+    g.add(box(2656, 2606, 3884, 2612, 900, 1606, oledScreen));
 
-    // Upper Wood Board-Game Cabinet on Top of Left TV Cabinet (X: 1900..2215, 315 mm wide, Z: 760..2550)
-    g.add(box(1900, 2672, 2215, 2690, 760, 2550, oakSlatMat)); // Back panel
-    g.add(box(1900, 2320, 1918, 2672, 760, 2550, oakSlatMat)); // West wood cheek
-    g.add(box(2197, 2320, 2215, 2672, 760, 2550, oakSlatMat)); // East wood cheek
-    g.add(box(1918, 2320, 2197, 2672, 2532, 2550, oakSlatMat)); // Top cap
-    // Shelves creating open Switch 2 cubby (Z: 760..980) + 4 board-game tiers (Z: 980..2532)
-    for (const sz of [980, 1340, 1700, 2060]) {
-      g.add(box(1918, 2328, 2197, 2672, sz, sz + 18, oakSlatMat));
+    // 50 cm Board-Game + Middle Study Tower (X: 1900..2400, Y: 2320..2690, Z: 0..2550)
+    // Outer carcass
+    g.add(box(1900, 2665, 2400, 2690, 30, 2550, oakSlatMat)); // Full-height back panel
+    g.add(box(1900, 2320, 1918, 2665, 30, 2550, oakSlatMat)); // West cheek
+    g.add(box(2382, 2320, 2400, 2665, 30, 2550, oakSlatMat)); // East cheek
+    g.add(box(1918, 2320, 2382, 2665, 2532, 2550, oakSlatMat)); // Top ceiling cap
+    g.add(box(1918, 2320, 2382, 2665, 636, 645, platformOak)); // Divider above bottom drawers
+
+    // Bottom Section (Z: 34..636) — 3 Interactive Pull-Out Drawers (opening North -Y)
+    for (const [idx, [dz1, dz2]] of (
+      [
+        [34, 228],
+        [236, 430],
+        [438, 636],
+      ] as const
+    ).entries()) {
+      const id = `tv-study-drawer-${idx + 1}`;
+      const dGroup = new THREE.Group();
+      const basePos = p2w(2150, 2320, (dz1 + dz2) / 2);
+      dGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      hits.push(addLocalBox(dGroup, 2150, 2320, (dz1 + dz2) / 2, 1906, 2317, 2394, 2336, dz1, dz2, oakSlatMat, id));
+      for (let fx = 1930; fx < 2376; fx += 44) {
+        addLocalBox(dGroup, 2150, 2320, (dz1 + dz2) / 2, fx, 2314, fx + 14, 2317, dz1 + 8, dz2 - 8, platformTrim, id);
+      }
+      hits.push(addLocalBox(dGroup, 2150, 2320, (dz1 + dz2) / 2, 2080, 2308, 2220, 2314, dz2 - 36, dz2 - 22, matteBlack, id));
+      hits.push(addLocalBox(dGroup, 2150, 2320, (dz1 + dz2) / 2, 1922, 2336, 2378, 2655, dz1 + 4, dz2 - 24, matteWhite, id));
+      g.add(dGroup);
+      interactiveFurniture.push({
+        id,
+        name: `Study Tower Bottom Drawer ${idx + 1}`,
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: dGroup, kind: 'slide', basePos, slideOffsetWorld: new THREE.Vector3(0, 0, -0.3) }],
+      });
     }
-    g.add(box(1935, 2345, 2180, 2365, 966, 980, warmLed, false, false)); // Warm LED in Switch 2 cubby
 
-    // Docked Nintendo Switch 2 centered inside 279mm clear open lower cubby (X: 1922..2194, Y: 2445..2515, Z: 760..876)
-    g.add(box(1957, 2451, 2158, 2503, 760, 875, pianoBlack));
-    g.add(box(2040, 2449, 2076, 2451, 805, 835, darkGreyMetal));
-    g.add(box(1964, 2470, 2152, 2485, 772, 876, oledScreen));
-    g.add(box(1922, 2468, 1964, 2487, 766, 876, bikeCarbon));
-    g.add(box(2152, 2468, 2194, 2487, 766, 876, bikeCarbon));
-    g.add(box(1961, 2468, 1964, 2487, 772, 870, switchBlue));
-    g.add(box(2152, 2468, 2155, 2487, 772, 870, switchCoral));
-    g.add(box(1937, 2463, 1949, 2468, 832, 844, darkGreyMetal));
-    g.add(box(2167, 2463, 2179, 2468, 832, 844, darkGreyMetal));
+    // Middle Study Section (Z: 645..1420)
+    // Interactive Half-Hidden Pull-Out Keyboard & Mouse Drawer (Z: 645..738, opens North -Y like Plan A Cabinet 2)
+    {
+      const id = 'tv-study-kb-drawer';
+      const kGroup = new THREE.Group();
+      const basePos = p2w(2150, 2320, 645);
+      kGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      const addK = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
+        hits.push(addLocalBox(kGroup, 2150, 2320, 645, x1, y1, x2, y2, z1, z2, mat, id));
+      };
+      addK(1920, 2322, 2380, 2655, 645, 660, matteWhite); // Tray base
+      addK(1920, 2320, 2380, 2338, 645, 698, ashWood); // Half-hidden front fascia
+      addK(2080, 2313, 2220, 2320, 676, 690, darkBronzeFrame); // Pull handle
+      addK(1935, 2360, 2365, 2555, 660, 664, darkGreyMetal); // Desk mat
+      addK(1945, 2380, 2255, 2495, 664, 682, lgSilver); // Keyboard chassis
+      addK(1955, 2390, 2245, 2485, 682, 688, pianoKeys); // Keycaps
+      addK(2288, 2395, 2353, 2495, 664, 692, pianoBlack); // Mouse
+      g.add(kGroup);
+      interactiveFurniture.push({
+        id,
+        name: 'Study Keyboard & Mouse Drawer',
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: kGroup, kind: 'slide', basePos, slideOffsetWorld: new THREE.Vector3(0, 0, -0.28) }],
+      });
+    }
 
-    // Board-Game Boxes stacked inside the narrow 315 mm cabinet (X: 1930..2185, Z: 998..2532)
+    // Illuminated Study Niche (Z: 760..1420)
+    for (let sx = 1945; sx < 2370; sx += 64) {
+      g.add(box(sx, 2652, sx + 20, 2665, 760, 1420, platformTrim)); // Slatted oak back panel
+    }
+    g.add(box(1940, 2345, 2360, 2365, 1406, 1420, warmLed, false, false)); // Warm task LED strip
+
+    // Open Laptop on Z=760 desk top facing North (-Y into living room)
+    g.add(box(1995, 2425, 2305, 2625, 760, 774, lgSilver)); // Laptop base
+    g.add(box(2020, 2495, 2280, 2595, 774, 777, pianoBlack)); // Keys
+    g.add(box(2100, 2438, 2200, 2486, 774, 777, darkGreyMetal)); // Trackpad
+    const studyLid = new THREE.Group();
+    studyLid.position.copy(p2w(2150, 2625, 774));
+    studyLid.rotation.x = 0.24; // Tilted slightly back facing North (-Y)
+    const sLidBack = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.205, 0.008), lgSilver);
+    sLidBack.position.set(0, 0.102, 0.004);
+    sLidBack.castShadow = true;
+    const sLidScreen = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.185, 0.003), laptopScreenMat);
+    sLidScreen.position.set(0, 0.104, -0.001);
+    studyLid.add(sLidBack, sLidScreen);
+    g.add(studyLid);
+
+    // Mid Open Shelf inside Study Niche (Z: 1120..1138) holding Docked Nintendo Switch 2 + Mug
+    g.add(box(1918, 2345, 2382, 2665, 1120, 1138, ashWood));
+    g.add(box(1973, 2456, 2174, 2508, 1138, 1253, pianoBlack)); // Switch 2 dock
+    g.add(box(2056, 2454, 2092, 2456, 1183, 1213, darkGreyMetal)); // Dock emblem
+    g.add(box(1980, 2475, 2168, 2490, 1150, 1254, oledScreen)); // Console screen
+    g.add(box(1938, 2473, 1980, 2492, 1144, 1254, bikeCarbon)); // Left Joy-Con 2
+    g.add(box(2168, 2473, 2210, 2492, 1144, 1254, bikeCarbon)); // Right Joy-Con 2
+    g.add(box(1977, 2473, 1980, 2492, 1150, 1248, switchBlue)); // Left inner rail
+    g.add(box(2168, 2473, 2171, 2492, 1150, 1248, switchCoral)); // Right inner rail
+    g.add(box(1953, 2468, 1965, 2473, 1210, 1222, darkGreyMetal)); // Left stick
+    g.add(box(2183, 2468, 2195, 2473, 1210, 1222, darkGreyMetal)); // Right stick
+    const studyCup = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.095, 14), ceramicCream);
+    studyCup.position.copy(p2w(2305, 2495, 1185));
+    g.add(studyCup);
+
+    // Upper Board-Game Cabinet (Z: 1420..2550) — 3 shelves + colorful board-game boxes
+    for (const sz of [1420, 1790, 2160]) {
+      g.add(box(1918, 2328, 2382, 2665, sz, sz + 18, oakSlatMat));
+    }
     const movedGameBoxes: Array<[number, number, number, number, number, number, THREE.Material]> = [
-      // Tier 1 (Z: 998..1340) — flat stacks
-      [1932, 2375, 2183, 2635, 998, 1082, accentRust],
-      [1940, 2385, 2175, 2625, 1082, 1160, accentGold],
-      [1936, 2380, 2179, 2630, 1160, 1236, accentBlue],
-      // Tier 2 (Z: 1358..1700) — vertical spine-out
-      [1932, 2375, 2008, 2630, 1358, 1605, accentBlue],
-      [2016, 2380, 2092, 2625, 1358, 1590, accentRust],
-      [2100, 2375, 2180, 2630, 1358, 1612, accentGold],
-      // Tier 3 (Z: 1718..2060) — flat stacks
-      [1934, 2380, 2182, 2625, 1718, 1805, accentGreen],
-      [1944, 2390, 2174, 2615, 1805, 1885, matteWhite],
-      [1938, 2382, 2178, 2628, 1885, 1968, accentRust],
-      // Tier 4 (Z: 2078..2532) — vertical + top flat box
-      [1936, 2385, 2012, 2628, 2078, 2338, accentBlue],
-      [2020, 2390, 2096, 2625, 2078, 2320, accentGold],
-      [2104, 2385, 2180, 2625, 2078, 2345, accentGreen],
-      [1942, 2395, 2172, 2618, 2345, 2435, matteWhite],
+      // Tier 1 (Z: 1438..1790) — flat stacks
+      [1932, 2375, 2145, 2630, 1438, 1522, accentRust],
+      [1940, 2385, 2138, 2620, 1522, 1602, accentGold],
+      [2162, 2378, 2368, 2628, 1438, 1515, accentBlue],
+      [2170, 2388, 2360, 2618, 1515, 1598, accentGreen],
+      // Tier 2 (Z: 1808..2160) — vertical spine-out
+      [1932, 2375, 2008, 2630, 1808, 2065, accentBlue],
+      [2016, 2380, 2092, 2625, 1808, 2050, accentRust],
+      [2100, 2375, 2178, 2630, 1808, 2070, accentGold],
+      [2190, 2385, 2368, 2625, 1808, 1898, matteWhite],
+      [2198, 2395, 2360, 2615, 1898, 1982, accentGreen],
+      // Tier 3 (Z: 2178..2532) — flat stacks
+      [1936, 2385, 2145, 2625, 2178, 2295, accentGreen],
+      [2160, 2385, 2366, 2625, 2178, 2305, accentRust],
+      [1955, 2400, 2135, 2612, 2295, 2395, accentBlue],
     ];
     for (const [bx1, by1, bx2, by2, bz1, bz2, bmat] of movedGameBoxes) {
       g.add(box(bx1, by1, bx2, by2, bz1, bz2, bmat));
     }
 
-    // Interactive Single Solid Fluted Wood Door for Narrow Board-Game Cabinet (opening North -Y)
+    // Interactive Double Solid Fluted Wood Doors for Upper Board-Game Cabinet (Z: 1424..2544, opening North -Y)
     {
       const id = 'tv-boardgame-doors';
       const hitMeshes: THREE.Object3D[] = [];
+      const addBgLeaf = (parent: THREE.Group, gx: number, gy: number, gz: number, x1: number, x2: number, handleX: number) => {
+        hitMeshes.push(addLocalBox(parent, gx, gy, gz, x1, 2314, x2, 2334, 1424, 2544, oakSlatMat, id));
+        for (let fx = x1 + 22; fx < x2 - 18; fx += 44) {
+          addLocalBox(parent, gx, gy, gz, fx, 2311, fx + 12, 2314, 1436, 2532, platformTrim, id);
+        }
+        hitMeshes.push(addLocalBox(parent, gx, gy, gz, handleX, 2306, handleX + 12, 2314, 1520, 1740, matteBlack, id));
+      };
       const leftDoor = new THREE.Group();
-      const leftBase = p2w(1912, 2324, 984);
+      const leftBase = p2w(1912, 2324, 1424);
       leftDoor.position.copy(leftBase);
-      hitMeshes.push(addLocalBox(leftDoor, 1912, 2324, 984, 1912, 2314, 2204, 2334, 984, 2544, oakSlatMat, id));
-      for (let fx = 1934; fx < 2186; fx += 44) {
-        addLocalBox(leftDoor, 1912, 2324, 984, fx, 2311, fx + 12, 2314, 996, 2532, platformTrim, id);
-      }
-      hitMeshes.push(addLocalBox(leftDoor, 1912, 2324, 984, 2174, 2306, 2186, 2314, 1220, 1440, matteBlack, id));
+      addBgLeaf(leftDoor, 1912, 2324, 1424, 1912, 2147, 2120);
       g.add(leftDoor);
+
+      const rightDoor = new THREE.Group();
+      const rightBase = p2w(2388, 2324, 1424);
+      rightDoor.position.copy(rightBase);
+      addBgLeaf(rightDoor, 2388, 2324, 1424, 2153, 2388, 2168);
+      g.add(rightDoor);
 
       interactiveFurniture.push({
         id,
-        name: 'Board-Game Cabinet Wood Door',
+        name: 'Board-Game Cabinet Wood Doors',
         hitMeshes,
         isOpen: false,
         currentT: 0,
         targetT: 0,
         parts: [
           { group: leftDoor, kind: 'hinge', basePos: leftBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+          { group: rightDoor, kind: 'hinge', basePos: rightBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
         ],
       });
     }
@@ -1374,151 +1459,55 @@ export function buildNobleFurniture(
   }
 
   if (isPlanC) {
-    // 2e (Plan C). Zone "W" — Widened Wardrobe (495mm) + 60 cm Study Tower w/ Under-Desk Subwoofer (X: 3900..4995, Y: 255..755, Z: 0..2550, D=50 cm, facing South +Y)
-    // Carcass outer shell
-    g.add(box(3900, 255, 4995, 272, 0, 2550, matteWhite)); // North back panel
-    g.add(box(3900, 272, 3918, 755, 0, 2550, creamPanel)); // West side cheek
-    g.add(box(4380, 272, 4398, 755, 0, 2550, creamPanel)); // Divider: 495mm Wardrobe | 600mm Study Desk
-    g.add(box(4977, 272, 4995, 755, 0, 2550, creamPanel)); // East side cheek
-    g.add(box(3900, 255, 4995, 755, 2532, 2550, creamPanel)); // Top ceiling cap
-
-    // Left Column (X: 3900..4395, 495 W × 500 D × 2,550 H) — Widened Full-Height Wardrobe
-    g.add(box(3918, 272, 4380, 738, 2, 36, platformTrim)); // Base plinth
+    // 2e (Plan C). Zone "W" — Full-Height 60 × 60 cm Wardrobe flush next to Bedroom 3 (X: 4395..4995, Y: 255..855, Z: 0..2550, facing South +Y)
+    g.add(box(4395, 255, 4995, 272, 0, 2550, matteWhite)); // North back panel
+    g.add(box(4395, 272, 4413, 855, 0, 2550, creamPanel)); // West side cheek
+    g.add(box(4977, 272, 4995, 855, 0, 2550, creamPanel)); // East side cheek
+    g.add(box(4395, 255, 4995, 855, 2532, 2550, creamPanel)); // Top ceiling cap
+    g.add(box(4413, 272, 4977, 838, 2, 36, platformTrim)); // Base plinth
     for (const sz of [340, 680, 2120]) {
-      g.add(box(3918, 272, 4380, 734, sz, sz + 18, matteWhite));
+      g.add(box(4413, 272, 4977, 834, sz, sz + 18, matteWhite));
     }
-    g.add(box(3918, 495, 4380, 515, 2040, 2060, chrome)); // Horizontal hanging rail
+    g.add(box(4413, 545, 4977, 565, 2040, 2060, chrome)); // Horizontal hanging rail
     for (const [gx, gmat] of [
-      [3965, accentBlue],
-      [4055, stoneWhite],
-      [4145, accentRust],
-      [4235, darkGreyMetal],
-      [4315, accentGreen],
+      [4450, accentBlue],
+      [4555, stoneWhite],
+      [4660, accentRust],
+      [4765, darkGreyMetal],
+      [4870, accentGreen],
     ] as const) {
-      g.add(box(gx, 345, gx + 48, 665, 1320, 2040, gmat));
+      g.add(box(gx, 365, gx + 54, 735, 1320, 2040, gmat));
     }
-    g.add(box(3960, 320, 4330, 650, 358, 495, accentGold)); // Folded stack 1
-    g.add(box(3960, 320, 4330, 650, 698, 825, accentGreen)); // Folded stack 2
-    // Interactive widened wardrobe door (hinged West, opens South +Y)
+    g.add(box(4465, 340, 4915, 725, 358, 495, accentGold)); // Folded stack 1
+    g.add(box(4465, 340, 4915, 725, 698, 825, accentGreen)); // Folded stack 2
+    // Interactive double hinged cream doors (opening South +Y)
     {
       const id = 'zonew-wardrobe-door';
-      const doorGroup = new THREE.Group();
-      const basePos = p2w(3912, 745, 38);
-      doorGroup.position.copy(basePos);
-      const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(doorGroup, 3912, 745, 38, 3904, 736, 4390, 756, 38, 2528, creamPanel, id));
-      hits.push(addLocalBox(doorGroup, 3912, 745, 38, 4352, 756, 4368, 764, 1020, 1280, platformTrim, id));
-      g.add(doorGroup);
-      interactiveFurniture.push({
-        id,
-        name: 'Zone W Wardrobe Door',
-        hitMeshes: hits,
-        isOpen: false,
-        currentT: 0,
-        targetT: 0,
-        parts: [{ group: doorGroup, kind: 'hinge', basePos, closedRotY: 0, openRotY: Math.PI * 0.48 }],
-      });
-    }
-
-    // Right Bay (X: 4395..4995, exact 600 W × 500 D × 2,550 H) — Study Desk + Pull-Out KB Tray + Under-Desk Sub + Upper Storage
-    // Compact study stool tucked left beside the under-desk Q950T subwoofer (X: 4755..4965)
-    g.add(box(4430, 485, 4715, 720, 428, 460, ashWood));
-    for (const sx of [4450, 4669]) {
-      for (const sy of [505, 674]) {
-        g.add(box(sx, sy, sx + 26, sy + 26, 0, 428, darkGreyMetal));
-      }
-    }
-    // Interactive Pull-Out Keyboard & Mouse Tray (Z: 645..720, slides South +0.28 m)
-    {
-      const id = 'zonew-kb-drawer';
-      const kGroup = new THREE.Group();
-      const basePos = p2w(4688, 755, 650);
-      kGroup.position.copy(basePos);
-      const hits: THREE.Object3D[] = [];
-      const addK = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
-        hits.push(addLocalBox(kGroup, 4688, 755, 650, x1, y1, x2, y2, z1, z2, mat, id));
-      };
-      addK(4404, 300, 4970, 752, 650, 666, matteWhite); // Tray base
-      addK(4404, 735, 4970, 755, 650, 706, ashWood); // Front fascia
-      addK(4610, 755, 4766, 762, 682, 696, darkBronzeFrame); // Pull bar
-      addK(4440, 415, 4935, 700, 666, 670, darkGreyMetal); // Desk mat
-      addK(4475, 505, 4780, 635, 670, 688, lgSilver); // Keyboard chassis
-      addK(4488, 515, 4767, 625, 688, 694, pianoKeys); // Keycaps
-      addK(4830, 530, 4895, 630, 670, 698, pianoBlack); // Mouse
-      g.add(kGroup);
-      interactiveFurniture.push({
-        id,
-        name: 'Study Tower Keyboard & Mouse Tray',
-        hitMeshes: hits,
-        isOpen: false,
-        currentT: 0,
-        targetT: 0,
-        parts: [{ group: kGroup, kind: 'slide', basePos, slideOffsetWorld: new THREE.Vector3(0, 0, 0.28) }],
-      });
-    }
-    // Warm honey-oak desk surface (Z: 720..750) + Open Laptop facing South (+Y)
-    g.add(box(4398, 272, 4977, 755, 720, 750, ashWood));
-    g.add(box(4530, 385, 4845, 595, 750, 764, lgSilver)); // Laptop base
-    g.add(box(4555, 415, 4820, 520, 764, 767, pianoBlack)); // Keys
-    g.add(box(4635, 530, 4740, 582, 764, 767, darkGreyMetal)); // Trackpad
-    const towerLid = new THREE.Group();
-    towerLid.position.copy(p2w(4687, 385, 764));
-    towerLid.rotation.x = -0.24; // Tilted slightly back facing South (+Y)
-    const tLidBack = new THREE.Mesh(new THREE.BoxGeometry(0.315, 0.215, 0.008), lgSilver);
-    tLidBack.position.set(0, 0.107, -0.004);
-    tLidBack.castShadow = true;
-    const tLidScreen = new THREE.Mesh(new THREE.BoxGeometry(0.295, 0.195, 0.003), laptopScreenMat);
-    tLidScreen.position.set(0, 0.109, 0.001);
-    towerLid.add(tLidBack, tLidScreen);
-    g.add(towerLid);
-
-    // Illuminated oak-slatted study niche (Z: 750..1420)
-    g.add(box(4398, 272, 4977, 292, 750, 1420, oakSlatMat));
-    for (let sx = 4425; sx < 4960; sx += 66) {
-      g.add(box(sx, 292, sx + 22, 306, 750, 1420, platformTrim));
-    }
-    g.add(box(4398, 292, 4977, 505, 1120, 1138, ashWood)); // Mid study shelf
-    g.add(box(4420, 320, 4955, 340, 1406, 1420, warmLed, false, false)); // Warm task LED strip
-    // Niche books & ceramic cup
-    g.add(box(4440, 330, 4480, 475, 1138, 1345, accentBlue));
-    g.add(box(4485, 335, 4520, 475, 1138, 1325, accentGold));
-    g.add(box(4526, 330, 4565, 475, 1138, 1355, accentRust));
-    const deskCup = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.034, 0.095, 14), ceramicCream);
-    deskCup.position.copy(p2w(4870, 400, 1186));
-    g.add(deskCup);
-
-    // Upper full-depth storage cabinet above study niche (Z: 1420..2532)
-    g.add(box(4398, 272, 4977, 755, 1420, 1438, creamPanel));
-    g.add(box(4398, 272, 4977, 738, 1960, 1978, matteWhite));
-    g.add(box(4465, 340, 4880, 660, 1438, 1595, matteWhite)); // Storage bin 1
-    g.add(box(4480, 355, 4870, 645, 1978, 2145, accentBlue)); // Storage bin 2
-    {
-      const id = 'zonew-upper-doors';
       const hitMeshes: THREE.Object3D[] = [];
-      const leftDoor = new THREE.Group();
-      const leftBase = p2w(4405, 745, 1426);
-      leftDoor.position.copy(leftBase);
-      hitMeshes.push(addLocalBox(leftDoor, 4405, 745, 1426, 4398, 736, 4684, 756, 1426, 2528, creamPanel, id));
-      hitMeshes.push(addLocalBox(leftDoor, 4405, 745, 1426, 4650, 756, 4666, 764, 1510, 1730, platformTrim, id));
-      g.add(leftDoor);
+      const westDoor = new THREE.Group();
+      const westBase = p2w(4407, 845, 38);
+      westDoor.position.copy(westBase);
+      hitMeshes.push(addLocalBox(westDoor, 4407, 845, 38, 4399, 836, 4691, 856, 38, 2528, creamPanel, id));
+      hitMeshes.push(addLocalBox(westDoor, 4407, 845, 38, 4656, 856, 4672, 864, 1020, 1280, platformTrim, id));
+      g.add(westDoor);
 
-      const rightDoor = new THREE.Group();
-      const rightBase = p2w(4985, 745, 1426);
-      rightDoor.position.copy(rightBase);
-      hitMeshes.push(addLocalBox(rightDoor, 4985, 745, 1426, 4690, 736, 4977, 756, 1426, 2528, creamPanel, id));
-      hitMeshes.push(addLocalBox(rightDoor, 4985, 745, 1426, 4708, 756, 4724, 764, 1510, 1730, platformTrim, id));
-      g.add(rightDoor);
+      const eastDoor = new THREE.Group();
+      const eastBase = p2w(4981, 845, 38);
+      eastDoor.position.copy(eastBase);
+      hitMeshes.push(addLocalBox(eastDoor, 4981, 845, 38, 4697, 836, 4989, 856, 38, 2528, creamPanel, id));
+      hitMeshes.push(addLocalBox(eastDoor, 4981, 845, 38, 4716, 856, 4732, 864, 1020, 1280, platformTrim, id));
+      g.add(eastDoor);
 
       interactiveFurniture.push({
         id,
-        name: 'Study Tower Upper Doors',
+        name: 'Zone W Wardrobe Doors (60×60 cm)',
         hitMeshes,
         isOpen: false,
         currentT: 0,
         targetT: 0,
         parts: [
-          { group: leftDoor, kind: 'hinge', basePos: leftBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
-          { group: rightDoor, kind: 'hinge', basePos: rightBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+          { group: westDoor, kind: 'hinge', basePos: westBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
+          { group: eastDoor, kind: 'hinge', basePos: eastBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
         ],
       });
     }

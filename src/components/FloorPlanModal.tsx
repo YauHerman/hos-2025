@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Download, Layers, X, Maximize2 } from 'lucide-react';
 import { FLAT_METADATA } from '../data/flat15';
 import { getPlanConfig, type PlanId } from '../data/plans';
+import { buildFloorPlanSvg } from '../utils/floorplanSvg';
 
 interface FloorPlanModalProps {
   planId: PlanId;
@@ -9,6 +10,8 @@ interface FloorPlanModalProps {
   open: boolean;
   onClose: () => void;
 }
+
+const NORMALIZED_BASE_URL = (import.meta.env.BASE_URL || './').replace(/\/?$/, '/');
 
 export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
   planId,
@@ -18,9 +21,25 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
 }) => {
   const [showOriginalOverlay, setShowOriginalOverlay] = useState(false);
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
+  const [pngFailed, setPngFailed] = useState(false);
+
+  useEffect(() => {
+    setPngFailed(false);
+  }, [planId, open]);
+
+  const svgFallbackUrl = useMemo(() => {
+    if (!pngFailed) return null;
+    const svg = buildFloorPlanSvg(planId);
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }, [planId, pngFailed]);
 
   if (!open) return null;
   const plan = getPlanConfig(planId);
+  const primaryPngUrl = `${NORMALIZED_BASE_URL}flat15-floorplan-${planId}.png`;
+  const activePlanSrc = pngFailed && svgFallbackUrl ? svgFallbackUrl : primaryPngUrl;
+  const downloadFileName = pngFailed
+    ? plan.downloadName.replace(/\.png$/i, '.svg')
+    : plan.downloadName;
 
   return (
     <div
@@ -87,15 +106,15 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
               </div>
             )}
             <a
-              href={plan.floorPlanPng}
-              download={plan.downloadName}
+              href={activePlanSrc}
+              download={downloadFileName}
               className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400"
             >
               <Download className="h-3.5 w-3.5" />
-              Download PNG
+              {pngFailed ? 'Download SVG' : 'Download PNG'}
             </a>
             <a
-              href={plan.floorPlanPng}
+              href={activePlanSrc}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
@@ -117,13 +136,16 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
           <div className="flex justify-center">
             <div className="relative inline-block">
               <img
-                src={plan.floorPlanPng}
+                src={activePlanSrc}
                 alt={`Wui Hei Court Block A 4/F Flat 15 ${plan.shortLabel}`}
+                onError={() => {
+                  if (!pngFailed) setPngFailed(true);
+                }}
                 className="block max-h-[72dvh] w-auto rounded-lg shadow-md"
               />
               {showOriginalOverlay && (
                 <img
-                  src={`${import.meta.env.BASE_URL}flat15-original-overlay.png`}
+                  src={`${NORMALIZED_BASE_URL}flat15-original-overlay.png`}
                   alt="Original HOS Sales Booklet Page 6 Flat 15 Floor Plan Overlay"
                   style={{ opacity: overlayOpacity }}
                   className="pointer-events-none absolute inset-0 h-full w-full rounded-lg object-contain select-none"

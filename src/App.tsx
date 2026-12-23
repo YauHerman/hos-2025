@@ -400,14 +400,24 @@ export default function App() {
         </div>
       </div>
 
-      {/* TOP-RIGHT PANEL TOGGLE */}
-      <button
-        onClick={() => setPanelOpen((v) => !v)}
-        className="pointer-events-auto absolute top-4 right-4 z-30 inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-3 py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:bg-slate-800"
-      >
-        {panelOpen ? <PanelRightClose className="h-4 w-4 text-amber-400" /> : <PanelRightOpen className="h-4 w-4 text-amber-400" />}
-        {panelOpen ? 'Hide Studio' : 'Studio'}
-      </button>
+      {/* TOP-RIGHT PANEL CONTROLS */}
+      <div className="pointer-events-auto absolute top-4 right-4 z-30 flex items-center gap-2">
+        <button
+          onClick={() => setPlanModalOpen(true)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-3 py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:border-amber-500/60 hover:bg-slate-800"
+          title="Open 2D Floor Plan"
+        >
+          <MapIcon className="h-4 w-4 text-amber-400" />
+          2D Plan
+        </button>
+        <button
+          onClick={() => setPanelOpen((v) => !v)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-3 py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:bg-slate-800"
+        >
+          {panelOpen ? <PanelRightClose className="h-4 w-4 text-amber-400" /> : <PanelRightOpen className="h-4 w-4 text-amber-400" />}
+          {panelOpen ? 'Hide Studio' : 'Studio'}
+        </button>
+      </div>
 
       {/* COLLAPSIBLE RIGHT STUDIO INSPECTOR */}
       {panelOpen && (

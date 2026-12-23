@@ -81,11 +81,74 @@ function cameraAnglesSyncPlugin(): Plugin {
   };
 }
 
+const FLOOR_PLAN_FILES = new Map<string, string>([
+  ['flat15-floorplan.png', 'image/png'],
+  ['flat15-floorplan.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-floorplan-planA.png', 'image/png'],
+  ['flat15-floorplan-planA.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-floorplan-planB.png', 'image/png'],
+  ['flat15-floorplan-planB.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-floorplan-planC.png', 'image/png'],
+  ['flat15-floorplan-planC.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-original-overlay.png', 'image/png'],
+]);
+
+function attachFloorPlanMiddleware(middlewares: {
+  use: (fn: (req: { method?: string; url?: string }, res: { statusCode: number; setHeader: (k: string, v: string) => void; end: (b?: Buffer) => void }, next: () => void) => void) => void;
+}) {
+  middlewares.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      next();
+      return;
+    }
+    const rawPath = (req.url ?? '').split('?')[0];
+    const baseName = path.posix.basename(rawPath);
+    const contentType = FLOOR_PLAN_FILES.get(baseName);
+    if (!contentType) {
+      next();
+      return;
+    }
+    const filePath = path.resolve(process.cwd(), 'public', baseName);
+    if (!fs.existsSync(filePath)) {
+      next();
+      return;
+    }
+    try {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        res.end(fs.readFileSync(filePath));
+      }
+    } catch {
+      next();
+    }
+  });
+}
+
+function serveFloorPlansPlugin(): Plugin {
+  return {
+    name: 'serve-floor-plans',
+    configureServer(server) {
+      attachFloorPlanMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attachFloorPlanMiddleware(server.middlewares);
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), cameraAnglesSyncPlugin()],
+  plugins: [react(), tailwindcss(), cameraAnglesSyncPlugin(), serveFloorPlansPlugin()],
   server: {
     port: 5173,
-    host: '127.0.0.1',
+    host: true,
+  },
+  preview: {
+    port: 4173,
+    host: true,
   },
 });
