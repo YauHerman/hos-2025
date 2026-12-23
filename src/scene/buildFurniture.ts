@@ -731,49 +731,77 @@ export function buildNobleFurniture(
 
   // 1b. Location A — Full-Height Vertical Shoe Cabinet (IKEA BISSA 905.302.22 style, X: 1620..1900, Y: 2340..2960, Z: 0..2550)
   // Carcass (oak-effect outer shell + horizontal shelf dividers between 6 tilt-out compartments)
-  // 1b. Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: IKEA PAX / ÅHEIM 695.903.31 500×380×2360 w/ wooden door)
+  // 1b. Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: Full-height 640×380×2550 aligned w/ TV cab, divided double wooden hinged doors)
   if (planId === 'planC') {
-    // PAX / ÅHEIM (500 W × 380 D × 2,360 H mm, X: 1520..1900, Y: 2460..2960, facing West -X into foyer)
-    g.add(box(1884, 2460, 1900, 2960, 0, 2360, matteWhite)); // East back panel
-    g.add(box(1542, 2460, 1884, 2478, 0, 2360, matteWhite)); // North side panel
-    g.add(box(1542, 2942, 1884, 2960, 0, 2360, matteWhite)); // South side panel
-    g.add(box(1542, 2478, 1884, 2942, 2342, 2360, matteWhite)); // Top cap
-    g.add(box(1542, 2478, 1884, 2942, 2, 70, matteWhite)); // Base plinth (PAX toe-kick)
-    const paxShelves = [260, 500, 740, 980, 1220, 1460, 1700, 1940, 2160];
+    // Full-height wooden shoe cabinet (640 W × 380 D × 2,550 H mm, X: 1520..1900, Y: 2320..2960, flush north with TV/study cab Y=2320)
+    g.add(box(1884, 2320, 1900, 2960, 0, 2550, matteWhite)); // East back panel
+    g.add(box(1542, 2320, 1884, 2338, 0, 2550, matteWhite)); // North side panel
+    g.add(box(1542, 2942, 1884, 2960, 0, 2550, matteWhite)); // South side panel
+    g.add(box(1542, 2338, 1884, 2942, 2532, 2550, matteWhite)); // Top ceiling cap
+    g.add(box(1542, 2338, 1884, 2942, 2, 36, matteWhite)); // Base plinth
+    g.add(box(1542, 2338, 1884, 2942, 2060, 2076, matteWhite)); // Section divider aligned w/ bath-door OH cab (Z=2070)
+    const paxShelves = [240, 470, 700, 930, 1160, 1390, 1620, 1850];
     const paxShoeMats = [shoeLeather, shoeWhite, bikeCarbon];
     paxShelves.forEach((sz, idx) => {
-      g.add(box(1552, 2478, 1884, 2942, sz, sz + 16, matteWhite));
-      if (idx < paxShelves.length - 1) {
-        g.add(box(1600, 2535, 1815, 2615, sz + 16, sz + 102, paxShoeMats[idx % 3]));
-        g.add(box(1600, 2635, 1815, 2715, sz + 16, sz + 102, paxShoeMats[idx % 3]));
-        g.add(box(1600, 2755, 1815, 2835, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
-        g.add(box(1600, 2848, 1815, 2925, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
-      }
+      g.add(box(1552, 2338, 1884, 2942, sz, sz + 16, matteWhite));
+      g.add(box(1600, 2385, 1815, 2465, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+      g.add(box(1600, 2495, 1815, 2575, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+      g.add(box(1600, 2610, 1815, 2690, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
+      g.add(box(1600, 2720, 1815, 2800, sz + 16, sz + 102, paxShoeMats[(idx + 2) % 3]));
+      g.add(box(1600, 2830, 1815, 2910, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
     });
-    // Interactive single full-height warm honey-oak WOODEN hinged door (replaces mirror glass, hinged South edge)
-    {
-      const id = 'foyer-pax-shoe-door';
-      const doorGroup = new THREE.Group();
-      const basePos = p2w(1531, 2954, 40);
-      doorGroup.position.copy(basePos);
-      const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(doorGroup, 1531, 2954, 40, 1520, 2462, 1542, 2958, 40, 2354, oakSlatMat, id));
-      // Subtle vertical wood grain trim ribs (modern wood style, no mirror/glass)
-      for (const ry of [2535, 2625, 2715, 2805, 2895]) {
-        addLocalBox(doorGroup, 1531, 2954, 40, 1517, ry, 1520, ry + 14, 52, 2342, platformTrim, id);
+    // Upper ceiling section shelf & storage boxes (Z: 2076..2532)
+    g.add(box(1552, 2338, 1884, 2942, 2305, 2321, matteWhite));
+    g.add(box(1595, 2380, 1835, 2615, 2076, 2235, accentGold));
+    g.add(box(1595, 2660, 1835, 2895, 2076, 2245, accentBlue));
+    g.add(box(1595, 2420, 1825, 2690, 2321, 2480, matteWhite));
+
+    const buildShoeDoubleDoor = (
+      id: string,
+      name: string,
+      z1: number,
+      z2: number,
+      handleZ1: number,
+      handleZ2: number
+    ) => {
+      const hitMeshes: THREE.Object3D[] = [];
+      const northDoor = new THREE.Group();
+      const northBase = p2w(1531, 2328, z1);
+      northDoor.position.copy(northBase);
+      hitMeshes.push(addLocalBox(northDoor, 1531, 2328, z1, 1520, 2324, 1542, 2637, z1, z2, oakSlatMat, id));
+      for (const ry of [2375, 2440, 2505, 2570]) {
+        addLocalBox(northDoor, 1531, 2328, z1, 1517, ry, 1520, ry + 12, z1 + 10, z2 - 10, platformTrim, id);
       }
-      hits.push(addLocalBox(doorGroup, 1531, 2954, 40, 1510, 2492, 1518, 2508, 960, 1240, matteBlack, id)); // Handle
-      g.add(doorGroup);
+      hitMeshes.push(addLocalBox(northDoor, 1531, 2328, z1, 1510, 2608, 1518, 2622, handleZ1, handleZ2, matteBlack, id));
+      g.add(northDoor);
+
+      const southDoor = new THREE.Group();
+      const southBase = p2w(1531, 2952, z1);
+      southDoor.position.copy(southBase);
+      hitMeshes.push(addLocalBox(southDoor, 1531, 2952, z1, 1520, 2643, 1542, 2956, z1, z2, oakSlatMat, id));
+      for (const ry of [2695, 2760, 2825, 2890]) {
+        addLocalBox(southDoor, 1531, 2952, z1, 1517, ry, 1520, ry + 12, z1 + 10, z2 - 10, platformTrim, id);
+      }
+      hitMeshes.push(addLocalBox(southDoor, 1531, 2952, z1, 1510, 2658, 1518, 2672, handleZ1, handleZ2, matteBlack, id));
+      g.add(southDoor);
+
       interactiveFurniture.push({
         id,
-        name: 'PAX Shoe Cabinet Wooden Door',
-        hitMeshes: hits,
+        name,
+        hitMeshes,
         isOpen: false,
         currentT: 0,
         targetT: 0,
-        parts: [{ group: doorGroup, kind: 'hinge', basePos, closedRotY: 0, openRotY: Math.PI * 0.48 }],
+        parts: [
+          { group: northDoor, kind: 'hinge', basePos: northBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+          { group: southDoor, kind: 'hinge', basePos: southBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
+        ],
       });
-    }
+    };
+
+    // Lower main double hinged wooden doors (Z: 38..2064) + Upper ceiling double hinged wooden doors (Z: 2074..2546)
+    buildShoeDoubleDoor('foyer-pax-shoe-door-lower', 'Shoe Cabinet Lower Double Doors', 38, 2064, 960, 1240);
+    buildShoeDoubleDoor('foyer-pax-shoe-door-upper', 'Shoe Cabinet Upper Double Doors', 2074, 2546, 2105, 2225);
   } else {
   g.add(box(1884, 2340, 1900, 2960, 0, 2550, bissaOak)); // East back panel
   g.add(box(1620, 2340, 1884, 2356, 0, 2550, bissaOak)); // North side panel
@@ -980,8 +1008,8 @@ export function buildNobleFurniture(
     });
   }
 
-  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: centered under expanded ÅLHULT dining table)
-  const subX = isPlanC ? 1560 : 2335;
+  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: between TV-aligned sofa & 60×50 wardrobe)
+  const subX = isPlanC ? 4152 : 2335;
   const subY = 270;
   g.add(box(subX + 10, subY + 10, subX + 200, subY + 393, 0, 12, bikeTire)); // Rubber feet base
   g.add(box(subX, subY, subX + 210, subY + 403, 12, 403, soundbarCloth)); // Main cabinet

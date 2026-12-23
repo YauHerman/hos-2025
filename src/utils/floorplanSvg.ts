@@ -288,25 +288,28 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(505)}" y="${py(2310)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">(500×1100 · H2000)</text>`
   );
 
-  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: IKEA PAX / ÅHEIM 500×380×2360 wood door)
+  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: Full-height 640×380×2550 aligned w/ TV cab, double wood doors)
   if (isPlanC) {
     svgParts.push(
-      `<rect x="${px(1520)}" y="${py(2460)}" width="${sc(380)}" height="${sc(500)}" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>`
+      `<rect x="${px(1520)}" y="${py(2320)}" width="${sc(380)}" height="${sc(640)}" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2460)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#92400e" stroke-width="1.2"/>`
+      `<line x1="${px(1542)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2460)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1520)}" y1="${py(2640)}" x2="${px(1542)}" y2="${py(2640)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2460)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1542)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<text x="${px(1720)}" y="${py(2695)}" transform="rotate(-90 ${px(1720)} ${py(2695)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>`
+      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<text x="${px(1795)}" y="${py(2695)}" transform="rotate(-90 ${px(1795)} ${py(2695)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">500×380 WOOD</text>`
+      `<text x="${px(1720)}" y="${py(2640)}" transform="rotate(-90 ${px(1720)} ${py(2640)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>`
+    );
+    svgParts.push(
+      `<text x="${px(1795)}" y="${py(2640)}" transform="rotate(-90 ${px(1795)} ${py(2640)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">640×380 · H2550</text>`
     );
   } else {
     svgParts.push(
@@ -398,16 +401,17 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(3350 + sfx)}" y="${py(885)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>`
   );
 
-  // Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: moved under Zone W study desk)
-  if (!isPlanC) {
+  // Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa X=2335; Plan C: between sofa & 60×50 wardrobe X=4152)
+  {
+    const sbX = isPlanC ? 4152 : 2335;
     svgParts.push(
-      `<rect x="${px(2335)}" y="${py(270)}" width="${sc(210)}" height="${sc(403)}" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>`
+      `<rect x="${px(sbX)}" y="${py(270)}" width="${sc(210)}" height="${sc(403)}" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>`
     );
     svgParts.push(
-      `<circle cx="${px(2440)}" cy="${py(471)}" r="${sc(60)}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>`
+      `<circle cx="${px(sbX + 105)}" cy="${py(471)}" r="${sc(60)}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>`
     );
     svgParts.push(
-      `<text x="${px(2440)}" y="${py(471)}" transform="rotate(-90 ${px(2440)} ${py(471)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">Q950T SUB</text>`
+      `<text x="${px(sbX + 105)}" y="${py(471)}" transform="rotate(-90 ${px(sbX + 105)} ${py(471)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">Q950T SUB</text>`
     );
   }
 
@@ -589,15 +593,6 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<text x="${px(1525 + ddx)}" y="${py(930)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>`
   );
-  if (isPlanC) {
-    // Q950T Wireless Subwoofer centered underneath the north end of the expanded ÅLHULT dining table (X: 1560..1770, Y: 270..673)
-    svgParts.push(
-      `<rect x="${px(1560)}" y="${py(270)}" width="${sc(210)}" height="${sc(403)}" rx="4" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 2"/>`
-    );
-    svgParts.push(
-      `<text x="${px(1665)}" y="${py(471)}" transform="rotate(-90 ${px(1665)} ${py(471)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>`
-    );
-  }
 
   if (isPlanC) {
     // 2c2 (Plan C). Zone "W" — Full-Height 60 × 50 cm Wardrobe flush next to Bedroom 3 (X: 4395..4995, Y: 255..755)

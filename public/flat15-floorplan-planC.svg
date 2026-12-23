@@ -37,7 +37,7 @@
         WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — PLAN C
       </text>
       <text x="0" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#475569">
-        PAX 50×38 wood shoe cab · 60×50 wardrobe · expanded dining · sofa aligned w/ TV · BR1–3 & BR3-door curtains · Base Envelope: HOS 2025 Booklet Page 6 · Clear Ceiling: 2,550 mm
+        64×38 full-height wood shoe cab · sub between sofa & 60×50 wardrobe · expanded dining · TV-aligned sofa · curtains · Base Envelope: HOS 2025 Booklet Page 6 · Clear Ceiling: 2,550 mm
       </text>
       <line x1="0" y1="88" x2="1520" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
     </g>
@@ -76,12 +76,13 @@
 <ellipse cx="348.48" cy="697.2" rx="10.72" ry="13.65" fill="#334155"/>
 <text x="348.48" y="745.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>
 <text x="348.48" y="765.45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">(500×1100 · H2000)</text>
-<rect x="546.4" y="794.7" width="74.1" height="97.5" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>
-<line x1="550.69" y1="794.7" x2="550.69" y2="892.2" stroke="#92400e" stroke-width="1.2"/>
-<line x1="550.69" y1="794.7" x2="620.5" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
-<line x1="620.5" y1="794.7" x2="550.69" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
-<text x="585.4" y="840.52" transform="rotate(-90 585.4 840.52)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>
-<text x="600.03" y="840.52" transform="rotate(-90 600.03 840.52)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">500×380 WOOD</text>
+<rect x="546.4" y="767.4" width="74.1" height="124.8" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>
+<line x1="550.69" y1="767.4" x2="550.69" y2="892.2" stroke="#92400e" stroke-width="1.2"/>
+<line x1="546.4" y1="829.8" x2="550.69" y2="829.8" stroke="#92400e" stroke-width="1.2"/>
+<line x1="550.69" y1="767.4" x2="620.5" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
+<line x1="620.5" y1="767.4" x2="550.69" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
+<text x="585.4" y="829.8" transform="rotate(-90 585.4 829.8)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>
+<text x="600.03" y="829.8" transform="rotate(-90 600.03 829.8)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">640×380 · H2550</text>
 <rect x="299.73" y="972.15" width="121.88" height="121.88" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3"/>
 <rect x="304.6" y="972.15" width="117" height="117" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
 <line x1="411.85" y1="972.15" x2="411.85" y2="1089.15" stroke="#475569" stroke-width="1.1"/>
@@ -103,6 +104,9 @@
 <line x1="903.25" y1="394.95" x2="903.25" y2="549.98" stroke="#94a3b8" stroke-width="1.1"/>
 <text x="903.25" y="466.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">TÖRNSBORG SOFA-BED</text>
 <text x="903.25" y="487.58" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>
+<rect x="1059.64" y="367.65" width="40.95" height="78.59" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+<circle cx="1080.12" cy="406.85" r="11.7" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="1080.12" y="406.85" transform="rotate(-90 1080.12 406.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">Q950T SUB</text>
 <rect x="620.5" y="767.4" width="413.4" height="72.15" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
 <rect x="620.5" y="767.4" width="97.5" height="72.15" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>
 <line x1="620.5" y1="767.4" x2="718" y2="839.55" stroke="#92400e" stroke-width="1"/>
@@ -136,8 +140,6 @@
 <line x1="574.67" y1="364.73" x2="574.67" y2="598.73" stroke="#d6c5ad" stroke-width="1"/>
 <text x="574.67" y="474.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">ÅLHULT</text>
 <text x="574.67" y="496.35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>
-<rect x="554.2" y="367.65" width="40.95" height="78.59" rx="4" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 2"/>
-<text x="574.67" y="406.85" transform="rotate(-90 574.67 406.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>
 <rect x="1107.03" y="364.73" width="117" height="97.5" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
 <line x1="1107.03" y1="364.73" x2="1224.03" y2="462.23" stroke="#cbd5e1" stroke-width="1.1"/>
 <line x1="1224.03" y1="364.73" x2="1107.03" y2="462.23" stroke="#cbd5e1" stroke-width="1.1"/>
