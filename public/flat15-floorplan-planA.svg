@@ -155,7 +155,7 @@
 <rect x="1225" y="363.75" width="275.93" height="373.43" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.8"/>
 <rect x="1441.45" y="737.17" width="59.48" height="119.92" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.4"/>
 <polygon points="1263.03,364.73 1500.92,364.73 1500.92,402.75 1510.67,402.75 1510.67,735.23 1263.03,735.23" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
-<rect x="1276.67" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<rect x="1275.7" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
 <rect x="1393.67" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
 <line x1="1263.03" y1="474.9" x2="1510.67" y2="474.9" stroke="#94a3b8" stroke-width="1.2"/>
 <text x="1381.98" y="595.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">MATTRESS (1220×1900)</text>

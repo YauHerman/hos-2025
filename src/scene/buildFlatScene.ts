@@ -37,7 +37,7 @@ export interface InteractiveDoorHandle {
 
 export interface InteractiveFurniturePart {
   group: THREE.Group;
-  kind: 'slide' | 'hinge' | 'hingeX' | 'hingeZ';
+  kind: 'slide' | 'hinge' | 'hingeX' | 'hingeZ' | 'curtainX' | 'curtainZ';
   basePos: THREE.Vector3;
   slideOffsetWorld?: THREE.Vector3;
   closedRotY?: number;
@@ -46,6 +46,8 @@ export interface InteractiveFurniturePart {
   openRotX?: number;
   closedRotZ?: number;
   openRotZ?: number;
+  closedScale?: number;
+  openScale?: number;
 }
 
 export interface InteractiveFurnitureHandle {
@@ -884,14 +886,15 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       ceilingGroup.add(cap);
     }
   } else {
-    ceilingGroup.add(makeBoxFromMm(1495, 480, 1555, 1230, 2525, 2548, espressoBarMat, false, false));
+    const pendX = planId === 'planC' ? 1665 : 1525;
+    ceilingGroup.add(makeBoxFromMm(pendX - 30, 480, pendX + 30, 1230, 2525, 2548, espressoBarMat, false, false));
     for (const py of [555, 855, 1155]) {
-      ceilingGroup.add(makeBoxFromMm(1521, py - 4, 1529, py + 4, 1920, 2525, matteBlackTrackMat, false, false));
+      ceilingGroup.add(makeBoxFromMm(pendX - 4, py - 4, pendX + 4, py + 4, 1920, 2525, matteBlackTrackMat, false, false));
       const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.092, 0.14, 18), amberPendantGlassMat);
-      shade.position.copy(planToWorld(1525, py, 1850));
+      shade.position.copy(planToWorld(pendX, py, 1850));
       ceilingGroup.add(shade);
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.036, 0.03, 14), espressoBarMat);
-      cap.position.copy(planToWorld(1525, py, 1930));
+      cap.position.copy(planToWorld(pendX, py, 1930));
       ceilingGroup.add(cap);
     }
   }

@@ -662,6 +662,10 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
                 p.group.rotation.x = THREE.MathUtils.lerp(p.closedRotX, p.openRotX, f.currentT);
               } else if (p.kind === 'hingeZ' && p.closedRotZ !== undefined && p.openRotZ !== undefined) {
                 p.group.rotation.z = THREE.MathUtils.lerp(p.closedRotZ, p.openRotZ, f.currentT);
+              } else if (p.kind === 'curtainX' && p.closedScale !== undefined && p.openScale !== undefined) {
+                p.group.scale.x = THREE.MathUtils.lerp(p.closedScale, p.openScale, f.currentT);
+              } else if (p.kind === 'curtainZ' && p.closedScale !== undefined && p.openScale !== undefined) {
+                p.group.scale.z = THREE.MathUtils.lerp(p.closedScale, p.openScale, f.currentT);
               }
             }
           }

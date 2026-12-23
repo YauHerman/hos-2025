@@ -168,6 +168,18 @@ export function buildNobleFurniture(
     emissiveIntensity: 0.9,
     roughness: 0.2,
   });
+  const curtainLinen = new THREE.MeshStandardMaterial({
+    color: '#ede6da',
+    roughness: 0.92,
+    metalness: 0.0,
+    side: THREE.DoubleSide,
+  });
+  const curtainPleat = new THREE.MeshStandardMaterial({
+    color: '#d8cec0',
+    roughness: 0.95,
+    metalness: 0.0,
+    side: THREE.DoubleSide,
+  });
 
   disposables.push(
     matteWhite,
@@ -227,7 +239,9 @@ export function buildNobleFurniture(
     flutedBronzeGlass,
     whiteAppliance,
     matteBlack,
-    acCoolDot
+    acCoolDot,
+    curtainLinen,
+    curtainPleat
   );
 
   // Detailed wall-mounted split-type indoor air conditioner (Plan A)
@@ -717,6 +731,50 @@ export function buildNobleFurniture(
 
   // 1b. Location A — Full-Height Vertical Shoe Cabinet (IKEA BISSA 905.302.22 style, X: 1620..1900, Y: 2340..2960, Z: 0..2550)
   // Carcass (oak-effect outer shell + horizontal shelf dividers between 6 tilt-out compartments)
+  // 1b. Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: IKEA PAX / ÅHEIM 695.903.31 500×380×2360 w/ wooden door)
+  if (planId === 'planC') {
+    // PAX / ÅHEIM (500 W × 380 D × 2,360 H mm, X: 1520..1900, Y: 2460..2960, facing West -X into foyer)
+    g.add(box(1884, 2460, 1900, 2960, 0, 2360, matteWhite)); // East back panel
+    g.add(box(1542, 2460, 1884, 2478, 0, 2360, matteWhite)); // North side panel
+    g.add(box(1542, 2942, 1884, 2960, 0, 2360, matteWhite)); // South side panel
+    g.add(box(1542, 2478, 1884, 2942, 2342, 2360, matteWhite)); // Top cap
+    g.add(box(1542, 2478, 1884, 2942, 2, 70, matteWhite)); // Base plinth (PAX toe-kick)
+    const paxShelves = [260, 500, 740, 980, 1220, 1460, 1700, 1940, 2160];
+    const paxShoeMats = [shoeLeather, shoeWhite, bikeCarbon];
+    paxShelves.forEach((sz, idx) => {
+      g.add(box(1552, 2478, 1884, 2942, sz, sz + 16, matteWhite));
+      if (idx < paxShelves.length - 1) {
+        g.add(box(1600, 2535, 1815, 2615, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+        g.add(box(1600, 2635, 1815, 2715, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+        g.add(box(1600, 2755, 1815, 2835, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
+        g.add(box(1600, 2848, 1815, 2925, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
+      }
+    });
+    // Interactive single full-height warm honey-oak WOODEN hinged door (replaces mirror glass, hinged South edge)
+    {
+      const id = 'foyer-pax-shoe-door';
+      const doorGroup = new THREE.Group();
+      const basePos = p2w(1531, 2954, 40);
+      doorGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      hits.push(addLocalBox(doorGroup, 1531, 2954, 40, 1520, 2462, 1542, 2958, 40, 2354, oakSlatMat, id));
+      // Subtle vertical wood grain trim ribs (modern wood style, no mirror/glass)
+      for (const ry of [2535, 2625, 2715, 2805, 2895]) {
+        addLocalBox(doorGroup, 1531, 2954, 40, 1517, ry, 1520, ry + 14, 52, 2342, platformTrim, id);
+      }
+      hits.push(addLocalBox(doorGroup, 1531, 2954, 40, 1510, 2492, 1518, 2508, 960, 1240, matteBlack, id)); // Handle
+      g.add(doorGroup);
+      interactiveFurniture.push({
+        id,
+        name: 'PAX Shoe Cabinet Wooden Door',
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: doorGroup, kind: 'hinge', basePos, closedRotY: 0, openRotY: Math.PI * 0.48 }],
+      });
+    }
+  } else {
   g.add(box(1884, 2340, 1900, 2960, 0, 2550, bissaOak)); // East back panel
   g.add(box(1620, 2340, 1884, 2356, 0, 2550, bissaOak)); // North side panel
   g.add(box(1620, 2944, 1884, 2960, 0, 2550, bissaOak)); // South side panel
@@ -766,6 +824,7 @@ export function buildNobleFurniture(
       parts: [{ group: binGroup, kind: 'hingeZ', basePos, closedRotZ: 0, openRotZ: 0.58 }],
     });
   }
+  } // end Plan C PAX vs Plan A BISSA shoe cabinet
 
   // 1c. Location B — 1.6 m Fridge (X: 280..880, Y: 3370..3970, Z: 0..1600) + Overhead Cabinet to Ceiling (Z: 1630..2550)
   g.add(box(280, 3370, 830, 3970, 20, 1600, fridgeSilver)); // Main chassis (30 mm rear cooling gap)
@@ -852,8 +911,8 @@ export function buildNobleFurniture(
       hits.push(m);
     };
 
-    // Static outer clear-lacquered pine frame (Plan C shifts 250mm right to give extra dining chair space)
-    const sx = isPlanC ? 250 : 0;
+    // Static outer clear-lacquered pine frame (Plan A & Plan C aligned with TV at X_center = 3350)
+    const sx = 0;
     addStatic(2580 + sx, 255, 4120 + sx, 305, 110, 375, pineFrame); // Rear rail
     // Left pine side frame & armrest
     addStatic(2580 + sx, 255, 2650 + sx, 325, 0, 590, pineFrame); // Rear leg
@@ -921,8 +980,8 @@ export function buildNobleFurniture(
     });
   }
 
-  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: tucked under ÅLHULT dining table)
-  const subX = isPlanC ? 1420 : 2335;
+  // 2a-left. Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa; Plan C: centered under expanded ÅLHULT dining table)
+  const subX = isPlanC ? 1560 : 2335;
   const subY = 270;
   g.add(box(subX + 10, subY + 10, subX + 200, subY + 393, 0, 12, bikeTire)); // Rubber feet base
   g.add(box(subX, subY, subX + 210, subY + 403, 12, 403, soundbarCloth)); // Main cabinet
@@ -954,8 +1013,8 @@ export function buildNobleFurniture(
     g.add(oledDial);
   }
 
-  // 2a-mid. Split-Type Indoor Air Conditioner #1 — Living Room (above sofa, top wall, facing South +Y)
-  addSplitAC(isPlanC ? 3150 : 2900, 252, isPlanC ? 4050 : 3800, 467, 2145, 2440, 'south');
+  // 2a-mid. Split-Type Indoor Air Conditioner #1 — Living Room (above sofa, centered at X=3350, facing South +Y)
+  addSplitAC(2900, 252, 3800, 467, 2145, 2440, 'south');
 
   if (isPlanC) {
     // 2c (Plan C). Raised TV Cabinet (H76 × D37 cm, X: 2400..4020, Y: 2320..2690) + Top Piano Drawer + Direct Soundbar + 50cm Board-Game & Middle Study Cabinet (X: 1900..2400)
@@ -1040,36 +1099,36 @@ export function buildNobleFurniture(
       });
     }
 
-    // Interactive Top-Section Half-Hidden Pull-Out Yamaha P-125 Piano Drawer (X: 2585..3955, centered at X=3270, Z: 550..740, opens North -Y)
+    // Interactive Top-Section Half-Hidden Pull-Out Yamaha P-125 Piano Drawer (X: 2662..4018, centered near TV/Sofa X=3350, Z: 550..740, opens North -Y)
     {
       const id = 'tvcab-piano-drawer';
       const pGroup = new THREE.Group();
-      const basePos = p2w(3270, 2320, 550);
+      const basePos = p2w(3340, 2320, 550);
       pGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
       const addP = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
-        hits.push(addLocalBox(pGroup, 3270, 2320, 550, x1, y1, x2, y2, z1, z2, mat, id));
+        hits.push(addLocalBox(pGroup, 3340, 2320, 550, x1, y1, x2, y2, z1, z2, mat, id));
       };
       // Tray base & half-hidden front fascia (reveals upper keys neatly)
-      addP(2585, 2320, 3955, 2650, 550, 566, matteWhite);
-      addP(2585, 2320, 3955, 2340, 550, 640, platformTrim);
-      addP(3165, 2314, 3375, 2320, 622, 637, darkBronzeFrame);
+      addP(2662, 2320, 4018, 2650, 550, 566, matteWhite);
+      addP(2662, 2320, 4018, 2340, 550, 640, platformTrim);
+      addP(3235, 2314, 3445, 2320, 622, 637, darkBronzeFrame);
       // Yamaha P-125 (1326 × 295 × 166 mm, keys facing North -Y into Living Room)
-      addP(2607, 2495, 3933, 2645, 566, 730, pianoBlack); // Rear main housing
-      addP(2607, 2350, 2640, 2495, 566, 684, pianoBlack); // West cheek block
-      addP(3900, 2350, 3933, 2495, 566, 684, pianoBlack); // East cheek block
-      addP(2640, 2350, 3900, 2495, 566, 617, pianoBlack); // Lower keybed rail
-      addP(2640, 2492, 3900, 2498, 667, 678, chrome); // Silver accent stripe
-      addP(2660, 2535, 2960, 2625, 730, 734, darkGreyMetal); // Left speaker grille
-      addP(3580, 2535, 3880, 2625, 730, 734, darkGreyMetal); // Right speaker grille
-      addP(3035, 2525, 3195, 2565, 730, 735, lgSilver); // Control buttons
-      addP(2640, 2352, 3900, 2494, 617, 650, pianoKeys); // 88-key white keybed
+      addP(2677, 2495, 4003, 2645, 566, 730, pianoBlack); // Rear main housing
+      addP(2677, 2350, 2710, 2495, 566, 684, pianoBlack); // West cheek block
+      addP(3970, 2350, 4003, 2495, 566, 684, pianoBlack); // East cheek block
+      addP(2710, 2350, 3970, 2495, 566, 617, pianoBlack); // Lower keybed rail
+      addP(2710, 2492, 3970, 2498, 667, 678, chrome); // Silver accent stripe
+      addP(2730, 2535, 3030, 2625, 730, 734, darkGreyMetal); // Left speaker grille
+      addP(3650, 2535, 3950, 2625, 730, 734, darkGreyMetal); // Right speaker grille
+      addP(3105, 2525, 3265, 2565, 730, 735, lgSilver); // Control buttons
+      addP(2710, 2352, 3970, 2494, 617, 650, pianoKeys); // 88-key white keybed
       const blackOffsets = [1, 2, 4, 5, 6];
       const semiW = 1260 / 52;
       for (let oct = 0; oct < 7; oct++) {
         for (const k of blackOffsets) {
-          const kx = 2663 + (oct * 7 + k) * semiW;
-          if (kx + 12 <= 3895) {
+          const kx = 2733 + (oct * 7 + k) * semiW;
+          if (kx + 12 <= 3965) {
             addP(kx, 2398, kx + 12, 2492, 650, 666, pianoBlack);
           }
         }
@@ -1086,17 +1145,17 @@ export function buildNobleFurniture(
       });
     }
 
-    // Samsung HW-Q950T Soundbar sitting DIRECTLY on the raised TV cabinet quartz top (X: 2654..3886, centered at X=3270, Z: 760..830)
-    g.add(box(2654, 2445, 3886, 2583, 760, 830, soundbarCloth));
-    g.add(box(2750, 2470, 3000, 2555, 830, 833, darkGreyMetal));
-    g.add(box(3540, 2470, 3790, 2555, 830, 833, darkGreyMetal));
-    g.add(box(3740, 2443, 3780, 2445, 787, 800, coolLed, false, false));
+    // Samsung HW-Q950T Soundbar sitting DIRECTLY on the raised TV cabinet quartz top (X: 2734..3966, aligned to Sofa X=3350, Z: 760..830)
+    g.add(box(2734, 2445, 3966, 2583, 760, 830, soundbarCloth));
+    g.add(box(2830, 2470, 3080, 2555, 830, 833, darkGreyMetal));
+    g.add(box(3620, 2470, 3870, 2555, 830, 833, darkGreyMetal));
+    g.add(box(3820, 2443, 3860, 2445, 787, 800, coolLed, false, false));
 
-    // Wall-Mounted 55" LG CX OLED TV centered above soundbar (X: 2656..3884, centered at X=3270, Z: 900..1606)
-    g.add(box(3070, 2645, 3470, 2665, 1070, 1330, darkGreyMetal));
-    g.add(box(2732, 2616, 3808, 2651, 900, 1188, darkGreyMetal));
-    g.add(box(2660, 2612, 3880, 2616, 902, 1604, darkGreyMetal));
-    g.add(box(2656, 2606, 3884, 2612, 900, 1606, oledScreen));
+    // Wall-Mounted 55" LG CX OLED TV centered above soundbar & aligned dead-on with Sofa (X: 2736..3964, X_center=3350, Z: 900..1606)
+    g.add(box(3150, 2645, 3550, 2665, 1070, 1330, darkGreyMetal));
+    g.add(box(2812, 2616, 3888, 2651, 900, 1188, darkGreyMetal));
+    g.add(box(2740, 2612, 3960, 2616, 902, 1604, darkGreyMetal));
+    g.add(box(2736, 2606, 3964, 2612, 900, 1606, oledScreen));
 
     // 50 cm Board-Game + Middle Study Tower (X: 1900..2400, Y: 2320..2690, Z: 0..2550)
     // Outer carcass
@@ -1376,30 +1435,37 @@ export function buildNobleFurniture(
   } // end Plan A vs Plan C TV cabinet
 
   // 2d. Interactive Extendable IKEA ÅLHULT Dining Table (800 × 1200 -> 1700 mm) + 4 Chairs
+  // Plan C shifts table +140 mm right (X: 1265..2065) & adds comfortable 60 mm gap between chairs and table on both sides
   {
     const id = 'living-alhult-table';
     const hits: THREE.Object3D[] = [];
+    const dx = isPlanC ? 140 : 0;
+    const chairGap = isPlanC ? 110 : 0;
+    const lcxOff = isPlanC ? 30 : 0; // Left chairs X: 805..1205 in Plan C (50mm from sideboard, 60mm to table)
+    const rcxOff = dx + chairGap; // Right chairs X: 2125..2525 in Plan C (60mm to table, 55mm to sofa)
+    const tcx = 1525 + dx;
+
     // Static north tabletop half, apron & corner legs
-    const nTop = box(1125, 255, 1925, 854.5, 715, 750, ashWood);
+    const nTop = box(1125 + dx, 255, 1925 + dx, 854.5, 715, 750, ashWood);
     nTop.userData = { furnitureId: id };
     g.add(nTop);
     hits.push(nTop);
-    g.add(box(1175, 305, 1875, 854.5, 655, 715, ashWood));
-    for (const lx of [1145, 1850]) {
+    g.add(box(1175 + dx, 305, 1875 + dx, 854.5, 655, 715, ashWood));
+    for (const lx of [1145 + dx, 1850 + dx]) {
       g.add(box(lx, 275, lx + 55, 330, 0, 715, ashWood));
     }
 
     // Static north pair of chairs (Y: 375..795)
-    g.add(box(775, 375, 1175, 795, 430, 465, greigeMat));
-    g.add(box(775, 375, 815, 795, 465, 820, ashWood));
-    for (const cx of [790, 1130]) {
+    g.add(box(775 + lcxOff, 375, 1175 + lcxOff, 795, 430, 465, greigeMat));
+    g.add(box(775 + lcxOff, 375, 815 + lcxOff, 795, 465, 820, ashWood));
+    for (const cx of [790 + lcxOff, 1130 + lcxOff]) {
       for (const lcy of [390, 750]) {
         g.add(box(cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood));
       }
     }
-    g.add(box(1875, 375, 2275, 795, 430, 465, greigeMat));
-    g.add(box(2235, 375, 2275, 795, 465, 820, ashWood));
-    for (const cx of [1890, 2230]) {
+    g.add(box(1875 + rcxOff, 375, 2275 + rcxOff, 795, 430, 465, greigeMat));
+    g.add(box(2235 + rcxOff, 375, 2275 + rcxOff, 795, 465, 820, ashWood));
+    for (const cx of [1890 + rcxOff, 2230 + rcxOff]) {
       for (const lcy of [390, 750]) {
         g.add(box(cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood));
       }
@@ -1407,38 +1473,38 @@ export function buildNobleFurniture(
 
     // Part 1: South tabletop half + apron + south corner legs (slides +500 mm south)
     const southHalfGroup = new THREE.Group();
-    const southHalfBase = p2w(1525, 1155, 715);
+    const southHalfBase = p2w(tcx, 1155, 715);
     southHalfGroup.position.copy(southHalfBase);
-    hits.push(addLocalBox(southHalfGroup, 1525, 1155, 715, 1125, 855.5, 1925, 1455, 715, 750, ashWood, id));
-    hits.push(addLocalBox(southHalfGroup, 1525, 1155, 715, 1175, 855.5, 1875, 1405, 655, 715, ashWood, id));
-    for (const lx of [1145, 1850]) {
-      hits.push(addLocalBox(southHalfGroup, 1525, 1155, 715, lx, 1380, lx + 55, 1435, 0, 715, ashWood, id));
+    hits.push(addLocalBox(southHalfGroup, tcx, 1155, 715, 1125 + dx, 855.5, 1925 + dx, 1455, 715, 750, ashWood, id));
+    hits.push(addLocalBox(southHalfGroup, tcx, 1155, 715, 1175 + dx, 855.5, 1875 + dx, 1405, 655, 715, ashWood, id));
+    for (const lx of [1145 + dx, 1850 + dx]) {
+      hits.push(addLocalBox(southHalfGroup, tcx, 1155, 715, lx, 1380, lx + 55, 1435, 0, 715, ashWood, id));
     }
     g.add(southHalfGroup);
 
     // Part 2: Concealed butterfly center leaf (rises +55 mm & slides +250 mm south -> Y: 855.5..1354.5, Z: 715..750)
     const leafGroup = new THREE.Group();
-    const leafBase = p2w(1525, 855, 677);
+    const leafBase = p2w(tcx, 855, 677);
     leafGroup.position.copy(leafBase);
-    hits.push(addLocalBox(leafGroup, 1525, 855, 677, 1125, 605.5, 1925, 1104.5, 660, 695, ashWood, id));
+    hits.push(addLocalBox(leafGroup, tcx, 855, 677, 1125 + dx, 605.5, 1925 + dx, 1104.5, 660, 695, ashWood, id));
     g.add(leafGroup);
 
     // Part 3: South pair of chairs slide +280 mm south (Y: 1195..1615)
     const southChairsGroup = new THREE.Group();
-    const southChairsBase = p2w(1525, 1125, 0);
+    const southChairsBase = p2w(tcx, 1125, 0);
     southChairsGroup.position.copy(southChairsBase);
-    addLocalBox(southChairsGroup, 1525, 1125, 0, 775, 915, 1175, 1335, 430, 465, greigeMat, id);
-    addLocalBox(southChairsGroup, 1525, 1125, 0, 775, 915, 815, 1335, 465, 820, ashWood, id);
-    for (const cx of [790, 1130]) {
+    addLocalBox(southChairsGroup, tcx, 1125, 0, 775 + lcxOff, 915, 1175 + lcxOff, 1335, 430, 465, greigeMat, id);
+    addLocalBox(southChairsGroup, tcx, 1125, 0, 775 + lcxOff, 915, 815 + lcxOff, 1335, 465, 820, ashWood, id);
+    for (const cx of [790 + lcxOff, 1130 + lcxOff]) {
       for (const lcy of [930, 1290]) {
-        addLocalBox(southChairsGroup, 1525, 1125, 0, cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood, id);
+        addLocalBox(southChairsGroup, tcx, 1125, 0, cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood, id);
       }
     }
-    addLocalBox(southChairsGroup, 1525, 1125, 0, 1875, 915, 2275, 1335, 430, 465, greigeMat, id);
-    addLocalBox(southChairsGroup, 1525, 1125, 0, 2235, 915, 2275, 1335, 465, 820, ashWood, id);
-    for (const cx of [1890, 2230]) {
+    addLocalBox(southChairsGroup, tcx, 1125, 0, 1875 + rcxOff, 915, 2275 + rcxOff, 1335, 430, 465, greigeMat, id);
+    addLocalBox(southChairsGroup, tcx, 1125, 0, 2235 + rcxOff, 915, 2275 + rcxOff, 1335, 465, 820, ashWood, id);
+    for (const cx of [1890 + rcxOff, 2230 + rcxOff]) {
       for (const lcy of [930, 1290]) {
-        addLocalBox(southChairsGroup, 1525, 1125, 0, cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood, id);
+        addLocalBox(southChairsGroup, tcx, 1125, 0, cx, lcy, cx + 30, lcy + 30, 0, 430, ashWood, id);
       }
     }
     g.add(southChairsGroup);
@@ -1459,16 +1525,16 @@ export function buildNobleFurniture(
   }
 
   if (isPlanC) {
-    // 2e (Plan C). Zone "W" — Full-Height 60 × 60 cm Wardrobe flush next to Bedroom 3 (X: 4395..4995, Y: 255..855, Z: 0..2550, facing South +Y)
+    // 2e (Plan C). Zone "W" — Full-Height 60 × 50 cm Wardrobe flush next to Bedroom 3 (X: 4395..4995, Y: 255..755, Z: 0..2550, facing South +Y)
     g.add(box(4395, 255, 4995, 272, 0, 2550, matteWhite)); // North back panel
-    g.add(box(4395, 272, 4413, 855, 0, 2550, creamPanel)); // West side cheek
-    g.add(box(4977, 272, 4995, 855, 0, 2550, creamPanel)); // East side cheek
-    g.add(box(4395, 255, 4995, 855, 2532, 2550, creamPanel)); // Top ceiling cap
-    g.add(box(4413, 272, 4977, 838, 2, 36, platformTrim)); // Base plinth
+    g.add(box(4395, 272, 4413, 755, 0, 2550, creamPanel)); // West side cheek
+    g.add(box(4977, 272, 4995, 755, 0, 2550, creamPanel)); // East side cheek
+    g.add(box(4395, 255, 4995, 755, 2532, 2550, creamPanel)); // Top ceiling cap
+    g.add(box(4413, 272, 4977, 738, 2, 36, platformTrim)); // Base plinth
     for (const sz of [340, 680, 2120]) {
-      g.add(box(4413, 272, 4977, 834, sz, sz + 18, matteWhite));
+      g.add(box(4413, 272, 4977, 734, sz, sz + 18, matteWhite));
     }
-    g.add(box(4413, 545, 4977, 565, 2040, 2060, chrome)); // Horizontal hanging rail
+    g.add(box(4413, 495, 4977, 515, 2040, 2060, chrome)); // Horizontal hanging rail
     for (const [gx, gmat] of [
       [4450, accentBlue],
       [4555, stoneWhite],
@@ -1476,31 +1542,31 @@ export function buildNobleFurniture(
       [4765, darkGreyMetal],
       [4870, accentGreen],
     ] as const) {
-      g.add(box(gx, 365, gx + 54, 735, 1320, 2040, gmat));
+      g.add(box(gx, 345, gx + 54, 665, 1320, 2040, gmat));
     }
-    g.add(box(4465, 340, 4915, 725, 358, 495, accentGold)); // Folded stack 1
-    g.add(box(4465, 340, 4915, 725, 698, 825, accentGreen)); // Folded stack 2
+    g.add(box(4465, 325, 4915, 650, 358, 495, accentGold)); // Folded stack 1
+    g.add(box(4465, 325, 4915, 650, 698, 825, accentGreen)); // Folded stack 2
     // Interactive double hinged cream doors (opening South +Y)
     {
       const id = 'zonew-wardrobe-door';
       const hitMeshes: THREE.Object3D[] = [];
       const westDoor = new THREE.Group();
-      const westBase = p2w(4407, 845, 38);
+      const westBase = p2w(4407, 745, 38);
       westDoor.position.copy(westBase);
-      hitMeshes.push(addLocalBox(westDoor, 4407, 845, 38, 4399, 836, 4691, 856, 38, 2528, creamPanel, id));
-      hitMeshes.push(addLocalBox(westDoor, 4407, 845, 38, 4656, 856, 4672, 864, 1020, 1280, platformTrim, id));
+      hitMeshes.push(addLocalBox(westDoor, 4407, 745, 38, 4399, 736, 4691, 756, 38, 2528, creamPanel, id));
+      hitMeshes.push(addLocalBox(westDoor, 4407, 745, 38, 4656, 756, 4672, 764, 1020, 1280, platformTrim, id));
       g.add(westDoor);
 
       const eastDoor = new THREE.Group();
-      const eastBase = p2w(4981, 845, 38);
+      const eastBase = p2w(4981, 745, 38);
       eastDoor.position.copy(eastBase);
-      hitMeshes.push(addLocalBox(eastDoor, 4981, 845, 38, 4697, 836, 4989, 856, 38, 2528, creamPanel, id));
-      hitMeshes.push(addLocalBox(eastDoor, 4981, 845, 38, 4716, 856, 4732, 864, 1020, 1280, platformTrim, id));
+      hitMeshes.push(addLocalBox(eastDoor, 4981, 745, 38, 4697, 736, 4989, 756, 38, 2528, creamPanel, id));
+      hitMeshes.push(addLocalBox(eastDoor, 4981, 745, 38, 4716, 756, 4732, 764, 1020, 1280, platformTrim, id));
       g.add(eastDoor);
 
       interactiveFurniture.push({
         id,
-        name: 'Zone W Wardrobe Doors (60×60 cm)',
+        name: 'Zone W Wardrobe Doors (60×50 cm)',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -1718,19 +1784,109 @@ export function buildNobleFurniture(
   g.add(box(4995, 1640, 4998, 2125, 315, 330, darkBronzeFrame));
   g.add(box(4995, 1620, 5000, 2145, 10, 22, warmLed, false, false));
   // Double mattress (1220 × 1900 mm) & vertical-channel taupe headboard placed directly on the +350 mm elevated floor
-  g.add(box(5195, 255, 6415, 2155, 351, 550, beddingLight));
+  // Plan C shifts west edge +50 mm to X=5245 to reserve a 65 mm pocket between BR3 sliding door (X=5180) and bed for privacy curtains
+  const br3BedX1 = isPlanC ? 5245 : 5195;
+  g.add(box(br3BedX1, 255, 6415, 2155, 351, 550, beddingLight));
   g.add(box(6415, 450, 6465, 2155, 351, 550, beddingLight)); // Flush extension into east window recess wall (X=6465)
-  g.add(box(5195, 820, 6415, 2150, 551, 585, beddingAccent));
+  g.add(box(br3BedX1, 820, 6415, 2150, 551, 585, beddingAccent));
   g.add(box(6415, 820, 6465, 2150, 551, 585, beddingAccent)); // Flush duvet extension to east window wall (X=6465)
-  g.add(box(5265, 315, 5745, 565, 551, 635, stoneWhite)); // Left pillow
-  g.add(box(5865, 315, 6345, 565, 551, 635, stoneWhite)); // Right pillow
-  g.add(box(5195, 255, 6415, 272, 351, 1220, oakSlatMat)); // Half-height warm honey-oak backing panel
-  g.add(box(5215, 272, 6395, 305, 540, 1140, headboardTaupe)); // Vertical-channel taupe padded headboard
-  g.add(box(5210, 260, 6400, 276, 1220, 1236, warmLed, false, false)); // Concealed warm linear LED
+  g.add(box(br3BedX1 + 65, 315, br3BedX1 + 545, 565, 551, 635, stoneWhite)); // Left pillow
+  g.add(box(isPlanC ? 5890 : 5865, 315, isPlanC ? 6360 : 6345, 565, 551, 635, stoneWhite)); // Right pillow
+  g.add(box(br3BedX1, 255, 6415, 272, 351, 1220, oakSlatMat)); // Half-height warm honey-oak backing panel
+  g.add(box(br3BedX1 + 20, 272, 6395, 305, 540, 1140, headboardTaupe)); // Vertical-channel taupe padded headboard
+  g.add(box(br3BedX1 + 15, 260, 6400, 276, 1220, 1236, warmLed, false, false)); // Concealed warm linear LED
   // Split-Type Indoor Air Conditioner #2 — Bedroom 3 (top wall above headboard, facing South +Y)
   addSplitAC(5405, 252, 6205, 457, 2150, 2440, 'south');
   // Outdoor Multi-Split Condenser Unit on Upper A/C Hood (topmost window transom Z: 1880..2460)
   addOutdoorCondenser(6665, 480, 7035, 1110, 1880);
+
+  // Plan C Interactable Pleated Linen Curtains (BR1, BR2, BR3 windows + BR3 sliding-door privacy curtain)
+  if (isPlanC) {
+    const addInteractableCurtain = (
+      id: string,
+      name: string,
+      axis: 'x' | 'z',
+      x1: number,
+      y1: number,
+      x2: number,
+      y2: number,
+      z1: number,
+      z2: number,
+      pleatCount: number,
+      openScale: number
+    ) => {
+      // Matte-black ceiling/reveal curtain track rail
+      g.add(box(x1, y1, x2, y2, z2 - 20, z2, darkBronzeFrame));
+
+      const hitMeshes: THREE.Object3D[] = [];
+      const parts: InteractiveFurnitureHandle['parts'] = [];
+
+      const buildLeaf = (lx1: number, ly1: number, lx2: number, ly2: number, anchorX: number, anchorY: number) => {
+        const grp = new THREE.Group();
+        const basePos = p2w(anchorX, anchorY, z1);
+        grp.position.copy(basePos);
+        if (axis === 'x') {
+          const w = lx2 - lx1;
+          const pw = w / pleatCount;
+          for (let i = 0; i < pleatCount; i++) {
+            const px1 = lx1 + i * pw;
+            const px2 = px1 + pw * 1.04;
+            const depthOff = i % 2 === 0 ? 0 : 12;
+            const mat = i % 2 === 0 ? curtainLinen : curtainPleat;
+            hitMeshes.push(
+              addLocalBox(grp, anchorX, anchorY, z1, px1, ly1 + depthOff, px2, ly2 - (12 - depthOff), z1, z2 - 20, mat, id)
+            );
+          }
+          grp.scale.x = openScale;
+          parts.push({ group: grp, kind: 'curtainX', basePos, closedScale: 1.0, openScale });
+        } else {
+          const l = ly2 - ly1;
+          const pl = l / pleatCount;
+          for (let i = 0; i < pleatCount; i++) {
+            const py1 = ly1 + i * pl;
+            const py2 = py1 + pl * 1.04;
+            const depthOff = i % 2 === 0 ? 0 : 12;
+            const mat = i % 2 === 0 ? curtainLinen : curtainPleat;
+            hitMeshes.push(
+              addLocalBox(grp, anchorX, anchorY, z1, lx1 + depthOff, py1, lx2 - (12 - depthOff), py2, z1, z2 - 20, mat, id)
+            );
+          }
+          grp.scale.z = openScale;
+          parts.push({ group: grp, kind: 'curtainZ', basePos, closedScale: 1.0, openScale });
+        }
+        g.add(grp);
+      };
+
+      if (axis === 'x') {
+        const midX = (x1 + x2) / 2;
+        buildLeaf(x1 + 3, y1, midX, y2, x1 + 3, (y1 + y2) / 2);
+        buildLeaf(midX, y1, x2 - 3, y2, x2 - 3, (y1 + y2) / 2);
+      } else {
+        const midY = (y1 + y2) / 2;
+        buildLeaf(x1, y1 + 3, x2, midY, (x1 + x2) / 2, y1 + 3);
+        buildLeaf(x1, midY, x2, y2 - 3, (x1 + x2) / 2, y2 - 3);
+      }
+
+      interactiveFurniture.push({
+        id,
+        name,
+        hitMeshes,
+        isOpen: true,
+        currentT: 1,
+        targetT: 1,
+        parts,
+      });
+    };
+
+    // BR1 South Window Reveal Curtains (clears loft bed Y<=4765)
+    addInteractableCurtain('br1-window-curtain', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 1112, 2198, 6, 0.24);
+    // BR2 East Window Curtains (ceiling-to-bedtop)
+    addInteractableCurtain('br2-window-curtain', 'Bedroom 2 Window Curtains', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
+    // BR3 East Window Curtains (ceiling-to-mattress)
+    addInteractableCurtain('br3-window-curtain', 'Bedroom 3 Window Curtains', 'z', 6398, 455, 6456, 2605, 590, 2548, 14, 0.18);
+    // BR3 Privacy Curtains between 3-Section Sliding Door (X=5180) and Bed (X=5245)
+    addInteractableCurtain('br3-door-curtain', 'Bedroom 3 Sliding-Door Curtains', 'z', 5188, 258, 5236, 2158, 360, 2548, 14, 0.16);
+  }
 
   // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L" · Dusty Blush-Pink Accent)
   // Raised storage platform single bed (910 × 1900 mm along right window)

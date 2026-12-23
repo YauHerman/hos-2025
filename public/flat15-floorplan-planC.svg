@@ -37,7 +37,7 @@
         WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — PLAN C
       </text>
       <text x="0" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#475569">
-        60×60cm wardrobe next to BR3 · sub under dining table · sofa shifted right · 50cm board-game & study cab w/ KB drawer · Base Envelope: HOS 2025 Booklet Page 6 · Clear Ceiling: 2,550 mm
+        PAX 50×38 wood shoe cab · 60×50 wardrobe · expanded dining · sofa aligned w/ TV · BR1–3 & BR3-door curtains · Base Envelope: HOS 2025 Booklet Page 6 · Clear Ceiling: 2,550 mm
       </text>
       <line x1="0" y1="88" x2="1520" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
     </g>
@@ -76,10 +76,12 @@
 <ellipse cx="348.48" cy="697.2" rx="10.72" ry="13.65" fill="#334155"/>
 <text x="348.48" y="745.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>
 <text x="348.48" y="765.45" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">(500×1100 · H2000)</text>
-<rect x="565.9" y="771.3" width="54.6" height="120.9" fill="#f3e4cf" stroke="#78350f" stroke-width="1.6"/>
-<line x1="569.8" y1="771.3" x2="569.8" y2="892.2" stroke="#92400e" stroke-width="1.1"/>
-<text x="591.25" y="831.75" transform="rotate(-90 591.25 831.75)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#78350f" text-anchor="middle">SHOE CAB</text>
-<text x="604.51" y="831.75" transform="rotate(-90 604.51 831.75)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">280×620 · H2550</text>
+<rect x="546.4" y="794.7" width="74.1" height="97.5" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>
+<line x1="550.69" y1="794.7" x2="550.69" y2="892.2" stroke="#92400e" stroke-width="1.2"/>
+<line x1="550.69" y1="794.7" x2="620.5" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
+<line x1="620.5" y1="794.7" x2="550.69" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
+<text x="585.4" y="840.52" transform="rotate(-90 585.4 840.52)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>
+<text x="600.03" y="840.52" transform="rotate(-90 600.03 840.52)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">500×380 WOOD</text>
 <rect x="299.73" y="972.15" width="121.88" height="121.88" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="5 3"/>
 <rect x="304.6" y="972.15" width="117" height="117" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
 <line x1="411.85" y1="972.15" x2="411.85" y2="1089.15" stroke="#475569" stroke-width="1.1"/>
@@ -91,16 +93,16 @@
 <text x="521.05" y="1055.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7" font-weight="800" fill="#334155" text-anchor="middle">OH CAB (KIT DOOR)</text>
 <rect x="565.9" y="892.2" width="54.6" height="134.55" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>
 <text x="593.2" y="959.48" transform="rotate(-90 593.2 959.48)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle">OH CAB (BATH)</text>
-<rect x="801.85" y="549.98" width="300.3" height="195" rx="5" fill="#f5f0e6" fill-opacity="0.38" stroke="#b45309" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="952" y="644.55" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED SOFA-BED</text>
-<text x="952" y="665.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">(1540×1950 · 605.861.02)</text>
-<rect x="801.85" y="364.73" width="300.3" height="185.25" rx="4" fill="#dfd7c8" stroke="#475569" stroke-width="1.8"/>
-<rect x="801.85" y="364.73" width="13.65" height="185.25" fill="#d4b282" stroke="#78350f" stroke-width="1.2"/>
-<rect x="1088.5" y="364.73" width="13.65" height="185.25" fill="#d4b282" stroke="#78350f" stroke-width="1.2"/>
-<rect x="815.5" y="364.73" width="273" height="30.23" fill="#cfc5b4" stroke="#475569" stroke-width="1.2"/>
-<line x1="952" y1="394.95" x2="952" y2="549.98" stroke="#94a3b8" stroke-width="1.1"/>
-<text x="952" y="466.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">TÖRNSBORG SOFA-BED</text>
-<text x="952" y="487.58" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>
+<rect x="753.1" y="549.98" width="300.3" height="195" rx="5" fill="#f5f0e6" fill-opacity="0.38" stroke="#b45309" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="903.25" y="644.55" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED SOFA-BED</text>
+<text x="903.25" y="665.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">(1540×1950 · 605.861.02)</text>
+<rect x="753.1" y="364.73" width="300.3" height="185.25" rx="4" fill="#dfd7c8" stroke="#475569" stroke-width="1.8"/>
+<rect x="753.1" y="364.73" width="13.65" height="185.25" fill="#d4b282" stroke="#78350f" stroke-width="1.2"/>
+<rect x="1039.75" y="364.73" width="13.65" height="185.25" fill="#d4b282" stroke="#78350f" stroke-width="1.2"/>
+<rect x="766.75" y="364.73" width="273" height="30.23" fill="#cfc5b4" stroke="#475569" stroke-width="1.2"/>
+<line x1="903.25" y1="394.95" x2="903.25" y2="549.98" stroke="#94a3b8" stroke-width="1.1"/>
+<text x="903.25" y="466.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">TÖRNSBORG SOFA-BED</text>
+<text x="903.25" y="487.58" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>
 <rect x="620.5" y="767.4" width="413.4" height="72.15" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
 <rect x="620.5" y="767.4" width="97.5" height="72.15" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>
 <line x1="620.5" y1="767.4" x2="718" y2="839.55" stroke="#92400e" stroke-width="1"/>
@@ -109,46 +111,50 @@
 <text x="669.25" y="781.05" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.1" font-weight="800" fill="#5a3e2a" text-anchor="middle">GAMES / STUDY</text>
 <text x="669.25" y="811.28" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · KB</text>
 <text x="669.25" y="830.77" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>
-<rect x="754.08" y="770.33" width="267.15" height="62.4" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>
-<rect x="767.53" y="791.78" width="240.24" height="26.91" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-<rect x="767.92" y="823.95" width="239.46" height="9.36" fill="#05070b"/>
-<text x="887.65" y="783" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>
+<rect x="769.09" y="770.33" width="264.42" height="62.4" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="783.13" y="791.78" width="240.24" height="26.91" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+<rect x="783.52" y="823.95" width="239.46" height="9.36" fill="#05070b"/>
+<text x="903.25" y="783" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>
 <rect x="940.3" y="839.55" width="93.6" height="49.73" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>
 <line x1="940.3" y1="839.55" x2="1033.9" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
 <line x1="1033.9" y1="839.55" x2="940.3" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
 <line x1="1033.9" y1="839.55" x2="1033.9" y2="889.27" stroke="#b45309" stroke-width="2.6"/>
 <text x="987.1" y="859.05" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">CORNER CAB</text>
 <text x="987.1" y="875.63" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">R-OPEN</text>
-<rect x="469.38" y="598.73" width="156" height="97.5" rx="5" fill="#f3eadc" fill-opacity="0.45" stroke="#92400e" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="547.38" y="643.58" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED</text>
-<text x="547.38" y="661.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#92400e" text-anchor="middle">(800×1700)</text>
-<rect x="401.13" y="388.13" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-<line x1="408.93" y1="388.13" x2="408.93" y2="470.02" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="615.63" y="388.13" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-<line x1="685.83" y1="388.13" x2="685.83" y2="470.02" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="401.13" y="493.43" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-<line x1="408.93" y1="493.43" x2="408.93" y2="575.33" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="615.63" y="493.43" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-<line x1="685.83" y1="493.43" x2="685.83" y2="575.33" stroke="#94a3b8" stroke-width="1.2"/>
-<rect x="469.38" y="364.73" width="156" height="234" rx="5" fill="#f3eadc" stroke="#57412b" stroke-width="1.8"/>
-<line x1="547.38" y1="364.73" x2="547.38" y2="598.73" stroke="#d6c5ad" stroke-width="1"/>
-<text x="547.38" y="474.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">ÅLHULT</text>
-<text x="547.38" y="496.35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>
-<rect x="526.9" y="367.65" width="40.95" height="78.59" rx="4" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 2"/>
-<text x="547.38" y="406.85" transform="rotate(-90 547.38 406.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>
-<rect x="1107.03" y="364.73" width="117" height="117" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-<line x1="1107.03" y1="364.73" x2="1224.03" y2="481.73" stroke="#cbd5e1" stroke-width="1.1"/>
-<line x1="1224.03" y1="364.73" x2="1107.03" y2="481.73" stroke="#cbd5e1" stroke-width="1.1"/>
-<line x1="1107.03" y1="477.83" x2="1224.03" y2="477.83" stroke="#334155" stroke-width="1.2"/>
-<line x1="1165.53" y1="477.83" x2="1165.53" y2="481.73" stroke="#334155" stroke-width="1.2"/>
-<text x="1165.53" y="418.35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">WARDROBE</text>
-<text x="1165.53" y="436.88" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×600</text>
+<rect x="496.68" y="598.73" width="156" height="97.5" rx="5" fill="#f3eadc" fill-opacity="0.45" stroke="#92400e" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="574.67" y="643.58" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED</text>
+<text x="574.67" y="661.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#92400e" text-anchor="middle">(800×1700)</text>
+<rect x="406.98" y="388.13" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<line x1="414.77" y1="388.13" x2="414.77" y2="470.02" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="664.38" y="388.13" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<line x1="734.58" y1="388.13" x2="734.58" y2="470.02" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="406.98" y="493.43" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<line x1="414.77" y1="493.43" x2="414.77" y2="575.33" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="664.38" y="493.43" width="78" height="81.9" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<line x1="734.58" y1="493.43" x2="734.58" y2="575.33" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="496.68" y="364.73" width="156" height="234" rx="5" fill="#f3eadc" stroke="#57412b" stroke-width="1.8"/>
+<line x1="574.67" y1="364.73" x2="574.67" y2="598.73" stroke="#d6c5ad" stroke-width="1"/>
+<text x="574.67" y="474.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">ÅLHULT</text>
+<text x="574.67" y="496.35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>
+<rect x="554.2" y="367.65" width="40.95" height="78.59" rx="4" fill="#1e293b" fill-opacity="0.22" stroke="#0f172a" stroke-width="1.3" stroke-dasharray="4 2"/>
+<text x="574.67" y="406.85" transform="rotate(-90 574.67 406.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="800" fill="#0f172a" text-anchor="middle">Q950T SUB</text>
+<rect x="1107.03" y="364.73" width="117" height="97.5" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+<line x1="1107.03" y1="364.73" x2="1224.03" y2="462.23" stroke="#cbd5e1" stroke-width="1.1"/>
+<line x1="1224.03" y1="364.73" x2="1107.03" y2="462.23" stroke="#cbd5e1" stroke-width="1.1"/>
+<line x1="1107.03" y1="458.33" x2="1224.03" y2="458.33" stroke="#334155" stroke-width="1.2"/>
+<line x1="1165.53" y1="458.33" x2="1165.53" y2="462.23" stroke="#334155" stroke-width="1.2"/>
+<text x="1165.53" y="409.57" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">WARDROBE</text>
+<text x="1165.53" y="427.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×500</text>
 <rect x="1225" y="363.75" width="275.93" height="373.43" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.8"/>
 <rect x="1441.45" y="737.17" width="59.48" height="119.92" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.4"/>
-<polygon points="1263.03,364.73 1500.92,364.73 1500.92,402.75 1510.67,402.75 1510.67,735.23 1263.03,735.23" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
-<rect x="1276.67" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
-<rect x="1393.67" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
-<line x1="1263.03" y1="474.9" x2="1510.67" y2="474.9" stroke="#94a3b8" stroke-width="1.2"/>
+<polygon points="1272.78,364.73 1500.92,364.73 1500.92,402.75 1510.67,402.75 1510.67,735.23 1272.78,735.23" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<rect x="1285.45" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<rect x="1398.55" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<line x1="1272.78" y1="474.9" x2="1510.67" y2="474.9" stroke="#94a3b8" stroke-width="1.2"/>
+<polyline points="1105.08,1251 1112.55,1258.8 1120.03,1251 1127.5,1258.8 1134.97,1251 1142.45,1258.8 1149.93,1251 1157.4,1258.8 1164.88,1251 1172.35,1258.8 1179.82,1251 1187.3,1258.8 1194.78,1251" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1498.19,875.63 1507.56,887.43 1498.19,899.23 1507.56,911.04 1498.19,922.84 1507.56,934.65 1498.19,946.45 1507.56,958.26 1498.19,970.06 1507.56,981.87 1498.19,993.67 1507.56,1005.47 1498.19,1017.28 1507.56,1029.08 1498.19,1040.89 1507.56,1052.69 1498.19,1064.5 1507.56,1076.3 1498.19,1088.11 1507.56,1099.91 1498.19,1111.71 1507.56,1123.52 1498.19,1135.32 1507.56,1147.13 1498.19,1158.93 1507.56,1170.74 1498.19,1182.54 1507.56,1194.35 1498.19,1206.15" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1498.19,404.31 1507.56,417.38 1498.19,430.44 1507.56,443.5 1498.19,456.57 1507.56,469.63 1498.19,482.7 1507.56,495.76 1498.19,508.83 1507.56,521.89 1498.19,534.96 1507.56,548.02 1498.19,561.09 1507.56,574.15 1498.19,587.22 1507.56,600.29 1498.19,613.35 1507.56,626.41 1498.19,639.48 1507.56,652.55 1498.19,665.61 1507.56,678.67 1498.19,691.74 1507.56,704.81 1498.19,717.87 1507.56,730.93 1498.19,744 1507.56,757.07 1498.19,770.13 1507.56,783.19 1498.19,796.26 1507.56,809.33 1498.19,822.39" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1262.05,366.09 1270.63,378.39 1262.05,390.69 1270.63,402.98 1262.05,415.28 1270.63,427.58 1262.05,439.88 1270.63,452.18 1262.05,464.47 1270.63,476.77 1262.05,489.07 1270.63,501.37 1262.05,513.67 1270.63,525.96 1262.05,538.26 1270.63,550.56 1262.05,562.86 1270.63,575.16 1262.05,587.45 1270.63,599.75 1262.05,612.05 1270.63,624.35 1262.05,636.65 1270.63,648.94 1262.05,661.24 1270.63,673.54 1262.05,685.84 1270.63,698.14 1262.05,710.43 1270.63,722.73 1262.05,735.03" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
 <text x="1381.98" y="595.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">MATTRESS (1220×1900)</text>
 <text x="1381.98" y="618.23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">ON +350mm STORAGE FLOOR</text>
 <rect x="1331.28" y="873.68" width="177.45" height="370.5" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
@@ -187,9 +193,9 @@
 <line x1="1002.5" y1="1021.88" x2="1002.5" y2="1037.47" stroke="#334155" stroke-width="1.2"/>
 <rect x="941.27" y="1037.47" width="380.25" height="206.7" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 5"/>
 <text x="1131.4" y="1068.68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">BUNK / LOFT BED (1900×1060 · Z+1480)</text>
-<rect x="864.25" y="364.73" width="175.5" height="40.95" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
-<line x1="871.08" y1="397.88" x2="1032.93" y2="397.88" stroke="#0369a1" stroke-width="1.3"/>
-<text x="952" y="387.93" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
+<rect x="815.5" y="364.73" width="175.5" height="40.95" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="822.33" y1="397.88" x2="984.18" y2="397.88" stroke="#0369a1" stroke-width="1.3"/>
+<text x="903.25" y="387.93" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
 <rect x="1303.98" y="364.73" width="156" height="39" rx="3" fill="#f0f9ff" fill-opacity="0.88" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>
 <line x1="1310.8" y1="395.93" x2="1453.15" y2="395.93" stroke="#0369a1" stroke-width="1.3"/>
 <text x="1381.98" y="386.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>
