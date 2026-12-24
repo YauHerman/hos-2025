@@ -41,5 +41,5 @@ if (-not $blender) {
 
 $scriptPath = Join-Path $PSScriptRoot "..\blender\render_cycles.py"
 Write-Host "Using Blender: $blender" -ForegroundColor Green
-& $blender -b --python $scriptPath -- @args
+& $blender -b --python-exit-code 1 --python $scriptPath -- @args
 exit $LASTEXITCODE

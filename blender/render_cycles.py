@@ -322,7 +322,10 @@ def apply_micro_bevels(bevel_mm: float) -> int:
         mod.segments = 2
         mod.limit_method = "ANGLE"
         mod.angle_limit = math.radians(30.0)
-        mod.clamp_overlap = True
+        if hasattr(mod, "use_clamp_overlap"):
+            mod.use_clamp_overlap = True
+        elif hasattr(mod, "clamp_overlap"):
+            mod.clamp_overlap = True
         mod.harden_normals = False
         count += 1
     print(f"[Cycles] Applied {bevel_mm:.1f} mm micro-bevels to {count} meshes")
@@ -333,7 +336,8 @@ def apply_micro_bevels(bevel_mm: float) -> int:
 # Procedural Cycles PBR Material Upgrades
 # ---------------------------------------------------------------------------
 def ensure_principled(mat: bpy.types.Material) -> tuple[bpy.types.NodeTree, bpy.types.ShaderNode, bpy.types.ShaderNode]:
-    mat.use_nodes = True
+    if mat.node_tree is None:
+        mat.use_nodes = True
     nt = mat.node_tree
     out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"), None)
     if out is None:
@@ -452,7 +456,8 @@ def build_arch_glass(
     Architectural thin glass: passes shadow rays straight through so Nishita sun
     streams cleanly into HK interiors with zero fireflies or dark glass shadows.
     """
-    mat.use_nodes = True
+    if mat.node_tree is None:
+        mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
 
@@ -582,6 +587,13 @@ def upgrade_materials() -> None:
         # 4. Matte Plaster Walls & Ceiling
         elif key in {"mat_wall_plaster", "mat_ceiling_plaster", "mat_wall_bare"}:
             nt, bsdf, _ = ensure_principled(mat)
+            if key == "mat_wall_plaster":
+                # Disconnect embedded repeating canvas plaster texture (avoids faint diagonal dot pattern)
+                base_sock = get_input(bsdf, "Base Color")
+                if base_sock is not None:
+                    for link in list(base_sock.links):
+                        nt.links.remove(link)
+                    base_sock.default_value = (0.89, 0.86, 0.80, 1.0)
             set_input(bsdf, "Roughness", 0.88 if key != "mat_ceiling_plaster" else 0.92)
             set_input(bsdf, ["Specular IOR Level", "Specular"], 0.22)
             add_procedural_bump(nt, bsdf, scale=65.0, detail=5.0, strength=0.025)
@@ -667,10 +679,10 @@ def upgrade_materials() -> None:
             set_input(bsdf, "Emission Strength", 9.0)
         elif key == "mat_pendant_amber":
             _, bsdf, _ = ensure_principled(mat)
-            set_input(bsdf, "Base Color", (0.92, 0.64, 0.28, 1.0))
-            set_input(bsdf, "Roughness", 0.18)
-            set_input(bsdf, ["Emission Color", "Emission"], (1.0, 0.66, 0.24, 1.0))
-            set_input(bsdf, "Emission Strength", 6.5)
+            set_input(bsdf, "Base Color", (0.90, 0.56, 0.20, 1.0))
+            set_input(bsdf, "Roughness", 0.20)
+            set_input(bsdf, ["Emission Color", "Emission"], (1.0, 0.58, 0.16, 1.0))
+            set_input(bsdf, "Emission Strength", 2.2)
         elif key == "mat_downlight_warm":
             _, bsdf, _ = ensure_principled(mat)
             set_input(bsdf, ["Emission Color", "Emission"], (1.0, 0.84, 0.64, 1.0))
@@ -706,7 +718,8 @@ def add_world_nishita_sky(time_of_day: float) -> None:
     scene = bpy.context.scene
     world = bpy.data.worlds.new("Flat15World")
     scene.world = world
-    world.use_nodes = True
+    if world.node_tree is None:
+        world.use_nodes = True
     nt = world.node_tree
     nt.nodes.clear()
 
@@ -723,16 +736,26 @@ def add_world_nishita_sky(time_of_day: float) -> None:
 
         sky = nt.nodes.new("ShaderNodeTexSky")
         sky.location = (-160, 0)
-        sky.sky_type = "NISHITA"
+        sky_types = {e.identifier for e in sky.bl_rna.properties["sky_type"].enum_items}
+        if "MULTIPLE_SCATTERING" in sky_types:
+            sky.sky_type = "MULTIPLE_SCATTERING"
+        elif "NISHITA" in sky_types:
+            sky.sky_type = "NISHITA"
         sky.sun_disc = True
         sky.sun_size = math.radians(1.2)
         sky.sun_intensity = 1.0
         sky.sun_elevation = math.radians(elev_deg)
         sky.sun_rotation = math.radians(azim_deg)
-        sky.altitude = 18.0  # ~4/F Hong Kong
-        sky.air_density = 1.15
-        sky.dust_density = 1.35
-        sky.ozone_density = 1.2
+        if hasattr(sky, "altitude"):
+            sky.altitude = 18.0  # ~4/F Hong Kong
+        if hasattr(sky, "air_density"):
+            sky.air_density = 1.15
+        if hasattr(sky, "aerosol_density"):
+            sky.aerosol_density = 1.35
+        elif hasattr(sky, "dust_density"):
+            sky.dust_density = 1.35
+        if hasattr(sky, "ozone_density"):
+            sky.ozone_density = 1.2
 
         bg.inputs["Strength"].default_value = 0.35
         nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
@@ -904,6 +927,10 @@ def configure_cycles(samples: int, width: int, height: int, device_mode: str) ->
 
     if selected_device == "CPU":
         scene.cycles.device = "CPU"
+        try:
+            scene.cycles.use_guiding = True
+        except Exception:
+            pass
     print(f"[Cycles] Device: {selected_device} | {samples} samples | {width}x{height} | AgX={scene.view_settings.view_transform}")
 
 
