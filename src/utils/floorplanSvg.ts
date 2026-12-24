@@ -343,12 +343,12 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(555)}" y="${py(3745)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">+ OH CAB (H2550)</text>`
   );
 
-  // Location C — Small 15 cm Deep Cabinet aligned with kitchen right U-counter (X: 1750..1900, Y: 3665..3995, H850)
+  // Location C — Small 14.5 cm Deep Cabinet flush with kitchen/bath structural wall (X: 1755..1900, Y: 3665..3995, H850)
   svgParts.push(
-    `<rect x="${px(1750)}" y="${py(3665)}" width="${sc(150)}" height="${sc(330)}" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`
+    `<rect x="${px(1755)}" y="${py(3665)}" width="${sc(145)}" height="${sc(330)}" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`
   );
   svgParts.push(
-    `<text x="${px(1825)}" y="${py(3830)}" transform="rotate(-90 ${px(1825)} ${py(3830)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">CAB 150</text>`
+    `<text x="${px(1827)}" y="${py(3830)}" transform="rotate(-90 ${px(1827)} ${py(3830)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">CAB 145</text>`
   );
 
   // U-Shaped Overhead Cabinets Above Kitchen Door & Bathroom Door (dashed, Z: 2070..2550)
@@ -967,18 +967,16 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(kc.sinkCenterX - 210)}" y="${py(kc.sinkCenterY - 190)}" width="${sc(420)}" height="${sc(380)}" rx="6" fill="#334155" stroke="#0f172a" stroke-width="1.6"/>`
     );
   } else {
-    // Continuous U-shaped counter polygon (60cm left, 60cm south, 15cm right)
-    const uPoly = [
+    // Continuous L-shaped counter polygon (60cm left, 60cm south)
+    const lPoly = [
       `${px(230)},${py(4090)}`,
       `${px(830)},${py(4090)}`,
       `${px(830)},${py(5550)}`,
-      `${px(1750)},${py(5550)}`,
-      `${px(1750)},${py(4090)}`,
-      `${px(1895)},${py(4090)}`,
+      `${px(1895)},${py(5550)}`,
       `${px(1895)},${py(6145)}`,
       `${px(230)},${py(6145)}`,
     ].join(' ');
-    svgParts.push(`<polygon points="${uPoly}" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`);
+    svgParts.push(`<polygon points="${lPoly}" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`);
 
     // Location A — Under-counter Dishwasher (X: 245..815, Y: 4105..4700)
     svgParts.push(
@@ -1016,11 +1014,6 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     }
     svgParts.push(
       `<text x="${px(1290)}" y="${py(6015)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">INDUCTION + OVEN</text>`
-    );
-
-    // Right 15 cm slim arm label
-    svgParts.push(
-      `<text x="${px(1822)}" y="${py(4820)}" transform="rotate(-90 ${px(1822)} ${py(4820)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">150 mm</text>`
     );
 
     // Wall-Mounted L-Shaped Corner Open Shelf (between sink and induction cooktop)
@@ -1158,22 +1151,22 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(`<path d="M ${hx + r} ${hy} A ${r} ${r} 0 0 1 ${hx} ${hy + r}" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>`);
     drawDoorTag(2310, 3230, '650 mm', 'wood');
   }
-  // 5c. Kitchen Door (Plan B: 850mm wood hinged; Plan A: 720mm glass sliding)
+  // 5c. Kitchen Door (Plan B: 850mm wood hinged; Plan A/C: 720mm glass sliding)
   if (planId === 'planB') {
-    const hx = px(1880);
+    const hx = px(1755);
     const hy = py(4085);
     const r = sc(850);
     svgParts.push(`<rect x="${hx - sc(42)}" y="${hy}" width="${sc(42)}" height="${r}" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>`);
     svgParts.push(`<path d="M ${hx - r} ${hy} A ${r} ${r} 0 0 0 ${hx} ${hy + r}" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>`);
-    drawDoorTag(1455, 3905, '850 mm', 'wood');
+    drawDoorTag(1330, 3905, '850 mm', 'wood');
   } else {
     svgParts.push(
-      `<rect x="${px(1030)}" y="${py(4025)}" width="${sc(720)}" height="${sc(35)}" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>`
+      `<rect x="${px(1035)}" y="${py(4025)}" width="${sc(720)}" height="${sc(35)}" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(1140)}" y1="${py(4042)}" x2="${px(1640)}" y2="${py(4042)}" stroke="#3b2e26" stroke-width="1.4"/>`
+      `<line x1="${px(1145)}" y1="${py(4042)}" x2="${px(1645)}" y2="${py(4042)}" stroke="#3b2e26" stroke-width="1.4"/>`
     );
-    drawDoorTag(1390, 3915, 'SLIDING 720 mm', 'glass');
+    drawDoorTag(1395, 3915, 'SLIDING 720 mm', 'glass');
   }
   if (planId === 'planB') {
     // 5d. Bedroom 3 Clear-Glass Sliding Door (X: 4550..4625, Y: 1080..1880)
@@ -1260,7 +1253,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     drawRoomLabel(5275, 3420, 'BEDROOM 2', '睡房 2', '3.13 m² · 33.7 ft²', 92);
     drawRoomLabel(4690, 4440, 'BEDROOM 1', '睡房 1 (高架床)', '2.63 m² · 28.3 ft²', 104);
     drawRoomLabel(2720, 3420, 'BATH', '浴室', '2.94 m² · 31.6 ft²', 142);
-    drawRoomLabel(1160, 4960, 'KIT', '廚房', '3.46 m² · 37.2 ft²', 142);
+    drawRoomLabel(1160, 4960, 'KIT', '廚房', '3.28 m² · 35.3 ft²', 142);
   } else {
     drawRoomLabel(2250, 1780, 'LIV / DIN', '客 / 飯廳', '11.77 m² · 126.7 ft²', 132);
     drawRoomLabel(1320, 3560, 'FOYER', '玄關', '2.16 m² · 23.3 ft²', 120);
@@ -1268,7 +1261,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     drawRoomLabel(5180, 3250, 'BEDROOM 2', '睡房 2', '3.06 m² · 33.0 ft²', 100);
     drawRoomLabel(4085, 3395, 'BEDROOM 1', '睡房 1 (高架床)', '2.93 m² · 31.5 ft²', 108);
     drawRoomLabel(2930, 3660, 'BATH', '浴室', '2.94 m² · 31.6 ft²', 126);
-    drawRoomLabel(1290, 4880, 'KIT', '廚房', '3.46 m² · 37.2 ft²', 118);
+    drawRoomLabel(1290, 4880, 'KIT', '廚房', '3.28 m² · 35.3 ft²', 118);
   }
 
   // =========================================================================
@@ -1330,7 +1323,8 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     drawHDim(5535, 6465, 3360, 3360, '930', false);
   }
 
-  // Bottom exterior chain
+  // Bottom exterior chain + official 295 mm structural pier callout above kitchen window
+  drawHDim(1755, 2050, 5025, 5130, '295', true);
   drawHDim(0, 225, 5280, 5280, '225', false);
   drawHDim(225, 1900, 5280, 5280, '1675', false);
   drawHDim(1900, 2050, 5280, 5280, '150', false);
@@ -1433,11 +1427,11 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
         }</text>
 
         <text x="26" y="300" font-weight="700" fill="#1e293b">Kitchen (廚房) &amp; Bathroom (浴室)</text>
-        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">6.40 m² (68.8 ft²)</text>
+        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">${(areas.kitchenSqm + areas.bathroomSqm).toFixed(2)} m² (${(areas.kitchenSqft + areas.bathroomSqft).toFixed(1)} ft²)</text>
         <text x="26" y="320" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? 'Washer, hob, sink (37.2 ft²) · Shower, WC, LED vanity (31.6 ft²)'
-            : 'U-kitchen (open shelves, DW, sink, induction+oven) · Bath: 60×45 washer'
+            ? `Washer, hob, sink (${areas.kitchenSqft.toFixed(1)} ft²) · Shower, WC, LED vanity (${areas.bathroomSqft.toFixed(1)} ft²)`
+            : 'L-kitchen (open shelves, DW, sink, induction+oven) · Bath: 60×45 washer'
         }</text>
 
         <line x1="26" y1="344" x2="509" y2="344" stroke="#cbd5e1" stroke-width="1.5"/>

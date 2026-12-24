@@ -62,7 +62,8 @@
 <rect x="940.3" y="904.88" width="235.95" height="130.65" fill="url(#woodPlanks)"/>
 <rect x="940.3" y="1035.53" width="382.2" height="210.6" fill="url(#woodPlanks)"/>
 <rect x="637.08" y="856.13" width="286.65" height="390" fill="url(#bathTiles)"/>
-<rect x="293.88" y="1111.58" width="326.63" height="402.68" fill="url(#kitTiles)"/>
+<rect x="293.88" y="1111.58" width="298.35" height="240.83" fill="url(#kitTiles)"/>
+<rect x="293.88" y="1352.4" width="326.63" height="161.85" fill="url(#kitTiles)"/>
 <line x1="298.75" y1="839.55" x2="620.5" y2="839.55" stroke="#cbbba6" stroke-width="1.5" stroke-dasharray="7 6"/>
 <rect x="299.73" y="364.73" width="97.5" height="205.72" fill="#f3e8da" stroke="#5a3e2a" stroke-width="1.8"/>
 <line x1="393.33" y1="364.73" x2="393.33" y2="570.45" stroke="#78350f" stroke-width="1.2"/>
@@ -88,8 +89,8 @@
 <line x1="411.85" y1="972.15" x2="411.85" y2="1089.15" stroke="#475569" stroke-width="1.1"/>
 <text x="358.23" y="1024.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">FRIDGE (H1600)</text>
 <text x="358.23" y="1045.28" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">+ OH CAB (H2550)</text>
-<rect x="591.25" y="1029.68" width="29.25" height="64.35" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-<text x="605.88" y="1061.85" transform="rotate(-90 605.88 1061.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">CAB 150</text>
+<rect x="592.23" y="1029.68" width="28.28" height="64.35" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+<text x="606.26" y="1061.85" transform="rotate(-90 606.26 1061.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">CAB 145</text>
 <rect x="421.6" y="1026.75" width="198.9" height="68.25" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>
 <text x="521.05" y="1055.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7" font-weight="800" fill="#334155" text-anchor="middle">OH CAB (KIT DOOR)</text>
 <rect x="565.9" y="892.2" width="54.6" height="134.55" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>
@@ -227,7 +228,7 @@
 <text x="863.27" y="928.27" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="700" fill="#475569" text-anchor="middle">(600×450 + TUBES)</text>
 <text x="702.79" y="883.43" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#78350f" text-anchor="middle">UNDER-CAB</text>
 <text x="785.27" y="917.55" transform="rotate(-90 785.27 917.55)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#78350f" text-anchor="middle">UNDER-CAB</text>
-<polygon points="294.85,1112.55 411.85,1112.55 411.85,1397.25 591.25,1397.25 591.25,1112.55 619.53,1112.55 619.53,1513.28 294.85,1513.28" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+<polygon points="294.85,1112.55 411.85,1112.55 411.85,1397.25 619.53,1397.25 619.53,1513.28 294.85,1513.28" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
 <rect x="297.77" y="1115.47" width="111.15" height="116.03" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
 <text x="353.35" y="1168.13" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#0f172a" text-anchor="middle">DISHWASHER</text>
 <text x="353.35" y="1187.63" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#475569" text-anchor="middle">UNDER COUNTER</text>
@@ -242,7 +243,6 @@
 <circle cx="535.67" cy="1452.83" r="21.45" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
 <circle cx="535.67" cy="1452.83" r="11.31" fill="none" stroke="#64748b" stroke-width="1.1"/>
 <text x="501.55" y="1487.92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">INDUCTION + OVEN</text>
-<text x="605.29" y="1254.9" transform="rotate(-90 605.29 1254.9)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">150 mm</text>
 <polygon points="295.82,1380.67 338.73,1380.67 338.73,1468.42 425.5,1468.42 425.5,1511.33 295.82,1511.33" fill="#e8d5bc" fill-opacity="0.72" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 2"/>
 <text x="317.27" y="1445.03" transform="rotate(-90 317.27 1445.03)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">WALL L-SHELF</text>
 <rect x="1539.92" y="315" width="102.38" height="48.75" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
@@ -268,10 +268,10 @@
 <rect x="250" y="966.3" width="48.75" height="145.28" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="250" y="1111.58" width="43.88" height="402.68" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="250" y="1514.25" width="399.75" height="19.5" fill="url(#partyHatch)" stroke="#0f172a" stroke-width="1"/>
-<rect x="620.5" y="1246.13" width="29.25" height="106.28" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+<rect x="592.23" y="1246.13" width="57.52" height="106.28" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="620.5" y="1352.4" width="29.25" height="155.03" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="620.5" y="1507.42" width="29.25" height="6.83" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-<rect x="620.5" y="1095" width="16.57" height="151.13" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+<rect x="592.23" y="1095" width="44.85" height="151.13" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="649.75" y="1246.13" width="176.47" height="48.75" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="826.23" y="1246.13" width="94.58" height="48.75" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="920.8" y="1246.13" width="183.3" height="48.75" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
@@ -282,8 +282,7 @@
 <rect x="1500.92" y="823.95" width="39" height="50.7" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1510.67" y="874.65" width="29.25" height="332.48" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1500.92" y="1207.13" width="39" height="39" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-<rect x="293.88" y="1095" width="156.97" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
-<rect x="591.25" y="1095" width="29.25" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
+<rect x="293.88" y="1095" width="157.95" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="856.13" width="16.57" height="45.83" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="1028.7" width="16.57" height="66.3" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="839.55" width="319.8" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
@@ -335,10 +334,10 @@
         <text x="0" y="3.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">650 mm</text>
       </g>
     
-<rect x="450.85" y="1099.88" width="140.4" height="6.83" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>
-<line x1="472.3" y1="1103.19" x2="569.8" y2="1103.19" stroke="#3b2e26" stroke-width="1.4"/>
+<rect x="451.83" y="1099.88" width="140.4" height="6.83" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>
+<line x1="473.27" y1="1103.19" x2="570.78" y2="1103.19" stroke="#3b2e26" stroke-width="1.4"/>
 
-      <g transform="translate(521.05, 1078.43)">
+      <g transform="translate(522.03, 1078.43)">
         <rect x="-51.800000000000004" y="-9.5" width="103.60000000000001" height="19" rx="4" fill="#f0f9ff" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.2"/>
         <text x="0" y="3.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">SLIDING 720 mm</text>
       </g>
@@ -423,7 +422,7 @@
         <rect x="-59" y="-30" width="118" height="60" rx="7" fill="#ffffff" fill-opacity="0.88" stroke="#cbd5e1" stroke-width="1"/>
         <text x="0" y="-9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">KIT</text>
         <text x="0" y="8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">廚房</text>
-        <text x="0" y="23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">3.46 m² · 37.2 ft²</text>
+        <text x="0" y="23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">3.28 m² · 35.3 ft²</text>
       </g>
     
 
@@ -515,6 +514,15 @@
       <line x1="1506.67" y1="974.2" x2="1514.67" y2="966.2" stroke="#b91c1c" stroke-width="1.8"/>
       <rect x="1397" y="975.2" width="46" height="16" rx="3" fill="#faf8f4" fill-opacity="0.88"/>
       <text x="1420" y="988.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">930</text>
+    
+
+      <line x1="592.23" y1="1294.88" x2="592.23" y2="1323.35" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
+      <line x1="649.75" y1="1294.88" x2="649.75" y2="1323.35" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
+      <line x1="592.23" y1="1315.35" x2="649.75" y2="1315.35" stroke="#b91c1c" stroke-width="1.5"/>
+      <line x1="588.23" y1="1319.35" x2="596.23" y2="1311.35" stroke="#b91c1c" stroke-width="1.8"/>
+      <line x1="645.75" y1="1319.35" x2="653.75" y2="1311.35" stroke="#b91c1c" stroke-width="1.8"/>
+      <rect x="597.99" y="1294.35" width="46" height="16" rx="3" fill="#faf8f4" fill-opacity="0.88"/>
+      <text x="620.99" y="1307.35" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#b91c1c" text-anchor="middle">295</text>
     
 
       <line x1="250" y1="1344.6" x2="250" y2="1352.6" stroke="#b91c1c" stroke-width="1" stroke-opacity="0.6"/>
@@ -702,13 +710,13 @@
         <text x="26" y="266" font-size="12" fill="#64748b">Loft bunk (1900×1060), 2×24&quot; H+V desk &amp; sliding wardrobe + 650mm door</text>
 
         <text x="26" y="300" font-weight="700" fill="#1e293b">Kitchen (廚房) &amp; Bathroom (浴室)</text>
-        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">6.40 m² (68.8 ft²)</text>
-        <text x="26" y="320" font-size="12" fill="#64748b">U-kitchen (open shelves, DW, sink, induction+oven) · Bath: 60×45 washer</text>
+        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">6.22 m² (66.9 ft²)</text>
+        <text x="26" y="320" font-size="12" fill="#64748b">L-kitchen (open shelves, DW, sink, induction+oven) · Bath: 60×45 washer</text>
 
         <line x1="26" y1="344" x2="509" y2="344" stroke="#cbd5e1" stroke-width="1.5"/>
 
         <text x="26" y="376" font-size="15.5" font-weight="800" fill="#0f172a">Net Usable Floor Area (excl. 75mm walls)</text>
-        <text x="509" y="376" font-size="15.5" font-weight="800" fill="#0369a1" text-anchor="end">29.33 m² (~316 ft²)</text>
+        <text x="509" y="376" font-size="15.5" font-weight="800" fill="#0369a1" text-anchor="end">29.15 m² (~314 ft²)</text>
 
         <text x="26" y="408" font-size="14.5" font-weight="700" fill="#334155">Est. Saleable Area (HOS Official)</text>
         <text x="509" y="408" font-size="14.5" font-weight="700" fill="#334155" text-anchor="end">~35.6 m² (~383 ft²)</text>

@@ -915,7 +915,7 @@ export function buildNobleFurniture(
     });
   }
 
-  // 1d. Location C — Small 15 cm Deep Walnut Cabinet aligned with kitchen right U-counter (X = 1750, H = 850 mm)
+  // 1d. Location C — Small 15 cm Deep Walnut Cabinet in foyer alcove flush with kitchen/bath structural wall (X = 1755, H = 850 mm)
   g.add(box(1755, 3665, 1900, 3995, 2, 30, platformTrim)); // Plinth
   g.add(box(1755, 3665, 1900, 3995, 30, 815, walnutWood)); // Body
   g.add(box(1748, 3670, 1755, 3990, 36, 810, walnutWood)); // West door fascia
@@ -2225,7 +2225,7 @@ export function buildNobleFurniture(
   fanRing.position.copy(p2w(4420, 3850, 2510));
   g.add(fanRing);
 
-  // 6. KITCHEN U-SHAPED COUNTER (Plan A: Walnut lower cabinets + pure white quartz + matte black cooktop & hood)
+  // 6. KITCHEN L-SHAPED COUNTER (Plan A/C: Walnut lower cabinets + pure white quartz + matte black cooktop & hood)
   // Base plinths & lower base cabinets (medium-dark walnut wood grain)
   g.add(box(235, 4700, 820, 5550, 2, 30, espressoCap)); // Left under-sink plinth
   g.add(box(235, 4700, 820, 5550, 30, 815, walnutWood)); // Left under-sink cabinet
@@ -2239,20 +2239,12 @@ export function buildNobleFurniture(
   g.add(box(1595, 5560, 1895, 6140, 30, 815, walnutWood)); // South-east cabinet
   g.add(box(1595, 5554, 1745, 5560, 36, 810, walnutWood)); // SE door fascia
 
-  g.add(box(1755, 4090, 1895, 5550, 2, 30, espressoCap)); // Right 15cm plinth
-  g.add(box(1755, 4090, 1895, 5550, 30, 815, walnutWood)); // Right 15cm spice/pantry cabinet
-  g.add(box(1749, 4100, 1755, 4815, 36, 810, walnutWood)); // Slim door N
-  g.add(box(1749, 4825, 1755, 5540, 36, 810, walnutWood)); // Slim door S
-  g.add(box(1743, 4780, 1749, 4796, 620, 765, matteBlack));
-  g.add(box(1743, 4844, 1749, 4860, 620, 765, matteBlack));
-
-  // Continuous U-Shaped Stone Countertop (Z: 815..850) with recessed cutout for Sink at Location B
+  // Continuous L-Shaped Stone Countertop (Z: 815..850) with recessed cutout for Sink at Location B
   g.add(box(230, 4090, 830, 4840, 815, 850, stoneWhite)); // Left arm north of sink
   g.add(box(230, 4840, 330, 5440, 815, 850, stoneWhite)); // Left arm west of sink
   g.add(box(730, 4840, 830, 5440, 815, 850, stoneWhite)); // Left arm east of sink
   g.add(box(230, 5440, 830, 5550, 815, 850, stoneWhite)); // Left arm south of sink
   g.add(box(230, 5550, 1895, 6145, 815, 850, stoneWhite)); // South arm full width
-  g.add(box(1750, 4090, 1895, 5550, 815, 850, stoneWhite)); // Right 15 cm slim arm
 
   // Location A — Under-Counter Dishwasher (600 W × 570 D × 815 H mm, X: 235..805, Y: 4100..4700)
   g.add(box(235, 4100, 805, 4700, 10, 815, darkGreyMetal)); // Body

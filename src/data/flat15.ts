@@ -141,12 +141,12 @@ export const FLAT_METADATA = {
     bedroom1Sqft: 31.5,
     bedroom2Sqm: 3.06,
     bedroom2Sqft: 33.0,
-    kitchenSqm: 3.46,
-    kitchenSqft: 37.2,
+    kitchenSqm: 3.28,
+    kitchenSqft: 35.3,
     bathroomSqm: 2.94,
     bathroomSqft: 31.6,
-    internalTotalSqm: 29.33,
-    internalTotalSqft: 315.7,
+    internalTotalSqm: 29.15,
+    internalTotalSqft: 313.8,
     saleableEstSqm: 35.6,
     saleableEstSqft: 383,
   },
@@ -237,10 +237,13 @@ export const ROOMS: RoomSpec[] = [
     name: 'Kitchen',
     nameZh: '廚房',
     floorType: 'tile_kitchen',
-    rects: [{ x1: 225, y1: 4085, x2: 1900, y2: 6150 }],
-    areaSqm: 3.46,
-    areaSqft: 37.2,
-    labelPos: { x: 1060, y: 4950 },
+    rects: [
+      { x1: 225, y1: 4085, x2: 1755, y2: 5320 },
+      { x1: 225, y1: 5320, x2: 1900, y2: 6150 },
+    ],
+    areaSqm: 3.28,
+    areaSqft: 35.3,
+    labelPos: { x: 1000, y: 4950 },
   },
 ];
 
@@ -288,12 +291,12 @@ export const DOORS: DoorSpec[] = [
     name: 'Kitchen Glass Sliding Door',
     nameZh: '廚房玻璃趟門',
     wallAxis: 'x',
-    x1: 1030,
+    x1: 1035,
     y1: 4000,
-    x2: 1750,
+    x2: 1755,
     y2: 4085,
     height: 2050,
-    hingeX: 1030,
+    hingeX: 1035,
     hingeY: 4042,
     closedAngle: 0,
     openDelta: 0,
@@ -451,14 +454,14 @@ export const WALL_BOXES: WallBoxSpec[] = [
   // 4. BOTTOM KITCHEN PARTY WALL (100mm shared with Flat 16)
   { id: 'w-bot-kit', label: 'Flat 16 Party Wall (100mm)', kind: 'party', x1: 0, y1: 6150, x2: 2050, y2: 6250, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
 
-  // 5. KITCHEN RIGHT EXTERIOR WALL (150mm thick) with Kitchen Window
-  { id: 'w-kit-ext-top', label: 'Kitchen Ext Pier Upper (150mm)', kind: 'structural', x1: 1900, y1: 4775, x2: 2050, y2: 5320, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
+  // 5. KITCHEN RIGHT EXTERIOR WALL (295mm structural pier above window + 150mm window wall)
+  { id: 'w-kit-ext-top', label: 'Kitchen/Bath Structural Pier (295mm)', kind: 'structural', x1: 1755, y1: 4775, x2: 2050, y2: 5320, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
   { id: 'w-kit-ext-sill', label: 'Kitchen Window Sill', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 0, zTop: 1100, finish: 'kitchen_tile' },
   { id: 'w-kit-ext-head', label: 'Kitchen Window Lintel', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 2150, zTop: H, finish: 'kitchen_tile' },
   { id: 'w-kit-ext-bot', label: 'Kitchen Ext Pier Lower (150mm)', kind: 'structural', x1: 1900, y1: 6115, x2: 2050, y2: 6150, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
 
-  // 6. STRUCTURAL WALL BETWEEN KITCHEN & BATHROOM
-  { id: 'w-kit-bath-struct', label: 'Kitchen/Bath Structural Pier', kind: 'structural', x1: 1900, y1: 4000, x2: 1985, y2: 4775, zBottom: 0, zTop: H, finish: 'bath_tile' },
+  // 6. STRUCTURAL WALL BETWEEN KITCHEN & BATHROOM (230mm thick)
+  { id: 'w-kit-bath-struct', label: 'Kitchen/Bath Structural Wall (230mm)', kind: 'structural', x1: 1755, y1: 4000, x2: 1985, y2: 4775, zBottom: 0, zTop: H, finish: 'bath_tile' },
 
   // 7. BOTTOM EXTERIOR RE-ENTRANT WALL (250mm thick)
   { id: 'w-bot-duct-left', label: 'Bath South Wall & Pipe Duct', kind: 'structural', x1: 2050, y1: 4775, x2: 2955, y2: 5025, zBottom: 0, zTop: H, finish: 'bath_tile' },
@@ -479,9 +482,8 @@ export const WALL_BOXES: WallBoxSpec[] = [
   { id: 'w-right-bot-pier', label: 'Facade Bottom Pier (200mm)', kind: 'structural', x1: 6415, y1: 4575, x2: 6615, y2: 4775, zBottom: 0, zTop: H },
 
   // 9. EXISTING 85mm KITCHEN & BATHROOM PARTITIONS (Non-alterable)
-  { id: 'p-kit-top-l', label: 'Kitchen Partition Left (85mm · Non-alterable)', kind: 'non_alterable', x1: 225, y1: 4000, x2: 1030, y2: 4085, zBottom: 0, zTop: H },
-  { id: 'p-kit-door-head', label: 'Kitchen Door Lintel (85mm · Non-alterable)', kind: 'non_alterable', x1: 1030, y1: 4000, x2: 1750, y2: 4085, zBottom: 2050, zTop: H },
-  { id: 'p-kit-top-r', label: 'Kitchen Partition Stub (85mm · Non-alterable)', kind: 'non_alterable', x1: 1750, y1: 4000, x2: 1900, y2: 4085, zBottom: 0, zTop: H },
+  { id: 'p-kit-top-l', label: 'Kitchen Partition Left (85mm · Non-alterable)', kind: 'non_alterable', x1: 225, y1: 4000, x2: 1035, y2: 4085, zBottom: 0, zTop: H },
+  { id: 'p-kit-door-head', label: 'Kitchen Door Lintel (85mm · Non-alterable)', kind: 'non_alterable', x1: 1035, y1: 4000, x2: 1755, y2: 4085, zBottom: 2050, zTop: H },
 
   { id: 'p-bath-left-top', label: 'Bath Left Partition Nib (85mm · Non-alterable)', kind: 'non_alterable', x1: 1900, y1: 2775, x2: 1985, y2: 3010, zBottom: 0, zTop: H },
   { id: 'p-bath-door-head', label: 'Bath Door Lintel (85mm · Non-alterable)', kind: 'non_alterable', x1: 1900, y1: 3010, x2: 1985, y2: 3660, zBottom: 2050, zTop: H },

@@ -51,8 +51,8 @@ const BASE_URL = import.meta.env?.BASE_URL ?? './';
 const BASE_ENVELOPE_WALLS: WallBoxSpec[] = PLAN_A_WALL_BOXES.filter((w) => !w.id.startsWith('p-br')).map((w) => {
   if (w.id === 'p-bath-left-top') return { ...w, kind: 'partition', label: 'Bath Left Partition Nib (85mm)', y2: 2860 };
   if (w.id === 'p-bath-door-head') return { ...w, kind: 'partition', label: 'Bath Door Lintel (85mm)', y1: 2860 };
-  if (w.id === 'p-kit-door-head') return { ...w, kind: 'partition', label: 'Kitchen Door Lintel (85mm)', x2: 1880 };
-  if (w.id === 'p-kit-top-r') return { ...w, kind: 'partition', label: 'Kitchen Partition Stub (85mm)', x1: 1880 };
+  if (w.id === 'p-kit-top-l') return { ...w, kind: 'partition', label: 'Kitchen Partition Left (85mm)', x2: 905 };
+  if (w.id === 'p-kit-door-head') return { ...w, kind: 'partition', label: 'Kitchen Door Lintel (85mm)', x1: 905, x2: 1755 };
   if (w.kind === 'non_alterable') return { ...w, kind: 'partition', label: w.label.replace(' · Non-alterable', '') };
   return w;
 });
@@ -65,12 +65,12 @@ const BASE_DOORS: DoorSpec[] = PLAN_A_DOORS.slice(0, 3).map((d) => {
       name: 'Kitchen Fire-Rated Door',
       nameZh: '廚房門',
       wallAxis: 'x',
-      x1: 1030,
+      x1: 905,
       y1: 4000,
-      x2: 1880,
+      x2: 1755,
       y2: 4085,
       height: 2050,
-      hingeX: 1880,
+      hingeX: 1755,
       hingeY: 4085,
       closedAngle: Math.PI,
       openDelta: -Math.PI * 0.48,
@@ -502,12 +502,12 @@ export const PLAN_B: FlatPlanConfig = {
     bedroom1Sqft: 28.3,
     bedroom2Sqm: 3.13,
     bedroom2Sqft: 33.7,
-    kitchenSqm: 3.46,
-    kitchenSqft: 37.2,
+    kitchenSqm: 3.28,
+    kitchenSqft: 35.3,
     bathroomSqm: 2.94,
     bathroomSqft: 31.6,
-    internalTotalSqm: 29.15,
-    internalTotalSqft: 313.8,
+    internalTotalSqm: 28.97,
+    internalTotalSqft: 311.8,
     saleableEstSqm: 35.6,
     saleableEstSqft: 383,
   },

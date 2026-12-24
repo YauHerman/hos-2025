@@ -133,17 +133,17 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
   },
   {
     id: 'foyer-small-cabinet',
-    name: 'Small Entryway Cabinet (15 cm Deep, Aligned with Kitchen U-Counter)',
+    name: 'Small Entryway Cabinet (14.5 cm Deep, Flush w/ Kitchen/Bath Wall)',
     room: 'foyer',
     category: 'storage',
-    x1: 1750,
+    x1: 1755,
     y1: 3665,
     x2: 1900,
     y2: 3995,
     zBottom: 0,
     zTop: 850,
     color: '#6f4e35',
-    notes: '150 × 330 × 850 mm walnut cabinet aligned on X = 1750 with kitchen right U-counter',
+    notes: '145 × 330 × 850 mm walnut cabinet flush on X = 1755 with the 230 mm kitchen/bath structural wall',
   },
 
   // LIVING / DINING (Swapped Sofa & TV per 1:20 + TÖRNSBORG, Q950T, Switch 2, Air Purifier, Corner Cab)
@@ -476,10 +476,10 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     notes: '500 × 1,050 × 1,480 mm west-facing sliding-door wardrobe under right side of loft',
   },
 
-  // KITCHEN APPLIANCES & U-SHAPED CABINETS (Plan A)
+  // KITCHEN APPLIANCES & L-SHAPED CABINETS (Plan A/C)
   {
     id: 'kit-u-counter',
-    name: 'U-Shaped Kitchen Countertop (60/60/15 cm)',
+    name: 'L-Shaped Kitchen Countertop (60/60 cm)',
     room: 'kitchen',
     category: 'storage',
     x1: 230,
@@ -489,7 +489,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 0,
     zTop: 850,
     color: '#e2e8f0',
-    notes: '600 mm left & south counters + 150 mm slim right counter (Z: 0..850) + open wood wall shelves',
+    notes: '600 mm left & south counters (Z: 0..850) + open wood wall shelves',
   },
   {
     id: 'kit-dishwasher',

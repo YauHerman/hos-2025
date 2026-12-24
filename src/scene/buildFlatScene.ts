@@ -1030,7 +1030,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
           { x1: 3540, y1: 3650, x2: 4965, y2: 3650, label: 'BR1 1,425 mm' },
           { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
           { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
-          { x1: 225, y1: 4550, x2: 1900, y2: 4550, label: '1,675 mm' },
+          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '1,675 mm' },
         ]
       : [
           { x1: 250, y1: 2040, x2: 5000, y2: 2040, label: 'LIV 4,750 mm' },
@@ -1039,7 +1039,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
           { x1: 3540, y1: 3500, x2: 5500, y2: 3500, label: 'BR1 1,960 mm' },
           { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
           { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
-          { x1: 225, y1: 4550, x2: 1900, y2: 4550, label: '1,675 mm' },
+          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '1,675 mm' },
         ];
   for (const dp of dimPairs) {
     const dimZ = dp.z ?? 45;
