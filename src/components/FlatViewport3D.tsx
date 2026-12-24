@@ -243,9 +243,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           active: true,
           t: 0,
           startPos: s.camera.position.clone(),
-          endPos: planToWorld(45000, 118000, 46000),
+          endPos: planToWorld(44000, 145000, 58000),
           startTarget: s.orbit.target.clone(),
-          endTarget: planToWorld(48000, 8000, 10000),
+          endTarget: planToWorld(50000, 8000, 10000),
         };
       },
       getCurrentCameraSnapshot: () => {

@@ -1,18 +1,14 @@
 import * as THREE from 'three';
 import { FLAT_METADATA } from '../data/flat15';
 import {
-  BLOCK_A_NE_FIN_SEGMENTS,
-  BLOCK_A_NORTH_CORE_POLY,
+  BLOCK_A_NORTH_RES_POLY,
   BLOCK_A_NORTH_ROOF_PLANTS,
-  BLOCK_A_NW_WING_POLY,
-  BLOCK_A_SW_FLAT15_BAY_POLY,
-  BLOCK_A_SW_FLAT16_KIT_4F_POLY,
-  BLOCK_A_SW_KITCHEN_SPINE_POLY,
+  BLOCK_A_PODIUM_POLY,
+  BLOCK_A_SW_4F_RES_POLY,
+  BLOCK_A_SW_RES_POLY,
   BLOCK_A_SW_ROOF_PLANTS,
-  BLOCK_A_SW_SOUTH_BLOCK_POLY,
-  BLOCK_A_SW_WEST_STRIP_POLY,
-  BLOCK_B_FIN_SEGMENTS,
-  BLOCK_B_FULL_POLY,
+  BLOCK_B_PODIUM_POLY,
+  BLOCK_B_RES_POLY,
   BLOCK_B_ROOF_PLANTS,
   COURTYARD_PLANTERS,
   COURTYARD_RETAIL_POLY,
@@ -322,7 +318,6 @@ function buildPerimeterWallMesh(
 
   // Orient normals strictly outward using signed area in (xM, yM)
   const ccw = signedArea(ptsM) > 0;
-  let uAccum = 0;
 
   for (let i = 0; i < ptsM.length; i++) {
     const [x1, y1] = ptsM[i];
@@ -336,11 +331,11 @@ function buildPerimeterWallMesh(
     const nx = ccw ? dy / len : -dy / len;
     const nz = ccw ? -dx / len : dx / len;
 
-    const u0 = uAccum / tileWidthM;
-    const u1 = (uAccum + len) / tileWidthM;
+    // Reset U per wall segment so stepped flat bays keep crisp vertical framing
+    const u0 = 0;
+    const u1 = len / tileWidthM;
     const v0 = (zBottom - zUvOrigin) / tileHeightM;
     const v1 = (zTop - zUvOrigin) / tileHeightM;
-    uAccum += len;
 
     const p00 = p2w(x1, y1, zBottom);
     const p10 = p2w(x2, y2, zBottom);
@@ -452,81 +447,6 @@ function addRoofPlants(
     cap.position.copy(p2w(pl.centerX, pl.centerY, baseZ + pl.height + 0.14));
     cap.rotation.y = -pl.rotRad;
     parent.add(cap);
-  }
-}
-
-/**
- * Adds protruding 3D vertical architectural fins & subtle terracotta horizontal accents
- * along courtyard-facing facades for realistic relief depth from Flat 15's windows.
- */
-function addFacadeReliefFins(
-  parent: THREE.Group,
-  segments: Array<readonly [Pt2M, Pt2M]>,
-  zBottom: number,
-  zTop: number,
-  spacingM: number,
-  finDepthM: number,
-  finThickM: number,
-  creamMat: THREE.Material,
-  beigeMat: THREE.Material,
-  darkMat: THREE.Material,
-  terracottaMat: THREE.Material,
-  referenceCenterM: Pt2M
-): void {
-  const height = zTop - zBottom;
-  const finGeom = new THREE.BoxGeometry(finThickM, height, finDepthM);
-  const bandGeom = new THREE.BoxGeometry(finThickM + 0.06, 0.32, finDepthM + 0.06);
-
-  for (const [a, b] of segments) {
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    const len = Math.hypot(dx, dy);
-    if (len < 3) continue;
-
-    // Choose normal pointing toward referenceCenterM (courtyard interior)
-    let nx = -dy / len;
-    let ny = dx / len;
-    const midX = (a[0] + b[0]) * 0.5;
-    const midY = (a[1] + b[1]) * 0.5;
-    if (nx * (referenceCenterM[0] - midX) + ny * (referenceCenterM[1] - midY) < 0) {
-      nx = -nx;
-      ny = -ny;
-    }
-
-    const rotY = -Math.atan2(dy, dx);
-    const count = Math.max(2, Math.floor(len / spacingM));
-
-    for (let i = 1; i < count; i++) {
-      const t = i / count;
-      const fx = a[0] + dx * t + nx * (finDepthM * 0.5);
-      const fy = a[1] + dy * t + ny * (finDepthM * 0.5);
-      const fin = new THREE.Mesh(finGeom, i % 2 === 0 ? creamMat : beigeMat);
-      fin.position.copy(p2w(fx, fy, (zBottom + zTop) * 0.5));
-      fin.rotation.y = rotY;
-      parent.add(fin);
-
-      // Subtle dark coping cap at roof parapet level
-      const cap = new THREE.Mesh(bandGeom, darkMat);
-      cap.position.copy(p2w(fx, fy, zTop - 0.16));
-      cap.rotation.y = rotY;
-      parent.add(cap);
-    }
-
-    // Subtle terracotta accent rails on every 2nd residential floor along courtyard facade
-    const railLen = len * 0.14;
-    const railGeom = new THREE.BoxGeometry(railLen, 0.24, 0.28);
-    for (let floorZ = zBottom + 2.75 * 1.12; floorZ < zTop - 1.5; floorZ += 5.5) {
-      for (let i = 1; i < count; i += 2) {
-        const t = (i + 0.5) / count;
-        if (t >= 0.94) continue;
-        const rx = a[0] + dx * t + nx * 0.14;
-        const ry = a[1] + dy * t + ny * 0.14;
-        const rail = new THREE.Mesh(railGeom, terracottaMat);
-        rail.position.copy(p2w(rx, ry, floorZ));
-        rail.rotation.y = rotY;
-        parent.add(rail);
-      }
-    }
   }
 }
 
@@ -688,61 +608,29 @@ export function buildWuiHeiSiteContext(
   const FACADE_TILE_H = 11.0; // 4 × 2.75 m storeys
 
   // =========================================================================
-  // 1. BLOCK A — NE WING + CORE & NW WING (Always visible when exterior ON)
+  // 1. 1/F PODIUM & TRANSFER CANOPY APRON (Outer Brochure p.19 outline, G/F-1/F ONLY)
   // =========================================================================
-  for (const poly of [BLOCK_A_NORTH_CORE_POLY, BLOCK_A_NW_WING_POLY]) {
-    addBuildingVolume(group, poly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street);
-    addBuildingVolume(group, poly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop);
-    addBuildingVolume(group, poly, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-    addBuildingVolume(group, poly, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
+  for (const podPoly of [BLOCK_A_PODIUM_POLY, BLOCK_B_PODIUM_POLY]) {
+    addBuildingVolume(group, podPoly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street);
+    addBuildingVolume(group, podPoly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop);
+    // Subtle 0.35 m canopy parapet lip around outer 1/F flat roof edge (wall ring only)
+    group.add(buildPerimeterWallMesh(podPoly, E.transferTop2F, E.transferTop2F + 0.35, facadeCreamMat, 8.0, 1.0, E.transferTop2F));
   }
+
+  // =========================================================================
+  // 2. BLOCK A — NE WING, NW WING & CORE (2/F-16/F Stepped Residential Footprint)
+  // =========================================================================
+  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
+  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
   addRoofPlants(group, BLOCK_A_NORTH_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
-  addFacadeReliefFins(
-    group,
-    BLOCK_A_NE_FIN_SEGMENTS,
-    E.transferTop2F,
-    E.roofSlab,
-    5.8,
-    0.55,
-    0.26,
-    facadeCreamMat,
-    facadeBeigeMat,
-    facadeDarkMat,
-    terracottaMat,
-    [40.0, 20.0]
-  );
 
   // =========================================================================
-  // 2. BLOCK A — SW WING LOWER (2/F-3/F + Podium, lightwell carved open!)
+  // 3. BLOCK A — SW WING LOWER (2/F-3/F) & 4/F NEIGHBORS (Flat 15 + 2.35 m lightwell OPEN)
   // =========================================================================
-  const swLowerPolys = [
-    BLOCK_A_SW_WEST_STRIP_POLY,
-    BLOCK_A_SW_FLAT15_BAY_POLY,
-    BLOCK_A_SW_KITCHEN_SPINE_POLY,
-    BLOCK_A_SW_SOUTH_BLOCK_POLY,
-  ];
-  for (const poly of swLowerPolys) {
-    addBuildingVolume(group, poly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street);
-    addBuildingVolume(group, poly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop);
-    addBuildingVolume(group, poly, E.transferTop2F, -0.2, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  }
-  // Lightwell floor deck right under Flat 15's south windows at 2/F level
-  const lightwellFloor: Pt2M[] = [
-    [2.05, 5.025],
-    [7.14, 5.025],
-    [7.14, 7.375],
-    [2.05, 7.375],
-  ];
-  group.add(buildFlatCapMesh(lightwellFloor, E.transferTop2F, roofMat));
+  addBuildingVolume(group, BLOCK_A_SW_RES_POLY, E.transferTop2F, -0.2, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
+  addBuildingVolume(group, BLOCK_A_SW_4F_RES_POLY, -0.2, 2.75, facadeCreamMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
 
-  // =========================================================================
-  // 3. BLOCK A — SW WING 4/F NEIGHBORS (leaves Flat 15 + 2.35m lightwell OPEN)
-  // =========================================================================
-  for (const poly of [BLOCK_A_SW_WEST_STRIP_POLY, BLOCK_A_SW_FLAT16_KIT_4F_POLY, BLOCK_A_SW_SOUTH_BLOCK_POLY]) {
-    addBuildingVolume(group, poly, -0.2, 2.75, facadeCreamMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  }
-
-  // Flat 16 mirror windows across the exact 2.35 m lightwell (Y = 7.375, facing -Y into Flat 15)
+  // Flat 16 mirror windows across the exact 2.35 m lightwell (traced wall at Y = 7.31, kitchen X = 2.03)
   const addLightwellWindow = (x1: number, x2: number, yWall: number, z1: number, z2: number, frosted: boolean, onXAxis: boolean) => {
     if (onXAxis) {
       const w = x2 - x1;
@@ -765,74 +653,25 @@ export function buildWuiHeiSiteContext(
     }
   };
   // Flat 16 mirror bathroom frosted window (X: 2.955..3.440)
-  addLightwellWindow(2.955, 3.44, 7.375, 1.35, 2.2, true, true);
+  addLightwellWindow(2.955, 3.44, 7.31, 1.35, 2.2, true, true);
   // Flat 16 mirror bedroom window (X: 4.380..4.850)
-  addLightwellWindow(4.38, 4.85, 7.375, 1.1, 2.2, false, true);
-  // Flat 16 mirror kitchen east window (X = 2.05, Y: 6.285..7.080)
-  addLightwellWindow(6.285, 7.08, 2.05, 1.1, 2.15, false, false);
-
-  // Also add vertical architectural fins on Flat 16..19 lower & 4/F east face
-  addFacadeReliefFins(
-    group,
-    [[[7.14, 7.375], [7.14, 22.13]]],
-    E.transferTop2F,
-    2.75,
-    4.9,
-    0.5,
-    0.24,
-    facadeCreamMat,
-    facadeBeigeMat,
-    facadeDarkMat,
-    terracottaMat,
-    [40.0, 14.0]
-  );
+  addLightwellWindow(4.38, 4.85, 7.31, 1.1, 2.2, false, true);
+  // Flat 16 mirror kitchen east window (X = 2.03, Y: 6.285..6.850)
+  addLightwellWindow(6.285, 6.85, 2.03, 1.1, 2.15, false, false);
 
   // =========================================================================
   // 4. BLOCK A — SW WING UPPER (5/F-16/F, toggled with showCeiling / Walkthrough)
   // =========================================================================
-  for (const poly of swLowerPolys) {
-    addBuildingVolume(upperSwGroup, poly, E.floor5F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, true);
-    addBuildingVolume(upperSwGroup, poly, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
-  }
+  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.floor5F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, true);
+  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
   addRoofPlants(upperSwGroup, BLOCK_A_SW_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
-  // Matching vertical architectural fins above Flat 15 (5/F-16/F)
-  addFacadeReliefFins(
-    upperSwGroup,
-    [[[6.62, 0.0], [6.62, 5.025]], [[7.14, 7.375], [7.14, 22.13]]],
-    E.floor5F,
-    E.roofSlab,
-    4.9,
-    0.52,
-    0.24,
-    facadeCreamMat,
-    facadeBeigeMat,
-    facadeDarkMat,
-    terracottaMat,
-    [40.0, 10.0]
-  );
 
   // =========================================================================
-  // 5. BLOCK B — COMPLETE 17-STOREY 3-WING TOWER ACROSS COURTYARD (~64-70 m)
+  // 5. BLOCK B — COMPLETE 3-WING STEPPED 2/F-16/F TOWER ACROSS COURTYARD
   // =========================================================================
-  addBuildingVolume(group, BLOCK_B_FULL_POLY, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street);
-  addBuildingVolume(group, BLOCK_B_FULL_POLY, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop);
-  addBuildingVolume(group, BLOCK_B_FULL_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  addBuildingVolume(group, BLOCK_B_FULL_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
+  addBuildingVolume(group, BLOCK_B_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
+  addBuildingVolume(group, BLOCK_B_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
   addRoofPlants(group, BLOCK_B_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
-  addFacadeReliefFins(
-    group,
-    BLOCK_B_FIN_SEGMENTS,
-    E.transferTop2F,
-    E.roofSlab,
-    5.8,
-    0.58,
-    0.28,
-    facadeCreamMat,
-    facadeBeigeMat,
-    facadeDarkMat,
-    terracottaMat,
-    [15.0, 5.0]
-  );
 
   // =========================================================================
   // 6. COURTYARD RETAIL BLOCK, LANDSCAPED PLAZA, ROADS & KAM TIN HORIZON
@@ -860,13 +699,13 @@ export function buildWuiHeiSiteContext(
     0.5,
     E.courtyardBlockTop
   );
-  // Subtle rooftop skylight / planter frames on courtyard retail roof (Page 19)
-  const retailRot = -Math.atan2(48.04 - 31.68, 37.21 - 5.14);
+  // Subtle rooftop skylight / planter frames on courtyard retail roof (Page 19, shifted +2.21, -0.61)
+  const retailRot = -Math.atan2(47.43 - 31.07, 39.42 - 7.35);
   for (const offset of [-10.0, 0.0, 10.0]) {
     const ux = Math.cos(-retailRot);
     const uy = Math.sin(-retailRot);
-    const sx = 25.74 + ux * offset;
-    const sy = 30.91 + uy * offset;
+    const sx = 27.95 + ux * offset;
+    const sy = 30.3 + uy * offset;
     const pad = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.5, 11.5), lawnMat);
     pad.position.copy(p2w(sx, sy, E.courtyardBlockTop + 0.48));
     pad.rotation.y = retailRot;
