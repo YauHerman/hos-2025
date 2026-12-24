@@ -45,7 +45,11 @@ Pass any flags after `--` to `scripts/render-cycles.ps1`:
 | `--time` | `9.5` | Hour of day (`6..22`) for Hong Kong ESE Nishita sky |
 | `--angles` | all | Comma-separated angle filter, e.g. `--angles living,bedroom3` |
 | `--device` | `AUTO` | `AUTO`, `GPU` (OptiX/CUDA/HIP/oneAPI/Metal), or `CPU` |
-| `--bevel-mm` | `2.0` | Micro-bevel width on sharp interior boxes (`0` disables) |
+| `--bevel-mm` | `2.5` | Micro-bevel width on sharp interior boxes (`0` disables) |
+| `--no-hero-upgrades` | off | Skip sculpted cushions, throw pillows, channeled headboards, curved curtains & ribbed pendants |
+| `--no-skyline` | off | Skip procedural Hong Kong residential tower exterior context |
+| `--no-dof` | off | Disable physical camera depth of field (`f/8`) |
+| `--no-glare` | off | Disable compositor Fog Glow lens bloom |
 | `--save-blend` | none | Save the upgraded `.blend` scene to tweak lights/models in Blender GUI |
 | `--no-render` | off | Build and save `.blend` without rendering |
 
@@ -54,9 +58,8 @@ Example — build an editable `.blend` scene without rendering:
 powershell -ExecutionPolicy Bypass -File scripts/render-cycles.ps1 --plan planC --preset showcase --save-blend blender/exports/flat15-planC.blend --no-render
 ```
 
-## What `render_cycles.py` Upgrades Automatically
-- **Micro-bevels** (`2 mm`, 2 segments) on interior cabinetry & furniture for realistic specular edge highlights.
-- **Architectural thin glass** on windows, sliding doors & fluted cabinets (`Light Path.Is Shadow Ray` transparency so sunlight passes through with zero fireflies).
-- **Cycles PBR wood, plaster, stone, metal & fabric shaders** keyed off semantic `mat_*` material names exported from Three.js (including translucent backlit linen curtains and glossy `0.03` roughness LG CX OLED glass).
-- **Physical Hong Kong ESE Nishita sky + window portals + 3000K practical lights**.
-- **OpenImageDenoise (OIDN)** with `RGB_ALBEDO_NORMAL` passes and **AgX** color management.
+## The 4 Photographic Upgrades Built Into `render_cycles.py`
+1. **Multi-Map Procedural PBR Shaders** — Drives **Base Color + Roughness Map + Bump/Normal** on oak planks, fluted honey-oak/walnut grain, cross-woven upholstery, crinkled linen bedding, backlit translucent curtains, dot-free matte trowel plaster, glazed tiles with matte grout roughness, architectural thin glass, fluted amber glass, and glossy `0.025` roughness LG CX OLED glass.
+2. **Physical Hong Kong Sky, Urban Skyline & Practical Lighting** — Hides the flat dark ground void, places procedural Hong Kong residential towers outside the East/South windows (eliminating dark horizon voids in views and OLED reflections), and combines physical multiple-scattering/Nishita sky + window portals + calibrated 3000K architectural cove lights and 2600K Edison pendant bulbs.
+3. **Beveled Edges & Sculpted Hero Geometry** — Replaces flat box details at exact bounding-box transforms with plush beveled sofa & dining cushions (+ 2 sculpted throw pillows), crinkled plump bedding & pillows, vertically channeled upholstered headboards, smooth draped curtain pleats, 64-sided vertically ribbed amber pendant shades with glowing filament bulbs, and `2.5 mm` micro-bevels on solid cabinetry.
+4. **Calibrated `AgX`, Camera DoF & Lens Glare** — Uses `AgX - Medium High Contrast` (`+0.12 EV` day / `+0.35 EV` evening), architectural `f/8` camera depth of field, subtle compositor Fog Glow halation, OpenImageDenoise (OIDN), and CPU OpenPGL Path Guiding.

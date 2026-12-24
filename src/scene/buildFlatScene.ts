@@ -427,7 +427,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   root.add(slabUnder, slabKitUnder);
 
   // Distant ground plane 12m below (4/F elevation feel)
-  const groundMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.95 });
+  const groundMat = new THREE.MeshStandardMaterial({ name: 'mat_ground_exterior', color: '#1e293b', roughness: 0.95 });
   const groundPlane = new THREE.Mesh(new THREE.CircleGeometry(35, 48), groundMat);
   groundPlane.rotation.x = -Math.PI / 2;
   groundPlane.position.y = -11.0;
