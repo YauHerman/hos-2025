@@ -9,6 +9,7 @@ import {
   type BuiltFlatScene,
   type FinishMode,
 } from '../scene/buildFlatScene';
+import { exportBuiltFlatToGlb } from '../scene/exportGlb';
 import {
   CAMERA_PRESETS,
   deriveWalkFromPosLook,
@@ -43,6 +44,7 @@ export interface Viewport3DHandle {
   teleportToMm: (xMm: number, yMm: number) => void;
   setAllDoorsOpen: (open: boolean) => void;
   clearMeasurements: () => void;
+  exportGlb: () => Promise<ArrayBuffer>;
 }
 
 export interface CameraOverrideSpec {
@@ -141,6 +143,10 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
     viewModeRef.current = viewMode;
     const measureModeRef = useRef(measureMode);
     measureModeRef.current = measureMode;
+    const finishModeRef = useRef(finishMode);
+    finishModeRef.current = finishMode;
+    const showStructuralColorsRef = useRef(showStructuralColors);
+    showStructuralColorsRef.current = showStructuralColors;
 
     const sceneRef = useRef<{
       scene: THREE.Scene;
@@ -311,6 +317,30 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         s.pendingPoint = null;
         setPendingStart(false);
         onMeasurementsChangeRef.current([]);
+      },
+      exportGlb: async () => {
+        const s = sceneRef.current;
+        if (!s) throw new Error('3D viewport is not ready');
+        const fs = s.built.finishSwappables;
+        const savedWallMats = s.built.wallMeshes.map((wm) => ({
+          mesh: wm.mesh,
+          mat: wm.mesh.material,
+        }));
+        const isBare = finishModeRef.current === 'bare';
+        if (showStructuralColorsRef.current) {
+          for (const wm of s.built.wallMeshes) {
+            wm.mesh.material = isBare ? fs.wallBareMat : wm.normalMat;
+          }
+        }
+        try {
+          return await exportBuiltFlatToGlb(s.built);
+        } finally {
+          if (showStructuralColorsRef.current) {
+            for (const item of savedWallMats) {
+              item.mesh.material = item.mat;
+            }
+          }
+        }
       },
     }));
 

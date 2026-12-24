@@ -4,3 +4,7 @@ dist/
 *.local
 npm-debug.log*
 renders/camera-angles.json
+blender/exports/*.glb
+blender/exports/*.blend
+blender/exports/*.blend1
+blender/exports/cameras-*.json

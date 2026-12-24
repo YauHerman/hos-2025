@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Box,
   Camera,
   Compass,
   Crosshair,
   DoorOpen,
+  Download,
   Eye,
   Footprints,
   Layers,
@@ -31,6 +33,11 @@ import {
   syncCameraAnglesToDevServer,
   type SavedCameraAngle,
 } from './scene/controls';
+import {
+  buildBlenderCamerasPayload,
+  downloadBlob,
+  syncExportToDevServer,
+} from './scene/exportGlb';
 import {
   FlatViewport3D,
   type CameraOverrideSpec,
@@ -105,6 +112,7 @@ export default function App() {
   const [activeAngleId, setActiveAngleId] = useState<string | null>('dollhouse');
   const [newAngleName, setNewAngleName] = useState('');
   const [editingAngleId, setEditingAngleId] = useState<string | null>(null);
+  const [isExportingGlb, setIsExportingGlb] = useState(false);
 
   // Mirror localStorage camera angles to the local dev server for the "Update the renders" workflow
   // Skip when ?hud=0 so automated capture tabs never overwrite saved angles.
@@ -233,6 +241,38 @@ export default function App() {
     setDoorsOpenAll(next);
     viewportRef.current?.setAllDoorsOpen(next);
     showToast(next ? 'All doors opened' : 'All doors closed');
+  };
+
+  const handleExportBlenderGlb = async () => {
+    if (!viewportRef.current || isExportingGlb) return;
+    setIsExportingGlb(true);
+    try {
+      const glbBuffer = await viewportRef.current.exportGlb();
+      const camerasPayload = buildBlenderCamerasPayload(planId, cameraAngles, timeOfDay);
+      const syncResult = await syncExportToDevServer(planId, glbBuffer, camerasPayload);
+      const filename = `wuihei-flat15-${planId}.glb`;
+      downloadBlob(new Blob([glbBuffer], { type: 'model/gltf-binary' }), filename);
+      if (syncResult.savedToDisk) {
+        showToast(`Saved ${syncResult.glbPath} + downloaded`);
+      } else {
+        showToast(`Downloaded ${filename} (use Cameras JSON for angles)`);
+      }
+    } catch (err) {
+      console.error('GLB export failed:', err);
+      showToast('GLB export failed — see console');
+    } finally {
+      setIsExportingGlb(false);
+    }
+  };
+
+  const handleDownloadCamerasJson = () => {
+    const payload = buildBlenderCamerasPayload(planId, cameraAngles, timeOfDay);
+    const filename = `cameras-${planId}.json`;
+    downloadBlob(
+      new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
+      filename
+    );
+    showToast(`Downloaded ${filename}`);
   };
 
   const activePlan = getPlanConfig(planId);
@@ -734,6 +774,40 @@ export default function App() {
                   No saved angles. Click Add or Reset.
                 </div>
               )}
+            </div>
+          </div>
+
+          {/* Blender Cycles Path-Tracing Export */}
+          <div className="rounded-xl border border-emerald-500/30 bg-slate-950/60 p-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                <Box className="h-3.5 w-3.5 text-emerald-400" />
+                Blender Cycles (.glb)
+              </span>
+              <span className="text-[10px] font-medium text-slate-500">1:1 scale</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={handleExportBlenderGlb}
+                disabled={isExportingGlb}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {isExportingGlb ? 'Exporting...' : 'Export .glb for Blender'}
+              </button>
+              <button
+                onClick={handleDownloadCamerasJson}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-slate-700"
+                title="Download camera angles JSON for render_cycles.py"
+              >
+                Cameras JSON
+              </button>
+            </div>
+            <div className="text-[10px] leading-relaxed text-slate-400">
+              Path-trace locally with{' '}
+              <code className="rounded bg-slate-900 px-1 py-0.5 text-emerald-300">
+                npm run render:cycles
+              </code>
             </div>
           </div>
 

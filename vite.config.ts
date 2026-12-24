@@ -140,9 +140,90 @@ function serveFloorPlansPlugin(): Plugin {
   };
 }
 
+const BLENDER_EXPORTS_DIR = path.resolve(process.cwd(), 'blender', 'exports');
+
+function isValidPlanId(raw: string | null): raw is 'planA' | 'planB' | 'planC' {
+  return raw === 'planA' || raw === 'planB' || raw === 'planC';
+}
+
+function blenderExportPlugin(): Plugin {
+  return {
+    name: 'blender-export-sync',
+    configureServer(server) {
+      server.middlewares.use('/__export-glb', (req, res, next) => {
+        if (req.method !== 'POST') {
+          next();
+          return;
+        }
+        const parsed = new URL(req.url ?? '', 'http://localhost');
+        const plan = parsed.searchParams.get('plan');
+        if (!isValidPlanId(plan)) {
+          res.statusCode = 400;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ ok: false, error: 'Invalid plan id' }));
+          return;
+        }
+        const chunks: Buffer[] = [];
+        req.on('data', (chunk: Buffer | string) => {
+          chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        });
+        req.on('end', () => {
+          try {
+            const data = Buffer.concat(chunks);
+            fs.mkdirSync(BLENDER_EXPORTS_DIR, { recursive: true });
+            const filename = `wuihei-flat15-${plan}.glb`;
+            fs.writeFileSync(path.join(BLENDER_EXPORTS_DIR, filename), data);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: true, path: `blender/exports/${filename}`, bytes: data.length }));
+          } catch (err) {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: false, error: String(err) }));
+          }
+        });
+      });
+
+      server.middlewares.use('/__export-cameras', (req, res, next) => {
+        if (req.method !== 'POST') {
+          next();
+          return;
+        }
+        const parsed = new URL(req.url ?? '', 'http://localhost');
+        const plan = parsed.searchParams.get('plan');
+        if (!isValidPlanId(plan)) {
+          res.statusCode = 400;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ ok: false, error: 'Invalid plan id' }));
+          return;
+        }
+        let body = '';
+        req.on('data', (chunk) => {
+          body += String(chunk);
+        });
+        req.on('end', () => {
+          try {
+            const jsonObj = JSON.parse(body);
+            fs.mkdirSync(BLENDER_EXPORTS_DIR, { recursive: true });
+            const filename = `cameras-${plan}.json`;
+            fs.writeFileSync(path.join(BLENDER_EXPORTS_DIR, filename), JSON.stringify(jsonObj, null, 2), 'utf8');
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: true, path: `blender/exports/${filename}` }));
+          } catch (err) {
+            res.statusCode = 400;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ ok: false, error: String(err) }));
+          }
+        });
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), cameraAnglesSyncPlugin(), serveFloorPlansPlugin()],
+  plugins: [react(), tailwindcss(), cameraAnglesSyncPlugin(), serveFloorPlansPlugin(), blenderExportPlugin()],
   server: {
     port: 5173,
     host: true,

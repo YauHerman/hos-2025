@@ -171,9 +171,13 @@ function createTextSprite(text: string, color = '#f8fafc', bg = 'rgba(15, 23, 42
 export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   const plan = getPlanConfig(planId);
   const root = new THREE.Group();
+  root.name = 'Flat15Root';
   const ceilingGroup = new THREE.Group();
+  ceilingGroup.name = 'CeilingGroup';
   const dimensionsGroup = new THREE.Group();
+  dimensionsGroup.name = 'DimensionsGroup';
   const furnitureGroup = new THREE.Group();
+  furnitureGroup.name = 'FurnitureGroup';
   const disposables: Array<{ dispose: () => void }> = [];
 
   // Textures & Materials (HouseKing HK Modern Wood Style / 現代木系風格)
@@ -186,16 +190,19 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   disposables.push(oakTex, bathTileTex, kitTileTex, kitWallMarbleTex, concreteTex, plasterTex);
 
   const livingOakMat = new THREE.MeshStandardMaterial({
+    name: 'mat_oak_floor',
     map: oakTex,
     roughness: 0.62,
     metalness: 0.02,
   });
   const livingBareMat = new THREE.MeshStandardMaterial({
+    name: 'mat_bare_screed',
     map: concreteTex,
     roughness: 0.92,
     metalness: 0.02,
   });
   const bathTileMat = new THREE.MeshStandardMaterial({
+    name: 'mat_bath_tile',
     map: bathTileTex,
     roughness: 0.56,
     metalness: 0.03,
@@ -204,6 +211,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     polygonOffsetUnits: -1,
   });
   const kitTileMat = new THREE.MeshStandardMaterial({
+    name: 'mat_kit_tile',
     map: kitTileTex,
     roughness: 0.58,
     metalness: 0.03,
@@ -212,6 +220,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     polygonOffsetUnits: -1,
   });
   const kitWallMarbleMat = new THREE.MeshStandardMaterial({
+    name: 'mat_kit_wall_marble',
     map: kitWallMarbleTex,
     roughness: 0.32,
     metalness: 0.04,
@@ -220,18 +229,21 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     polygonOffsetUnits: -1,
   });
   const wallNormalMat = new THREE.MeshStandardMaterial({
+    name: 'mat_wall_plaster',
     map: plasterTex,
     color: '#f3efe6',
     roughness: 0.9,
     metalness: 0.01,
   });
   const wallBareMat = new THREE.MeshStandardMaterial({
+    name: 'mat_wall_bare',
     map: concreteTex,
     color: '#cbd5e1',
     roughness: 0.95,
     metalness: 0.02,
   });
   const woodPartitionMat = new THREE.MeshStandardMaterial({
+    name: 'mat_honey_oak',
     color: '#c49268',
     roughness: 0.58,
     metalness: 0.03,
@@ -258,11 +270,13 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   });
 
   const exteriorConcreteMat = new THREE.MeshStandardMaterial({
+    name: 'mat_exterior_concrete',
     color: '#cbd5e1',
     roughness: 0.85,
     metalness: 0.04,
   });
   const baseboardMat = new THREE.MeshStandardMaterial({
+    name: 'mat_baseboard',
     color: '#dfd2be',
     roughness: 0.55,
     metalness: 0.02,
@@ -271,11 +285,13 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     polygonOffsetUnits: -1,
   });
   const aluminumFrameMat = new THREE.MeshStandardMaterial({
+    name: 'mat_aluminum_frame',
     color: '#d8dce0',
     roughness: 0.35,
     metalness: 0.45,
   });
   const clearGlassMat = new THREE.MeshPhysicalMaterial({
+    name: 'mat_clear_glass',
     color: '#eef6fc',
     transparent: true,
     opacity: 0.28,
@@ -285,6 +301,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     side: THREE.DoubleSide,
   });
   const frostedGlassMat = new THREE.MeshPhysicalMaterial({
+    name: 'mat_frosted_glass',
     color: '#e8e4dc',
     transparent: true,
     opacity: 0.72,
@@ -293,66 +310,79 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     side: THREE.DoubleSide,
   });
   const doorWoodMat = new THREE.MeshStandardMaterial({
+    name: 'mat_door_white',
     color: '#f1efea',
     roughness: 0.52,
     metalness: 0.02,
   });
   const entranceDoorMat = new THREE.MeshStandardMaterial({
+    name: 'mat_entrance_door',
     color: '#74787c',
     roughness: 0.55,
     metalness: 0.08,
   });
   const darkMetalFrameMat = new THREE.MeshStandardMaterial({
+    name: 'mat_dark_metal',
     color: '#1c1c1c',
     roughness: 0.38,
     metalness: 0.6,
   });
   const beigeDoorFrameMat = new THREE.MeshStandardMaterial({
+    name: 'mat_honey_oak_frame',
     color: '#ba885e',
     roughness: 0.48,
     metalness: 0.08,
   });
   const chromeMat = new THREE.MeshStandardMaterial({
+    name: 'mat_chrome',
     color: '#c2c6c9',
     roughness: 0.24,
     metalness: 0.85,
   });
   const porcelainMat = new THREE.MeshStandardMaterial({
+    name: 'mat_porcelain',
     color: '#f8f8f6',
     roughness: 0.22,
     metalness: 0.04,
   });
   const cabinetMat = new THREE.MeshStandardMaterial({
+    name: 'mat_walnut_wood',
     color: '#694931',
     roughness: 0.56,
     metalness: 0.04,
   });
   const countertopMat = new THREE.MeshStandardMaterial({
+    name: 'mat_countertop_quartz',
     color: '#f7f6f2',
     roughness: 0.3,
     metalness: 0.05,
   });
   const espressoCapMat = new THREE.MeshStandardMaterial({
+    name: 'mat_espresso_wood',
     color: '#5a3e2a',
     roughness: 0.42,
     metalness: 0.05,
   });
   const warmOakTrimMat = new THREE.MeshStandardMaterial({
+    name: 'mat_honey_oak_trim',
     color: '#ad7d54',
     roughness: 0.52,
     metalness: 0.03,
   });
   const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
+    name: 'mat_honey_oak_door',
     color: '#ba8556',
     roughness: 0.48,
     metalness: 0.03,
   });
   const tripleTrackMat = new THREE.MeshStandardMaterial({
+    name: 'mat_matte_black',
     color: '#1a1a1a',
     roughness: 0.36,
     metalness: 0.6,
   });
   const tripleKickOakMat = new THREE.MeshStandardMaterial({
+    name: 'mat_honey_oak_kick',
     color: '#b57e4f',
     roughness: 0.5,
     metalness: 0.03,
@@ -840,10 +870,11 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   root.add(makeBoxFromMm(227, 4085, 232, 6148, 2, 2400, kitWallMarbleMat, false, true));
 
   // 8. CEILING SLAB & HOUSEKING HK LIGHTING SUITE (soft off-white ceiling, track light, 3 amber pendants, round BR lamps)
-  const ceilMat = new THREE.MeshStandardMaterial({ color: '#f6f4ee', roughness: 0.92, side: THREE.DoubleSide });
-  const matteBlackTrackMat = new THREE.MeshStandardMaterial({ color: '#1e1e1e', roughness: 0.42, metalness: 0.5 });
-  const espressoBarMat = new THREE.MeshStandardMaterial({ color: '#3a2b22', roughness: 0.48, metalness: 0.35 });
+  const ceilMat = new THREE.MeshStandardMaterial({ name: 'mat_ceiling_plaster', color: '#f6f4ee', roughness: 0.92, side: THREE.DoubleSide });
+  const matteBlackTrackMat = new THREE.MeshStandardMaterial({ name: 'mat_matte_black', color: '#1e1e1e', roughness: 0.42, metalness: 0.5 });
+  const espressoBarMat = new THREE.MeshStandardMaterial({ name: 'mat_espresso_wood', color: '#3a2b22', roughness: 0.48, metalness: 0.35 });
   const amberPendantGlassMat = new THREE.MeshStandardMaterial({
+    name: 'mat_pendant_amber',
     color: '#e6a856',
     emissive: '#d98a2b',
     emissiveIntensity: 0.85,
@@ -853,12 +884,13 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     metalness: 0.08,
   });
   const warmTrackLedMat = new THREE.MeshStandardMaterial({
+    name: 'mat_track_led',
     color: '#fff7e8',
     emissive: '#ffcf87',
     emissiveIntensity: 0.9,
     roughness: 0.25,
   });
-  const whiteFixtureMat = new THREE.MeshStandardMaterial({ color: '#f5f5f3', roughness: 0.4, metalness: 0.06 });
+  const whiteFixtureMat = new THREE.MeshStandardMaterial({ name: 'mat_white_fixture', color: '#f5f5f3', roughness: 0.4, metalness: 0.06 });
   disposables.push(ceilMat, matteBlackTrackMat, espressoBarMat, amberPendantGlassMat, warmTrackLedMat, whiteFixtureMat);
 
   const ceilMain = makeBoxFromMm(0, 0, 6615, 5025, FLAT_METADATA.clearCeilingMm + 2, FLAT_METADATA.floorToFloorMm, ceilMat, true, false);
@@ -919,6 +951,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
         ];
   for (const bp of brLampPositions) {
     const emMat = new THREE.MeshStandardMaterial({
+      name: 'mat_downlight_warm',
       color: '#fffdf8',
       emissive: '#ffe9c7',
       emissiveIntensity: 0.45,
@@ -942,6 +975,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   ];
   for (const dp of utilDownlights) {
     const emMat = new THREE.MeshStandardMaterial({
+      name: 'mat_downlight_neutral',
       color: '#ffffff',
       emissive: '#f5f1e6',
       emissiveIntensity: 0.4,
