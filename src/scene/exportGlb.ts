@@ -41,6 +41,10 @@ export async function exportBuiltFlatToGlb(built: BuiltFlatScene): Promise<Array
   };
 
   showTemporarily(built.ceilingGroup);
+  if (built.exteriorGroup.visible) {
+    showTemporarily(built.exteriorUpperSwGroup);
+    hideTemporarily(built.fallbackGround);
+  }
   hideTemporarily(built.dimensionsGroup);
 
   built.root.traverse((obj) => {

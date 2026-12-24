@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
+  Building2,
   Camera,
   Compass,
   Crosshair,
@@ -75,6 +76,7 @@ export default function App() {
       return {
         hideHud: false,
         ceiling: false,
+        exterior: true,
         dims: true,
         doorsOpen: false,
         plan: 'planA' as PlanId,
@@ -95,6 +97,7 @@ export default function App() {
     return {
       hideHud: qs.get('hud') === '0',
       ceiling: qs.get('ceiling') === '1',
+      exterior: qs.get('exterior') !== '0',
       dims: qs.get('dims') !== '0',
       doorsOpen: qs.get('doors') === 'open',
       plan,
@@ -107,6 +110,7 @@ export default function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('orbit');
   const [finishMode, setFinishMode] = useState<FinishMode>('oak');
   const [showCeiling, setShowCeiling] = useState(urlOpts.ceiling);
+  const [showExterior, setShowExterior] = useState(urlOpts.exterior);
   const [doorsOpenAll, setDoorsOpenAll] = useState(urlOpts.doorsOpen);
   const [cameraAngles, setCameraAngles] = useState<SavedCameraAngle[]>(() => loadCameraAngles(urlOpts.plan));
   const [activeAngleId, setActiveAngleId] = useState<string | null>('dollhouse');
@@ -286,6 +290,7 @@ export default function App() {
         viewMode={viewMode}
         finishMode={finishMode}
         showCeiling={showCeiling}
+        showExterior={showExterior}
         showStructuralColors={showStructuralColors}
         showDimensions={showDimensions}
         showFurniture={showFurniture}
@@ -547,6 +552,18 @@ export default function App() {
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
+                <Building2 className="h-3.5 w-3.5 text-slate-400" /> Window View (Block A &amp; B)
+              </span>
+              <input
+                type="checkbox"
+                checked={showExterior}
+                onChange={(e) => setShowExterior(e.target.checked)}
+                className="accent-amber-500"
+              />
+            </label>
+
+            <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
+              <span className="inline-flex items-center gap-1.5">
                 <Ruler className="h-3.5 w-3.5 text-slate-400" /> 3D Dimension Labels
               </span>
               <input
@@ -588,6 +605,20 @@ export default function App() {
                 </div>
               </div>
             )}
+
+            <button
+              onClick={() => {
+                setViewMode('orbit');
+                setShowExterior(true);
+                setShowCeiling(true);
+                setActiveAngleId(null);
+                requestAnimationFrame(() => viewportRef.current?.flyToSiteOverview());
+              }}
+              className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
+            >
+              <Building2 className="h-3.5 w-3.5 text-sky-300" />
+              Site Overview (Block A &amp; B)
+            </button>
 
             <button
               onClick={handleToggleAllDoors}

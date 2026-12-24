@@ -1204,6 +1204,10 @@ def make_hk_tower_material(name: str, facade_rgb: tuple[float, float, float]) ->
 
 
 def build_hk_exterior_context() -> None:
+    if any(o.name.startswith("WuiHei_") for o in bpy.data.objects):
+        print("[Cycles] Real Wui Hei Court Block A & B detected in GLB — skipping placeholder skyline")
+        return
+
     coll = get_or_create_collection("HK_Exterior")
 
     # Warm sun-bleached street/podium ground apron far below 4/F (-12 m)

@@ -8,6 +8,7 @@ import {
 } from '../data/flat15';
 import { getPlanConfig, type PlanId } from '../data/plans';
 import { buildNobleFurniture } from './buildFurniture';
+import { buildWuiHeiSiteContext } from './buildSiteContext';
 import {
   createConcreteScreedTexture,
   createMarbleTileTexture,
@@ -65,6 +66,9 @@ export interface BuiltFlatScene {
   ceilingGroup: THREE.Group;
   dimensionsGroup: THREE.Group;
   furnitureGroup: THREE.Group;
+  exteriorGroup: THREE.Group;
+  exteriorUpperSwGroup: THREE.Group;
+  fallbackGround: THREE.Mesh;
   interactiveDoors: InteractiveDoorHandle[];
   interactiveFurniture: InteractiveFurnitureHandle[];
   wallMeshes: Array<{
@@ -426,14 +430,19 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   const slabKitUnder = makeBoxFromMm(-40, 5060, 2080, 6260, -200, -10, exteriorConcreteMat, false, true);
   root.add(slabUnder, slabKitUnder);
 
-  // Distant ground plane 12m below (4/F elevation feel)
+  // Distant fallback ground plane 12m below (shown only when exterior buildings are toggled off)
   const groundMat = new THREE.MeshStandardMaterial({ name: 'mat_ground_exterior', color: '#1e293b', roughness: 0.95 });
   const groundPlane = new THREE.Mesh(new THREE.CircleGeometry(35, 48), groundMat);
   groundPlane.rotation.x = -Math.PI / 2;
   groundPlane.position.y = -11.0;
   groundPlane.receiveShadow = true;
+  groundPlane.visible = false;
   root.add(groundPlane);
   disposables.push(groundMat);
+
+  // Dimension-accurate Wui Hei Court Block A & Block B exterior window-view context
+  const { group: exteriorGroup, upperSwGroup: exteriorUpperSwGroup } = buildWuiHeiSiteContext(disposables);
+  root.add(exteriorGroup, exteriorUpperSwGroup);
 
   // 2. ROOM FLOORS
   const livingFloorMeshes: THREE.Mesh[] = [];
@@ -1085,6 +1094,9 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     ceilingGroup,
     dimensionsGroup,
     furnitureGroup,
+    exteriorGroup,
+    exteriorUpperSwGroup,
+    fallbackGround: groundPlane,
     interactiveDoors,
     interactiveFurniture,
     wallMeshes,
@@ -1129,7 +1141,8 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
 export function updateTimeOfDayLighting(
   lighting: BuiltFlatScene['lighting'],
   hour: number,
-  sceneBg: THREE.Color
+  sceneBg: THREE.Color,
+  sceneFog?: THREE.Fog | null
 ): void {
   // Clamp 6..22
   const h = Math.max(6, Math.min(22, hour));
@@ -1148,10 +1161,10 @@ export function updateTimeOfDayLighting(
     // Warm golden morning/evening vs crisp midday white
     const warmth = 1 - elevation;
     lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.14, 0.92 - warmth * 0.28);
-    lighting.hemiLight.intensity = 0.45 + 0.45 * elevation;
+    lighting.hemiLight.intensity = 0.5 + 0.45 * elevation;
 
-    // Sky background shifts from soft dawn -> crisp daylight -> twilight
-    sceneBg.setHSL(0.6, 0.35, 0.12 + 0.16 * elevation);
+    // Realistic Hong Kong daylight sky (soft dawn -> clear bright sky #8ec5eb -> dusk)
+    sceneBg.setHSL(0.57, 0.44, 0.25 + 0.48 * elevation);
 
     // Interior lights dim during bright daylight
     const artBoost = Math.max(0.2, 1 - elevation * 0.75);
@@ -1167,7 +1180,7 @@ export function updateTimeOfDayLighting(
     lighting.sunLight.intensity = 0.15;
     lighting.sunLight.color.set('#64748b');
     lighting.hemiLight.intensity = 0.25;
-    sceneBg.set('#090e1a');
+    sceneBg.set('#0b1324');
 
     lighting.interiorPointLights.forEach((pl, idx) => {
       pl.intensity = idx === 0 ? 1.15 : 0.75;
@@ -1175,5 +1188,8 @@ export function updateTimeOfDayLighting(
     lighting.downlightEmissiveMats.forEach((m) => {
       m.emissiveIntensity = 1.4;
     });
+  }
+  if (sceneFog) {
+    sceneFog.color.copy(sceneBg);
   }
 }

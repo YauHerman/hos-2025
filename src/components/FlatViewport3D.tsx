@@ -40,6 +40,7 @@ export interface CameraPoseInfo {
 export interface Viewport3DHandle {
   applyPreset: (id: CameraPresetId) => void;
   applyCameraAngle: (angle: SavedCameraAngle) => void;
+  flyToSiteOverview: () => void;
   getCurrentCameraSnapshot: () => Omit<SavedCameraAngle, 'id' | 'label'> | null;
   teleportToMm: (xMm: number, yMm: number) => void;
   setAllDoorsOpen: (open: boolean) => void;
@@ -58,6 +59,7 @@ interface FlatViewport3DProps {
   viewMode: ViewMode;
   finishMode: FinishMode;
   showCeiling: boolean;
+  showExterior: boolean;
   showStructuralColors: boolean;
   showDimensions: boolean;
   showFurniture: boolean;
@@ -120,6 +122,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       viewMode,
       finishMode,
       showCeiling,
+      showExterior,
       showStructuralColors,
       showDimensions,
       showFurniture,
@@ -229,6 +232,21 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
             endTarget: planToWorld(angle.lookMm[0], angle.lookMm[1], angle.lookMm[2]),
           };
         }
+      },
+      flyToSiteOverview: () => {
+        const s = sceneRef.current;
+        if (!s) return;
+        s.orbit.enabled = true;
+        s.camera.fov = 52;
+        s.camera.updateProjectionMatrix();
+        s.animPreset = {
+          active: true,
+          t: 0,
+          startPos: s.camera.position.clone(),
+          endPos: planToWorld(45000, 118000, 46000),
+          startTarget: s.orbit.target.clone(),
+          endTarget: planToWorld(48000, 8000, 10000),
+        };
       },
       getCurrentCameraSnapshot: () => {
         const s = sceneRef.current;
@@ -350,15 +368,15 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       if (!container) return;
 
       const scene = new THREE.Scene();
-      const bg = new THREE.Color('#132138');
+      const bg = new THREE.Color('#8ec5eb');
       scene.background = bg;
-      scene.fog = new THREE.Fog('#132138', 18, 42);
+      scene.fog = new THREE.Fog('#8ec5eb', 140, 440);
 
       const camera = new THREE.PerspectiveCamera(
         52,
         container.clientWidth / container.clientHeight,
         0.08,
-        45
+        500
       );
       camera.position.copy(CAMERA_PRESETS.dollhouse.position);
 
@@ -378,7 +396,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       if (initialCameraOverride) {
         orbit.maxPolarAngle = Math.PI * 0.95;
         orbit.minDistance = 0.1;
-        orbit.maxDistance = 24;
+        orbit.maxDistance = 180;
         if (initialCameraOverride.fov) {
           camera.fov = initialCameraOverride.fov;
           camera.updateProjectionMatrix();
@@ -389,7 +407,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       } else {
         orbit.maxPolarAngle = Math.PI * 0.92;
         orbit.minDistance = 0.15;
-        orbit.maxDistance = 24;
+        orbit.maxDistance = 180;
         orbit.target.copy(CAMERA_PRESETS.dollhouse.target);
         orbit.update();
       }
@@ -814,6 +832,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
 
       // Re-apply active visual settings to newly built scene
       nextBuilt.ceilingGroup.visible = showCeiling;
+      nextBuilt.exteriorGroup.visible = showExterior;
+      nextBuilt.exteriorUpperSwGroup.visible = showExterior && showCeiling;
+      nextBuilt.fallbackGround.visible = !showExterior;
       nextBuilt.dimensionsGroup.visible = showDimensions;
       nextBuilt.furnitureGroup.visible = showFurniture;
       const fs = nextBuilt.finishSwappables;
@@ -824,8 +845,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         wm.mesh.material = showStructuralColors ? wm.structuralMat : isBare ? fs.wallBareMat : wm.normalMat;
       }
       const bg = s.scene.background as THREE.Color;
-      updateTimeOfDayLighting(nextBuilt.lighting, timeOfDay, bg);
-    }, [planId, showCeiling, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay]);
+      const fog = s.scene.fog instanceof THREE.Fog ? s.scene.fog : null;
+      updateTimeOfDayLighting(nextBuilt.lighting, timeOfDay, bg, fog);
+    }, [planId, showCeiling, showExterior, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay]);
 
     // Sync viewMode transitions (skip overriding initial camera preset on first mount / StrictMode remount)
     const prevViewModeRef = useRef<ViewMode>(viewMode);
@@ -868,12 +890,15 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       }
     }, [viewMode]);
 
-    // Sync ceiling visibility
+    // Sync ceiling & exterior Block A/B visibility
     useEffect(() => {
       const s = sceneRef.current;
       if (!s) return;
       s.built.ceilingGroup.visible = showCeiling;
-    }, [showCeiling]);
+      s.built.exteriorGroup.visible = showExterior;
+      s.built.exteriorUpperSwGroup.visible = showExterior && showCeiling;
+      s.built.fallbackGround.visible = !showExterior;
+    }, [showCeiling, showExterior]);
 
     // Sync 3D dimensions
     useEffect(() => {
@@ -913,10 +938,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       const s = sceneRef.current;
       if (!s) return;
       const bg = s.scene.background as THREE.Color;
-      updateTimeOfDayLighting(s.built.lighting, timeOfDay, bg);
-      if (s.scene.fog instanceof THREE.Fog) {
-        s.scene.fog.color.copy(bg);
-      }
+      const fog = s.scene.fog instanceof THREE.Fog ? s.scene.fog : null;
+      updateTimeOfDayLighting(s.built.lighting, timeOfDay, bg, fog);
     }, [timeOfDay]);
 
     return (
