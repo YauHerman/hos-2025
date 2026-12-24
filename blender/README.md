@@ -50,8 +50,21 @@ Pass any flags after `--` to `scripts/render-cycles.ps1`:
 | `--no-skyline` | off | Skip procedural Hong Kong residential tower exterior context |
 | `--no-dof` | off | Disable physical camera depth of field (`f/8`) |
 | `--no-glare` | off | Disable compositor Fog Glow lens bloom |
+| `--no-pbr-textures` | off | Disable 4K CC0 PBR image maps (use procedural fallbacks) |
+| `--no-hero-swap` | off | Keep original placeholder meshes instead of swapping high-poly hero models |
 | `--save-blend` | none | Save the upgraded `.blend` scene to tweak lights/models in Blender GUI |
 | `--no-render` | off | Build and save `.blend` without rendering |
+
+## 4K CC0 PBR Textures & Drop-In High-Poly Hero Models
+1. **Download 4K CC0 PBR texture sets (one-time, from Poly Haven API)**:
+   ```powershell
+   npm run fetch:pbr
+   ```
+   Downloads `albedo`, `roughness`, and OpenGL `normal` maps into `blender/assets/textures/<slot>/` (gitignored) for `oak_floor`, `honey_oak`, `walnut_wood`, `plaster_wall`, `sofa_fabric`, `linen_cloth`, `marble_tile`, and `ceramic_tile`. Any missing slot falls back automatically to procedural Cycles PBR shaders.
+2. **Automatic High-Poly Hero Model Swaps** ([hero_models.py](file:///c:/House/blender/hero_models.py)):
+   - Every exported `Hero_*` group (`Hero_Sofa_Tornsborg`, `Hero_Bedding_BR3`, `Hero_Bedding_BR2`, `Hero_Curtain_*`, `Hero_GamingChair_BR1`, `Hero_RoadBike_DogmaF12`) is automatically replaced at its exact locked world bounding box.
+   - By default, **built-in high-poly sculpted models** are generated automatically (piped cushions + throw pillows + draped blanket, folded-cuff linen duvets + flanged Oxford pillows, continuous S-wave draped curtains, ergonomic racing chair with harness cutouts, spline-swept Pinarello Dogma F12 rim-brake road bike).
+   - To substitute an even higher-detail custom **`.glb` / `.blend` / `.fbx` / `.obj`** asset, drop it into `blender/assets/models/` using the filename mapped in `blender/assets/manifest.json` — no code edits required!
 
 Example — build an editable `.blend` scene without rendering:
 ```powershell

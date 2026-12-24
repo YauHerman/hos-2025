@@ -1,0 +1,95 @@
+{
+  "description": "Hero model auto-swap overrides & 4K CC0 PBR texture slot mappings for Blender Cycles",
+  "modelsDir": "blender/assets/models",
+  "texturesDir": "blender/assets/textures",
+  "heroes": {
+    "Hero_Sofa_Tornsborg": {
+      "model": "tornsborg_sofa.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Bedding_BR3": {
+      "model": "bedding_br3.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Bedding_BR2": {
+      "model": "bedding_br2.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Curtain_BR1": {
+      "model": "curtain_br1.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Curtain_BR2": {
+      "model": "curtain_br2.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Curtain_BR3_Win": {
+      "model": "curtain_br3_win.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_Curtain_BR3_Door": {
+      "model": "curtain_br3_door.glb",
+      "fit_mode": "exact",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_GamingChair_BR1": {
+      "model": "gaming_chair.glb",
+      "fit_mode": "contain_bottom",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    },
+    "Hero_RoadBike_DogmaF12": {
+      "model": "pinarello_dogma_f12.glb",
+      "fit_mode": "contain_bottom",
+      "rotate_z_deg": 0,
+      "keep_materials": true
+    }
+  },
+  "textures": {
+    "oak_floor": {
+      "tile_size_m": 1.6,
+      "polyhaven_candidates": ["laminate_floor_02", "wood_floor", "oak_veneer_01"]
+    },
+    "honey_oak": {
+      "tile_size_m": 0.9,
+      "polyhaven_candidates": ["oak_veneer_01", "fine_grained_wood", "wood_table_001"]
+    },
+    "walnut_wood": {
+      "tile_size_m": 0.9,
+      "polyhaven_candidates": ["dark_wood", "walnut_wood", "wood_cabinet_worn_long"]
+    },
+    "plaster_wall": {
+      "tile_size_m": 1.8,
+      "polyhaven_candidates": ["white_plaster_02", "plastered_wall", "painted_plaster_wall"]
+    },
+    "sofa_fabric": {
+      "tile_size_m": 0.35,
+      "polyhaven_candidates": ["fabric_pattern_07", "hessian_230", "coarse_woven_fabric"]
+    },
+    "linen_cloth": {
+      "tile_size_m": 0.4,
+      "polyhaven_candidates": ["rough_linen", "waffle_pique_cotton", "cotton_jersey"]
+    },
+    "marble_tile": {
+      "tile_size_m": 1.2,
+      "polyhaven_candidates": ["marble_01", "travertine_01", "white_marble_03"]
+    },
+    "ceramic_tile": {
+      "tile_size_m": 0.9,
+      "polyhaven_candidates": ["ceramic_tiles_01", "tiled_floor_001", "beige_wall_001"]
+    }
+  }
+}

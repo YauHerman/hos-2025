@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "generate-plan": "tsx scripts/generate-floorplan.ts",
     "render:cycles": "powershell -ExecutionPolicy Bypass -File scripts/render-cycles.ps1 --plan planC --preset showcase --samples 256 --res 1920x1200",
-    "render:cycles:draft": "powershell -ExecutionPolicy Bypass -File scripts/render-cycles.ps1 --plan planC --preset showcase --samples 64 --res 1280x800"
+    "render:cycles:draft": "powershell -ExecutionPolicy Bypass -File scripts/render-cycles.ps1 --plan planC --preset showcase --samples 64 --res 1280x800",
+    "fetch:pbr": "powershell -ExecutionPolicy Bypass -File scripts/fetch-pbr-textures.ps1 -Resolution 4k"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

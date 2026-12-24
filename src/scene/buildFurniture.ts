@@ -636,27 +636,29 @@ export function buildNobleFurniture(
 
   // Pinarello Dogma F12 Rim Brake — Black on Black (BoB), hanging nose-up (X: 285..725, Y: 1340..2260, Z: 180..1850)
   // Deep-section 50mm carbon aero wheelset (rim-brake tracks, NO disc rotors)
+  const bikeHeroGroup = new THREE.Group();
+  bikeHeroGroup.name = 'Hero_RoadBike_DogmaF12';
   for (const wz of [520, 1510]) {
     const tire = new THREE.Mesh(new THREE.TorusGeometry(0.328, 0.014, 12, 32), bikeTire);
     tire.rotation.y = Math.PI / 2;
     tire.position.copy(p2w(505, 1680, wz));
     tire.castShadow = true;
-    g.add(tire);
+    bikeHeroGroup.add(tire);
     const aeroRim = new THREE.Mesh(new THREE.TorusGeometry(0.296, 0.024, 10, 32), dogmaMatteBlack);
     aeroRim.rotation.y = Math.PI / 2;
     aeroRim.position.copy(p2w(505, 1680, wz));
     aeroRim.castShadow = true;
-    g.add(aeroRim);
+    bikeHeroGroup.add(aeroRim);
     const brakeTrack = new THREE.Mesh(new THREE.TorusGeometry(0.314, 0.005, 8, 32), darkGreyMetal);
     brakeTrack.rotation.y = Math.PI / 2;
     brakeTrack.position.copy(p2w(505, 1680, wz));
-    g.add(brakeTrack);
-    g.add(tube(458, 1680, wz, 552, 1680, wz, 14, dogmaGlossBlack)); // Gloss-black aero hub
+    bikeHeroGroup.add(brakeTrack);
+    bikeHeroGroup.add(tube(458, 1680, wz, 552, 1680, wz, 14, dogmaGlossBlack)); // Gloss-black aero hub
     for (let s = 0; s < 8; s++) {
       const a = (s * Math.PI) / 8;
       const dy = Math.cos(a) * 290;
       const dz = Math.sin(a) * 290;
-      g.add(tube(505, 1680 - dy, wz - dz, 505, 1680 + dy, wz + dz, 2, dogmaMatteBlack)); // Bladed black spokes
+      bikeHeroGroup.add(tube(505, 1680 - dy, wz - dz, 505, 1680 + dy, wz + dz, 2, dogmaMatteBlack)); // Bladed black spokes
     }
   }
   // Rear 11-speed black cassette stack (drive side +X)
@@ -668,16 +670,16 @@ export function buildNobleFurniture(
     const cog = new THREE.Mesh(new THREE.CylinderGeometry(r, r, (cx2 - cx1) / 1000, 18), dogmaGlossBlack);
     cog.rotation.z = Math.PI / 2;
     cog.position.copy(p2w((cx1 + cx2) / 2, 1680, 520));
-    g.add(cog);
+    bikeHeroGroup.add(cog);
   }
 
   // Signature Pinarello Dogma F12 Asymmetric Flatback Carbon Frame (Black on Black)
-  g.add(tube(505, 1610, 925, 505, 1825, 1365, 24, dogmaMatteBlack)); // Flatback aero down tube
-  g.add(tube(505, 1630, 965, 505, 1805, 1320, 10, dogmaGlossBlack)); // Subtle BoB gloss down-tube decal spline
-  g.add(tube(505, 2080, 790, 505, 1965, 1325, 17, dogmaMatteBlack)); // Asymmetric top tube
-  g.add(tube(505, 2070, 815, 505, 1975, 1295, 7, dogmaGlossBlack)); // Gloss BoB top-tube stripe
-  g.add(tube(505, 1610, 925, 505, 2080, 790, 17, dogmaMatteBlack)); // Aero seat tube
-  g.add(tube(505, 1825, 1365, 505, 1965, 1325, 20, dogmaGlossBlack)); // Sculpted aero head tube
+  bikeHeroGroup.add(tube(505, 1610, 925, 505, 1825, 1365, 24, dogmaMatteBlack)); // Flatback aero down tube
+  bikeHeroGroup.add(tube(505, 1630, 965, 505, 1805, 1320, 10, dogmaGlossBlack)); // Subtle BoB gloss down-tube decal spline
+  bikeHeroGroup.add(tube(505, 2080, 790, 505, 1965, 1325, 17, dogmaMatteBlack)); // Asymmetric top tube
+  bikeHeroGroup.add(tube(505, 2070, 815, 505, 1975, 1295, 7, dogmaGlossBlack)); // Gloss BoB top-tube stripe
+  bikeHeroGroup.add(tube(505, 1610, 925, 505, 2080, 790, 17, dogmaMatteBlack)); // Aero seat tube
+  bikeHeroGroup.add(tube(505, 1825, 1365, 505, 1965, 1325, 20, dogmaGlossBlack)); // Sculpted aero head tube
 
   // Signature ONDA F12 S-Curved Front Fork Blades & Curved Seatstays + Chainstays
   for (const side of [-1, 1] as const) {
@@ -686,61 +688,62 @@ export function buildNobleFurniture(
     const f1x = 505 + side * 25;
     const f2x = 505 + side * 30;
     const f3x = 505 + side * 33;
-    g.add(tube(f0x, 1825, 1365, f1x, 1785, 1418, 12, dogmaGlossBlack)); // Fork crown
-    g.add(tube(f1x, 1785, 1418, f2x, 1720, 1468, 10, dogmaMatteBlack)); // Convex wave
-    g.add(tube(f2x, 1720, 1468, f3x, 1680, 1510, 8.5, dogmaMatteBlack)); // Dropout leg
+    bikeHeroGroup.add(tube(f0x, 1825, 1365, f1x, 1785, 1418, 12, dogmaGlossBlack)); // Fork crown
+    bikeHeroGroup.add(tube(f1x, 1785, 1418, f2x, 1720, 1468, 10, dogmaMatteBlack)); // Convex wave
+    bikeHeroGroup.add(tube(f2x, 1720, 1468, f3x, 1680, 1510, 8.5, dogmaMatteBlack)); // Dropout leg
     // ONDA dropped seatstay 3-segment S-curve
     const s1x = 505 + side * 21;
     const s2x = 505 + side * 29;
     const s3x = 505 + side * 35;
-    g.add(tube(505, 2030, 804, s1x, 1895, 705, 9, dogmaMatteBlack));
-    g.add(tube(s1x, 1895, 705, s2x, 1775, 610, 8.5, dogmaMatteBlack));
-    g.add(tube(s2x, 1775, 610, s3x, 1680, 520, 8, dogmaMatteBlack));
+    bikeHeroGroup.add(tube(505, 2030, 804, s1x, 1895, 705, 9, dogmaMatteBlack));
+    bikeHeroGroup.add(tube(s1x, 1895, 705, s2x, 1775, 610, 8.5, dogmaMatteBlack));
+    bikeHeroGroup.add(tube(s2x, 1775, 610, s3x, 1680, 520, 8, dogmaMatteBlack));
     // Deep asymmetric chainstay
-    g.add(tube(505, 1610, 925, s3x, 1680, 520, 11, dogmaMatteBlack));
+    bikeHeroGroup.add(tube(505, 1610, 925, s3x, 1680, 520, 11, dogmaMatteBlack));
   }
 
   // Direct-Mount Rim Brake Calipers (Front & Rear)
   // Front rim brake caliper straddling front rim
-  g.add(box(472, 1795, 538, 1845, 1365, 1405, dogmaGlossBlack));
-  g.add(box(472, 1785, 494, 1815, 1390, 1412, dogmaMatteBlack)); // Brake pad shoe L
-  g.add(box(516, 1785, 538, 1815, 1390, 1412, dogmaMatteBlack)); // Brake pad shoe R
+  bikeHeroGroup.add(box(472, 1795, 538, 1845, 1365, 1405, dogmaGlossBlack));
+  bikeHeroGroup.add(box(472, 1785, 494, 1815, 1390, 1412, dogmaMatteBlack)); // Brake pad shoe L
+  bikeHeroGroup.add(box(516, 1785, 538, 1815, 1390, 1412, dogmaMatteBlack)); // Brake pad shoe R
   // Rear rim brake caliper on seatstay bridge straddling rear rim
-  g.add(box(472, 1845, 538, 1895, 660, 700, dogmaGlossBlack));
-  g.add(box(472, 1835, 494, 1865, 682, 704, dogmaMatteBlack)); // Brake pad shoe L
-  g.add(box(516, 1835, 538, 1865, 682, 704, dogmaMatteBlack)); // Brake pad shoe R
+  bikeHeroGroup.add(box(472, 1845, 538, 1895, 660, 700, dogmaGlossBlack));
+  bikeHeroGroup.add(box(472, 1835, 494, 1865, 682, 704, dogmaMatteBlack)); // Brake pad shoe L
+  bikeHeroGroup.add(box(516, 1835, 538, 1865, 682, 704, dogmaMatteBlack)); // Brake pad shoe R
 
   // 2 matte-black carbon bottle cages on down tube & seat tube
-  g.add(box(482, 1745, 528, 1775, 1085, 1175, dogmaGlossBlack)); // Down tube cage
-  g.add(box(482, 1805, 528, 1835, 865, 955, dogmaGlossBlack)); // Seat tube cage
+  bikeHeroGroup.add(box(482, 1745, 528, 1775, 1085, 1175, dogmaGlossBlack)); // Down tube cage
+  bikeHeroGroup.add(box(482, 1805, 528, 1835, 865, 955, dogmaGlossBlack)); // Seat tube cage
 
   // Aero carbon seatpost & stealth black racing saddle
-  g.add(tube(505, 2080, 790, 505, 2200, 756, 13, dogmaGlossBlack));
-  g.add(box(455, 2190, 555, 2240, 655, 865, bikeTire));
+  bikeHeroGroup.add(tube(505, 2080, 790, 505, 2200, 756, 13, dogmaGlossBlack));
+  bikeHeroGroup.add(box(455, 2190, 555, 2240, 655, 865, bikeTire));
 
   // MOST Talon Ultra 1-Piece Integrated Aero Carbon Cockpit (400mm wide)
-  g.add(tube(505, 1965, 1325, 505, 2025, 1412, 15, dogmaGlossBlack)); // Integrated aero stem
-  g.add(box(310, 2005, 700, 2042, 1400, 1422, dogmaGlossBlack)); // Flat-wing aero top bar
+  bikeHeroGroup.add(tube(505, 1965, 1325, 505, 2025, 1412, 15, dogmaGlossBlack)); // Integrated aero stem
+  bikeHeroGroup.add(box(310, 2005, 700, 2042, 1400, 1422, dogmaGlossBlack)); // Flat-wing aero top bar
   for (const hx of [310, 700]) {
-    g.add(tube(hx, 2025, 1412, hx, 2025, 1492, 11, dogmaGlossBlack)); // Forward ramp
-    g.add(box(hx - 14, 2025, hx + 14, 2075, 1475, 1525, bikeTire)); // Shimano Dura-Ace STI rim-brake hood
-    g.add(tube(hx, 2025, 1505, hx, 1955, 1525, 5, darkGreyMetal)); // Curved brake lever blade
-    g.add(tube(hx, 2025, 1492, hx, 1905, 1478, 11, bikeTire)); // Compact aero drop curve
-    g.add(tube(hx, 1905, 1478, hx, 1905, 1390, 11, bikeTire)); // Bar-taped drop tail
+    bikeHeroGroup.add(tube(hx, 2025, 1412, hx, 2025, 1492, 11, dogmaGlossBlack)); // Forward ramp
+    bikeHeroGroup.add(box(hx - 14, 2025, hx + 14, 2075, 1475, 1525, bikeTire)); // Shimano Dura-Ace STI rim-brake hood
+    bikeHeroGroup.add(tube(hx, 2025, 1505, hx, 1955, 1525, 5, darkGreyMetal)); // Curved brake lever blade
+    bikeHeroGroup.add(tube(hx, 2025, 1492, hx, 1905, 1478, 11, bikeTire)); // Compact aero drop curve
+    bikeHeroGroup.add(tube(hx, 1905, 1478, hx, 1905, 1390, 11, bikeTire)); // Bar-taped drop tail
   }
 
   // Black Shimano Dura-Ace 4-arm crankset, pedals, rear derailleur & chain
   const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.098, 0.008, 28), dogmaGlossBlack);
   ring.rotation.z = Math.PI / 2;
   ring.position.copy(p2w(552, 1610, 925));
-  g.add(ring);
-  g.add(tube(554, 1610, 925, 554, 1480, 1030, 8, dogmaGlossBlack)); // Drive crank arm
-  g.add(tube(454, 1610, 925, 454, 1740, 820, 8, dogmaGlossBlack)); // Non-drive crank arm
-  g.add(box(556, 1465, 595, 1495, 1015, 1045, dogmaMatteBlack)); // Right pedal
-  g.add(box(413, 1725, 452, 1755, 805, 835, dogmaMatteBlack)); // Left pedal
-  g.add(box(536, 1565, 556, 1625, 480, 520, dogmaGlossBlack)); // Rear derailleur cage
-  g.add(tube(548, 1705, 925, 548, 1732, 520, 2.5, darkGreyMetal)); // Upper chain run
-  g.add(tube(548, 1520, 925, 548, 1590, 505, 2.5, darkGreyMetal)); // Lower chain run
+  bikeHeroGroup.add(ring);
+  bikeHeroGroup.add(tube(554, 1610, 925, 554, 1480, 1030, 8, dogmaGlossBlack)); // Drive crank arm
+  bikeHeroGroup.add(tube(454, 1610, 925, 454, 1740, 820, 8, dogmaGlossBlack)); // Non-drive crank arm
+  bikeHeroGroup.add(box(556, 1465, 595, 1495, 1015, 1045, dogmaMatteBlack)); // Right pedal
+  bikeHeroGroup.add(box(413, 1725, 452, 1755, 805, 835, dogmaMatteBlack)); // Left pedal
+  bikeHeroGroup.add(box(536, 1565, 556, 1625, 480, 520, dogmaGlossBlack)); // Rear derailleur cage
+  bikeHeroGroup.add(tube(548, 1705, 925, 548, 1732, 520, 2.5, darkGreyMetal)); // Upper chain run
+  bikeHeroGroup.add(tube(548, 1520, 925, 548, 1590, 505, 2.5, darkGreyMetal)); // Lower chain run
+  g.add(bikeHeroGroup);
 
   // 1b. Location A — Full-Height Vertical Shoe Cabinet (IKEA BISSA 905.302.22 style, X: 1620..1900, Y: 2340..2960, Z: 0..2550)
   // Carcass (oak-effect outer shell + horizontal shelf dividers between 6 tilt-out compartments)
@@ -945,10 +948,12 @@ export function buildNobleFurniture(
   {
     const id = 'living-tornsborg-sofa';
     const hits: THREE.Object3D[] = [];
+    const sofaHeroGroup = new THREE.Group();
+    sofaHeroGroup.name = 'Hero_Sofa_Tornsborg';
     const addStatic = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
       const m = box(x1, y1, x2, y2, z1, z2, mat);
       m.userData = { furnitureId: id };
-      g.add(m);
+      sofaHeroGroup.add(m);
       hits.push(m);
     };
 
@@ -976,7 +981,7 @@ export function buildNobleFurniture(
     hits.push(addLocalBox(backGroup, 3350 + sx, 305, 380, 3352 + sx, 305, 4048 + sx, 405, 380, 820, naggenBeige, id));
     // Subtle center seam
     addLocalBox(backGroup, 3350 + sx, 305, 380, 3348 + sx, 310, 3352 + sx, 402, 385, 815, taupeFabric, id);
-    g.add(backGroup);
+    sofaHeroGroup.add(backGroup);
 
     // Part 2: Main seat cushion (slides forward +335 mm to Y: 745..1505, Z: 280..380)
     const seatGroup = new THREE.Group();
@@ -985,7 +990,7 @@ export function buildNobleFurniture(
     hits.push(addLocalBox(seatGroup, 3350 + sx, 790, 330, 2652 + sx, 410, 3348 + sx, 1170, 280, 380, naggenBeige, id));
     hits.push(addLocalBox(seatGroup, 3350 + sx, 790, 330, 3352 + sx, 410, 4048 + sx, 1170, 280, 380, naggenBeige, id));
     addLocalBox(seatGroup, 3350 + sx, 790, 330, 3348 + sx, 415, 3352 + sx, 1165, 282, 378, taupeFabric, id);
-    g.add(seatGroup);
+    sofaHeroGroup.add(seatGroup);
 
     // Part 3: Pull-out slatted pine trundle frame (+1000 mm along +Y -> Y: 1505..2205)
     const trundleGroup = new THREE.Group();
@@ -996,14 +1001,15 @@ export function buildNobleFurniture(
     hits.push(addLocalBox(trundleGroup, 3350 + sx, 855, 137, 4000 + sx, 505, 4048 + sx, 1165, 80, 175, pineFrame, id)); // Right rail
     addLocalBox(trundleGroup, 3350 + sx, 855, 137, 2660 + sx, 1145, 2710 + sx, 1195, 0, 40, pineFrame, id); // Front-left foot
     addLocalBox(trundleGroup, 3350 + sx, 855, 137, 3990 + sx, 1145, 4040 + sx, 1195, 0, 40, pineFrame, id); // Front-right foot
-    g.add(trundleGroup);
+    sofaHeroGroup.add(trundleGroup);
 
     // Part 4: Tucked extension mattress slab (rises +105 mm and slides +1000 mm -> Y: 1510..2198, Z: 280..380)
     const extMattGroup = new THREE.Group();
     const extMattBase = p2w(3350 + sx, 854, 225);
     extMattGroup.position.copy(extMattBase);
     hits.push(addLocalBox(extMattGroup, 3350 + sx, 854, 225, 2654 + sx, 510, 4046 + sx, 1198, 175, 275, naggenBeige, id));
-    g.add(extMattGroup);
+    sofaHeroGroup.add(extMattGroup);
+    g.add(sofaHeroGroup);
 
     interactiveFurniture.push({
       id,
@@ -1827,12 +1833,15 @@ export function buildNobleFurniture(
   // Double mattress (1220 × 1900 mm) & vertical-channel taupe headboard placed directly on the +350 mm elevated floor
   // Plan C shifts west edge +50 mm to X=5245 to reserve a 65 mm pocket between BR3 sliding door (X=5180) and bed for privacy curtains
   const br3BedX1 = isPlanC ? 5245 : 5195;
-  g.add(box(br3BedX1, 255, 6415, 2155, 351, 550, beddingLight));
-  g.add(box(6415, 450, 6465, 2155, 351, 550, beddingLight)); // Flush extension into east window recess wall (X=6465)
-  g.add(box(br3BedX1, 820, 6415, 2150, 551, 585, beddingAccent));
-  g.add(box(6415, 820, 6465, 2150, 551, 585, beddingAccent)); // Flush duvet extension to east window wall (X=6465)
-  g.add(box(br3BedX1 + 65, 315, br3BedX1 + 545, 565, 551, 635, stoneWhite)); // Left pillow
-  g.add(box(isPlanC ? 5890 : 5865, 315, isPlanC ? 6360 : 6345, 565, 551, 635, stoneWhite)); // Right pillow
+  const br3BedHeroGroup = new THREE.Group();
+  br3BedHeroGroup.name = 'Hero_Bedding_BR3';
+  br3BedHeroGroup.add(box(br3BedX1, 255, 6415, 2155, 351, 550, beddingLight));
+  br3BedHeroGroup.add(box(6415, 450, 6465, 2155, 351, 550, beddingLight)); // Flush extension into east window recess wall (X=6465)
+  br3BedHeroGroup.add(box(br3BedX1, 820, 6415, 2150, 551, 585, beddingAccent));
+  br3BedHeroGroup.add(box(6415, 820, 6465, 2150, 551, 585, beddingAccent)); // Flush duvet extension to east window wall (X=6465)
+  br3BedHeroGroup.add(box(br3BedX1 + 65, 315, br3BedX1 + 545, 565, 551, 635, stoneWhite)); // Left pillow
+  br3BedHeroGroup.add(box(isPlanC ? 5890 : 5865, 315, isPlanC ? 6360 : 6345, 565, 551, 635, stoneWhite)); // Right pillow
+  g.add(br3BedHeroGroup);
   g.add(box(br3BedX1, 255, 6415, 272, 351, 1220, oakSlatMat)); // Half-height warm honey-oak backing panel
   g.add(box(br3BedX1 + 20, 272, 6395, 305, 540, 1140, headboardTaupe)); // Vertical-channel taupe padded headboard
   g.add(box(br3BedX1 + 15, 260, 6400, 276, 1220, 1236, warmLed, false, false)); // Concealed warm linear LED
@@ -1845,6 +1854,7 @@ export function buildNobleFurniture(
   if (isPlanC) {
     const addInteractableCurtain = (
       id: string,
+      groupName: string,
       name: string,
       axis: 'x' | 'z',
       x1: number,
@@ -1856,8 +1866,10 @@ export function buildNobleFurniture(
       pleatCount: number,
       openScale: number
     ) => {
+      const curtainHeroGroup = new THREE.Group();
+      curtainHeroGroup.name = groupName;
       // Matte-black ceiling/reveal curtain track rail
-      g.add(box(x1, y1, x2, y2, z2 - 20, z2, darkBronzeFrame));
+      curtainHeroGroup.add(box(x1, y1, x2, y2, z2 - 20, z2, darkBronzeFrame));
 
       const hitMeshes: THREE.Object3D[] = [];
       const parts: InteractiveFurnitureHandle['parts'] = [];
@@ -1895,7 +1907,7 @@ export function buildNobleFurniture(
           grp.scale.z = openScale;
           parts.push({ group: grp, kind: 'curtainZ', basePos, closedScale: 1.0, openScale });
         }
-        g.add(grp);
+        curtainHeroGroup.add(grp);
       };
 
       if (axis === 'x') {
@@ -1908,6 +1920,7 @@ export function buildNobleFurniture(
         buildLeaf(x1, midY, x2, y2 - 3, (x1 + x2) / 2, y2 - 3);
       }
 
+      g.add(curtainHeroGroup);
       interactiveFurniture.push({
         id,
         name,
@@ -1920,21 +1933,24 @@ export function buildNobleFurniture(
     };
 
     // BR1 South Window Reveal Curtains (clears loft bed Y<=4765)
-    addInteractableCurtain('br1-window-curtain', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 1112, 2198, 6, 0.24);
+    addInteractableCurtain('br1-window-curtain', 'Hero_Curtain_BR1', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 1112, 2198, 6, 0.24);
     // BR2 East Window Curtains (ceiling-to-bedtop)
-    addInteractableCurtain('br2-window-curtain', 'Bedroom 2 Window Curtains', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
+    addInteractableCurtain('br2-window-curtain', 'Hero_Curtain_BR2', 'Bedroom 2 Window Curtains', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
     // BR3 East Window Curtains (ceiling-to-mattress)
-    addInteractableCurtain('br3-window-curtain', 'Bedroom 3 Window Curtains', 'z', 6398, 455, 6456, 2605, 590, 2548, 14, 0.18);
+    addInteractableCurtain('br3-window-curtain', 'Hero_Curtain_BR3_Win', 'Bedroom 3 Window Curtains', 'z', 6398, 455, 6456, 2605, 590, 2548, 14, 0.18);
     // BR3 Privacy Curtains between 3-Section Sliding Door (X=5180) and Bed (X=5245)
-    addInteractableCurtain('br3-door-curtain', 'Bedroom 3 Sliding-Door Curtains', 'z', 5188, 258, 5236, 2158, 360, 2548, 14, 0.16);
+    addInteractableCurtain('br3-door-curtain', 'Hero_Curtain_BR3_Door', 'Bedroom 3 Sliding-Door Curtains', 'z', 5188, 258, 5236, 2158, 360, 2548, 14, 0.16);
   }
 
   // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L" · Dusty Blush-Pink Accent)
   // Raised storage platform single bed (910 × 1900 mm along right window)
   g.add(box(5545, 2865, 6455, 4765, 0, 380, platformOak));
   g.add(box(5542, 2865, 5548, 4765, 12, 24, warmLed, false, false)); // Under-bed warm linear LED
-  g.add(box(5575, 2905, 6415, 4725, 380, 540, blushBedding));
-  g.add(box(5575, 3530, 6415, 4725, 541, 575, beddingLight));
+  const br2BedHeroGroup = new THREE.Group();
+  br2BedHeroGroup.name = 'Hero_Bedding_BR2';
+  br2BedHeroGroup.add(box(5575, 2905, 6415, 4725, 380, 540, blushBedding));
+  br2BedHeroGroup.add(box(5575, 3530, 6415, 4725, 541, 575, beddingLight));
+  g.add(br2BedHeroGroup);
   g.add(box(5550, 2865, 6450, 2890, 540, 1180, oakSlatMat)); // Honey-oak backing panel
   g.add(box(5570, 2890, 6430, 2925, 550, 1120, blushPanel)); // Dusty blush-pink padded headboard
   g.add(box(5560, 2875, 6440, 2892, 1180, 1196, warmLed, false, false)); // Headboard linear warm LED
@@ -2101,32 +2117,35 @@ export function buildNobleFurniture(
   g.add(box(3612, 4485, 4042, 4492, 40, 445, smokedGlass, false, false)); // Tempered glass side panel
 
   // Racing-Style Gaming Chair (centered at X = 4400, Y = 4235, facing WEST -X)
+  const chairHeroGroup = new THREE.Group();
+  chairHeroGroup.name = 'Hero_GamingChair_BR1';
   for (let i = 0; i < 5; i++) {
     const a = (i * Math.PI * 2) / 5;
     const ax = 4400 + Math.cos(a) * 260;
     const ay = 4235 + Math.sin(a) * 260;
-    g.add(tube(4400, 4235, 58, ax, ay, 42, 16, darkGreyMetal));
+    chairHeroGroup.add(tube(4400, 4235, 58, ax, ay, 42, 16, darkGreyMetal));
     const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.032, 14), bikeTire);
     wheel.rotation.x = Math.PI / 2;
     wheel.position.copy(p2w(ax, ay, 22));
-    g.add(wheel);
+    chairHeroGroup.add(wheel);
   }
-  g.add(tube(4400, 4235, 55, 4400, 4235, 420, 22, chrome)); // Gas lift cylinder
-  g.add(box(4195, 4050, 4555, 4420, 420, 485, pianoBlack)); // Bucket seat cushion
-  g.add(box(4195, 4015, 4555, 4060, 445, 520, bikeAccent)); // Seat bolster N
-  g.add(box(4195, 4410, 4555, 4455, 445, 520, bikeAccent)); // Seat bolster S
+  chairHeroGroup.add(tube(4400, 4235, 55, 4400, 4235, 420, 22, chrome)); // Gas lift cylinder
+  chairHeroGroup.add(box(4195, 4050, 4555, 4420, 420, 485, pianoBlack)); // Bucket seat cushion
+  chairHeroGroup.add(box(4195, 4015, 4555, 4060, 445, 520, bikeAccent)); // Seat bolster N
+  chairHeroGroup.add(box(4195, 4410, 4555, 4455, 445, 520, bikeAccent)); // Seat bolster S
   for (const [ay1, ay2] of [
     [3985, 4035],
     [4435, 4485],
   ] as const) {
-    g.add(box(4370, ay1 + 10, 4410, ay2 - 10, 485, 645, darkGreyMetal)); // Armrest stem
-    g.add(box(4260, ay1, 4515, ay2, 645, 670, darkGreyMetal)); // Padded arm top
+    chairHeroGroup.add(box(4370, ay1 + 10, 4410, ay2 - 10, 485, 645, darkGreyMetal)); // Armrest stem
+    chairHeroGroup.add(box(4260, ay1, 4515, ay2, 645, 670, darkGreyMetal)); // Padded arm top
   }
-  g.add(box(4525, 4055, 4600, 4415, 485, 1210, pianoBlack)); // High ergonomic backrest
-  g.add(box(4520, 4015, 4595, 4060, 760, 1080, bikeAccent)); // Shoulder wing N
-  g.add(box(4520, 4410, 4595, 4455, 760, 1080, bikeAccent)); // Shoulder wing S
-  g.add(box(4475, 4095, 4525, 4375, 555, 665, bikeAccent)); // Lumbar pillow
-  g.add(box(4480, 4125, 4525, 4345, 1055, 1145, bikeAccent)); // Headrest pillow
+  chairHeroGroup.add(box(4525, 4055, 4600, 4415, 485, 1210, pianoBlack)); // High ergonomic backrest
+  chairHeroGroup.add(box(4520, 4015, 4595, 4060, 760, 1080, bikeAccent)); // Shoulder wing N
+  chairHeroGroup.add(box(4520, 4410, 4595, 4455, 760, 1080, bikeAccent)); // Shoulder wing S
+  chairHeroGroup.add(box(4475, 4095, 4525, 4375, 555, 665, bikeAccent)); // Lumbar pillow
+  chairHeroGroup.add(box(4480, 4125, 4525, 4345, 1055, 1145, bikeAccent)); // Headrest pillow
+  g.add(chairHeroGroup);
 
   // Detailed Interactive RIGHT Under-Loft Wardrobe (500 × 1050 × 1480 mm, west-facing)
   g.add(box(5477, 3710, 5495, 4760, 0, 1480, creamPanel)); // East back panel

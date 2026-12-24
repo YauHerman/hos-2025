@@ -34,6 +34,12 @@ import bmesh
 import bpy
 from mathutils import Euler, Matrix, Vector
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+import hero_models
+
 # ---------------------------------------------------------------------------
 # Constants matching src/data/flat15.ts
 # ---------------------------------------------------------------------------
@@ -317,6 +323,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-skyline", action="store_true", help="Disable procedural Hong Kong urban skyline")
     parser.add_argument("--no-dof", action="store_true", help="Disable physical camera depth of field")
     parser.add_argument("--no-glare", action="store_true", help="Disable compositor lens glare/bloom")
+    parser.add_argument("--no-pbr-textures", action="store_true", help="Disable 4K PBR image textures (use procedural)")
+    parser.add_argument("--no-hero-swap", action="store_true", help="Disable high-poly hero model swapping")
     return parser.parse_args(argv)
 
 
@@ -727,8 +735,146 @@ def build_arch_glass(
     nt.links.new(mix_shadow.outputs["Shader"], out.inputs["Surface"])
 
 
-def upgrade_materials() -> None:
+def find_texture_file(slot_dir: Path, stem: str) -> Optional[Path]:
+    for ext in (".jpg", ".jpeg", ".png", ".exr", ".webp"):
+        p = slot_dir / f"{stem}{ext}"
+        if p.exists():
+            return p
+    return None
+
+
+def load_pbr_texture_set(
+    mat: bpy.types.Material,
+    slot_dir: Path,
+    tile_size_m: float,
+    tint_rgba: Optional[tuple[float, float, float, float]] = None,
+    tint_strength: float = 0.45,
+    rough_range: tuple[float, float] = (0.3, 0.7),
+    normal_strength: float = 0.35,
+    coat: float = 0.0,
+    coat_rough: float = 0.3,
+    sheen: float = 0.0,
+    translucent_fac: float = 0.0,
+    stretch: tuple[float, float, float] = (1.0, 1.0, 1.0),
+) -> bool:
+    """
+    Bind real 4K CC0 PBR image maps (albedo + roughness + OpenGL normal) using
+    triplanar Box projection (zero UV stretching on boxes or sculpted hero meshes).
+    Returns False if the texture folder does not yet have maps.
+    """
+    albedo_path = find_texture_file(slot_dir, "albedo")
+    normal_path = find_texture_file(slot_dir, "normal")
+    rough_path = find_texture_file(slot_dir, "roughness")
+    if albedo_path is None or normal_path is None:
+        return False
+
+    nt, bsdf, out = ensure_principled(mat)
+    # Clear existing Base Color / Roughness / Normal links cleanly
+    for sname in ("Base Color", "Roughness", "Normal"):
+        sock = get_input(bsdf, sname)
+        if sock is not None:
+            for link in list(sock.links):
+                nt.links.remove(link)
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tc.location = (-1180, 0)
+    mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.location = (-960, 0)
+    inv = 1.0 / max(tile_size_m, 0.05)
+    mapping.inputs["Scale"].default_value = (inv * stretch[0], inv * stretch[1], inv * stretch[2])
+    nt.links.new(tc.outputs["Object"], mapping.inputs["Vector"])
+
+    def make_img_node(img_path: Path, colorspace: str, y_pos: float) -> bpy.types.ShaderNode:
+        tex_node = nt.nodes.new("ShaderNodeTexImage")
+        tex_node.location = (-680, y_pos)
+        img = bpy.data.images.load(str(img_path.resolve()), check_existing=True)
+        try:
+            img.colorspace_settings.name = colorspace
+        except Exception:
+            pass
+        tex_node.image = img
+        tex_node.projection = "BOX"
+        tex_node.projection_blend = 0.25
+        nt.links.new(mapping.outputs["Vector"], tex_node.inputs["Vector"])
+        return tex_node
+
+    alb_node = make_img_node(albedo_path, "sRGB", 240)
+    base_sock = get_input(bsdf, "Base Color")
+    if tint_rgba is not None and tint_strength > 0.0:
+        mix_t = nt.nodes.new("ShaderNodeMix")
+        mix_t.data_type = "RGBA"
+        mix_t.blend_type = "MIX"
+        mix_t.location = (-260, 240)
+        mix_t.inputs["Factor"].default_value = tint_strength
+        nt.links.new(alb_node.outputs["Color"], mix_t.inputs[6])
+        mix_t.inputs[7].default_value = tint_rgba
+        nt.links.new(mix_t.outputs[2], base_sock)
+    else:
+        nt.links.new(alb_node.outputs["Color"], base_sock)
+
+    if rough_path is not None:
+        r_node = make_img_node(rough_path, "Non-Color", -20)
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.location = (-260, -20)
+        mr.inputs["From Min"].default_value = 0.0
+        mr.inputs["From Max"].default_value = 1.0
+        mr.inputs["To Min"].default_value = rough_range[0]
+        mr.inputs["To Max"].default_value = rough_range[1]
+        nt.links.new(r_node.outputs["Color"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], get_input(bsdf, "Roughness"))
+    else:
+        set_input(bsdf, "Roughness", (rough_range[0] + rough_range[1]) * 0.5)
+
+    n_node = make_img_node(normal_path, "Non-Color", -280)
+    nmap = nt.nodes.new("ShaderNodeNormalMap")
+    nmap.location = (-260, -280)
+    nmap.inputs["Strength"].default_value = normal_strength
+    nt.links.new(n_node.outputs["Color"], nmap.inputs["Color"])
+    nt.links.new(nmap.outputs["Normal"], get_input(bsdf, "Normal"))
+
+    set_input(bsdf, ["Coat Weight", "Clearcoat"], coat)
+    set_input(bsdf, ["Coat Roughness", "Clearcoat Roughness"], coat_rough)
+    set_input(bsdf, ["Sheen Weight", "Sheen"], sheen)
+    set_input(bsdf, "Sheen Roughness", 0.50)
+
+    if translucent_fac > 0.0:
+        tr_col = tint_rgba if tint_rgba is not None else (0.87, 0.83, 0.76, 1.0)
+        translucent = nt.nodes.new("ShaderNodeBsdfTranslucent")
+        translucent.location = (220, -260)
+        translucent.inputs["Color"].default_value = tr_col
+        mix_s = nt.nodes.new("ShaderNodeMixShader")
+        mix_s.location = (400, 0)
+        mix_s.inputs["Fac"].default_value = translucent_fac
+        nt.links.new(bsdf.outputs["BSDF"], mix_s.inputs[1])
+        nt.links.new(translucent.outputs["BSDF"], mix_s.inputs[2])
+        nt.links.new(mix_s.outputs["Shader"], out.inputs["Surface"])
+
+    return True
+
+
+def upgrade_materials(use_pbr_textures: bool = True, manifest_path: Optional[Path] = None) -> None:
+    tex_root = REPO_ROOT / "blender" / "assets" / "textures"
+    tile_sizes: dict[str, float] = {
+        "oak_floor": 1.6,
+        "honey_oak": 0.9,
+        "walnut_wood": 0.9,
+        "plaster_wall": 1.8,
+        "sofa_fabric": 0.35,
+        "linen_cloth": 0.4,
+        "marble_tile": 1.2,
+        "ceramic_tile": 0.9,
+    }
+    if manifest_path is not None and manifest_path.exists():
+        try:
+            mf = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for slot, spec in mf.get("textures", {}).items():
+                if isinstance(spec, dict) and isinstance(spec.get("tile_size_m"), (int, float)):
+                    tile_sizes[slot] = float(spec["tile_size_m"])
+        except Exception:
+            pass
+
     upgraded = 0
+    pbr_loaded = 0
     for mat in bpy.data.materials:
         key = base_mat_key(mat.name)
 
@@ -744,7 +890,6 @@ def upgrade_materials() -> None:
         elif key == "mat_fluted_bronze_glass":
             build_arch_glass(mat, (0.72, 0.58, 0.46, 1.0), roughness=0.07, fluted=True, opacity_reflect=0.32)
         elif key == "mat_pendant_amber":
-            # Translucent ribbed amber glass; actual glow comes from sculpted inner Edison bulb
             build_arch_glass(
                 mat,
                 (0.95, 0.63, 0.24, 1.0),
@@ -754,81 +899,111 @@ def upgrade_materials() -> None:
                 opacity_reflect=0.28,
             )
 
-        # 2. Translucent backlit linen curtains & crinkled bedding
-        elif key == "mat_curtain_linen":
-            build_linen_shader(mat, base_color=(0.87, 0.83, 0.76, 1.0), translucent_fac=0.26)
-        elif key == "mat_curtain_pleat":
-            build_linen_shader(mat, base_color=(0.79, 0.74, 0.66, 1.0), translucent_fac=0.22)
+        # 2. Translucent backlit linen curtains & crinkled bedding (4K PBR first, procedural fallback)
+        elif key in {"mat_curtain_linen", "mat_curtain_pleat"}:
+            tint = (0.88, 0.84, 0.77, 1.0) if key == "mat_curtain_linen" else (0.80, 0.75, 0.67, 1.0)
+            tfac = 0.26 if key == "mat_curtain_linen" else 0.22
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "linen_cloth", tile_sizes["linen_cloth"], tint_rgba=tint, tint_strength=0.65,
+                rough_range=(0.82, 0.96), normal_strength=0.45, sheen=0.78, translucent_fac=tfac
+            ):
+                pbr_loaded += 1
+            else:
+                build_linen_shader(mat, base_color=tint, translucent_fac=tfac)
         elif key in {"mat_linen_bedding", "mat_linen_accent", "mat_blush_bedding"}:
-            build_linen_shader(mat, translucent_fac=0.0)
+            tint = (
+                (0.93, 0.90, 0.85, 1.0) if key == "mat_linen_bedding"
+                else (0.86, 0.81, 0.75, 1.0) if key == "mat_linen_accent"
+                else (0.88, 0.73, 0.72, 1.0)
+            )
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "linen_cloth", tile_sizes["linen_cloth"], tint_rgba=tint, tint_strength=0.72,
+                rough_range=(0.82, 0.96), normal_strength=0.55, sheen=0.78
+            ):
+                pbr_loaded += 1
+            else:
+                build_linen_shader(mat, translucent_fac=0.0)
 
-        # 3. Cross-woven upholstery & fabrics
+        # 3. Cross-woven upholstery & fabrics (4K PBR first)
         elif key in {"mat_taupe_fabric", "mat_blush_fabric", "mat_headboard_taupe", "mat_soundbar_cloth"}:
-            build_woven_fabric_shader(mat)
+            tint = (
+                (0.76, 0.70, 0.62, 1.0) if key == "mat_taupe_fabric"
+                else (0.82, 0.68, 0.69, 1.0) if key == "mat_blush_fabric"
+                else (0.56, 0.51, 0.47, 1.0) if key == "mat_headboard_taupe"
+                else (0.11, 0.12, 0.14, 1.0)
+            )
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "sofa_fabric", tile_sizes["sofa_fabric"], tint_rgba=tint, tint_strength=0.72,
+                rough_range=(0.80, 0.95), normal_strength=0.60, sheen=0.72
+            ):
+                pbr_loaded += 1
+            else:
+                build_woven_fabric_shader(mat)
 
-        # 4. Multi-map woods (oak floor, fluted honey oak, walnut, espresso)
+        # 4. Multi-map woods (4K PBR first)
         elif key == "mat_oak_floor":
-            build_wood_shader(
-                mat,
-                rough_range=(0.28, 0.44),
-                coat=0.14,
-                coat_rough=0.32,
-                bump_strength=0.028,
-                color_var=0.05,
-                stretch=(0.6, 8.0, 1.0),
-                wave_scale=4.0,
-                preserve_albedo_tex=True,
-                bands_dir="Y",
-                distortion=1.8,
-            )
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "oak_floor", tile_sizes["oak_floor"], tint_rgba=(0.80, 0.70, 0.57, 1.0), tint_strength=0.32,
+                rough_range=(0.28, 0.48), normal_strength=0.32, coat=0.14, coat_rough=0.32
+            ):
+                pbr_loaded += 1
+            else:
+                build_wood_shader(
+                    mat, rough_range=(0.28, 0.44), coat=0.14, coat_rough=0.32, bump_strength=0.028,
+                    color_var=0.05, stretch=(0.6, 8.0, 1.0), wave_scale=4.0, preserve_albedo_tex=True, bands_dir="Y", distortion=1.8
+                )
         elif key == "mat_honey_oak_table":
-            build_wood_shader(
-                mat,
-                rough_range=(0.30, 0.46),
-                coat=0.14,
-                coat_rough=0.32,
-                bump_strength=0.032,
-                color_var=0.07,
-                stretch=(0.45, 7.5, 1.0),
-                wave_scale=4.5,
-                preserve_albedo_tex=False,
-                bands_dir="Y",
-                distortion=1.8,
-            )
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "honey_oak", tile_sizes["honey_oak"], tint_rgba=(0.74, 0.56, 0.36, 1.0), tint_strength=0.40,
+                rough_range=(0.28, 0.46), normal_strength=0.32, coat=0.16, coat_rough=0.30
+            ):
+                pbr_loaded += 1
+            else:
+                build_wood_shader(
+                    mat, rough_range=(0.30, 0.46), coat=0.14, coat_rough=0.32, bump_strength=0.032,
+                    color_var=0.07, stretch=(0.45, 7.5, 1.0), wave_scale=4.5, preserve_albedo_tex=False, bands_dir="Y", distortion=1.8
+                )
         elif key.startswith("mat_honey_oak") or key in {"mat_baseboard"}:
-            build_wood_shader(
-                mat,
-                rough_range=(0.30, 0.48),
-                coat=0.11,
-                coat_rough=0.36,
-                bump_strength=0.045,
-                color_var=0.09,
-                stretch=(1.2, 1.2, 9.0),
-                wave_scale=6.0,
-                preserve_albedo_tex=False,
-                bands_dir="X",
-                distortion=2.2,
-            )
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "honey_oak", tile_sizes["honey_oak"], tint_rgba=(0.72, 0.53, 0.35, 1.0), tint_strength=0.38,
+                rough_range=(0.30, 0.48), normal_strength=0.36, coat=0.12, coat_rough=0.36
+            ):
+                pbr_loaded += 1
+            else:
+                build_wood_shader(
+                    mat, rough_range=(0.30, 0.48), coat=0.11, coat_rough=0.36, bump_strength=0.045,
+                    color_var=0.09, stretch=(1.2, 1.2, 9.0), wave_scale=6.0, preserve_albedo_tex=False, bands_dir="X", distortion=2.2
+                )
         elif key in {"mat_walnut_wood", "mat_espresso_wood"}:
-            build_wood_shader(
-                mat,
-                rough_range=(0.26, 0.42),
-                coat=0.14,
-                coat_rough=0.32,
-                bump_strength=0.048,
-                color_var=0.11,
-                stretch=(1.2, 1.2, 8.5),
-                wave_scale=6.5,
-                preserve_albedo_tex=False,
-                bands_dir="X",
-                distortion=2.4,
-            )
+            tint = (0.34, 0.22, 0.14, 1.0) if key == "mat_walnut_wood" else (0.24, 0.16, 0.11, 1.0)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "walnut_wood", tile_sizes["walnut_wood"], tint_rgba=tint, tint_strength=0.42,
+                rough_range=(0.24, 0.42), normal_strength=0.38, coat=0.16, coat_rough=0.30
+            ):
+                pbr_loaded += 1
+            else:
+                build_wood_shader(
+                    mat, rough_range=(0.26, 0.42), coat=0.14, coat_rough=0.32, bump_strength=0.048,
+                    color_var=0.11, stretch=(1.2, 1.2, 8.5), wave_scale=6.5, preserve_albedo_tex=False, bands_dir="X", distortion=2.4
+                )
 
-        # 5. Dot-free matte trowel plaster walls & ceiling
+        # 5. Dot-free matte trowel plaster walls & ceiling (4K PBR first)
         elif key == "mat_wall_plaster":
-            build_plaster_shader(mat, (0.88, 0.85, 0.79, 1.0), (0.84, 0.93), bump_strength=0.025)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "plaster_wall", tile_sizes["plaster_wall"], tint_rgba=(0.89, 0.86, 0.80, 1.0), tint_strength=0.68,
+                rough_range=(0.84, 0.94), normal_strength=0.16
+            ):
+                pbr_loaded += 1
+            else:
+                build_plaster_shader(mat, (0.88, 0.85, 0.79, 1.0), (0.84, 0.93), bump_strength=0.025)
         elif key == "mat_ceiling_plaster":
-            build_plaster_shader(mat, (0.95, 0.94, 0.91, 1.0), (0.88, 0.95), bump_strength=0.018)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "plaster_wall", tile_sizes["plaster_wall"], tint_rgba=(0.95, 0.94, 0.91, 1.0), tint_strength=0.80,
+                rough_range=(0.88, 0.96), normal_strength=0.10
+            ):
+                pbr_loaded += 1
+            else:
+                build_plaster_shader(mat, (0.95, 0.94, 0.91, 1.0), (0.88, 0.95), bump_strength=0.018)
         elif key == "mat_wall_bare":
             build_plaster_shader(mat, (0.64, 0.66, 0.69, 1.0), (0.86, 0.96), bump_strength=0.05)
 
@@ -847,24 +1022,43 @@ def upgrade_materials() -> None:
             set_input(bsdf, ["Coat Weight", "Clearcoat"], 0.08)
             set_input(bsdf, ["Coat Roughness", "Clearcoat Roughness"], 0.36)
 
-        # 7. Glazed tiles, quartz countertops & porcelain
+        # 7. Glazed tiles, quartz countertops & porcelain (4K PBR first)
         elif key in {"mat_bath_tile", "mat_kit_tile"}:
-            build_tile_shader(mat, glazed_rough=(0.24, 0.85), brick_scale=2.2, coat=0.22)
+            tint = (0.82, 0.78, 0.71, 1.0) if key == "mat_bath_tile" else (0.74, 0.69, 0.61, 1.0)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "ceramic_tile", tile_sizes["ceramic_tile"], tint_rgba=tint, tint_strength=0.45,
+                rough_range=(0.24, 0.55), normal_strength=0.32, coat=0.22, coat_rough=0.18
+            ):
+                pbr_loaded += 1
+            else:
+                build_tile_shader(mat, glazed_rough=(0.24, 0.85), brick_scale=2.2, coat=0.22)
         elif key == "mat_kit_wall_marble":
-            build_tile_shader(mat, glazed_rough=(0.14, 0.80), brick_scale=1.35, coat=0.38)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "marble_tile", tile_sizes["marble_tile"], tint_rgba=(0.92, 0.91, 0.89, 1.0), tint_strength=0.40,
+                rough_range=(0.14, 0.30), normal_strength=0.20, coat=0.40, coat_rough=0.10
+            ):
+                pbr_loaded += 1
+            else:
+                build_tile_shader(mat, glazed_rough=(0.14, 0.80), brick_scale=1.35, coat=0.38)
         elif key in {"mat_countertop_quartz", "mat_stone_white", "mat_porcelain"}:
-            nt, bsdf, _ = ensure_principled(mat)
-            tc = nt.nodes.new("ShaderNodeTexCoord")
-            tc.location = (-860, -100)
-            noise = nt.nodes.new("ShaderNodeTexNoise")
-            noise.location = (-600, -100)
-            noise.inputs["Scale"].default_value = 26.0
-            noise.inputs["Detail"].default_value = 4.0
-            nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
-            base_r = (0.10, 0.18) if key == "mat_porcelain" else (0.16, 0.28)
-            map_roughness(nt, bsdf, noise.outputs["Fac"], base_r[0], base_r[1])
-            set_input(bsdf, ["Coat Weight", "Clearcoat"], 0.40)
-            set_input(bsdf, ["Coat Roughness", "Clearcoat Roughness"], 0.10)
+            if key != "mat_porcelain" and use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "marble_tile", tile_sizes["marble_tile"], tint_rgba=(0.94, 0.93, 0.90, 1.0), tint_strength=0.65,
+                rough_range=(0.16, 0.28), normal_strength=0.10, coat=0.40, coat_rough=0.10
+            ):
+                pbr_loaded += 1
+            else:
+                nt, bsdf, _ = ensure_principled(mat)
+                tc = nt.nodes.new("ShaderNodeTexCoord")
+                tc.location = (-860, -100)
+                noise = nt.nodes.new("ShaderNodeTexNoise")
+                noise.location = (-600, -100)
+                noise.inputs["Scale"].default_value = 26.0
+                noise.inputs["Detail"].default_value = 4.0
+                nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+                base_r = (0.10, 0.18) if key == "mat_porcelain" else (0.16, 0.28)
+                map_roughness(nt, bsdf, noise.outputs["Fac"], base_r[0], base_r[1])
+                set_input(bsdf, ["Coat Weight", "Clearcoat"], 0.40)
+                set_input(bsdf, ["Coat Roughness", "Clearcoat Roughness"], 0.10)
 
         # 8. Metals, Hardware, Pinarello Dogma F12 & LG CX OLED
         elif key == "mat_chrome":
@@ -950,7 +1144,7 @@ def upgrade_materials() -> None:
 
         upgraded += 1
 
-    print(f"[Cycles] Upgraded {upgraded} semantic materials to multi-map PBR")
+    print(f"[Cycles] Upgraded {upgraded} semantic materials ({pbr_loaded} using 4K PBR image maps)")
 
 
 # ---------------------------------------------------------------------------
@@ -1219,10 +1413,10 @@ def add_sofa_throw_pillows(sofa_seat_obj: bpy.types.Object, coll: bpy.types.Coll
         coll.objects.link(p_obj)
 
 
-def upgrade_hero_geometry(bevel_mm: float) -> set[int]:
-    """Sculpt soft furnishings, headboards, curtains, and ribbed pendants; return skipped bevel IDs."""
+def upgrade_hero_geometry(bevel_mm: float, skip_ptrs: Optional[set[int]] = None) -> set[int]:
+    """Sculpt remaining headboards & ribbed pendants (plus soft furnishings if hero swap disabled)."""
     coll = get_or_create_collection("Hero_Upgrades")
-    handled_ptrs: set[int] = set()
+    handled_ptrs: set[int] = set(skip_ptrs or set())
 
     bulb_mat = bpy.data.materials.new("mat_edison_bulb")
     _, b_bsdf, _ = ensure_principled(bulb_mat)
@@ -1235,6 +1429,8 @@ def upgrade_hero_geometry(bevel_mm: float) -> set[int]:
     # Snapshot objects list since we append new hero meshes
     for obj in list(bpy.data.objects):
         if obj.type != "MESH" or obj.data is None or obj.hide_render:
+            continue
+        if obj.as_pointer() in handled_ptrs:
             continue
         mesh = obj.data
         mat_list = [m for m in mesh.materials if m is not None]
@@ -1729,15 +1925,22 @@ def main() -> None:
     cameras_path = Path(args.cameras) if args.cameras else None
     out_dir = Path(args.out) if args.out else Path("renders/cycles") / args.plan
 
+    manifest_path = REPO_ROOT / "blender" / "assets" / "manifest.json"
+
     clear_scene()
     import_glb(glb_path)
     hide_exterior_ground_void()
 
-    skip_bevel_ptrs: set[int] = set()
+    upgrade_materials(use_pbr_textures=not args.no_pbr_textures, manifest_path=manifest_path)
+
+    swapped_ptrs: set[int] = set()
+    if not args.no_hero_swap:
+        swapped_ptrs = hero_models.swap_hero_assemblies(manifest_path, REPO_ROOT)
+
+    skip_bevel_ptrs: set[int] = set(swapped_ptrs)
     if not args.no_hero_upgrades:
-        skip_bevel_ptrs = upgrade_hero_geometry(args.bevel_mm)
+        skip_bevel_ptrs = upgrade_hero_geometry(args.bevel_mm, skip_ptrs=swapped_ptrs)
     apply_micro_bevels(args.bevel_mm, skip_bevel_ptrs)
-    upgrade_materials()
 
     if not args.no_skyline:
         build_hk_exterior_context()

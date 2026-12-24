@@ -227,6 +227,9 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    watch: {
+      ignored: ['**/blender/**', '**/renders/**'],
+    },
   },
   preview: {
     port: 4173,

@@ -9,3 +9,10 @@ blender/exports/*.glb
 blender/exports/*.blend
 blender/exports/*.blend1
 blender/exports/cameras-*.json
+blender/assets/textures/
+blender/assets/models/*.glb
+blender/assets/models/*.gltf
+blender/assets/models/*.blend
+blender/assets/models/*.fbx
+blender/assets/models/*.obj
+blender/__pycache__/
