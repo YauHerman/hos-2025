@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildFloorPlanSvg } from '../src/utils/floorplanSvg';
+import { buildDisplayBikeElevationSvg } from '../src/utils/elevationSvg';
 import type { PlanId } from '../src/data/plans';
 
 const scratchDir =
@@ -16,15 +17,14 @@ const chromeExe = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const edgeExe = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
 const browserExe = fs.existsSync(chromeExe) ? chromeExe : edgeExe;
 
-function renderPlan(planId: PlanId, fileSuffix: string): string {
-  const svg = buildFloorPlanSvg(planId);
-  const htmlPath = path.join(scratchDir, `floorplan-${fileSuffix}.html`);
-  const profileDir = path.join(scratchDir, `browser-profile-${fileSuffix}`);
-  const pngOutRoot = path.resolve(`flat15-floorplan-${fileSuffix}.png`);
-  const pngOutPublic = path.resolve('public', `flat15-floorplan-${fileSuffix}.png`);
-  const pngOutBrain = path.join(brainDir, `flat15-floorplan-${fileSuffix}.png`);
+function renderSvgSheet(svg: string, fileBaseName: string): string {
+  const htmlPath = path.join(scratchDir, `${fileBaseName}.html`);
+  const profileDir = path.join(scratchDir, `browser-profile-${fileBaseName}`);
+  const pngOutRoot = path.resolve(`${fileBaseName}.png`);
+  const pngOutPublic = path.resolve('public', `${fileBaseName}.png`);
+  const pngOutBrain = path.join(brainDir, `${fileBaseName}.png`);
 
-  fs.writeFileSync(path.resolve('public', `flat15-floorplan-${fileSuffix}.svg`), svg, 'utf-8');
+  fs.writeFileSync(path.resolve('public', `${fileBaseName}.svg`), svg, 'utf-8');
 
   const html = `<!doctype html>
 <html>
@@ -59,7 +59,7 @@ function renderPlan(planId: PlanId, fileSuffix: string): string {
   );
 
   if (!fs.existsSync(pngOutRoot)) {
-    throw new Error(`Failed to generate floor plan screenshot at ${pngOutRoot}`);
+    throw new Error(`Failed to generate screenshot at ${pngOutRoot}`);
   }
 
   fs.copyFileSync(pngOutRoot, pngOutPublic);
@@ -67,16 +67,22 @@ function renderPlan(planId: PlanId, fileSuffix: string): string {
   return pngOutRoot;
 }
 
+function renderPlan(planId: PlanId, fileSuffix: string): string {
+  return renderSvgSheet(buildFloorPlanSvg(planId), `flat15-floorplan-${fileSuffix}`);
+}
+
 const planAPath = renderPlan('planA', 'planA');
 const planBPath = renderPlan('planB', 'planB');
 const planCPath = renderPlan('planC', 'planC');
+const elevationPath = renderSvgSheet(buildDisplayBikeElevationSvg(), 'flat15-elevation-display-bike');
 
 // Also keep flat15-floorplan.png pointing to latest Plan A (default plan)
 fs.copyFileSync(planAPath, path.resolve('flat15-floorplan.png'));
 fs.copyFileSync(planAPath, path.resolve('public', 'flat15-floorplan.png'));
 fs.copyFileSync(planAPath, path.join(brainDir, 'flat15-floorplan.png'));
 
-console.log('Generated floor plan PNGs:');
+console.log('Generated floor plan & elevation PNGs:');
 console.log(' - Plan A:', planAPath);
 console.log(' - Plan B:', planBPath);
 console.log(' - Plan C:', planCPath);
+console.log(' - Display & Bike Elevation:', elevationPath);
