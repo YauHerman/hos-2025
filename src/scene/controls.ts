@@ -41,20 +41,8 @@ export interface SavedCameraAngle {
   includeInRender?: boolean;
 }
 
-const DEFAULT_PRESET_ORDER: CameraPresetId[] = [
-  'dollhouse',
-  'top',
-  'entrance',
-  'living',
-  'bedroom3',
-  'bedroom1',
-  'bedroom2',
-  'kitchen',
-  'bathroom',
-];
-
 function cameraStorageKey(planId: PlanId): string {
-  return `wuihei-flat15-cameras-v1-${planId}`;
+  return `wuihei-flat15-cameras-v2-${planId}`;
 }
 
 export function deriveWalkFromPosLook(
@@ -230,9 +218,45 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
   };
 }
 
+const SHOWCASE_DEFAULT_ANGLES: Record<
+  PlanId,
+  Array<{ id: string; label: string; posMm: [number, number, number]; lookMm: [number, number, number]; fov: number }>
+> = {
+  planC: [
+    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
+    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+  ],
+  planA: [
+    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
+    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+  ],
+  planB: [
+    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5120, 1920, 1520], lookMm: [5950, 650, 1020], fov: 82 },
+    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+  ],
+};
+
 export function getDefaultCameraAngles(planId: PlanId): SavedCameraAngle[] {
   const presets = getCameraPresets(planId);
-  return DEFAULT_PRESET_ORDER.map((id) => {
+  const overviews: SavedCameraAngle[] = (['dollhouse', 'top'] as CameraPresetId[]).map((id) => {
     const p = presets[id];
     const posPlan = worldToPlan(p.position);
     const lookPlan = worldToPlan(p.target);
@@ -245,10 +269,23 @@ export function getDefaultCameraAngles(planId: PlanId): SavedCameraAngle[] {
       walkPosMm: { x: p.walkPosMm.x, y: p.walkPosMm.y },
       walkYawRad: p.walkYawRad,
       walkPitchRad: -0.05,
-      isOverview: id === 'dollhouse' || id === 'top',
-      includeInRender: id !== 'dollhouse' && id !== 'top',
+      isOverview: true,
+      includeInRender: false,
     };
   });
+
+  const showcases: SavedCameraAngle[] = SHOWCASE_DEFAULT_ANGLES[planId].map((s) => ({
+    id: s.id,
+    label: s.label,
+    posMm: s.posMm,
+    lookMm: s.lookMm,
+    fov: s.fov,
+    ...deriveWalkFromPosLook(s.posMm, s.lookMm),
+    isOverview: false,
+    includeInRender: true,
+  }));
+
+  return [...overviews, ...showcases];
 }
 
 export function syncCameraAnglesToDevServer(planId: PlanId, angles: SavedCameraAngle[]): void {

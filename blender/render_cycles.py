@@ -1902,7 +1902,7 @@ def create_or_update_camera(angle: dict[str, Any], enable_dof: bool) -> bpy.type
     cam_data.sensor_fit = "VERTICAL"
     cam_data.angle = math.radians(float(angle.get("fov", 72)))
     cam_data.clip_start = 0.05
-    cam_data.clip_end = 100.0
+    cam_data.clip_end = 500.0
 
     pos_b = plan_mm_to_blender(*angle["posMm"])
     look_b = plan_mm_to_blender(*angle["lookMm"])

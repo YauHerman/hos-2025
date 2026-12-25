@@ -214,14 +214,11 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           s.camera.updateProjectionMatrix();
         }
         if (viewModeRef.current === 'walk' && !angle.isOverview) {
-          const p = planToWorld(
-            angle.walkPosMm.x,
-            angle.walkPosMm.y,
-            getWalkEyeHeightMm(planIdRef.current, angle.walkPosMm.x, angle.walkPosMm.y)
-          );
+          const p = planToWorld(angle.posMm[0], angle.posMm[1], angle.posMm[2]);
+          const derived = deriveWalkFromPosLook(angle.posMm, angle.lookMm);
           s.camera.position.copy(p);
-          s.walkYaw = angle.walkYawRad;
-          s.walkPitch = angle.walkPitchRad ?? -0.05;
+          s.walkYaw = derived.walkYawRad;
+          s.walkPitch = derived.walkPitchRad ?? 0;
         } else {
           s.animPreset = {
             active: true,
