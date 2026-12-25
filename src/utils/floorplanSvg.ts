@@ -258,9 +258,15 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<text x="${px(495)}" y="${py(780)}" transform="rotate(-90 ${px(495)} ${py(780)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#5a3e2a" text-anchor="middle">SIDEBOARD (500×1055)</text>`
   );
-  svgParts.push(
-    `<rect x="${px(255)}" y="${py(1325)}" width="${sc(500)}" height="${sc(1095)}" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>`
-  );
+  if (isPlanC) {
+    svgParts.push(
+      `<path d="M ${px(255)} ${py(1325)} H ${px(755)} V ${py(2340)} Q ${px(755)} ${py(2420)} ${px(675)} ${py(2420)} H ${px(255)} Z" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>`
+    );
+  } else {
+    svgParts.push(
+      `<rect x="${px(255)}" y="${py(1325)}" width="${sc(500)}" height="${sc(1095)}" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>`
+    );
+  }
   // 40 cm (400 mm) front walnut wheel-cover panel flush with display cabinet
   svgParts.push(
     `<rect x="${px(735)}" y="${py(1325)}" width="${sc(20)}" height="${sc(400)}" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>`

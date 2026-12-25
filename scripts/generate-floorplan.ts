@@ -74,7 +74,23 @@ function renderPlan(planId: PlanId, fileSuffix: string): string {
 const planAPath = renderPlan('planA', 'planA');
 const planBPath = renderPlan('planB', 'planB');
 const planCPath = renderPlan('planC', 'planC');
-const elevationPath = renderSvgSheet(buildDisplayBikeElevationSvg(), 'flat15-elevation-display-bike');
+const elevationPlanAPath = renderSvgSheet(
+  buildDisplayBikeElevationSvg('planA'),
+  'flat15-elevation-display-bike-planA'
+);
+const elevationPlanCPath = renderSvgSheet(
+  buildDisplayBikeElevationSvg('planC'),
+  'flat15-elevation-display-bike-planC'
+);
+
+// Keep default elevation PNG/SVG pointing to latest Plan C
+fs.copyFileSync(elevationPlanCPath, path.resolve('flat15-elevation-display-bike.png'));
+fs.copyFileSync(elevationPlanCPath, path.resolve('public', 'flat15-elevation-display-bike.png'));
+fs.copyFileSync(
+  path.resolve('public', 'flat15-elevation-display-bike-planC.svg'),
+  path.resolve('public', 'flat15-elevation-display-bike.svg')
+);
+fs.copyFileSync(elevationPlanCPath, path.join(brainDir, 'flat15-elevation-display-bike.png'));
 
 // Also keep flat15-floorplan.png pointing to latest Plan A (default plan)
 fs.copyFileSync(planAPath, path.resolve('flat15-floorplan.png'));
@@ -85,4 +101,5 @@ console.log('Generated floor plan & elevation PNGs:');
 console.log(' - Plan A:', planAPath);
 console.log(' - Plan B:', planBPath);
 console.log(' - Plan C:', planCPath);
-console.log(' - Display & Bike Elevation:', elevationPath);
+console.log(' - Display & Bike Elevation (Plan A):', elevationPlanAPath);
+console.log(' - Display & Bike Elevation (Plan C):', elevationPlanCPath);

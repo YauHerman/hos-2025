@@ -2,12 +2,14 @@
  * West-Facing Interior Elevation SVG Generator (2400 × 1900)
  * Display Cabinet (Coffee-Bar Sideboard) + Pinarello Dogma F12 Bike Bay
  * All coordinates in millimeters, sourced directly from src/scene/buildFurniture.ts:
- *   - Display Sideboard: Y = 255..1310 (1,055 W × 500 D × 2,550 H)
+ *   - Display Sideboard: Y = 255..1310 (1,055 W × 500/440 D × 2,550 H)
  *   - Divider Panel:     Y = 1310..1325 (15 mm)
  *   - Road Bike Bay:     Y = 1325..2420 (1,095 W × 500 D × 2,550 H)
  *   - Entrance Door:     Y = 2420..3320 (partially shown Y = 2420..2850, H = 2,050)
  *   - Clear Ceiling:     Z = 0..2,550 mm
  */
+
+import type { PlanId } from '../data/plans';
 
 const W = 2400;
 const H = 1900;
@@ -98,7 +100,9 @@ function drawExtH(parts: string[], y: number, x1: number, x2: number, color = '#
   );
 }
 
-export function buildDisplayBikeElevationSvg(): string {
+export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
+  const isPlanC = planId !== 'planA';
+  const planTitle = isPlanC ? 'PLAN C' : 'PLAN A';
   const parts: string[] = [];
 
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
@@ -143,10 +147,14 @@ export function buildDisplayBikeElevationSvg(): string {
 
   // Sheet Header
   parts.push(
-    `<text x="72" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — DISPLAY &amp; BIKE ELEVATION</text>`
+    `<text x="72" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — DISPLAY &amp; BIKE ELEVATION (${planTitle})</text>`
   );
   parts.push(
-    `<text x="72" y="110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">West-Facing Interior Elevation (facing −X) · Vertical Space Utilization · Display Sideboard (1,055 mm) + Pinarello Dogma F12 Bike Bay (1,095 mm) · Depth 500 mm</text>`
+    `<text x="72" y="110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">${
+      isPlanC
+        ? 'West-Facing Elevation (facing −X) · H75 Bottom Doors + H20 Drawers + H55 Niche + D44 Walnut Bands (H25 Lift + H32 Hinged) + Bike Bay (R80 Slipper Cover)'
+        : 'West-Facing Interior Elevation (facing −X) · Vertical Space Utilization · Display Sideboard (1,055 mm) + Pinarello Dogma F12 Bike Bay (1,095 mm) · Depth 500 mm'
+    }</text>`
   );
   parts.push(`<line x1="72" y1="128" x2="2328" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>`);
 
@@ -285,12 +293,27 @@ export function buildDisplayBikeElevationSvg(): string {
   );
 
   // Floating Elevated Walnut Deck (Z: 160..178) + Dark Protective Mat (Z: 178..183)
-  parts.push(
-    `<rect x="${ex(2415)}" y="${ez(178)}" width="${sc(1090)}" height="${sc(18)}" fill="#5a3c28" stroke="#2d1f16" stroke-width="1"/>`
-  );
-  parts.push(
-    `<rect x="${ex(2405)}" y="${ez(183)}" width="${sc(1070)}" height="${sc(5)}" fill="#1e293b"/>`
-  );
+  if (isPlanC) {
+    parts.push(
+      `<rect x="${ex(2340)}" y="${ez(178)}" width="${sc(1015)}" height="${sc(18)}" fill="#5a3c28" stroke="#2d1f16" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${ex(2420)}" y="${ez(178)}" width="${sc(80)}" height="${sc(18)}" rx="3" fill="#422c1d" stroke="#2d1f16" stroke-width="1"/>`
+    );
+    parts.push(
+      `<text x="${ex(2380)}" y="${ez(196)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#78350f" text-anchor="middle">R80</text>`
+    );
+    parts.push(
+      `<rect x="${ex(2402)}" y="${ez(183)}" width="${sc(1067)}" height="${sc(5)}" fill="#1e293b"/>`
+    );
+  } else {
+    parts.push(
+      `<rect x="${ex(2415)}" y="${ez(178)}" width="${sc(1090)}" height="${sc(18)}" fill="#5a3c28" stroke="#2d1f16" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${ex(2405)}" y="${ez(183)}" width="${sc(1070)}" height="${sc(5)}" fill="#1e293b"/>`
+    );
+  }
 
   // Vertical Wall Tire Channel (rear edge) & Top Hook
   parts.push(
@@ -494,7 +517,133 @@ export function buildDisplayBikeElevationSvg(): string {
   parts.push(
     `<rect x="${ex(1310)}" y="${ez(36)}" width="${sc(1055)}" height="${sc(36)}" fill="#3a281c" stroke="#231810" stroke-width="1"/>`
   );
-  // Lower Carcass Background (shadow gaps)
+  if (isPlanC) {
+    // Lower Carcass Background (shadow gaps, Z: 36..922)
+    parts.push(
+      `<rect x="${ex(1310)}" y="${ez(922)}" width="${sc(1055)}" height="${sc(886)}" fill="#1e1e1e"/>`
+    );
+    // 2 Equal Tall Handleless Bottom Doors (Z: 40..734, total zone Z: 0..750)
+    for (const [dy1, dy2, lbl] of [
+      [789, 1304, 'TALL DOOR L'],
+      [262, 777, 'TALL DOOR R'],
+    ] as const) {
+      parts.push(
+        `<rect x="${ex(dy2)}" y="${ez(734)}" width="${sc(dy2 - dy1)}" height="${sc(694)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
+      );
+      parts.push(
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(405)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">${lbl}</text>`
+      );
+      parts.push(
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(355)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#78716c" text-anchor="middle">515 × 694</text>`
+      );
+    }
+    // Row of 2 Drawers on top of Bottom Doors (Z: 756..908, total row Z: 750..950 incl. 28mm counter)
+    for (const [dy1, dy2, lbl] of [
+      [789, 1304, 'DRAWER L (200)'],
+      [262, 777, 'DRAWER R (200)'],
+    ] as const) {
+      parts.push(
+        `<rect x="${ex(dy2)}" y="${ez(908)}" width="${sc(dy2 - dy1)}" height="${sc(152)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
+      );
+      parts.push(
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(824)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">${lbl}</text>`
+      );
+    }
+    // Walnut Countertop (Z: 922..950, top at exact Z=950 mm)
+    parts.push(
+      `<rect x="${ex(1310)}" y="${ez(950)}" width="${sc(1055)}" height="${sc(28)}" fill="#5c3e2a" stroke="#2d1f16" stroke-width="1.2"/>`
+    );
+
+    // Open Walnut Coffee-Bar Niche (Z: 950..1500, clear 550 mm, cheeks D=440 mm)
+    parts.push(
+      `<rect x="${ex(1310)}" y="${ez(1500)}" width="${sc(1055)}" height="${sc(550)}" fill="url(#nicheGrad)" stroke="#2d1f16" stroke-width="1.3"/>`
+    );
+    parts.push(`<rect x="${ex(1310)}" y="${ez(1500)}" width="${sc(22)}" height="${sc(550)}" fill="#4c3222"/>`);
+    parts.push(`<rect x="${ex(278)}" y="${ez(1500)}" width="${sc(23)}" height="${sc(550)}" fill="#4c3222"/>`);
+    // Concealed warm top LED strip (Z: 1488..1500)
+    parts.push(`<rect x="${ex(1286)}" y="${ez(1488)}" width="${sc(1006)}" height="${sc(185)}" fill="url(#ledGlowDown)"/>`);
+    parts.push(`<rect x="${ex(1286)}" y="${ez(1500)}" width="${sc(1006)}" height="${sc(10)}" fill="#fef08a"/>`);
+
+    // Horizontal Matte-Black Track Power Rail (Y: 620..1040, Z: 1200..1255)
+    parts.push(
+      `<rect x="${ex(1040)}" y="${ez(1255)}" width="${sc(420)}" height="${sc(55)}" rx="3" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>`
+    );
+    for (const py of [690, 830, 970]) {
+      parts.push(`<circle cx="${ex(py)}" cy="${ez(1228)}" r="${sc(20)}" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>`);
+    }
+    parts.push(
+      `<text x="${ex(830)}" y="${ez(1292)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">TRACK POWER RAIL</text>`
+    );
+
+    // Metallic Mushroom Table Lamp (Y: 1120, resting on Z=950)
+    parts.push(
+      `<rect x="${ex(1140)}" y="${ez(1088)}" width="${sc(40)}" height="${sc(138)}" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>`
+    );
+    parts.push(
+      `<path d="M ${ex(1208)} ${ez(1084)} A ${sc(88)} ${sc(88)} 0 0 1 ${ex(1032)} ${ez(1084)} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`
+    );
+    parts.push(
+      `<text x="${ex(1120)}" y="${ez(1202)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#f5e6d3" text-anchor="middle">LAMP</text>`
+    );
+
+    // Wall-Mounted Hot-Water Dispenser (Y: 360..490, Z: 1090..1345) + Drip Tray + Mug
+    parts.push(
+      `<rect x="${ex(490)}" y="${ez(1345)}" width="${sc(130)}" height="${sc(255)}" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>`
+    );
+    parts.push(`<rect x="${ex(474)}" y="${ez(1325)}" width="${sc(98)}" height="${sc(50)}" rx="2" fill="#38bdf8" fill-opacity="0.75"/>`);
+    parts.push(`<rect x="${ex(480)}" y="${ez(1090)}" width="${sc(110)}" height="${sc(12)}" fill="#475569"/>`);
+    parts.push(
+      `<rect x="${ex(460)}" y="${ez(1185)}" width="${sc(70)}" height="${sc(95)}" rx="4" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>`
+    );
+    parts.push(
+      `<text x="${ex(425)}" y="${ez(1378)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">DISPENSER</text>`
+    );
+
+    // Lower Dark-Walnut Band Cabinet (Z: 1500..1750, H=250 mm, D=440 mm) — 1 Handleless Lift Door
+    parts.push(`<rect x="${ex(1310)}" y="${ez(1750)}" width="${sc(1055)}" height="${sc(250)}" fill="#1e1e1e"/>`);
+    parts.push(
+      `<rect x="${ex(1304)}" y="${ez(1744)}" width="${sc(1044)}" height="${sc(232)}" fill="url(#walnutGrad)" stroke="#2d1f16" stroke-width="1"/>`
+    );
+    // Dashed lift-door swing indicator pointing to top hinge edge
+    parts.push(
+      `<polyline points="${ex(1304)},${ez(1512)} ${ex(782)},${ez(1744)} ${ex(260)},${ez(1512)}" fill="none" stroke="#fde68a" stroke-width="0.95" stroke-dasharray="6 5" stroke-opacity="0.65"/>`
+    );
+    parts.push(`<rect x="${ex(782) - 118}" y="${ez(1642) - 14}" width="236" height="42" rx="4" fill="#4c3222" fill-opacity="0.9"/>`);
+    parts.push(
+      `<text x="${ex(782)}" y="${ez(1642)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">1 × WALNUT LIFT DOOR</text>`
+    );
+    parts.push(
+      `<text x="${ex(782)}" y="${ez(1596)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">H = 250 mm · Depth = 440 mm (−60 recess)</text>`
+    );
+
+    // Upper Dark-Walnut Band Cabinets (Z: 1750..2070, H=320 mm, D=440 mm) — 2 Hinged Doors
+    parts.push(`<rect x="${ex(1310)}" y="${ez(2070)}" width="${sc(1055)}" height="${sc(320)}" fill="#1e1e1e"/>`);
+    for (const [by1, by2, side] of [
+      [789, 1304, 'left'],
+      [260, 777, 'right'],
+    ] as const) {
+      parts.push(
+        `<rect x="${ex(by2)}" y="${ez(2064)}" width="${sc(by2 - by1)}" height="${sc(302)}" fill="url(#walnutGrad)" stroke="#2d1f16" stroke-width="1"/>`
+      );
+      if (side === 'left') {
+        parts.push(
+          `<polyline points="${ex(by1)},${ez(2064)} ${ex(by2)},${ez(1913)} ${ex(by1)},${ez(1762)}" fill="none" stroke="#fde68a" stroke-width="0.9" stroke-dasharray="5 5" stroke-opacity="0.6"/>`
+        );
+      } else {
+        parts.push(
+          `<polyline points="${ex(by2)},${ez(2064)} ${ex(by1)},${ez(1913)} ${ex(by2)},${ez(1762)}" fill="none" stroke="#fde68a" stroke-width="0.9" stroke-dasharray="5 5" stroke-opacity="0.6"/>`
+        );
+      }
+    }
+    parts.push(`<rect x="${ex(782) - 122}" y="${ez(1928) - 14}" width="244" height="42" rx="4" fill="#4c3222" fill-opacity="0.92"/>`);
+    parts.push(
+      `<text x="${ex(782)}" y="${ez(1928)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">2 × WALNUT HINGED DOORS</text>`
+    );
+    parts.push(
+      `<text x="${ex(782)}" y="${ez(1882)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">H = 320 mm · Depth = 440 mm (−60 recess)</text>`
+    );
+  } else {
+  // Plan A Lower Carcass Background (shadow gaps)
   parts.push(
     `<rect x="${ex(1310)}" y="${ez(860)}" width="${sc(1055)}" height="${sc(824)}" fill="#1e1e1e"/>`
   );
@@ -610,6 +759,7 @@ export function buildDisplayBikeElevationSvg(): string {
   parts.push(
     `<text x="${ex(782)}" y="${ez(1816)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#fde68a" text-anchor="middle">3 × Handleless Lift/Hinged Doors · H = 450 mm</text>`
   );
+  } // end Plan C vs Plan A sideboard
 
   // -------------------------------------------------------------------------
   // 6. Connected Full-Run Top Overhead Cabinet (Y: 255..2420, Z: 2070..2550)
@@ -709,18 +859,31 @@ export function buildDisplayBikeElevationSvg(): string {
   // RIGHT Vertical Chain — Display Sideboard Column
   const dimRX1 = ex(0) + 34;
   const dimRX2 = ex(0) + 102;
-  for (const zv of [0, 892, 1620, 2070, 2550]) {
-    drawExtH(parts, ez(zv), ex(0) + 6, dimRX2 + 10);
+  if (isPlanC) {
+    for (const zv of [0, 750, 950, 1500, 1750, 2070, 2550]) {
+      drawExtH(parts, ez(zv), ex(0) + 6, dimRX2 + 10);
+    }
+    drawVDim(parts, 0, 750, dimRX1, '750', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 750, 950, dimRX1, '200', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 950, 1500, dimRX1, '550', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 1500, 1750, dimRX1, '250', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 1750, 2070, dimRX1, '320', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 2070, 2550, dimRX1, '480', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
+  } else {
+    for (const zv of [0, 892, 1620, 2070, 2550]) {
+      drawExtH(parts, ez(zv), ex(0) + 6, dimRX2 + 10);
+    }
+    drawVDim(parts, 0, 892, dimRX1, '892', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 892, 1620, dimRX1, '728', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 1620, 2070, dimRX1, '450', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 2070, 2550, dimRX1, '480', 'right', '#b91c1c', 10.5);
+    drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
+    // Subtle breakdown note for lower sideboard 892 = 36 + 824 + 32
+    parts.push(
+      `<text x="${dimRX1 + 8}" y="${ez(400) + 22}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="600" fill="#64748b">(36+824+32)</text>`
+    );
   }
-  drawVDim(parts, 0, 892, dimRX1, '892', 'right', '#b91c1c', 10.5);
-  drawVDim(parts, 892, 1620, dimRX1, '728', 'right', '#b91c1c', 10.5);
-  drawVDim(parts, 1620, 2070, dimRX1, '450', 'right', '#b91c1c', 10.5);
-  drawVDim(parts, 2070, 2550, dimRX1, '480', 'right', '#b91c1c', 10.5);
-  drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
-  // Subtle breakdown note for lower sideboard 892 = 36 + 824 + 32
-  parts.push(
-    `<text x="${dimRX1 + 8}" y="${ez(400) + 22}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="600" fill="#64748b">(36+824+32)</text>`
-  );
 
   // TOP Horizontal Chain — Overhead Doors & Total Run
   const dimTY1 = ez(2550) - 56;
@@ -739,13 +902,19 @@ export function buildDisplayBikeElevationSvg(): string {
   const dimBY1 = ez(0) + 60;
   const dimBY2 = ez(0) + 108;
   const dimBY3 = ez(0) + 156;
-  for (const yv of [2420, 1725, 1325, 1310, 822, 255]) {
+  const dispSplitY = isPlanC ? 783 : 822;
+  for (const yv of [2420, 1725, 1325, 1310, dispSplitY, 255]) {
     drawExtV(parts, ex(yv), ez(0) + 26, dimBY3 + 8);
   }
   drawHDim(parts, 2420, 1725, dimBY1, '695 (OPEN)', '#b91c1c', 10);
   drawHDim(parts, 1725, 1325, dimBY1, '400 COVER', '#b91c1c', 10);
-  drawHDim(parts, 1310, 822, dimBY1, '488 (DOOR)', '#b91c1c', 10);
-  drawHDim(parts, 822, 255, dimBY1, '567 (DRAWERS)', '#b91c1c', 10);
+  if (isPlanC) {
+    drawHDim(parts, 1310, 783, dimBY1, '527 (DOOR/DRW L)', '#b91c1c', 9.2);
+    drawHDim(parts, 783, 255, dimBY1, '528 (DOOR/DRW R)', '#b91c1c', 9.2);
+  } else {
+    drawHDim(parts, 1310, 822, dimBY1, '488 (DOOR)', '#b91c1c', 10);
+    drawHDim(parts, 822, 255, dimBY1, '567 (DRAWERS)', '#b91c1c', 10);
+  }
   drawHDim(parts, 2420, 1325, dimBY2, '1,095 mm (BIKE BAY)', '#0369a1', 11);
   drawHDim(parts, 1310, 255, dimBY2, '1,055 mm (DISPLAY SIDEBOARD)', '#5a3e2a', 11);
   drawHDim(parts, 2420, 255, dimBY3, '2,165 mm (INCL. 15 mm DIVIDER)', '#991b1b', 11.5);
@@ -757,10 +926,14 @@ export function buildDisplayBikeElevationSvg(): string {
 
   // Section Subtitle at Bottom of Drawing Viewport
   parts.push(
-    `<text x="914" y="1768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">ELEVATION A — WEST WALL (DISPLAY CABINET &amp; ROAD BIKE BAY) · SCALE 1 : 20 @ PRINT</text>`
+    `<text x="914" y="1768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">ELEVATION A — WEST WALL (${planTitle} · DISPLAY CABINET &amp; ROAD BIKE BAY) · SCALE 1 : 20 @ PRINT</text>`
   );
   parts.push(
-    `<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">Shared by Plan A &amp; Plan C · Cabinet Depth: 500 mm (X: 255–755 mm) · Dashed blue/amber lines indicate concealed bike wheels &amp; interior shelves</text>`
+    `<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">${
+      isPlanC
+        ? 'Plan C Sideboard Depth: 500 mm base/drawers/OH · 440 mm walnut bands (−60 mm recess) · Dashed lines indicate concealed wheels, shelves &amp; door swings'
+        : 'Plan A Sideboard Depth: 500 mm (X: 255–755 mm) · Dashed blue/amber lines indicate concealed bike wheels &amp; interior shelves'
+    }</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -853,17 +1026,26 @@ export function buildDisplayBikeElevationSvg(): string {
   parts.push(`<line x1="${panelX + 22}" y1="${ry + 4}" x2="${panelX + panelW - 22}" y2="${ry + 4}" stroke="#e2e8f0" stroke-width="1"/>`);
   ry += 30;
   parts.push(
-    `<text x="${panelX + 22}" y="${ry}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">DISPLAY SIDEBOARD · 1,055 W × 500 D mm</text>`
+    `<text x="${panelX + 22}" y="${ry}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">DISPLAY SIDEBOARD · 1,055 W × ${isPlanC ? '500/440' : '500'} D mm</text>`
   );
   ry += 24;
-  const dispRows: Array<[string, string, string, string]> = [
-    ['Top Overhead Cab', '2,070–2,550', '480 mm', '18.8%'],
-    ['Dark-Walnut Band', '1,620–2,070', '450 mm', '17.6%'],
-    ['Coffee-Bar Niche', '892–1,620', '728 mm', '28.5%'],
-    ['Walnut Countertop', '860–892', '32 mm', '1.3%'],
-    ['Lower Doors/Drawers', '36–860', '824 mm', '32.3%'],
-    ['Espresso Base Plinth', '0–36', '36 mm', '1.4%'],
-  ];
+  const dispRows: Array<[string, string, string, string]> = isPlanC
+    ? [
+        ['Top Overhead (D500)', '2,070–2,550', '480 mm', '18.8%'],
+        ['Hinged Walnut (D440)', '1,750–2,070', '320 mm', '12.5%'],
+        ['Lift Walnut (D440)', '1,500–1,750', '250 mm', '9.8%'],
+        ['Open Coffee Niche', '950–1,500', '550 mm', '21.6%'],
+        ['2 Drawers + Top', '750–950', '200 mm', '7.8%'],
+        ['2 Tall Doors + Plinth', '0–750', '750 mm', '29.4%'],
+      ]
+    : [
+        ['Top Overhead Cab', '2,070–2,550', '480 mm', '18.8%'],
+        ['Dark-Walnut Band', '1,620–2,070', '450 mm', '17.6%'],
+        ['Coffee-Bar Niche', '892–1,620', '728 mm', '28.5%'],
+        ['Walnut Countertop', '860–892', '32 mm', '1.3%'],
+        ['Lower Doors/Drawers', '36–860', '824 mm', '32.3%'],
+        ['Espresso Base Plinth', '0–36', '36 mm', '1.4%'],
+      ];
   for (const [name, span, hTxt, pct] of dispRows) {
     parts.push(`<rect x="${panelX + 22}" y="${ry - 14}" width="${panelW - 44}" height="32" rx="4" fill="#faf7f2"/>`);
     parts.push(`<text x="${panelX + 32}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b">${name}</text>`);
@@ -886,7 +1068,7 @@ export function buildDisplayBikeElevationSvg(): string {
     ['Rear tire bottom → deck mat', '169 mm clear (Z 352 vs 183)'],
     ['40 cm cover vs wheel axles', '+45 mm past axle (Y 1,725 vs 1,680)'],
     ['Open bike access width', '695 mm (Y 1,725–2,420)'],
-    ['Under-bay slipper cubby', '160 mm clear height · LED lit'],
+    ['Under-bay slipper cubby', isPlanC ? '160 mm clear · R80 rounded SE deck' : '160 mm clear height · LED lit'],
     ['Exposed OH SE vertical edge', 'R = 80 mm rounded cream corner'],
   ];
   let cy = 1042;

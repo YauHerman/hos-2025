@@ -518,6 +518,8 @@ export const PLAN_B: FlatPlanConfig = {
 const PLAN_C_FURNITURE: FurnitureItem[] = [
   ...PLAN_A_FURNITURE.filter(
     (f) =>
+      f.id !== 'foyer-shoe-cabinet' &&
+      f.id !== 'foyer-road-bike-bay' &&
       f.id !== 'foyer-bissa-shoe-cabinet' &&
       f.id !== 'living-dining-table' &&
       f.id !== 'living-air-purifier' &&
@@ -531,6 +533,34 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
       f.id !== 'living-split-ac' &&
       f.id !== 'living-q950t-subwoofer'
   ),
+  {
+    id: 'foyer-shoe-cabinet',
+    name: 'Display & Coffee-Bar Sideboard (H75 Tall Doors + H20 Drawers + H55 Niche + D44 Walnut Bands)',
+    room: 'foyer',
+    category: 'storage',
+    x1: 255,
+    y1: 255,
+    x2: 755,
+    y2: 1310,
+    zBottom: 0,
+    zTop: 2550,
+    color: '#eae4d8',
+    notes: '1,055 W × 500/440 D × 2,550 H mm: 2 tall bottom doors (Z:0–750) + 2 drawers (Z:750–950) + open coffee niche (Z:950–1,500) + D440 lift-door walnut band (Z:1,500–1,750) + D440 2-hinged-door walnut band (Z:1,750–2,070) + D500 overhead (Z:2,070–2,550)',
+  },
+  {
+    id: 'foyer-road-bike-bay',
+    name: 'Vertical Pinarello Dogma F12 Rim Brake (BoB) Bay + Overhead Cabinet',
+    room: 'foyer',
+    category: 'storage',
+    x1: 255,
+    y1: 1325,
+    x2: 755,
+    y2: 2420,
+    zBottom: 160,
+    zTop: 2070,
+    color: '#e2e8f0',
+    notes: '500 × 1,095 mm bay elevated +160 mm w/ R=80 mm rounded SE slipper cover deck + 40 cm walnut wheel cover (Y:1325–1725) + Dogma F12 + overhead cabinet (Z:2,070–2,550, R=80 mm SE)',
+  },
   {
     id: 'foyer-pax-shoe-cabinet',
     name: 'Full-Height Divided Shoe Cabinet (64×38×255 cm, Double Wood Doors)',

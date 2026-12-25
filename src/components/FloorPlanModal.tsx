@@ -14,13 +14,23 @@ interface FloorPlanModalProps {
 
 const NORMALIZED_BASE_URL = (import.meta.env.BASE_URL || './').replace(/\/?$/, '/');
 
-const ELEVATION_ZONES = [
+const ELEVATION_ZONES_PLANA = [
   { id: 'slippers', name: 'Slipper Cubby', detail: 'Z 0–160 mm', value: '160 mm' },
   { id: 'bike-clear', name: 'Bike Clear Zone', detail: 'Z 183–2,070 mm', value: '1,887 mm' },
   { id: 'wheel-cover', name: 'Wheel Cover', detail: 'Y 1,325–1,725', value: '400×1,910' },
   { id: 'lower-cab', name: 'Lower Sideboard', detail: 'Z 0–892 mm', value: '892 mm' },
   { id: 'coffee-niche', name: 'Coffee Niche', detail: 'Z 892–1,620 mm', value: '728 mm' },
   { id: 'walnut-band', name: 'Walnut Band', detail: 'Z 1,620–2,070 mm', value: '450 mm' },
+  { id: 'top-oh', name: 'Top Overhead', detail: 'Z 2,070–2,550 · R80', value: '480 mm' },
+];
+
+const ELEVATION_ZONES_PLANC = [
+  { id: 'slippers', name: 'Slipper Cubby', detail: 'Z 0–160 · R80', value: '160 mm' },
+  { id: 'bottom-doors', name: 'Bottom Doors', detail: '2 tall · Z 0–750', value: '750 mm' },
+  { id: 'drawer-row', name: '2 Drawers', detail: 'Z 750–950 mm', value: '200 mm' },
+  { id: 'open-niche', name: 'Open Niche', detail: 'Z 950–1,500 mm', value: '550 mm' },
+  { id: 'lift-band', name: 'Lift Band', detail: 'Z 1,500–1,750 · D44', value: '250 mm' },
+  { id: 'hinged-band', name: 'Hinged Band', detail: 'Z 1,750–2,070 · D44', value: '320 mm' },
   { id: 'top-oh', name: 'Top Overhead', detail: 'Z 2,070–2,550 · R80', value: '480 mm' },
 ];
 
@@ -35,6 +45,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
   const [overlayOpacity, setOverlayOpacity] = useState(0.5);
   const [pngFailed, setPngFailed] = useState(false);
 
+  const elevationPlan: 'planA' | 'planC' = planId === 'planA' ? 'planA' : 'planC';
+  const elevationZones =
+    elevationPlan === 'planA' ? ELEVATION_ZONES_PLANA : ELEVATION_ZONES_PLANC;
+
   useEffect(() => {
     setPngFailed(false);
   }, [planId, sheetView, open]);
@@ -42,19 +56,21 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
   const svgFallbackUrl = useMemo(() => {
     if (!pngFailed) return null;
     const svg =
-      sheetView === 'elevation' ? buildDisplayBikeElevationSvg() : buildFloorPlanSvg(planId);
+      sheetView === 'elevation'
+        ? buildDisplayBikeElevationSvg(elevationPlan)
+        : buildFloorPlanSvg(planId);
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-  }, [planId, sheetView, pngFailed]);
+  }, [planId, elevationPlan, sheetView, pngFailed]);
 
   if (!open) return null;
   const plan = getPlanConfig(planId);
   const isElevation = sheetView === 'elevation';
   const primaryPngUrl = isElevation
-    ? `${NORMALIZED_BASE_URL}flat15-elevation-display-bike.png`
+    ? `${NORMALIZED_BASE_URL}flat15-elevation-display-bike-${elevationPlan}.png`
     : `${NORMALIZED_BASE_URL}flat15-floorplan-${planId}.png`;
   const activePlanSrc = pngFailed && svgFallbackUrl ? svgFallbackUrl : primaryPngUrl;
   const baseDownloadName = isElevation
-    ? 'WuiHeiCourt-BlockA-4F-Flat15-Display-Bike-Elevation.png'
+    ? `WuiHeiCourt-BlockA-4F-Flat15-Display-Bike-Elevation-${elevationPlan === 'planA' ? 'PlanA' : 'PlanC'}.png`
     : plan.downloadName;
   const downloadFileName = pngFailed
     ? baseDownloadName.replace(/\.png$/i, '.svg')
@@ -217,7 +233,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
 
         <div className="grid grid-cols-2 gap-2.5 border-t border-slate-800 bg-slate-900/95 px-5 py-3 text-xs sm:grid-cols-4 lg:grid-cols-7">
           {isElevation
-            ? ELEVATION_ZONES.map((z) => (
+            ? elevationZones.map((z) => (
                 <div key={z.id} className="rounded-lg bg-slate-800/70 px-2.5 py-1.5">
                   <div className="font-semibold text-slate-200 truncate">{z.name}</div>
                   <div className="text-[11px] text-slate-400">

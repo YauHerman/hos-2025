@@ -592,8 +592,78 @@ export function buildNobleFurniture(
 
   const isPlanC = planId === 'planC';
 
-  // 1. FOYER (Plan A & Plan C): Handleless Matte-Cream & Dark-Walnut Coffee-Bar Sideboard (no glass vitrine) + Connected Top Cabinets (Y: 255..2420)
-  // 1a-lower: Base plinth + matte cream carcass + handleless flush drawer/door fronts with dark shadow gaps (Z: 0..860)
+  // 1. FOYER (Plan A & Plan C): Handleless Matte-Cream & Dark-Walnut Coffee-Bar Sideboard + Connected Top Cabinets (Y: 255..2420)
+  if (isPlanC) {
+    // 1a-lower (Plan C): Bottom cabinets H750 (2 equal tall doors, NO bottom drawers) + 2-drawer row H200 (counter top Z=950)
+    g.add(box(270, 255, 740, 1310, 2, 36, espressoCap)); // Base plinth
+    g.add(box(255, 255, 735, 1310, 36, 750, matteWhite)); // Bottom cabinet carcass (Z: 36..750)
+    // Center vertical shadow gap spanning bottom tall doors + upper drawer row
+    g.add(box(736, 777, 744, 789, 40, 922, matteBlack));
+    // 2 equal tall handleless matte-cream bottom doors (Y: 262..777 and Y: 789..1304, Z: 40..734)
+    for (const [dy1, dy2] of [
+      [262, 777],
+      [789, 1304],
+    ] as const) {
+      g.add(box(735, dy1, 755, dy2, 40, 734, creamPanel));
+      g.add(box(736, dy1, 745, dy2, 734, 750, matteBlack)); // Top finger pull shadow gap
+    }
+    // Row of 2 drawers on top of bottom cabinets (Z: 750..922) + walnut countertop (Z: 922..950)
+    g.add(box(255, 255, 735, 1310, 750, 922, matteWhite));
+    for (const [dy1, dy2] of [
+      [262, 777],
+      [789, 1304],
+    ] as const) {
+      g.add(box(735, dy1, 755, dy2, 756, 908, creamPanel));
+      g.add(box(736, dy1, 745, dy2, 908, 922, matteBlack)); // Top drawer finger pull channel
+    }
+    g.add(box(255, 255, 762, 1310, 922, 950, walnutWood)); // Walnut countertop (top at exact Z=950)
+
+    // 1a-mid (Plan C): Open coffee-bar niche (H550, Z: 950..1500), cheeks aligned to D440 bands above (X: 255..695)
+    g.add(box(255, 255, 285, 1310, 950, 1500, walnutWood)); // Back panel
+    g.add(box(255, 255, 695, 278, 950, 1500, walnutWood)); // North walnut side cheek (D440)
+    g.add(box(255, 1288, 695, 1310, 950, 1500, walnutWood)); // South walnut side cheek (D440)
+    g.add(box(315, 280, 342, 1286, 1488, 1500, warmLed, false, false)); // Concealed warm LED under lift band
+    // Matte-black horizontal track power rail (Y: 620..1040, Z: 1200..1255)
+    g.add(box(285, 620, 312, 1040, 1200, 1255, matteBlack));
+    for (const py of [690, 830, 970]) {
+      const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.018, 16), darkGreyMetal);
+      sock.rotation.z = Math.PI / 2;
+      sock.position.copy(p2w(316, py, 1228));
+      g.add(sock);
+    }
+    // Compact wall-mounted matte-black instant hot-water dispenser (Y: 360..490, Z: 1090..1345) + ceramic mug
+    g.add(box(285, 360, 425, 490, 1090, 1345, matteBlack));
+    g.add(box(425, 376, 431, 474, 1275, 1325, laptopScreenMat)); // Digital display screen
+    g.add(box(310, 370, 455, 480, 1078, 1090, darkGreyMetal)); // Drip tray
+    const waterMug = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.032, 0.095, 16), ceramicCream);
+    waterMug.position.copy(p2w(405, 425, 1138));
+    g.add(waterMug);
+    // Minimalist metallic mushroom table lamp on walnut counter (Y: 1120, resting on Z=950)
+    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 0.14, 16), chrome);
+    lampStem.position.copy(p2w(520, 1120, 1020));
+    g.add(lampStem);
+    const lampShade = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), chrome);
+    lampShade.position.copy(p2w(520, 1120, 1084));
+    lampShade.castShadow = true;
+    g.add(lampShade);
+
+    // 1a-band-lower (Plan C): H250 × D440 dark-walnut band cabinet (Z: 1500..1750, X: 255..695) w/ 1 handleless lift door
+    g.add(box(255, 255, 675, 1310, 1500, 1750, walnutWood));
+    g.add(box(675, 260, 695, 1304, 1512, 1744, espressoCap));
+    g.add(box(676, 260, 685, 1304, 1500, 1512, matteBlack)); // Underside finger pull gap
+
+    // 1a-band-upper (Plan C): H320 × D440 dark-walnut band cabinets (Z: 1750..2070, X: 255..695) w/ 2 hinged doors
+    g.add(box(255, 255, 675, 1310, 1750, 2070, walnutWood));
+    g.add(box(676, 777, 685, 789, 1756, 2064, matteBlack)); // Center vertical shadow gap
+    for (const [by1, by2] of [
+      [260, 777],
+      [789, 1304],
+    ] as const) {
+      g.add(box(675, by1, 695, by2, 1762, 2064, espressoCap));
+      g.add(box(676, by1, 685, by2, 1750, 1762, matteBlack)); // Underside finger pull gap
+    }
+  } else {
+  // 1a-lower (Plan A): Base plinth + matte cream carcass + handleless flush drawer/door fronts with dark shadow gaps (Z: 0..860)
   g.add(box(270, 255, 740, 1310, 2, 36, espressoCap)); // Base plinth
   g.add(box(255, 255, 735, 1310, 36, 860, matteWhite)); // Lower carcass
   // Left (north) 3-tier handleless cream drawers (Y: 262..820)
@@ -650,6 +720,7 @@ export function buildNobleFurniture(
     g.add(box(735, by1, 755, by2, 1632, 2064, espressoCap));
     g.add(box(736, by1, 745, by2, 1620, 1632, matteBlack)); // Recessed underside finger pull gap
   }
+  } // end Plan C vs Plan A sideboard
 
   // Unified Divider Panel below Z 2070 separating sideboard from Dogma F12 bike bay (Y: 1310..1325)
   g.add(box(255, 1310, 755, 1325, 0, 2070, matteWhite));
@@ -717,8 +788,13 @@ export function buildNobleFurniture(
   }
 
   // Elevated bike-bay wooden base deck (Z: 160..178) leaving 16 cm open slipper cubby (Z: 0..160) underneath
-  g.add(box(255, 1325, 755, 2415, 160, 178, walnutWood)); // Floating elevated shelf
-  g.add(box(270, 1335, 735, 2405, 178, 183, darkGreyMetal, false, true)); // Protective mat on raised deck
+  if (isPlanC) {
+    g.add(roundedBox(255, 1325, 755, 2420, 160, 178, walnutWood, { se: 80 })); // Floating elevated shelf w/ R=80 rounded SE corner
+    g.add(roundedBox(270, 1335, 735, 2402, 178, 183, darkGreyMetal, { se: 65 }, false, true)); // Protective mat matched to curve
+  } else {
+    g.add(box(255, 1325, 755, 2415, 160, 178, walnutWood)); // Floating elevated shelf
+    g.add(box(270, 1335, 735, 2405, 178, 183, darkGreyMetal, false, true)); // Protective mat on raised deck
+  }
   g.add(box(300, 1380, 330, 2360, 154, 160, warmLed, false, false)); // Under-shelf recessed LED illuminating slippers
   // 3 neat pairs of indoor slippers on the oak floor inside the 16 cm slipper bay
   const slipperMats = [taupeFabric, creamPanel, shoeWhite];

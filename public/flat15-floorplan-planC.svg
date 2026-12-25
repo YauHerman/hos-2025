@@ -68,7 +68,7 @@
 <rect x="299.73" y="364.73" width="97.5" height="205.72" fill="#f3e8da" stroke="#5a3e2a" stroke-width="1.8"/>
 <line x1="393.33" y1="364.73" x2="393.33" y2="570.45" stroke="#78350f" stroke-width="1.2"/>
 <text x="346.52" y="467.1" transform="rotate(-90 346.52 467.1)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#5a3e2a" text-anchor="middle">SIDEBOARD (500×1055)</text>
-<rect x="299.73" y="573.38" width="97.5" height="213.53" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>
+<path d="M 299.73 573.38 H 397.23 V 771.3 Q 397.23 786.9 381.63 786.9 H 299.73 Z" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>
 <rect x="393.33" y="573.38" width="3.9" height="78" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>
 <path d="M 299.73 364.73 H 397.23 V 771.3 Q 397.23 786.9 381.63 786.9 H 299.73 Z" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6 3"/>
 <line x1="348.48" y1="584.1" x2="348.48" y2="716.7" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
