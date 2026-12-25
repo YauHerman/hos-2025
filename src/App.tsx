@@ -81,6 +81,7 @@ export default function App() {
         doorsOpen: false,
         plan: 'planA' as PlanId,
         time: 9.5,
+        autoExportGlb: false,
         cameraOverride: undefined as CameraOverrideSpec | undefined,
       };
     }
@@ -102,6 +103,7 @@ export default function App() {
       doorsOpen: qs.get('doors') === 'open',
       plan,
       time,
+      autoExportGlb: qs.get('autoExportGlb') === '1',
       cameraOverride: pos && look ? { posMm: pos, lookMm: look, fov } : undefined,
     };
   }, []);
@@ -124,6 +126,52 @@ export default function App() {
     if (urlOpts.hideHud) return;
     syncCameraAnglesToDevServer(planId, cameraAngles);
   }, [planId, urlOpts.hideHud]);
+
+  // Headless .glb export trigger (?autoExportGlb=1) for scripts/export-glb.ts.
+  // POSTs only the .glb binary so tracked blender/exports/cameras-<plan>.json is never overwritten.
+  useEffect(() => {
+    if (!urlOpts.autoExportGlb) return;
+    let cancelled = false;
+    const run = async () => {
+      try {
+        let ready = false;
+        for (let i = 0; i < 20; i++) {
+          if (cancelled) return;
+          if (viewportRef.current) {
+            ready = true;
+            break;
+          }
+          await new Promise((r) => window.setTimeout(r, 250));
+        }
+        if (!ready || !viewportRef.current) {
+          throw new Error('Viewport did not mount in time');
+        }
+        await new Promise((r) => window.setTimeout(r, 300));
+        if (cancelled || !viewportRef.current) return;
+        const glbBuffer = await viewportRef.current.exportGlb();
+        const res = await fetch(`/__export-glb?plan=${encodeURIComponent(planId)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: glbBuffer,
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} posting GLB`);
+        }
+        if (!cancelled) {
+          document.title = 'EXPORT_GLB_DONE';
+        }
+      } catch (err) {
+        console.error('Auto GLB export failed:', err);
+        if (!cancelled) {
+          document.title = `EXPORT_GLB_ERROR:${String(err)}`;
+        }
+      }
+    };
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, [planId, urlOpts.autoExportGlb]);
   const [showStructuralColors, setShowStructuralColors] = useState(false);
   const [showDimensions, setShowDimensions] = useState(urlOpts.dims);
   const [showFurniture, setShowFurniture] = useState(true);

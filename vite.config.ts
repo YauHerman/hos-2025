@@ -172,7 +172,11 @@ function blenderExportPlugin(): Plugin {
             const data = Buffer.concat(chunks);
             fs.mkdirSync(BLENDER_EXPORTS_DIR, { recursive: true });
             const filename = `wuihei-flat15-${plan}.glb`;
-            fs.writeFileSync(path.join(BLENDER_EXPORTS_DIR, filename), data);
+            const targetPath = path.join(BLENDER_EXPORTS_DIR, filename);
+            const tmpPath = `${targetPath}.tmp`;
+            fs.writeFileSync(tmpPath, data);
+            fs.renameSync(tmpPath, targetPath);
+            console.log(`[export-glb] OK blender/exports/${filename} (${data.length} bytes)`);
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify({ ok: true, path: `blender/exports/${filename}`, bytes: data.length }));

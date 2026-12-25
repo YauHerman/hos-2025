@@ -1,0 +1,292 @@
+{
+  "planId": "planC",
+  "exportedAt": "2026-12-25T06:00:53.789Z",
+  "timeOfDay": 11,
+  "boundsMm": {
+    "minX": 0,
+    "maxX": 7330,
+    "minY": 0,
+    "maxY": 6250,
+    "centerX": 3350,
+    "centerY": 2950
+  },
+  "clearCeilingMm": 2550,
+  "angles": [
+    {
+      "id": "dollhouse",
+      "label": "Dollhouse",
+      "posMm": [
+        7150,
+        10550,
+        7800
+      ],
+      "lookMm": [
+        3350,
+        3150,
+        700
+      ],
+      "fov": 52,
+      "walkPosMm": {
+        "x": 1100,
+        "y": 3345
+      },
+      "walkYawRad": -1.0995574287564276,
+      "walkPitchRad": -0.05,
+      "isOverview": true,
+      "includeInRender": false
+    },
+    {
+      "id": "top",
+      "label": "Top-Down",
+      "posMm": [
+        3350,
+        3200,
+        9600
+      ],
+      "lookMm": [
+        3350,
+        3200,
+        0
+      ],
+      "fov": 52,
+      "walkPosMm": {
+        "x": 3500,
+        "y": 1500
+      },
+      "walkYawRad": 0,
+      "walkPitchRad": -0.05,
+      "isOverview": true,
+      "includeInRender": false
+    },
+    {
+      "id": "living",
+      "label": "Living / Dining",
+      "posMm": [
+        1120,
+        1260,
+        1480
+      ],
+      "lookMm": [
+        3650,
+        1750,
+        1120
+      ],
+      "fov": 80,
+      "walkPosMm": {
+        "x": 1120,
+        "y": 1260
+      },
+      "walkYawRad": -1.7621036818072933,
+      "walkPitchRad": -0.13879833758802643,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "entrance",
+      "label": "Foyer / Entrance",
+      "posMm": [
+        1100,
+        3480,
+        1480
+      ],
+      "lookMm": [
+        1050,
+        1550,
+        1280
+      ],
+      "fov": 82,
+      "walkPosMm": {
+        "x": 1100,
+        "y": 3480
+      },
+      "walkYawRad": 0.02590094223821942,
+      "walkPitchRad": -0.10322399223870167,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "bedroom3",
+      "label": "Bedroom 3",
+      "posMm": [
+        5450,
+        2080,
+        1520
+      ],
+      "lookMm": [
+        5950,
+        650,
+        1020
+      ],
+      "fov": 84,
+      "walkPosMm": {
+        "x": 5450,
+        "y": 2080
+      },
+      "walkYawRad": -0.3363632929170542,
+      "walkPitchRad": -0.318798395388152,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "bedroom1",
+      "label": "Bedroom 1 (Loft)",
+      "posMm": [
+        4420,
+        3280,
+        1300
+      ],
+      "lookMm": [
+        4280,
+        4320,
+        1010
+      ],
+      "fov": 72,
+      "walkPosMm": {
+        "x": 4420,
+        "y": 3280
+      },
+      "walkYawRad": 3.0077816761152025,
+      "walkPitchRad": -0.2696240701347493,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "posMm": [
+        1522,
+        4097,
+        1650
+      ],
+      "lookMm": [
+        673,
+        5896,
+        1442
+      ],
+      "fov": 80,
+      "walkPosMm": {
+        "x": 1522,
+        "y": 4097
+      },
+      "walkYawRad": -3.5826851888044953,
+      "walkPitchRad": -0.10439999999999967,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "bathroom",
+      "label": "Bathroom",
+      "posMm": [
+        2264,
+        3363,
+        1650
+      ],
+      "lookMm": [
+        3930,
+        4311,
+        1082
+      ],
+      "fov": 85,
+      "walkPosMm": {
+        "x": 2264,
+        "y": 3363
+      },
+      "walkYawRad": -2.0883752153713755,
+      "walkPitchRad": -0.2881983159054935,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "bedroom2",
+      "label": "Bedroom 2",
+      "posMm": [
+        4899,
+        2481,
+        1650
+      ],
+      "lookMm": [
+        6516,
+        3629,
+        1390
+      ],
+      "fov": 86,
+      "walkPosMm": {
+        "x": 4899,
+        "y": 2481
+      },
+      "walkYawRad": -2.188232112075309,
+      "walkPitchRad": -0.13059155539217965,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "living-to-display",
+      "label": "Living to Display",
+      "posMm": [
+        4760,
+        1520,
+        1460
+      ],
+      "lookMm": [
+        620,
+        1120,
+        1260
+      ],
+      "fov": 72,
+      "walkPosMm": {
+        "x": 4760,
+        "y": 1520
+      },
+      "walkYawRad": 1.4744769440767307,
+      "walkPitchRad": -0.04804825012862409,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "cam-my2jovju",
+      "label": "Bedroom 2 Bed",
+      "posMm": [
+        5892,
+        3027,
+        1150
+      ],
+      "lookMm": [
+        6479,
+        4923,
+        1396
+      ],
+      "fov": 85,
+      "walkPosMm": {
+        "x": 5892,
+        "y": 3027
+      },
+      "walkYawRad": -2.8410994387337842,
+      "walkPitchRad": 0.12344400487278077,
+      "isOverview": false,
+      "includeInRender": true
+    },
+    {
+      "id": "cam-my2kxegv",
+      "label": "Bedroom 3 Bed",
+      "posMm": [
+        5625,
+        546,
+        1450
+      ],
+      "lookMm": [
+        6768,
+        2154,
+        1780
+      ],
+      "fov": 80,
+      "walkPosMm": {
+        "x": 5625,
+        "y": 546
+      },
+      "walkYawRad": -2.523448427654606,
+      "walkPitchRad": 0.16597746547897627,
+      "isOverview": false,
+      "includeInRender": true
+    }
+  ]
+}

@@ -4,11 +4,10 @@ dist/
 *.local
 npm-debug.log*
 renders/camera-angles.json
-renders/cycles/
 blender/exports/*.glb
 blender/exports/*.blend
 blender/exports/*.blend1
-blender/exports/cameras-*.json
+blender/exports/*.exe
 blender/assets/textures/
 blender/assets/models/*.glb
 blender/assets/models/*.gltf
