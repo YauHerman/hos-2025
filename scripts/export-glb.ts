@@ -195,8 +195,7 @@ async function main(): Promise<void> {
         '--disable-gpu-sandbox',
         '--window-size=1280,720',
         `--user-data-dir=${profileDir}`,
-        '--virtual-time-budget=30000',
-        '--dump-dom',
+        '--enable-logging=stderr',
         exportUrl,
       ],
       {
@@ -213,6 +212,10 @@ async function main(): Promise<void> {
       const errMatch = browserOutput.match(/<title>(EXPORT_GLB_ERROR:[^<]+)<\/title>/);
       if (errMatch) {
         browserErrorTitle = errMatch[1];
+      }
+      const consoleErrMatch = browserOutput.match(/Auto GLB export failed:([^\r\n]+)/);
+      if (consoleErrMatch) {
+        browserErrorTitle = `EXPORT_GLB_ERROR:${consoleErrMatch[1].trim()}`;
       }
     };
     browserProc.stdout?.on('data', onBrowserChunk);
