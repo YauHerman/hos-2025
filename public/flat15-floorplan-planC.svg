@@ -69,7 +69,7 @@
 <line x1="393.33" y1="364.73" x2="393.33" y2="570.45" stroke="#78350f" stroke-width="1.2"/>
 <text x="346.52" y="467.1" transform="rotate(-90 346.52 467.1)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#5a3e2a" text-anchor="middle">SIDEBOARD (500×1055)</text>
 <rect x="299.73" y="573.38" width="97.5" height="213.53" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>
-<rect x="393.33" y="573.38" width="3.9" height="39" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>
+<rect x="393.33" y="573.38" width="3.9" height="78" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>
 <rect x="299.73" y="364.73" width="97.5" height="422.18" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6 3"/>
 <line x1="348.48" y1="584.1" x2="348.48" y2="716.7" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
 <line x1="307.52" y1="615.3" x2="389.43" y2="615.3" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
@@ -77,8 +77,8 @@
 <rect x="385.13" y="615.3" width="4.29" height="21.45" rx="3" fill="#1e293b"/>
 <ellipse cx="348.48" cy="697.2" rx="10.72" ry="13.65" fill="#334155"/>
 <text x="348.48" y="745.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>
-<text x="348.48" y="762.53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 200 COVER</text>
-<rect x="546.4" y="767.4" width="74.1" height="124.8" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>
+<text x="348.48" y="762.53" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 400 COVER</text>
+<rect x="546.4" y="767.4" width="74.1" height="124.8" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>
 <line x1="550.69" y1="767.4" x2="550.69" y2="892.2" stroke="#92400e" stroke-width="1.2"/>
 <line x1="546.4" y1="829.8" x2="550.69" y2="829.8" stroke="#92400e" stroke-width="1.2"/>
 <line x1="550.69" y1="767.4" x2="620.5" y2="892.2" stroke="#c2a382" stroke-width="0.9"/>
@@ -110,12 +110,11 @@
 <circle cx="1080.12" cy="406.85" r="11.7" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
 <text x="1080.12" y="406.85" transform="rotate(-90 1080.12 406.85)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">Q950T SUB</text>
 <rect x="620.5" y="767.4" width="413.4" height="72.15" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-<rect x="620.5" y="767.4" width="97.5" height="72.15" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>
-<line x1="620.5" y1="767.4" x2="718" y2="839.55" stroke="#92400e" stroke-width="1"/>
-<line x1="718" y1="767.4" x2="620.5" y2="839.55" stroke="#92400e" stroke-width="1"/>
+<rect x="620.5" y="767.4" width="97.5" height="72.15" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>
+<rect x="620.5" y="767.4" width="97.5" height="67.28" fill="#d8b384" fill-opacity="0.28" stroke="#78350f" stroke-width="1.3" stroke-dasharray="5 3"/>
 <rect x="639.03" y="787.88" width="60.45" height="39" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
-<text x="669.25" y="781.05" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.1" font-weight="800" fill="#5a3e2a" text-anchor="middle">GAMES / STUDY</text>
-<text x="669.25" y="811.28" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · KB</text>
+<text x="669.25" y="780.08" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1700+</text>
+<text x="669.25" y="809.33" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · 2 SHELVES</text>
 <text x="669.25" y="830.77" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>
 <rect x="769.09" y="770.33" width="264.42" height="62.4" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>
 <rect x="783.13" y="791.78" width="240.24" height="26.91" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>

@@ -59,7 +59,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 160,
     zTop: 2070,
     color: '#e2e8f0',
-    notes: '500 × 1,100 mm bay elevated +160 mm for under-bay slipper storage + 20 cm walnut front wheel-cover panel (Y: 1325–1525) + Pinarello Dogma F12 Rim Brake (BoB) + overhead cabinet (Z 2070–2550)',
+    notes: '500 × 1,100 mm bay elevated +160 mm for under-bay slipper storage + 40 cm walnut front wheel-cover panel (Y: 1325–1725) + Pinarello Dogma F12 Rim Brake (BoB) + overhead cabinet (Z 2070–2550)',
   },
   {
     id: 'foyer-bissa-shoe-cabinet',

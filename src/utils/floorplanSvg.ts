@@ -261,9 +261,9 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(255)}" y="${py(1325)}" width="${sc(500)}" height="${sc(1095)}" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>`
   );
-  // 20 cm (200 mm) front walnut wheel-cover panel flush with display cabinet
+  // 40 cm (400 mm) front walnut wheel-cover panel flush with display cabinet
   svgParts.push(
-    `<rect x="${px(735)}" y="${py(1325)}" width="${sc(20)}" height="${sc(200)}" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>`
+    `<rect x="${px(735)}" y="${py(1325)}" width="${sc(20)}" height="${sc(400)}" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>`
   );
   // Connected top overhead cabinet spanning continuously over Sideboard + Bike Bay (Y: 255..2420)
   svgParts.push(
@@ -289,13 +289,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(505)}" y="${py(2210)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>`
   );
   svgParts.push(
-    `<text x="${px(505)}" y="${py(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 200 COVER</text>`
+    `<text x="${px(505)}" y="${py(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 400 COVER</text>`
   );
 
   // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: Full-height 640×380×2550 aligned w/ TV cab, double wood doors)
   if (isPlanC) {
     svgParts.push(
-      `<rect x="${px(1520)}" y="${py(2320)}" width="${sc(380)}" height="${sc(640)}" fill="#e9cfb0" stroke="#78350f" stroke-width="1.6"/>`
+      `<rect x="${px(1520)}" y="${py(2320)}" width="${sc(380)}" height="${sc(640)}" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>`
     );
     svgParts.push(
       `<line x1="${px(1542)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#92400e" stroke-width="1.2"/>`
@@ -443,25 +443,22 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(2120)}" height="${sc(370)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
-    // Left 500mm Board-Game + Middle Study Cabinet footprint (X: 1900..2400, 500mm wide, Z: 0..2550)
+    // Left 500mm Open Study Desk (X: 1900..2400, Y: 2320..2690) + Wall-Mounted Board-Game Cabinet (dashed Z1700+)
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(370)}" fill="#d4b282" fill-opacity="0.72" stroke="#78350f" stroke-width="1.8"/>`
+      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(370)}" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(2400)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
+      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(345)}" fill="#d8b384" fill-opacity="0.28" stroke="#78350f" stroke-width="1.3" stroke-dasharray="5 3"/>`
     );
-    svgParts.push(
-      `<line x1="${px(2400)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2690)}" stroke="#92400e" stroke-width="1"/>`
-    );
-    // Open laptop indicator inside middle study niche + Switch 2 shelf indicator
+    // Open laptop indicator on study desk + 2 floating open shelves note
     svgParts.push(
       `<rect x="${px(1995)}" y="${py(2425)}" width="${sc(310)}" height="${sc(200)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2390)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.1" font-weight="800" fill="#5a3e2a" text-anchor="middle">GAMES / STUDY</text>`
+      `<text x="${px(2150)}" y="${py(2385)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1700+</text>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2545)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.6" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · KB</text>`
+      `<text x="${px(2150)}" y="${py(2535)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · 2 SHELVES</text>`
     );
     svgParts.push(
       `<text x="${px(2150)}" y="${py(2645)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>`
