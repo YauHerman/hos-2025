@@ -882,23 +882,29 @@ def build_highpoly_dogma_f12(bbox: tuple[Vector, Vector, Vector, Vector], coll: 
     tire_m = find_material("mat_bike_tire", (0.025, 0.025, 0.03, 1.0))
     brake_m = find_material("mat_brushed_metal", (0.45, 0.47, 0.50, 1.0))
 
+    # Original un-elevated Dogma F12 rear tire bottom was at Z = 0.178 m (520 - 342 mm)
+    z_shift_mm = round((bbox[0].z - 0.178) * 1000.0)
+
+    def p2b_bike(x: float, y: float, z: float) -> Vector:
+        return p2b(x, y, z + z_shift_mm)
+
     # 1. Deep-section 50mm carbon aero wheelsets (rim-brake tracks, 16 bladed spokes each, NO disc rotors)
     for tag, wz in (("Rear", 520), ("Front", 1510)):
-        c = p2b(505, 1680, wz)
+        c = p2b_bike(505, 1680, wz)
         make_torus(f"Dogma_Tire_{tag}", c, 0.328, 0.0145, tire_m, coll, 64, 18)
         make_torus(f"Dogma_AeroRim_{tag}", c, 0.296, 0.024, matte_c, coll, 64, 16)
         make_torus(f"Dogma_BrakeTrack_{tag}", c, 0.314, 0.0048, brake_m, coll, 64, 12)
-        make_straight_tube(f"Dogma_Hub_{tag}", p2b(458, 1680, wz), p2b(552, 1680, wz), 0.015, gloss_c, coll, 24)
+        make_straight_tube(f"Dogma_Hub_{tag}", p2b_bike(458, 1680, wz), p2b_bike(552, 1680, wz), 0.015, gloss_c, coll, 24)
         for s in range(16):
             ang = (2.0 * math.pi * s) / 16.0
             dy = math.cos(ang) * 290.0
             dz = math.sin(ang) * 290.0
             flange_x = 505 + (24 if s % 2 == 0 else -24)
-            make_straight_tube(f"Dogma_Spoke_{tag}_{s}", p2b(flange_x, 1680, wz), p2b(505, 1680 + dy, wz + dz), 0.0018, matte_c, coll, 8)
+            make_straight_tube(f"Dogma_Spoke_{tag}_{s}", p2b_bike(flange_x, 1680, wz), p2b_bike(505, 1680 + dy, wz + dz), 0.0018, matte_c, coll, 8)
 
     # Rear 11-speed cassette stack
     for ci, (cx1, cx2, rad) in enumerate(((524, 529, 0.058), (529, 534, 0.049), (534, 539, 0.041), (539, 544, 0.034), (544, 549, 0.027))):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad, depth=(cx2 - cx1) / 1000.0, location=p2b((cx1 + cx2) * 0.5, 1680, 520), rotation=(0, math.pi * 0.5, 0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=rad, depth=(cx2 - cx1) / 1000.0, location=p2b_bike((cx1 + cx2) * 0.5, 1680, 520), rotation=(0, math.pi * 0.5, 0))
         cog = bpy.context.active_object
         cog.name = f"Dogma_Cassette_{ci}"
         set_smooth(cog.data)
@@ -906,17 +912,17 @@ def build_highpoly_dogma_f12(bbox: tuple[Vector, Vector, Vector, Vector], coll: 
         link_to_collection(cog, coll)
 
     # 2. Smooth Bezier/NURBS swept asymmetric Dogma F12 aero carbon frame
-    make_curve_tube("Dogma_DownTube", [p2b(505, 1610, 925), p2b(505, 1715, 1140), p2b(505, 1825, 1365)], 0.024, matte_c, coll, res_u=20, bevel_res=10)
-    make_curve_tube("Dogma_TopTube", [p2b(505, 2080, 790), p2b(505, 2035, 1060), p2b(505, 1965, 1325)], 0.017, matte_c, coll, res_u=20, bevel_res=10)
-    make_curve_tube("Dogma_SeatTube", [p2b(505, 1610, 925), p2b(505, 1845, 858), p2b(505, 2080, 790)], 0.017, matte_c, coll, res_u=16, bevel_res=10)
-    make_straight_tube("Dogma_HeadTube", p2b(505, 1825, 1365), p2b(505, 1965, 1325), 0.021, gloss_c, coll, 24)
-    make_straight_tube("Dogma_BB", p2b(468, 1610, 925), p2b(542, 1610, 925), 0.026, gloss_c, coll, 24)
+    make_curve_tube("Dogma_DownTube", [p2b_bike(505, 1610, 925), p2b_bike(505, 1715, 1140), p2b_bike(505, 1825, 1365)], 0.024, matte_c, coll, res_u=20, bevel_res=10)
+    make_curve_tube("Dogma_TopTube", [p2b_bike(505, 2080, 790), p2b_bike(505, 2035, 1060), p2b_bike(505, 1965, 1325)], 0.017, matte_c, coll, res_u=20, bevel_res=10)
+    make_curve_tube("Dogma_SeatTube", [p2b_bike(505, 1610, 925), p2b_bike(505, 1845, 858), p2b_bike(505, 2080, 790)], 0.017, matte_c, coll, res_u=16, bevel_res=10)
+    make_straight_tube("Dogma_HeadTube", p2b_bike(505, 1825, 1365), p2b_bike(505, 1965, 1325), 0.021, gloss_c, coll, 24)
+    make_straight_tube("Dogma_BB", p2b_bike(468, 1610, 925), p2b_bike(542, 1610, 925), 0.026, gloss_c, coll, 24)
 
     # Signature ONDA S-curved front fork & dropped seatstays + chainstays
     for side in (-1, 1):
         make_curve_tube(
             f"Dogma_OndaFork_{side}",
-            [p2b(505 + side * 17, 1825, 1365), p2b(505 + side * 25, 1790, 1416), p2b(505 + side * 30, 1720, 1468), p2b(505 + side * 34, 1680, 1510)],
+            [p2b_bike(505 + side * 17, 1825, 1365), p2b_bike(505 + side * 25, 1790, 1416), p2b_bike(505 + side * 30, 1720, 1468), p2b_bike(505 + side * 34, 1680, 1510)],
             0.0105,
             matte_c,
             coll,
@@ -925,7 +931,7 @@ def build_highpoly_dogma_f12(bbox: tuple[Vector, Vector, Vector, Vector], coll: 
         )
         make_curve_tube(
             f"Dogma_SeatStay_{side}",
-            [p2b(505 + side * 8, 2030, 804), p2b(505 + side * 21, 1900, 706), p2b(505 + side * 30, 1775, 610), p2b(505 + side * 36, 1680, 520)],
+            [p2b_bike(505 + side * 8, 2030, 804), p2b_bike(505 + side * 21, 1900, 706), p2b_bike(505 + side * 30, 1775, 610), p2b_bike(505 + side * 36, 1680, 520)],
             0.0085,
             matte_c,
             coll,
@@ -934,7 +940,7 @@ def build_highpoly_dogma_f12(bbox: tuple[Vector, Vector, Vector, Vector], coll: 
         )
         make_curve_tube(
             f"Dogma_ChainStay_{side}",
-            [p2b(505 + side * 18, 1610, 925), p2b(505 + side * 32, 1648, 720), p2b(505 + side * 36, 1680, 520)],
+            [p2b_bike(505 + side * 18, 1610, 925), p2b_bike(505 + side * 32, 1648, 720), p2b_bike(505 + side * 36, 1680, 520)],
             0.0105,
             matte_c,
             coll,
@@ -944,44 +950,44 @@ def build_highpoly_dogma_f12(bbox: tuple[Vector, Vector, Vector, Vector], coll: 
 
     # Direct-mount rim-brake calipers (front & rear)
     for btag, by, bz in (("Front", 1815, 1388), ("Rear", 1868, 682)):
-        make_box(f"Dogma_Caliper_{btag}", p2b(505, by, bz), Vector((0.068, 0.042, 0.036)), gloss_c, coll, 0.006)
-        make_box(f"Dogma_PadL_{btag}", p2b(480, by - 16, bz + 12), Vector((0.016, 0.036, 0.014)), matte_c, coll, 0.003)
-        make_box(f"Dogma_PadR_{btag}", p2b(530, by - 16, bz + 12), Vector((0.016, 0.036, 0.014)), matte_c, coll, 0.003)
+        make_box(f"Dogma_Caliper_{btag}", p2b_bike(505, by, bz), Vector((0.068, 0.042, 0.036)), gloss_c, coll, 0.006)
+        make_box(f"Dogma_PadL_{btag}", p2b_bike(480, by - 16, bz + 12), Vector((0.016, 0.036, 0.014)), matte_c, coll, 0.003)
+        make_box(f"Dogma_PadR_{btag}", p2b_bike(530, by - 16, bz + 12), Vector((0.016, 0.036, 0.014)), matte_c, coll, 0.003)
 
     # Aero seatpost & sculpted racing saddle
-    make_straight_tube("Dogma_Seatpost", p2b(505, 2080, 790), p2b(505, 2205, 754), 0.013, gloss_c, coll, 20)
-    make_crowned_cushion("Dogma_Saddle", p2b(505, 2218, 760), Vector((0.132, 0.028, 0.255)), tire_m, coll, crown_axis="Y", crown_amp=0.012, add_piping=False, wrinkle_strength=0.0)
+    make_straight_tube("Dogma_Seatpost", p2b_bike(505, 2080, 790), p2b_bike(505, 2205, 754), 0.013, gloss_c, coll, 20)
+    make_crowned_cushion("Dogma_Saddle", p2b_bike(505, 2218, 760), Vector((0.132, 0.028, 0.255)), tire_m, coll, crown_axis="Y", crown_amp=0.012, add_piping=False, wrinkle_strength=0.0)
 
     # MOST Talon Ultra 1-piece swept aero carbon cockpit + curved STI levers
-    make_curve_tube("Dogma_Stem", [p2b(505, 1965, 1325), p2b(505, 2012, 1398), p2b(505, 2028, 1420)], 0.015, gloss_c, coll, res_u=14, bevel_res=8)
-    make_curve_tube("Dogma_AeroBar", [p2b(310, 2024, 1412), p2b(405, 2032, 1418), p2b(505, 2028, 1420), p2b(605, 2032, 1418), p2b(700, 2024, 1412)], 0.0135, gloss_c, coll, res_u=24, bevel_res=8)
+    make_curve_tube("Dogma_Stem", [p2b_bike(505, 1965, 1325), p2b_bike(505, 2012, 1398), p2b_bike(505, 2028, 1420)], 0.015, gloss_c, coll, res_u=14, bevel_res=8)
+    make_curve_tube("Dogma_AeroBar", [p2b_bike(310, 2024, 1412), p2b_bike(405, 2032, 1418), p2b_bike(505, 2028, 1420), p2b_bike(605, 2032, 1418), p2b_bike(700, 2024, 1412)], 0.0135, gloss_c, coll, res_u=24, bevel_res=8)
     for hx in (310, 700):
         make_curve_tube(
             f"Dogma_Drop_{hx}",
-            [p2b(hx, 2024, 1412), p2b(hx, 2024, 1495), p2b(hx, 1965, 1510), p2b(hx, 1905, 1472), p2b(hx, 1905, 1388)],
+            [p2b_bike(hx, 2024, 1412), p2b_bike(hx, 2024, 1495), p2b_bike(hx, 1965, 1510), p2b_bike(hx, 1905, 1472), p2b_bike(hx, 1905, 1388)],
             0.0115,
             tire_m,
             coll,
             res_u=20,
             bevel_res=8,
         )
-        make_box(f"Dogma_Hood_{hx}", p2b(hx, 2052, 1502), Vector((0.028, 0.056, 0.052)), tire_m, coll, 0.008)
-        make_curve_tube(f"Dogma_Lever_{hx}", [p2b(hx, 2030, 1508), p2b(hx, 1982, 1528), p2b(hx, 1938, 1522)], 0.0045, brake_m, coll, res_u=12, bevel_res=6)
+        make_box(f"Dogma_Hood_{hx}", p2b_bike(hx, 2052, 1502), Vector((0.028, 0.056, 0.052)), tire_m, coll, 0.008)
+        make_curve_tube(f"Dogma_Lever_{hx}", [p2b_bike(hx, 2030, 1508), p2b_bike(hx, 1982, 1528), p2b_bike(hx, 1938, 1522)], 0.0045, brake_m, coll, res_u=12, bevel_res=6)
 
     # 52/36T chainring, crank arms, pedals, derailleur & chain
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.102, depth=0.006, location=p2b(550, 1610, 925), rotation=(0, math.pi * 0.5, 0))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.102, depth=0.006, location=p2b_bike(550, 1610, 925), rotation=(0, math.pi * 0.5, 0))
     ring = bpy.context.active_object
     ring.name = "Dogma_Chainring"
     set_smooth(ring.data)
     ring.data.materials.append(gloss_c)
     link_to_collection(ring, coll)
-    make_straight_tube("Dogma_CrankR", p2b(553, 1610, 925), p2b(553, 1480, 1030), 0.010, gloss_c, coll, 16)
-    make_straight_tube("Dogma_CrankL", p2b(455, 1610, 925), p2b(455, 1740, 820), 0.010, gloss_c, coll, 16)
-    make_box("Dogma_PedalR", p2b(576, 1480, 1030), Vector((0.044, 0.032, 0.022)), matte_c, coll, 0.004)
-    make_box("Dogma_PedalL", p2b(432, 1740, 820), Vector((0.044, 0.032, 0.022)), matte_c, coll, 0.004)
-    make_box("Dogma_Derailleur", p2b(546, 1595, 502), Vector((0.022, 0.058, 0.042)), gloss_c, coll, 0.005)
-    make_straight_tube("Dogma_ChainTop", p2b(548, 1708, 925), p2b(548, 1732, 520), 0.0028, brake_m, coll, 8)
-    make_straight_tube("Dogma_ChainBot", p2b(548, 1518, 925), p2b(548, 1588, 505), 0.0028, brake_m, coll, 8)
+    make_straight_tube("Dogma_CrankR", p2b_bike(553, 1610, 925), p2b_bike(553, 1480, 1030), 0.010, gloss_c, coll, 16)
+    make_straight_tube("Dogma_CrankL", p2b_bike(455, 1610, 925), p2b_bike(455, 1740, 820), 0.010, gloss_c, coll, 16)
+    make_box("Dogma_PedalR", p2b_bike(576, 1480, 1030), Vector((0.044, 0.032, 0.022)), matte_c, coll, 0.004)
+    make_box("Dogma_PedalL", p2b_bike(432, 1740, 820), Vector((0.044, 0.032, 0.022)), matte_c, coll, 0.004)
+    make_box("Dogma_Derailleur", p2b_bike(546, 1595, 502), Vector((0.022, 0.058, 0.042)), gloss_c, coll, 0.005)
+    make_straight_tube("Dogma_ChainTop", p2b_bike(548, 1708, 925), p2b_bike(548, 1732, 520), 0.0028, brake_m, coll, 8)
+    make_straight_tube("Dogma_ChainBot", p2b_bike(548, 1518, 925), p2b_bike(548, 1588, 505), 0.0028, brake_m, coll, 8)
 
 
 BUILTIN_BUILDERS: dict[str, Callable[[str, tuple[Vector, Vector, Vector, Vector], list[bpy.types.Object], bpy.types.Collection], None]] = {

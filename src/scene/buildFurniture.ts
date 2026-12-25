@@ -557,62 +557,62 @@ export function buildNobleFurniture(
   lampShade.castShadow = true;
   g.add(lampShade);
 
-  // 1a-band: Continuous Horizontal Handleless Dark-Walnut Band Cabinet (Z: 1620..2000 — replaces glass vitrine)
-  g.add(box(255, 255, 735, 1310, 1620, 2000, walnutWood));
+  // 1a-band: Continuous Horizontal Handleless Dark-Walnut Band Cabinet (Z: 1620..2070 — flush w/ raised overhead cab)
+  g.add(box(255, 255, 735, 1310, 1620, 2070, walnutWood));
   for (const [by1, by2] of [
     [260, 604],
     [610, 954],
     [960, 1304],
   ] as const) {
-    g.add(box(735, by1, 755, by2, 1632, 1994, espressoCap));
+    g.add(box(735, by1, 755, by2, 1632, 2064, espressoCap));
     g.add(box(736, by1, 745, by2, 1620, 1632, matteBlack)); // Recessed underside finger pull gap
   }
 
-  // Unified Divider Panel below Z 2000 separating sideboard from Dogma F12 bike bay (Y: 1310..1325)
-  g.add(box(255, 1310, 755, 1325, 0, 2000, matteWhite));
+  // Unified Divider Panel below Z 2070 separating sideboard from Dogma F12 bike bay (Y: 1310..1325)
+  g.add(box(255, 1310, 755, 1325, 0, 2070, matteWhite));
 
-  // 1a-top & Bike Overhead CONNECTED as ONE continuous 4-panel handleless matte-cream cabinet run (Y: 255..2420, Z: 2000..2550)
-  g.add(box(255, 255, 272, 2420, 2000, 2550, matteWhite)); // Continuous back panel
-  g.add(box(272, 255, 735, 272, 2000, 2550, matteWhite)); // North cheek
-  g.add(box(272, 2404, 735, 2420, 2000, 2550, matteWhite)); // South cheek
-  g.add(box(272, 272, 735, 2404, 2000, 2020, matteWhite)); // Bottom deck
+  // 1a-top & Bike Overhead CONNECTED as ONE continuous 4-panel handleless matte-cream cabinet run (Y: 255..2420, Z: 2070..2550)
+  g.add(box(255, 255, 272, 2420, 2070, 2550, matteWhite)); // Continuous back panel
+  g.add(box(272, 255, 735, 272, 2070, 2550, matteWhite)); // North cheek
+  g.add(box(272, 2404, 735, 2420, 2070, 2550, matteWhite)); // South cheek
+  g.add(box(272, 272, 735, 2404, 2070, 2090, matteWhite)); // Bottom deck
   g.add(box(272, 272, 735, 2404, 2532, 2550, matteWhite)); // Top cap
   // Left (north) static connected sideboard top section (2 uniform handleless cream panels: Y 255..1335)
-  g.add(box(272, 272, 735, 1335, 2020, 2532, matteWhite));
-  g.add(box(735, 259, 755, 795, 2006, 2544, creamPanel));
-  g.add(box(735, 801, 755, 1335, 2006, 2544, creamPanel));
+  g.add(box(272, 272, 735, 1335, 2090, 2532, matteWhite));
+  g.add(box(735, 259, 755, 795, 2076, 2544, creamPanel));
+  g.add(box(735, 801, 755, 1335, 2076, 2544, creamPanel));
   // Interior bike-bay dividers & gear (Y: 1335..2420, visible when south 2 connected doors open)
-  g.add(box(272, 1862, 730, 1878, 2020, 2532, matteWhite)); // Center divider
-  g.add(box(272, 1336, 725, 1862, 2255, 2273, matteWhite)); // Interior mid shelf (north bay)
-  g.add(box(360, 1400, 410, 2340, 1994, 2000, warmLed, false, false)); // Under-cabinet LED illuminating F12
+  g.add(box(272, 1862, 730, 1878, 2090, 2532, matteWhite)); // Center divider
+  g.add(box(272, 1336, 725, 1862, 2305, 2323, matteWhite)); // Interior mid shelf (north bay)
+  g.add(box(360, 1400, 410, 2340, 2064, 2070, warmLed, false, false)); // Under-cabinet LED illuminating F12
   // Cycling gear inside cabinet (visible when doors open)
   const bikeHelmet = new THREE.Mesh(
     new THREE.SphereGeometry(0.115, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.6),
     dogmaMatteBlack
   );
   bikeHelmet.scale.set(0.95, 0.88, 1.18);
-  bikeHelmet.position.copy(p2w(500, 1560, 2052));
+  bikeHelmet.position.copy(p2w(500, 1560, 2122));
   g.add(bikeHelmet);
-  g.add(box(445, 1445, 555, 1500, 2020, 2052, dogmaGlossBlack)); // Helmet aero visor edge
-  g.add(box(405, 1695, 615, 1760, 2020, 2110, dogmaMatteBlack)); // Cycling shoe L
-  g.add(box(405, 1775, 615, 1840, 2020, 2110, dogmaMatteBlack)); // Cycling shoe R
-  g.add(box(350, 1960, 650, 2260, 2020, 2140, bikeCarbon)); // Spare tire box
-  g.add(box(360, 1980, 640, 2280, 2140, 2240, darkGreyMetal)); // Compact tool case
-  g.add(box(365, 1420, 635, 1740, 2273, 2405, dogmaMatteBlack)); // Spare helmet/kit box on upper shelf
+  g.add(box(445, 1445, 555, 1500, 2090, 2122, dogmaGlossBlack)); // Helmet aero visor edge
+  g.add(box(405, 1695, 615, 1760, 2090, 2180, dogmaMatteBlack)); // Cycling shoe L
+  g.add(box(405, 1775, 615, 1840, 2090, 2180, dogmaMatteBlack)); // Cycling shoe R
+  g.add(box(350, 1960, 650, 2260, 2090, 2210, bikeCarbon)); // Spare tire box
+  g.add(box(360, 1980, 640, 2280, 2210, 2310, darkGreyMetal)); // Compact tool case
+  g.add(box(365, 1420, 635, 1740, 2323, 2455, dogmaMatteBlack)); // Spare helmet/kit box on upper shelf
   // Interactive pair of handleless south top doors seamlessly flush with sideboard top doors (Y: 1341..2416)
   {
     const id = 'foyer-bike-overhead-doors';
     const hitMeshes: THREE.Object3D[] = [];
     const northDoor = new THREE.Group();
-    const northBase = p2w(742, 1341, 2006);
+    const northBase = p2w(742, 1341, 2076);
     northDoor.position.copy(northBase);
-    hitMeshes.push(addLocalBox(northDoor, 742, 1341, 2006, 735, 1341, 755, 1875, 2006, 2544, creamPanel, id));
+    hitMeshes.push(addLocalBox(northDoor, 742, 1341, 2076, 735, 1341, 755, 1875, 2076, 2544, creamPanel, id));
     g.add(northDoor);
 
     const southDoor = new THREE.Group();
-    const southBase = p2w(742, 2416, 2006);
+    const southBase = p2w(742, 2416, 2076);
     southDoor.position.copy(southBase);
-    hitMeshes.push(addLocalBox(southDoor, 742, 2416, 2006, 735, 1881, 755, 2416, 2006, 2544, creamPanel, id));
+    hitMeshes.push(addLocalBox(southDoor, 742, 2416, 2076, 735, 1881, 755, 2416, 2076, 2544, creamPanel, id));
     g.add(southDoor);
 
     interactiveFurniture.push({
@@ -629,12 +629,29 @@ export function buildNobleFurniture(
     });
   }
 
-  // Floor tray & vertical wall mount channel
-  g.add(box(260, 1325, 750, 2415, 1, 6, darkGreyMetal, false, true)); // Floor tray outline
-  g.add(box(475, 1320, 535, 1345, 150, 1920, darkGreyMetal)); // Vertical wall tire channel
-  g.add(box(490, 1345, 520, 1430, 1845, 1875, chrome)); // Top hook
+  // Elevated bike-bay wooden base deck (Z: 160..178) leaving 16 cm open slipper cubby (Z: 0..160) underneath
+  g.add(box(255, 1325, 755, 2415, 160, 178, walnutWood)); // Floating elevated shelf
+  g.add(box(270, 1335, 735, 2405, 178, 183, darkGreyMetal, false, true)); // Protective mat on raised deck
+  g.add(box(300, 1380, 330, 2360, 154, 160, warmLed, false, false)); // Under-shelf recessed LED illuminating slippers
+  // 3 neat pairs of indoor slippers on the oak floor inside the 16 cm slipper bay
+  const slipperMats = [taupeFabric, creamPanel, shoeWhite];
+  [1520, 1780, 2060].forEach((sy, idx) => {
+    const sm = slipperMats[idx % slipperMats.length];
+    for (const dy of [-46, 46]) {
+      g.add(box(430, sy + dy - 34, 670, sy + dy + 34, 2, 16, shoeWhite)); // Cushioned sole
+      g.add(box(485, sy + dy - 32, 600, sy + dy + 32, 16, 48, sm)); // Open-toe strap upper
+    }
+  });
 
-  // Pinarello Dogma F12 Rim Brake — Black on Black (BoB), hanging nose-up (X: 285..725, Y: 1340..2260, Z: 180..1850)
+  // 20 cm wide vertical walnut wheel-cover panel flush with display cabinet (X: 735..755, Y: 1325..1525, Z: 160..2070)
+  g.add(box(735, 1325, 755, 1519, 160, 2070, walnutWood)); // Main 20 cm wheel cover panel
+  g.add(box(735, 1519, 755, 1525, 160, 2070, espressoCap)); // Exposed south edge trim
+
+  // Elevated vertical wall mount channel & top hook (+160 mm)
+  g.add(box(475, 1325, 535, 1350, 310, 2060, darkGreyMetal)); // Vertical wall tire channel
+  g.add(box(490, 1350, 520, 1435, 2005, 2035, chrome)); // Top hook
+
+  // Pinarello Dogma F12 Rim Brake — Black on Black (BoB), hanging nose-up (+160 mm elevated, Z: 338..2012)
   // Deep-section 50mm carbon aero wheelset (rim-brake tracks, NO disc rotors)
   const bikeHeroGroup = new THREE.Group();
   bikeHeroGroup.name = 'Hero_RoadBike_DogmaF12';
@@ -743,6 +760,7 @@ export function buildNobleFurniture(
   bikeHeroGroup.add(box(536, 1565, 556, 1625, 480, 520, dogmaGlossBlack)); // Rear derailleur cage
   bikeHeroGroup.add(tube(548, 1705, 925, 548, 1732, 520, 2.5, darkGreyMetal)); // Upper chain run
   bikeHeroGroup.add(tube(548, 1520, 925, 548, 1590, 505, 2.5, darkGreyMetal)); // Lower chain run
+  bikeHeroGroup.position.y = 0.16; // Elevate bike by exact 16 cm for under-bay slipper storage
   g.add(bikeHeroGroup);
 
   // 1b. Location A — Full-Height Vertical Shoe Cabinet (IKEA BISSA 905.302.22 style, X: 1620..1900, Y: 2340..2960, Z: 0..2550)

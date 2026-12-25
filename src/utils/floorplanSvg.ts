@@ -261,6 +261,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(255)}" y="${py(1325)}" width="${sc(500)}" height="${sc(1095)}" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 4"/>`
   );
+  // 20 cm (200 mm) front walnut wheel-cover panel flush with display cabinet
+  svgParts.push(
+    `<rect x="${px(735)}" y="${py(1325)}" width="${sc(20)}" height="${sc(200)}" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>`
+  );
   // Connected top overhead cabinet spanning continuously over Sideboard + Bike Bay (Y: 255..2420)
   svgParts.push(
     `<rect x="${px(255)}" y="${py(255)}" width="${sc(500)}" height="${sc(2165)}" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6 3"/>`
@@ -285,7 +289,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(505)}" y="${py(2210)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>`
   );
   svgParts.push(
-    `<text x="${px(505)}" y="${py(2310)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">(500×1100 · H2000)</text>`
+    `<text x="${px(505)}" y="${py(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 200 COVER</text>`
   );
 
   // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: Full-height 640×380×2550 aligned w/ TV cab, double wood doors)
