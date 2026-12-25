@@ -564,39 +564,91 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     parts.push(`<rect x="${ex(1286)}" y="${ez(1488)}" width="${sc(1006)}" height="${sc(185)}" fill="url(#ledGlowDown)"/>`);
     parts.push(`<rect x="${ex(1286)}" y="${ez(1500)}" width="${sc(1006)}" height="${sc(10)}" fill="#fef08a"/>`);
 
-    // Horizontal Matte-Black Track Power Rail (Y: 620..1040, Z: 1200..1255)
+    // Centered Matte-Black Horizontal Track Power Rail (centered at Y=782 -> Y: 562..1002, Z: 1200..1255)
     parts.push(
-      `<rect x="${ex(1040)}" y="${ez(1255)}" width="${sc(420)}" height="${sc(55)}" rx="3" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>`
+      `<rect x="${ex(1002)}" y="${ez(1255)}" width="${sc(440)}" height="${sc(55)}" rx="3" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>`
     );
-    for (const py of [690, 830, 970]) {
+    for (const py of [642, 782, 922]) {
       parts.push(`<circle cx="${ex(py)}" cy="${ez(1228)}" r="${sc(20)}" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>`);
     }
     parts.push(
-      `<text x="${ex(830)}" y="${ez(1292)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">TRACK POWER RAIL</text>`
+      `<text x="${ex(782)}" y="${ez(1292)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">CENTERED TRACK POWER RAIL</text>`
     );
 
-    // Metallic Mushroom Table Lamp (Y: 1120, resting on Z=950)
+    // Left (Y=1145): Sculptural Japandi Akari Lantern Table Lamp
     parts.push(
-      `<rect x="${ex(1140)}" y="${ez(1088)}" width="${sc(40)}" height="${sc(138)}" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>`
+      `<rect x="${ex(1199)}" y="${ez(1015)}" width="${sc(108)}" height="${sc(65)}" rx="4" fill="#3a281c" stroke="#1f150e" stroke-width="1"/>`
     );
     parts.push(
-      `<path d="M ${ex(1208)} ${ez(1084)} A ${sc(88)} ${sc(88)} 0 0 1 ${ex(1032)} ${ez(1084)} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`
+      `<rect x="${ex(1176)}" y="${ez(1029)}" width="${sc(62)}" height="${sc(14)}" rx="2" fill="#d97706" fill-opacity="0.85"/>`
     );
     parts.push(
-      `<text x="${ex(1120)}" y="${ez(1202)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#f5e6d3" text-anchor="middle">LAMP</text>`
+      `<ellipse cx="${ex(1145)}" cy="${ez(1145)}" rx="${sc(88)}" ry="${sc(116)}" fill="#f8f2e4" stroke="#78716c" stroke-width="1.1"/>`
+    );
+    for (const [rz, rxMm] of [
+      [1095, 80],
+      [1145, 88],
+      [1195, 80],
+    ] as const) {
+      parts.push(
+        `<line x1="${ex(1145 + rxMm)}" y1="${ez(rz)}" x2="${ex(1145 - rxMm)}" y2="${ez(rz)}" stroke="#78716c" stroke-width="0.9" stroke-opacity="0.7"/>`
+      );
+    }
+    parts.push(
+      `<rect x="${ex(1174)}" y="${ez(1270)}" width="${sc(58)}" height="${sc(16)}" rx="2" fill="#3a281c"/>`
+    );
+    parts.push(
+      `<text x="${ex(1145)}" y="${ez(1312)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">LANTERN LAMP</text>`
     );
 
-    // Wall-Mounted Hot-Water Dispenser (Y: 360..490, Z: 1090..1345) + Drip Tray + Mug
+    // Center (Y: 635..930): Walnut Serving Tray + Pour-Over Coffee Set
     parts.push(
-      `<rect x="${ex(490)}" y="${ez(1345)}" width="${sc(130)}" height="${sc(255)}" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>`
+      `<rect x="${ex(930)}" y="${ez(976)}" width="${sc(295)}" height="${sc(26)}" rx="2" fill="#8b6240" stroke="#2d1f16" stroke-width="0.9"/>`
     );
-    parts.push(`<rect x="${ex(474)}" y="${ez(1325)}" width="${sc(98)}" height="${sc(50)}" rx="2" fill="#38bdf8" fill-opacity="0.75"/>`);
-    parts.push(`<rect x="${ex(480)}" y="${ez(1090)}" width="${sc(110)}" height="${sc(12)}" fill="#475569"/>`);
+    // Matte-black gooseneck kettle (Y=840)
     parts.push(
-      `<rect x="${ex(460)}" y="${ez(1185)}" width="${sc(70)}" height="${sc(95)}" rx="4" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>`
+      `<polygon points="${ex(898)},${ez(964)} ${ex(782)},${ez(964)} ${ex(796)},${ez(1089)} ${ex(884)},${ez(1089)}" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>`
     );
     parts.push(
-      `<text x="${ex(425)}" y="${ez(1378)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">DISPENSER</text>`
+      `<circle cx="${ex(840)}" cy="${ez(1098)}" r="${sc(11)}" fill="#5c3e2a"/>`
+    );
+    parts.push(
+      `<polyline points="${ex(788)},${ez(985)} ${ex(745)},${ez(1068)} ${ex(738)},${ez(1092)}" fill="none" stroke="#181a1f" stroke-width="${sc(10)}" stroke-linecap="round"/>`
+    );
+    parts.push(
+      `<polyline points="${ex(895)},${ez(1068)} ${ex(916)},${ez(1048)} ${ex(898)},${ez(998)}" fill="none" stroke="#181a1f" stroke-width="${sc(10)}" stroke-linecap="round"/>`
+    );
+    // Smoked-glass carafe (Y=715)
+    parts.push(
+      `<rect x="${ex(760)}" y="${ez(1008)}" width="${sc(90)}" height="${sc(44)}" rx="3" fill="#3a281c"/>`
+    );
+    parts.push(
+      `<polygon points="${ex(762)},${ez(964)} ${ex(668)},${ez(964)} ${ex(679)},${ez(1072)} ${ex(751)},${ez(1072)}" fill="#475569" fill-opacity="0.48" stroke="#cbd5e1" stroke-width="0.9"/>`
+    );
+    // 2 stoneware cups (Y=665 & Y=760)
+    parts.push(
+      `<rect x="${ex(696)}" y="${ez(1024)}" width="${sc(52)}" height="${sc(60)}" rx="3" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>`
+    );
+    parts.push(
+      `<text x="${ex(782)}" y="${ez(1134)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#f5e6d3" text-anchor="middle">POUR-OVER SET</text>`
+    );
+
+    // Right (Y: 325..565): Stacked Art Books + Ceramic Vase w/ Botanical Stems + Brass Catch-All Dish
+    parts.push(`<rect x="${ex(525)}" y="${ez(978)}" width="${sc(195)}" height="${sc(28)}" rx="2" fill="#eae4d8" stroke="#64748b" stroke-width="0.8"/>`);
+    parts.push(`<rect x="${ex(515)}" y="${ez(1002)}" width="${sc(175)}" height="${sc(24)}" rx="2" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>`);
+    parts.push(`<rect x="${ex(459)}" y="${ez(1147)}" width="${sc(88)}" height="${sc(145)}" rx="6" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>`);
+    parts.push(`<rect x="${ex(437)}" y="${ez(1191)}" width="${sc(44)}" height="${sc(45)}" rx="3" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>`);
+    for (const [ty, tz] of [
+      [380, 1320],
+      [428, 1335],
+      [452, 1295],
+    ] as const) {
+      parts.push(`<line x1="${ex(415)}" y1="${ez(1185)}" x2="${ex(ty)}" y2="${ez(tz)}" stroke="#8b6240" stroke-width="1.8"/>`);
+      parts.push(`<circle cx="${ex(ty)}" cy="${ez(tz)}" r="${sc(18)}" fill="#52796f"/>`);
+    }
+    parts.push(`<rect x="${ex(578)}" y="${ez(966)}" width="${sc(96)}" height="${sc(16)}" rx="4" fill="#3a281c" stroke="#eab308" stroke-width="1"/>`);
+    parts.push(
+      `<text x="${ex(435)}" y="${ez(1390)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#fde68a" text-anchor="middle">VASE &amp; BOOKS</text>`
     );
 
     // Lower Dark-Walnut Band Cabinet (Z: 1500..1750, H=250 mm, D=440 mm) — 1 Handleless Lift Door

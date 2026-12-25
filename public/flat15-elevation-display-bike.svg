@@ -193,19 +193,40 @@
 <rect x="1445.26" y="812.5" width="10.46" height="250.25" fill="#4c3222"/>
 <rect x="986.62" y="817.96" width="457.73" height="84.17" fill="url(#ledGlowDown)"/>
 <rect x="986.62" y="812.5" width="457.73" height="4.55" fill="#fef08a"/>
-<rect x="1098.55" y="923.98" width="191.1" height="25.03" rx="3" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>
-<circle cx="1257.8" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
-<circle cx="1194.1" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
-<circle cx="1130.4" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
-<text x="1194.1" y="907.14" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">TRACK POWER RAIL</text>
-<rect x="1053.05" y="999.96" width="18.2" height="62.79" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="0.9"/>
-<path d="M 1022.11 1001.78 A 40.04 40.04 0 0 1 1102.19 1001.78 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-<text x="1062.15" y="948.09" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#f5e6d3" text-anchor="middle">LAMP</text>
-<rect x="1348.8" y="883.02" width="59.15" height="116.03" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>
-<rect x="1356.08" y="892.13" width="44.59" height="22.75" rx="2" fill="#38bdf8" fill-opacity="0.75"/>
-<rect x="1353.35" y="999.05" width="50.05" height="5.46" fill="#475569"/>
-<rect x="1362.45" y="955.82" width="31.85" height="43.23" rx="4" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>
-<text x="1378.38" y="868.01" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">DISPENSER</text>
+<rect x="1115.84" y="923.98" width="200.2" height="25.03" rx="3" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>
+<circle cx="1279.64" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
+<circle cx="1215.94" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
+<circle cx="1152.24" cy="936.26" r="9.1" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
+<text x="1215.94" y="907.14" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">CENTERED TRACK POWER RAIL</text>
+<rect x="1026.2" y="1033.17" width="49.14" height="29.57" rx="4" fill="#3a281c" stroke="#1f150e" stroke-width="1"/>
+<rect x="1036.67" y="1026.81" width="28.21" height="6.37" rx="2" fill="#d97706" fill-opacity="0.85"/>
+<ellipse cx="1050.78" cy="974.02" rx="40.04" ry="52.78" fill="#f8f2e4" stroke="#78716c" stroke-width="1.1"/>
+<line x1="1014.38" y1="996.77" x2="1087.18" y2="996.77" stroke="#78716c" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="1010.74" y1="974.02" x2="1090.82" y2="974.02" stroke="#78716c" stroke-width="0.9" stroke-opacity="0.7"/>
+<line x1="1014.38" y1="951.27" x2="1087.18" y2="951.27" stroke="#78716c" stroke-width="0.9" stroke-opacity="0.7"/>
+<rect x="1037.58" y="917.15" width="26.39" height="7.28" rx="2" fill="#3a281c"/>
+<text x="1050.78" y="898.04" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">LANTERN LAMP</text>
+<rect x="1148.6" y="1050.92" width="134.22" height="11.83" rx="2" fill="#8b6240" stroke="#2d1f16" stroke-width="0.9"/>
+<polygon points="1163.16,1056.38 1215.94,1056.38 1209.57,999.5 1169.53,999.5" fill="#181a1f" stroke="#475569" stroke-width="0.9"/>
+<circle cx="1189.55" cy="995.41" r="5" fill="#5c3e2a"/>
+<polyline points="1213.21,1046.83 1232.78,1009.06 1235.96,998.14" fill="none" stroke="#181a1f" stroke-width="4.55" stroke-linecap="round"/>
+<polyline points="1164.53,1009.06 1154.97,1018.16 1163.16,1040.91" fill="none" stroke="#181a1f" stroke-width="4.55" stroke-linecap="round"/>
+<rect x="1225.95" y="1036.36" width="40.95" height="20.02" rx="3" fill="#3a281c"/>
+<polygon points="1225.04,1056.38 1267.81,1056.38 1262.81,1007.24 1230.05,1007.24" fill="#475569" fill-opacity="0.48" stroke="#cbd5e1" stroke-width="0.9"/>
+<rect x="1255.07" y="1029.08" width="23.66" height="27.3" rx="3" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>
+<text x="1215.94" y="979.03" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#f5e6d3" text-anchor="middle">POUR-OVER SET</text>
+<rect x="1332.88" y="1050.01" width="88.73" height="12.74" rx="2" fill="#eae4d8" stroke="#64748b" stroke-width="0.8"/>
+<rect x="1337.42" y="1039.09" width="79.63" height="10.92" rx="2" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
+<rect x="1362.9" y="973.12" width="40.04" height="65.98" rx="6" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>
+<rect x="1372.91" y="953.1" width="20.02" height="20.48" rx="3" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>
+<line x1="1382.92" y1="955.82" x2="1398.85" y2="894.4" stroke="#8b6240" stroke-width="1.8"/>
+<circle cx="1398.85" cy="894.4" r="8.19" fill="#52796f"/>
+<line x1="1382.92" y1="955.82" x2="1377.01" y2="887.57" stroke="#8b6240" stroke-width="1.8"/>
+<circle cx="1377.01" cy="887.57" r="8.19" fill="#52796f"/>
+<line x1="1382.92" y1="955.82" x2="1366.09" y2="905.77" stroke="#8b6240" stroke-width="1.8"/>
+<circle cx="1366.09" cy="905.77" r="8.19" fill="#52796f"/>
+<rect x="1308.76" y="1055.47" width="43.68" height="7.28" rx="4" fill="#3a281c" stroke="#eab308" stroke-width="1"/>
+<text x="1373.83" y="862.55" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#fde68a" text-anchor="middle">VASE &amp; BOOKS</text>
 <rect x="975.7" y="698.75" width="480.03" height="113.75" fill="#1e1e1e"/>
 <rect x="978.43" y="701.48" width="475.02" height="105.56" fill="url(#walnutGrad)" stroke="#2d1f16" stroke-width="1"/>
 <polyline points="978.43,807.04 1215.94,701.48 1453.45,807.04" fill="none" stroke="#fde68a" stroke-width="0.95" stroke-dasharray="6 5" stroke-opacity="0.65"/>

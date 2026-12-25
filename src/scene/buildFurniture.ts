@@ -594,28 +594,96 @@ export function buildNobleFurniture(
 
   // 1. FOYER (Plan A & Plan C): Handleless Matte-Cream & Dark-Walnut Coffee-Bar Sideboard + Connected Top Cabinets (Y: 255..2420)
   if (isPlanC) {
-    // 1a-lower (Plan C): Bottom cabinets H750 (2 equal tall doors, NO bottom drawers) + 2-drawer row H200 (counter top Z=950)
+    // 1a-lower (Plan C): Hollow bottom cabinets H750 (2 interactive tall doors) + 2 interactive pull-out drawers H200 (counter top Z=950)
     g.add(box(270, 255, 740, 1310, 2, 36, espressoCap)); // Base plinth
-    g.add(box(255, 255, 735, 1310, 36, 750, matteWhite)); // Bottom cabinet carcass (Z: 36..750)
-    // Center vertical shadow gap spanning bottom tall doors + upper drawer row
-    g.add(box(736, 777, 744, 789, 40, 922, matteBlack));
-    // 2 equal tall handleless matte-cream bottom doors (Y: 262..777 and Y: 789..1304, Z: 40..734)
-    for (const [dy1, dy2] of [
-      [262, 777],
-      [789, 1304],
-    ] as const) {
-      g.add(box(735, dy1, 755, dy2, 40, 734, creamPanel));
-      g.add(box(736, dy1, 745, dy2, 734, 750, matteBlack)); // Top finger pull shadow gap
+    // Hollow bottom cabinet carcass (Z: 36..750)
+    g.add(box(255, 255, 272, 1310, 36, 750, matteWhite)); // Back panel
+    g.add(box(272, 255, 735, 272, 36, 750, matteWhite)); // North side cheek
+    g.add(box(272, 1293, 735, 1310, 36, 750, matteWhite)); // South side cheek
+    g.add(box(272, 775, 735, 791, 36, 750, matteWhite)); // Center vertical divider
+    g.add(box(272, 272, 735, 1293, 36, 54, matteWhite)); // Bottom deck
+    g.add(box(272, 272, 735, 1293, 734, 750, matteWhite)); // Top divider under drawer cavity
+    g.add(box(272, 272, 720, 775, 385, 401, matteWhite)); // North interior mid shelf
+    g.add(box(272, 791, 720, 1293, 385, 401, matteWhite)); // South interior mid shelf
+    // Interior storage boxes & tableware visible when tall doors open
+    g.add(box(330, 315, 650, 560, 54, 240, accentGold));
+    g.add(box(330, 580, 650, 745, 54, 210, creamPanel));
+    g.add(box(330, 835, 650, 1080, 54, 260, taupeFabric));
+    g.add(box(340, 1105, 650, 1265, 54, 225, matteWhite));
+    g.add(box(350, 330, 640, 580, 401, 560, creamPanel));
+    const lowerPlateStack = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.095, 0.11, 20), ceramicCream);
+    lowerPlateStack.position.copy(p2w(490, 960, 456));
+    g.add(lowerPlateStack);
+    g.add(box(360, 1090, 640, 1255, 401, 575, accentBlue));
+
+    // Interactive Bottom Tall Double Doors (Z: 40..734, swinging outward East +X)
+    {
+      const id = 'display-bottom-doors';
+      const hitMeshes: THREE.Object3D[] = [];
+      const northDoor = new THREE.Group();
+      const northBase = p2w(745, 266, 40);
+      northDoor.position.copy(northBase);
+      hitMeshes.push(addLocalBox(northDoor, 745, 266, 40, 735, 262, 755, 777, 40, 734, creamPanel, id));
+      g.add(northDoor);
+
+      const southDoor = new THREE.Group();
+      const southBase = p2w(745, 1300, 40);
+      southDoor.position.copy(southBase);
+      hitMeshes.push(addLocalBox(southDoor, 745, 1300, 40, 735, 789, 755, 1304, 40, 734, creamPanel, id));
+      g.add(southDoor);
+
+      interactiveFurniture.push({
+        id,
+        name: 'Display Bottom Tall Doors',
+        hitMeshes,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [
+          { group: northDoor, kind: 'hinge', basePos: northBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
+          { group: southDoor, kind: 'hinge', basePos: southBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+        ],
+      });
     }
-    // Row of 2 drawers on top of bottom cabinets (Z: 750..922) + walnut countertop (Z: 922..950)
-    g.add(box(255, 255, 735, 1310, 750, 922, matteWhite));
-    for (const [dy1, dy2] of [
-      [262, 777],
-      [789, 1304],
+
+    // Hollow drawer cavity (Z: 750..922)
+    g.add(box(255, 255, 272, 1310, 750, 922, matteWhite)); // Back panel
+    g.add(box(272, 255, 735, 272, 750, 922, matteWhite)); // North cheek
+    g.add(box(272, 1293, 735, 1310, 750, 922, matteWhite)); // South cheek
+    g.add(box(272, 775, 735, 791, 750, 922, matteWhite)); // Center divider
+    g.add(box(736, 777, 744, 789, 40, 922, matteBlack)); // Center vertical shadow gap
+
+    // 2 Independently Interactive Pull-Out Drawers (sliding outward East +X by 320 mm)
+    for (const [id, name, dy1, dy2, boxY1, boxY2] of [
+      ['display-drawer-north', 'Display Top Drawer (Right)', 262, 777, 280, 765],
+      ['display-drawer-south', 'Display Top Drawer (Left)', 789, 1304, 800, 1285],
     ] as const) {
-      g.add(box(735, dy1, 755, dy2, 756, 908, creamPanel));
-      g.add(box(736, dy1, 745, dy2, 908, 922, matteBlack)); // Top drawer finger pull channel
+      const dGroup = new THREE.Group();
+      const basePos = p2w(745, (dy1 + dy2) / 2, 832);
+      dGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      const addD = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
+        hits.push(addLocalBox(dGroup, 745, (dy1 + dy2) / 2, 832, x1, y1, x2, y2, z1, z2, mat, id));
+      };
+      addD(735, dy1, 755, dy2, 756, 908, creamPanel); // Front fascia
+      addD(295, boxY1, 735, boxY2, 762, 776, matteWhite); // Drawer bottom
+      addD(295, boxY1, 735, boxY1 + 14, 776, 888, matteWhite); // Side N
+      addD(295, boxY2 - 14, 735, boxY2, 776, 888, matteWhite); // Side S
+      addD(295, boxY1, 309, boxY2, 776, 888, matteWhite); // Back
+      addD(510, boxY1 + 14, 522, boxY2 - 14, 776, 855, platformOak); // Organizer divider
+      addD(309, (boxY1 + boxY2) / 2 - 6, 735, (boxY1 + boxY2) / 2 + 6, 776, 855, platformOak); // Cross divider
+      g.add(dGroup);
+      interactiveFurniture.push({
+        id,
+        name,
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: dGroup, kind: 'slide', basePos, slideOffsetWorld: new THREE.Vector3(0.32, 0, 0) }],
+      });
     }
+
     g.add(box(255, 255, 762, 1310, 922, 950, walnutWood)); // Walnut countertop (top at exact Z=950)
 
     // 1a-mid (Plan C): Open coffee-bar niche (H550, Z: 950..1500), cheeks aligned to D440 bands above (X: 255..695)
@@ -623,44 +691,194 @@ export function buildNobleFurniture(
     g.add(box(255, 255, 695, 278, 950, 1500, walnutWood)); // North walnut side cheek (D440)
     g.add(box(255, 1288, 695, 1310, 950, 1500, walnutWood)); // South walnut side cheek (D440)
     g.add(box(315, 280, 342, 1286, 1488, 1500, warmLed, false, false)); // Concealed warm LED under lift band
-    // Matte-black horizontal track power rail (Y: 620..1040, Z: 1200..1255)
-    g.add(box(285, 620, 312, 1040, 1200, 1255, matteBlack));
-    for (const py of [690, 830, 970]) {
+
+    // Centered matte-black horizontal track power rail (centered at Y=782 -> Y: 562..1002, Z: 1200..1255)
+    g.add(box(285, 562, 312, 1002, 1200, 1255, matteBlack));
+    for (const py of [642, 782, 922]) {
       const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.018, 16), darkGreyMetal);
       sock.rotation.z = Math.PI / 2;
       sock.position.copy(p2w(316, py, 1228));
       g.add(sock);
     }
-    // Compact wall-mounted matte-black instant hot-water dispenser (Y: 360..490, Z: 1090..1345) + ceramic mug
-    g.add(box(285, 360, 425, 490, 1090, 1345, matteBlack));
-    g.add(box(425, 376, 431, 474, 1275, 1325, laptopScreenMat)); // Digital display screen
-    g.add(box(310, 370, 455, 480, 1078, 1090, darkGreyMetal)); // Drip tray
-    const waterMug = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.032, 0.095, 16), ceramicCream);
-    waterMug.position.copy(p2w(405, 425, 1138));
-    g.add(waterMug);
-    // Minimalist metallic mushroom table lamp on walnut counter (Y: 1120, resting on Z=950)
-    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 0.14, 16), chrome);
-    lampStem.position.copy(p2w(520, 1120, 1020));
-    g.add(lampStem);
-    const lampShade = new THREE.Mesh(new THREE.SphereGeometry(0.088, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), chrome);
-    lampShade.position.copy(p2w(520, 1120, 1084));
-    lampShade.castShadow = true;
-    g.add(lampShade);
 
-    // 1a-band-lower (Plan C): H250 × D440 dark-walnut band cabinet (Z: 1500..1750, X: 255..695) w/ 1 handleless lift door
-    g.add(box(255, 255, 675, 1310, 1500, 1750, walnutWood));
-    g.add(box(675, 260, 695, 1304, 1512, 1744, espressoCap));
-    g.add(box(676, 260, 685, 1304, 1500, 1512, matteBlack)); // Underside finger pull gap
-
-    // 1a-band-upper (Plan C): H320 × D440 dark-walnut band cabinets (Z: 1750..2070, X: 255..695) w/ 2 hinged doors
-    g.add(box(255, 255, 675, 1310, 1750, 2070, walnutWood));
-    g.add(box(676, 777, 685, 789, 1756, 2064, matteBlack)); // Center vertical shadow gap
-    for (const [by1, by2] of [
-      [260, 777],
-      [789, 1304],
+    // Left (Y=1145, X=490): Sculptural Japandi Akari Lantern Table Lamp
+    const lanternBase = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.056, 0.065, 24), espressoCap);
+    lanternBase.position.copy(p2w(490, 1145, 982));
+    lanternBase.castShadow = true;
+    g.add(lanternBase);
+    const lanternCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.032, 0.014, 20), accentGold);
+    lanternCollar.position.copy(p2w(490, 1145, 1022));
+    g.add(lanternCollar);
+    const lanternGlowCore = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.12, 16), warmLed);
+    lanternGlowCore.position.copy(p2w(490, 1145, 1145));
+    g.add(lanternGlowCore);
+    const lanternShade = new THREE.Mesh(new THREE.SphereGeometry(0.088, 22, 16), beddingLight);
+    lanternShade.scale.set(1, 1.32, 1);
+    lanternShade.position.copy(p2w(490, 1145, 1145));
+    lanternShade.castShadow = true;
+    g.add(lanternShade);
+    for (const [rz, rr] of [
+      [1095, 0.080],
+      [1145, 0.089],
+      [1195, 0.080],
     ] as const) {
-      g.add(box(675, by1, 695, by2, 1762, 2064, espressoCap));
-      g.add(box(676, by1, 685, by2, 1750, 1762, matteBlack)); // Underside finger pull gap
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.003, 8, 28), darkBronzeFrame);
+      rib.rotation.x = Math.PI / 2;
+      rib.position.copy(p2w(490, 1145, rz));
+      g.add(rib);
+    }
+    const lanternCap = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 0.016, 20), espressoCap);
+    lanternCap.position.copy(p2w(490, 1145, 1262));
+    g.add(lanternCap);
+
+    // Center (Y: 635..930, X: 375..625): Walnut Serving Tray + Pour-Over Coffee Set
+    g.add(box(375, 635, 625, 930, 950, 964, platformOak));
+    g.add(box(375, 635, 625, 645, 964, 976, espressoCap));
+    g.add(box(375, 920, 625, 930, 964, 976, espressoCap));
+    g.add(box(375, 645, 385, 920, 964, 976, espressoCap));
+    g.add(box(615, 645, 625, 920, 964, 976, espressoCap));
+    // Matte-black gooseneck kettle (Y=840, X=485)
+    const kettleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.058, 0.125, 22), matteBlack);
+    kettleBody.position.copy(p2w(485, 840, 1026));
+    kettleBody.castShadow = true;
+    g.add(kettleBody);
+    const kettleKnob = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 10), walnutWood);
+    kettleKnob.position.copy(p2w(485, 840, 1096));
+    g.add(kettleKnob);
+    g.add(tube(485, 788, 985, 485, 745, 1068, 5, matteBlack)); // Gooseneck spout lower
+    g.add(tube(485, 745, 1068, 485, 738, 1092, 4.5, matteBlack)); // Gooseneck spout tip
+    g.add(tube(485, 895, 1068, 485, 916, 1048, 5.5, matteBlack)); // Handle upper
+    g.add(tube(485, 916, 1048, 485, 898, 998, 5.5, matteBlack)); // Handle lower
+    // Smoked-glass coffee server carafe (Y=715, X=490)
+    const carafeCoffee = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.045, 20), espressoCap);
+    carafeCoffee.position.copy(p2w(490, 715, 986));
+    g.add(carafeCoffee);
+    const carafeGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.047, 0.108, 22), smokedGlass);
+    carafeGlass.position.copy(p2w(490, 715, 1018));
+    g.add(carafeGlass);
+    // 2 stoneware cups (Y=675 & Y=760, X=578)
+    const cup1 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.060, 18), ceramicCream);
+    cup1.position.copy(p2w(578, 675, 994));
+    g.add(cup1);
+    const cup2 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.060, 18), taupeFabric);
+    cup2.position.copy(p2w(578, 760, 994));
+    g.add(cup2);
+
+    // Right (Y: 325..565): Stacked Art Books + Fluted Ceramic Vase w/ Botanical Stems + Brass Catch-All Dish
+    g.add(box(395, 330, 585, 525, 950, 978, creamPanel)); // Lower hardcover book
+    g.add(box(405, 340, 575, 515, 978, 1002, accentRust)); // Upper hardcover book
+    // Ceramic vase resting on books (Y=415, X=455)
+    const vaseBody = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.042, 0.145, 22), ceramicCream);
+    vaseBody.position.copy(p2w(455, 415, 1074));
+    vaseBody.castShadow = true;
+    g.add(vaseBody);
+    const vaseNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.030, 0.045, 20), ceramicCream);
+    vaseNeck.position.copy(p2w(455, 415, 1168));
+    g.add(vaseNeck);
+    for (const [ty, tz, tx] of [
+      [380, 1320, 442],
+      [428, 1335, 468],
+      [452, 1295, 440],
+    ] as const) {
+      g.add(tube(455, 415, 1180, tx, ty, tz, 2.6, walnutWood));
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), accentGreen);
+      leaf.position.copy(p2w(tx, ty, tz));
+      g.add(leaf);
+    }
+    // Small brass-rimmed catch-all dish (Y=530, X=565)
+    const dishBase = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.038, 0.014, 22), darkBronzeFrame);
+    dishBase.position.copy(p2w(565, 530, 957));
+    g.add(dishBase);
+    const dishRim = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.004, 8, 24), accentGold);
+    dishRim.rotation.x = Math.PI / 2;
+    dishRim.position.copy(p2w(565, 530, 964));
+    g.add(dishRim);
+
+    // 1a-band-lower (Plan C): Hollow H250 × D440 dark-walnut band cabinet (Z: 1500..1750, X: 255..695) + Interactive Lift Door
+    g.add(box(255, 255, 272, 1310, 1500, 1750, walnutWood)); // Back
+    g.add(box(272, 255, 675, 272, 1500, 1750, walnutWood)); // North cheek
+    g.add(box(272, 1293, 675, 1310, 1500, 1750, walnutWood)); // South cheek
+    g.add(box(272, 272, 675, 1293, 1500, 1516, walnutWood)); // Bottom
+    g.add(box(272, 272, 675, 1293, 1734, 1750, walnutWood)); // Top
+    // Interior coffee canisters & bowls
+    for (const [cy, mat] of [
+      [380, matteBlack],
+      [510, accentGold],
+      [640, ceramicCream],
+    ] as const) {
+      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.14, 18), mat);
+      can.position.copy(p2w(460, cy, 1586));
+      g.add(can);
+    }
+    const bowlStack = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.052, 0.09, 20), ceramicCream);
+    bowlStack.position.copy(p2w(460, 960, 1561));
+    g.add(bowlStack);
+    g.add(box(350, 1080, 580, 1255, 1516, 1650, creamPanel));
+
+    {
+      const id = 'display-walnut-lift-door';
+      const liftGroup = new THREE.Group();
+      const basePos = p2w(685, 782, 1744);
+      liftGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [
+        addLocalBox(liftGroup, 685, 782, 1744, 675, 260, 695, 1304, 1512, 1744, espressoCap, id),
+      ];
+      g.add(liftGroup);
+      interactiveFurniture.push({
+        id,
+        name: 'Display Walnut Lift Door',
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: liftGroup, kind: 'hingeZ', basePos, closedRotZ: 0, openRotZ: Math.PI * 0.48 }],
+      });
+    }
+
+    // 1a-band-upper (Plan C): Hollow H320 × D440 dark-walnut band cabinets (Z: 1750..2070, X: 255..695) + Interactive 2 Hinged Doors
+    g.add(box(255, 255, 272, 1310, 1750, 2070, walnutWood)); // Back
+    g.add(box(272, 255, 675, 272, 1750, 2070, walnutWood)); // North cheek
+    g.add(box(272, 1293, 675, 1310, 1750, 2070, walnutWood)); // South cheek
+    g.add(box(272, 775, 675, 791, 1750, 2070, walnutWood)); // Center divider
+    g.add(box(272, 272, 675, 1293, 1750, 1766, walnutWood)); // Bottom
+    g.add(box(272, 272, 675, 1293, 2054, 2070, walnutWood)); // Top
+    // Interior storage bins & glassware
+    g.add(box(330, 320, 610, 560, 1766, 1930, taupeFabric));
+    g.add(box(330, 585, 610, 745, 1766, 1920, creamPanel));
+    for (const gy of [880, 965, 1050]) {
+      const tumbler = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.11, 16), smokedGlass);
+      tumbler.position.copy(p2w(460, gy, 1821));
+      g.add(tumbler);
+    }
+    g.add(box(330, 1115, 610, 1265, 1766, 1945, accentGold));
+
+    {
+      const id = 'display-walnut-hinged-doors';
+      const hitMeshes: THREE.Object3D[] = [];
+      const northDoor = new THREE.Group();
+      const northBase = p2w(685, 264, 1762);
+      northDoor.position.copy(northBase);
+      hitMeshes.push(addLocalBox(northDoor, 685, 264, 1762, 675, 260, 695, 777, 1762, 2064, espressoCap, id));
+      g.add(northDoor);
+
+      const southDoor = new THREE.Group();
+      const southBase = p2w(685, 1300, 1762);
+      southDoor.position.copy(southBase);
+      hitMeshes.push(addLocalBox(southDoor, 685, 1300, 1762, 675, 789, 695, 1304, 1762, 2064, espressoCap, id));
+      g.add(southDoor);
+
+      interactiveFurniture.push({
+        id,
+        name: 'Display Walnut Hinged Doors',
+        hitMeshes,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [
+          { group: northDoor, kind: 'hinge', basePos: northBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
+          { group: southDoor, kind: 'hinge', basePos: southBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+        ],
+      });
     }
   } else {
   // 1a-lower (Plan A): Base plinth + matte cream carcass + handleless flush drawer/door fronts with dark shadow gaps (Z: 0..860)
@@ -735,10 +953,47 @@ export function buildNobleFurniture(
   g.add(box(272, 272, 735, 2340, 2532, 2550, creamPanel)); // Main top cap stopping at Y=2340
   g.add(roundedBox(272, 2340, 755, 2420, 2070, 2090, creamPanel, { se: 80 })); // Rounded SE bottom end cap
   g.add(roundedBox(272, 2340, 755, 2420, 2532, 2550, creamPanel, { se: 80 })); // Rounded SE top end cap
-  // Left (north) static connected sideboard top section (2 uniform handleless cream panels: Y 255..1335)
-  g.add(box(272, 272, 735, 1335, 2090, 2532, matteWhite));
-  g.add(box(735, 259, 755, 795, 2076, 2544, creamPanel));
-  g.add(box(735, 801, 755, 1335, 2076, 2544, creamPanel));
+  // Left (north) connected sideboard top section (Y: 255..1335, Z: 2070..2550) — hollow & interactable in Plan C
+  if (isPlanC) {
+    g.add(box(272, 790, 730, 806, 2090, 2532, matteWhite)); // Center vertical divider
+    g.add(box(272, 272, 725, 1335, 2305, 2321, matteWhite)); // Interior mid shelf
+    g.add(box(350, 320, 640, 600, 2090, 2245, accentGold));
+    g.add(box(350, 860, 640, 1140, 2090, 2255, accentBlue));
+    g.add(box(355, 360, 635, 680, 2321, 2465, matteWhite));
+    g.add(box(355, 880, 635, 1210, 2321, 2460, taupeFabric));
+    {
+      const id = 'display-top-overhead-doors';
+      const hitMeshes: THREE.Object3D[] = [];
+      const northDoor = new THREE.Group();
+      const northBase = p2w(742, 263, 2076);
+      northDoor.position.copy(northBase);
+      hitMeshes.push(addLocalBox(northDoor, 742, 263, 2076, 735, 259, 755, 795, 2076, 2544, creamPanel, id));
+      g.add(northDoor);
+
+      const southDoor = new THREE.Group();
+      const southBase = p2w(742, 1331, 2076);
+      southDoor.position.copy(southBase);
+      hitMeshes.push(addLocalBox(southDoor, 742, 1331, 2076, 735, 801, 755, 1335, 2076, 2544, creamPanel, id));
+      g.add(southDoor);
+
+      interactiveFurniture.push({
+        id,
+        name: 'Display Top Overhead Doors',
+        hitMeshes,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [
+          { group: northDoor, kind: 'hinge', basePos: northBase, closedRotY: 0, openRotY: Math.PI * 0.48 },
+          { group: southDoor, kind: 'hinge', basePos: southBase, closedRotY: 0, openRotY: -Math.PI * 0.48 },
+        ],
+      });
+    }
+  } else {
+    g.add(box(272, 272, 735, 1335, 2090, 2532, matteWhite));
+    g.add(box(735, 259, 755, 795, 2076, 2544, creamPanel));
+    g.add(box(735, 801, 755, 1335, 2076, 2544, creamPanel));
+  }
   // Interior bike-bay dividers & gear (Y: 1335..2340, visible when south 2 connected doors open)
   g.add(box(272, 1830, 730, 1846, 2090, 2532, matteWhite)); // Center divider
   g.add(box(272, 1336, 725, 1830, 2305, 2323, matteWhite)); // Interior mid shelf (north bay)
