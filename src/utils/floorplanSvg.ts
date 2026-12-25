@@ -265,9 +265,9 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(735)}" y="${py(1325)}" width="${sc(20)}" height="${sc(400)}" fill="#6f4e35" stroke="#3b2e26" stroke-width="1.2"/>`
   );
-  // Connected top overhead cabinet spanning continuously over Sideboard + Bike Bay (Y: 255..2420)
+  // Connected top overhead cabinet spanning continuously over Sideboard + Bike Bay (Y: 255..2420, rounded SE R=80)
   svgParts.push(
-    `<rect x="${px(255)}" y="${py(255)}" width="${sc(500)}" height="${sc(2165)}" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6 3"/>`
+    `<path d="M ${px(255)} ${py(255)} H ${px(755)} V ${py(2340)} Q ${px(755)} ${py(2420)} ${px(675)} ${py(2420)} H ${px(255)} Z" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="6 3"/>`
   );
   // Top-down schematic road bike icon inside 500×1100 bay (vertical wheels/frame + 420mm drop bars)
   svgParts.push(
@@ -292,22 +292,22 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(505)}" y="${py(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 400 COVER</text>`
   );
 
-  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550; Plan C: Full-height 640×380×2550 aligned w/ TV cab, double wood doors)
+  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550, R=45 NW/SW; Plan C: Full-height 640×380×2550 aligned w/ TV cab, R=60 NW/SW)
   if (isPlanC) {
     svgParts.push(
-      `<rect x="${px(1520)}" y="${py(2320)}" width="${sc(380)}" height="${sc(640)}" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>`
+      `<path d="M ${px(1580)} ${py(2320)} H ${px(1900)} V ${py(2960)} H ${px(1580)} Q ${px(1520)} ${py(2960)} ${px(1520)} ${py(2900)} V ${py(2380)} Q ${px(1520)} ${py(2320)} ${px(1580)} ${py(2320)} Z" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#92400e" stroke-width="1.2"/>`
+      `<line x1="${px(1542)}" y1="${py(2380)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
       `<line x1="${px(1520)}" y1="${py(2640)}" x2="${px(1542)}" y2="${py(2640)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2320)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1542)}" y1="${py(2380)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
       `<text x="${px(1720)}" y="${py(2640)}" transform="rotate(-90 ${px(1720)} ${py(2640)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>`
@@ -317,10 +317,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     );
   } else {
     svgParts.push(
-      `<rect x="${px(1620)}" y="${py(2340)}" width="${sc(280)}" height="${sc(620)}" fill="#f3e4cf" stroke="#78350f" stroke-width="1.6"/>`
+      `<path d="M ${px(1665)} ${py(2340)} H ${px(1900)} V ${py(2960)} H ${px(1665)} Q ${px(1620)} ${py(2960)} ${px(1620)} ${py(2915)} V ${py(2385)} Q ${px(1620)} ${py(2340)} ${px(1665)} ${py(2340)} Z" fill="#f3e4cf" stroke="#78350f" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<line x1="${px(1640)}" y1="${py(2340)}" x2="${px(1640)}" y2="${py(2960)}" stroke="#92400e" stroke-width="1.1"/>`
+      `<line x1="${px(1640)}" y1="${py(2385)}" x2="${px(1640)}" y2="${py(2915)}" stroke="#92400e" stroke-width="1.1"/>`
     );
     svgParts.push(
       `<text x="${px(1750)}" y="${py(2650)}" transform="rotate(-90 ${px(1750)} ${py(2650)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#78350f" text-anchor="middle">SHOE CAB</text>`

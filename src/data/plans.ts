@@ -543,7 +543,7 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     zBottom: 0,
     zTop: 2550,
     color: '#c49268',
-    notes: '640 W × 380 D × 2,550 H mm full-ceiling cabinet aligned north with TV/study cabinet (Y=2320), clad on all exterior sides in fluted honey-oak matching the TV feature wall, split into lower & upper sections with double hinged doors',
+    notes: '640 W × 380 D × 2,550 H mm full-ceiling cabinet aligned north with TV/study cabinet (Y=2320), clad on all exterior sides in fluted honey-oak matching the TV feature wall w/ R=60 mm curved fluted entrance-facing corners, split into lower & upper sections with double hinged doors',
   },
   {
     id: 'living-dining-table',

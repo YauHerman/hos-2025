@@ -59,7 +59,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 160,
     zTop: 2070,
     color: '#e2e8f0',
-    notes: '500 × 1,100 mm bay elevated +160 mm for under-bay slipper storage + 40 cm walnut front wheel-cover panel (Y: 1325–1725) + Pinarello Dogma F12 Rim Brake (BoB) + overhead cabinet (Z 2070–2550)',
+    notes: '500 × 1,100 mm bay elevated +160 mm for under-bay slipper storage + 40 cm walnut front wheel-cover panel (Y: 1325–1725) + Pinarello Dogma F12 Rim Brake (BoB) + overhead cabinet (Z 2070–2550) w/ R=80 mm rounded SE edge',
   },
   {
     id: 'foyer-bissa-shoe-cabinet',
@@ -73,7 +73,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 0,
     zTop: 2550,
     color: '#f1ede5',
-    notes: '280 × 620 × 2,550 mm vertical tilt-out shoe cabinet (6 interactable compartments, warm cream-white & oak)',
+    notes: '280 × 620 × 2,550 mm vertical tilt-out shoe cabinet w/ R=45 mm rounded entrance-facing corners (6 interactable compartments, warm cream-white & oak)',
   },
   {
     id: 'foyer-fridge',

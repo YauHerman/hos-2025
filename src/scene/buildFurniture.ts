@@ -33,6 +33,89 @@ function box(
   return mesh;
 }
 
+function roundedBox(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  z1: number,
+  z2: number,
+  mat: THREE.Material,
+  radii: { nw?: number; ne?: number; se?: number; sw?: number },
+  castShadow = true,
+  receiveShadow = true
+): THREE.Mesh {
+  const xMin = (Math.min(x1, x2) - CX) / 1000;
+  const xMax = (Math.max(x1, x2) - CX) / 1000;
+  const yMin = -(Math.max(y1, y2) - CY) / 1000; // South (+Y in plan)
+  const yMax = -(Math.min(y1, y2) - CY) / 1000; // North (-Y in plan)
+  const rNW = (radii.nw ?? 0) / 1000;
+  const rNE = (radii.ne ?? 0) / 1000;
+  const rSE = (radii.se ?? 0) / 1000;
+  const rSW = (radii.sw ?? 0) / 1000;
+
+  const shape = new THREE.Shape();
+  shape.moveTo(xMin + rSW, yMin);
+  shape.lineTo(xMax - rSE, yMin);
+  if (rSE > 0) shape.absarc(xMax - rSE, yMin + rSE, rSE, -Math.PI / 2, 0, false);
+  shape.lineTo(xMax, yMax - rNE);
+  if (rNE > 0) shape.absarc(xMax - rNE, yMax - rNE, rNE, 0, Math.PI / 2, false);
+  shape.lineTo(xMin + rNW, yMax);
+  if (rNW > 0) shape.absarc(xMin + rNW, yMax - rNW, rNW, Math.PI / 2, Math.PI, false);
+  shape.lineTo(xMin, yMin + rSW);
+  if (rSW > 0) shape.absarc(xMin + rSW, yMin + rSW, rSW, Math.PI, Math.PI * 1.5, false);
+  shape.closePath();
+
+  const geom = new THREE.ExtrudeGeometry(shape, {
+    depth: Math.abs(z2 - z1) / 1000,
+    bevelEnabled: false,
+    curveSegments: 24,
+  });
+  const mesh = new THREE.Mesh(geom, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = Math.min(z1, z2) / 1000;
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = receiveShadow;
+  return mesh;
+}
+
+function curvedArcStrip(
+  cxMm: number,
+  cyMm: number,
+  rInMm: number,
+  rOutMm: number,
+  startRad: number,
+  endRad: number,
+  z1: number,
+  z2: number,
+  mat: THREE.Material,
+  curveSegments = 20,
+  castShadow = true,
+  receiveShadow = true
+): THREE.Mesh {
+  const cx = (cxMm - CX) / 1000;
+  const cy = -(cyMm - CY) / 1000;
+  const rIn = rInMm / 1000;
+  const rOut = rOutMm / 1000;
+
+  const shape = new THREE.Shape();
+  shape.absarc(cx, cy, rOut, startRad, endRad, false);
+  shape.absarc(cx, cy, rIn, endRad, startRad, true);
+  shape.closePath();
+
+  const geom = new THREE.ExtrudeGeometry(shape, {
+    depth: Math.abs(z2 - z1) / 1000,
+    bevelEnabled: false,
+    curveSegments,
+  });
+  const mesh = new THREE.Mesh(geom, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = Math.min(z1, z2) / 1000;
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = receiveShadow;
+  return mesh;
+}
+
 /**
  * Clean, dimension-accurate 3D furniture builder matching the adjusted 3-bedroom layout:
  * - Living Room: Sofa on top wall, TV wall on bathroom wall (swapped per 1:20)
@@ -572,19 +655,23 @@ export function buildNobleFurniture(
   g.add(box(255, 1310, 755, 1325, 0, 2070, matteWhite));
 
   // 1a-top & Bike Overhead CONNECTED as ONE continuous 4-panel handleless matte-cream cabinet run (Y: 255..2420, Z: 2070..2550)
+  // Exposed SE vertical edge (X=755, Y=2420) rounded with R=80 mm centered at (675, 2340)
   g.add(box(255, 255, 272, 2420, 2070, 2550, matteWhite)); // Continuous back panel
   g.add(box(272, 255, 735, 272, 2070, 2550, matteWhite)); // North cheek
-  g.add(box(272, 2404, 735, 2420, 2070, 2550, matteWhite)); // South cheek
-  g.add(box(272, 272, 735, 2404, 2070, 2090, matteWhite)); // Bottom deck
-  g.add(box(272, 272, 735, 2404, 2532, 2550, matteWhite)); // Top cap
+  g.add(box(272, 2402, 675, 2420, 2070, 2550, creamPanel)); // South straight cheek stopping at arc start (X=675)
+  g.add(curvedArcStrip(675, 2340, 62, 80, -Math.PI / 2, 0, 2070, 2550, creamPanel, 24)); // Curved SE quarter-round cream shell
+  g.add(box(272, 272, 735, 2340, 2070, 2090, creamPanel)); // Main bottom deck stopping at Y=2340
+  g.add(box(272, 272, 735, 2340, 2532, 2550, creamPanel)); // Main top cap stopping at Y=2340
+  g.add(roundedBox(272, 2340, 755, 2420, 2070, 2090, creamPanel, { se: 80 })); // Rounded SE bottom end cap
+  g.add(roundedBox(272, 2340, 755, 2420, 2532, 2550, creamPanel, { se: 80 })); // Rounded SE top end cap
   // Left (north) static connected sideboard top section (2 uniform handleless cream panels: Y 255..1335)
   g.add(box(272, 272, 735, 1335, 2090, 2532, matteWhite));
   g.add(box(735, 259, 755, 795, 2076, 2544, creamPanel));
   g.add(box(735, 801, 755, 1335, 2076, 2544, creamPanel));
-  // Interior bike-bay dividers & gear (Y: 1335..2420, visible when south 2 connected doors open)
-  g.add(box(272, 1862, 730, 1878, 2090, 2532, matteWhite)); // Center divider
-  g.add(box(272, 1336, 725, 1862, 2305, 2323, matteWhite)); // Interior mid shelf (north bay)
-  g.add(box(360, 1400, 410, 2340, 2064, 2070, warmLed, false, false)); // Under-cabinet LED illuminating F12
+  // Interior bike-bay dividers & gear (Y: 1335..2340, visible when south 2 connected doors open)
+  g.add(box(272, 1830, 730, 1846, 2090, 2532, matteWhite)); // Center divider
+  g.add(box(272, 1336, 725, 1830, 2305, 2323, matteWhite)); // Interior mid shelf (north bay)
+  g.add(box(360, 1400, 410, 2310, 2064, 2070, warmLed, false, false)); // Under-cabinet LED illuminating F12
   // Cycling gear inside cabinet (visible when doors open)
   const bikeHelmet = new THREE.Mesh(
     new THREE.SphereGeometry(0.115, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.6),
@@ -599,20 +686,20 @@ export function buildNobleFurniture(
   g.add(box(350, 1960, 650, 2260, 2090, 2210, bikeCarbon)); // Spare tire box
   g.add(box(360, 1980, 640, 2280, 2210, 2310, darkGreyMetal)); // Compact tool case
   g.add(box(365, 1420, 635, 1740, 2323, 2455, dogmaMatteBlack)); // Spare helmet/kit box on upper shelf
-  // Interactive pair of handleless south top doors seamlessly flush with sideboard top doors (Y: 1341..2416)
+  // Interactive pair of handleless south top doors seamlessly stopping 4 mm before R=80 rounded SE corner (Y: 1341..2336)
   {
     const id = 'foyer-bike-overhead-doors';
     const hitMeshes: THREE.Object3D[] = [];
     const northDoor = new THREE.Group();
     const northBase = p2w(742, 1341, 2076);
     northDoor.position.copy(northBase);
-    hitMeshes.push(addLocalBox(northDoor, 742, 1341, 2076, 735, 1341, 755, 1875, 2076, 2544, creamPanel, id));
+    hitMeshes.push(addLocalBox(northDoor, 742, 1341, 2076, 735, 1341, 755, 1835, 2076, 2544, creamPanel, id));
     g.add(northDoor);
 
     const southDoor = new THREE.Group();
-    const southBase = p2w(742, 2416, 2076);
+    const southBase = p2w(742, 2336, 2076);
     southDoor.position.copy(southBase);
-    hitMeshes.push(addLocalBox(southDoor, 742, 2416, 2076, 735, 1881, 755, 2416, 2076, 2544, creamPanel, id));
+    hitMeshes.push(addLocalBox(southDoor, 742, 2336, 2076, 735, 1841, 755, 2336, 2076, 2544, creamPanel, id));
     g.add(southDoor);
 
     interactiveFurniture.push({
@@ -776,33 +863,44 @@ export function buildNobleFurniture(
     for (const sy of [2348, 2443, 2538, 2633]) {
       g.add(box(1892, sy, 1900, Math.min(sy + 32, 2665), 760, 1700, platformTrim));
     }
-    // North side panel (facing Living Room) with matching vertical fluted slats
-    g.add(box(1542, 2329, 1884, 2344, 0, 2550, oakSlatMat));
-    for (const sx of [1556, 1651, 1746, 1841]) {
+    // North side panel (facing Living Room) with matching vertical fluted slats stopping at R=60 rounded NW corner (X=1580)
+    g.add(box(1580, 2329, 1884, 2344, 0, 2550, oakSlatMat));
+    for (const sx of [1600, 1695, 1790]) {
       g.add(box(sx, 2320, sx + 32, 2329, 0, 2550, platformTrim));
     }
-    // South side panel (facing Foyer/Bath) with matching vertical fluted slats
-    g.add(box(1542, 2936, 1884, 2951, 0, 2550, oakSlatMat));
-    for (const sx of [1556, 1651, 1746, 1841]) {
+    // South side panel (facing Foyer/Bath) with matching vertical fluted slats stopping at R=60 rounded SW corner (X=1580)
+    g.add(box(1580, 2936, 1884, 2951, 0, 2550, oakSlatMat));
+    for (const sx of [1600, 1695, 1790]) {
       g.add(box(sx, 2951, sx + 32, 2960, 0, 2550, platformTrim));
     }
-    g.add(box(1542, 2344, 1884, 2936, 2532, 2550, oakSlatMat)); // Top ceiling cap
-    g.add(box(1542, 2344, 1884, 2936, 2, 36, platformTrim)); // Base plinth
-    g.add(box(1542, 2344, 1884, 2936, 2060, 2076, oakSlatMat)); // Section divider aligned w/ bath-door OH cab (Z=2070)
+    // NW Curved Fluted Corner Pillar (R=60 mm centered at 1580, 2380)
+    g.add(curvedArcStrip(1580, 2380, 36, 51, Math.PI / 2, Math.PI, 0, 2550, oakSlatMat, 24));
+    g.add(box(1529, 2376, 1548, 2384, 0, 2550, oakSlatMat)); // Inner return jamb
+    g.add(curvedArcStrip(1580, 2380, 51, 60, Math.PI * 0.56, Math.PI * 0.72, 0, 2550, platformTrim, 10));
+    g.add(curvedArcStrip(1580, 2380, 51, 60, Math.PI * 0.78, Math.PI * 0.94, 0, 2550, platformTrim, 10));
+    // SW Curved Fluted Corner Pillar (R=60 mm centered at 1580, 2900)
+    g.add(curvedArcStrip(1580, 2900, 36, 51, Math.PI, Math.PI * 1.5, 0, 2550, oakSlatMat, 24));
+    g.add(box(1529, 2896, 1548, 2904, 0, 2550, oakSlatMat)); // Inner return jamb
+    g.add(curvedArcStrip(1580, 2900, 51, 60, Math.PI * 1.06, Math.PI * 1.22, 0, 2550, platformTrim, 10));
+    g.add(curvedArcStrip(1580, 2900, 51, 60, Math.PI * 1.28, Math.PI * 1.44, 0, 2550, platformTrim, 10));
+
+    g.add(roundedBox(1529, 2329, 1884, 2951, 2532, 2550, oakSlatMat, { nw: 51, sw: 51 })); // Rounded top ceiling cap
+    g.add(roundedBox(1529, 2329, 1884, 2951, 2, 36, platformTrim, { nw: 51, sw: 51 })); // Rounded base plinth
+    g.add(roundedBox(1544, 2344, 1884, 2936, 2060, 2076, oakSlatMat, { nw: 36, sw: 36 })); // Section divider aligned w/ bath-door OH cab (Z=2070)
     const paxShelves = [240, 470, 700, 930, 1160, 1390, 1620, 1850];
     const paxShoeMats = [shoeLeather, shoeWhite, bikeCarbon];
     paxShelves.forEach((sz, idx) => {
-      g.add(box(1552, 2344, 1884, 2936, sz, sz + 16, platformOak));
-      g.add(box(1600, 2385, 1815, 2465, sz + 16, sz + 102, paxShoeMats[idx % 3]));
-      g.add(box(1600, 2495, 1815, 2575, sz + 16, sz + 102, paxShoeMats[idx % 3]));
-      g.add(box(1600, 2610, 1815, 2690, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
-      g.add(box(1600, 2720, 1815, 2800, sz + 16, sz + 102, paxShoeMats[(idx + 2) % 3]));
-      g.add(box(1600, 2830, 1815, 2910, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
+      g.add(roundedBox(1552, 2344, 1884, 2936, sz, sz + 16, platformOak, { nw: 30, sw: 30 }));
+      g.add(box(1600, 2395, 1815, 2470, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+      g.add(box(1600, 2500, 1815, 2575, sz + 16, sz + 102, paxShoeMats[idx % 3]));
+      g.add(box(1600, 2605, 1815, 2680, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
+      g.add(box(1600, 2710, 1815, 2785, sz + 16, sz + 102, paxShoeMats[(idx + 2) % 3]));
+      g.add(box(1600, 2810, 1815, 2885, sz + 16, sz + 102, paxShoeMats[(idx + 1) % 3]));
     });
     // Upper ceiling section shelf & storage boxes (Z: 2076..2532)
-    g.add(box(1552, 2344, 1884, 2936, 2305, 2321, platformOak));
-    g.add(box(1595, 2380, 1835, 2615, 2076, 2235, accentGold));
-    g.add(box(1595, 2660, 1835, 2895, 2076, 2245, accentBlue));
+    g.add(roundedBox(1552, 2344, 1884, 2936, 2305, 2321, platformOak, { nw: 30, sw: 30 }));
+    g.add(box(1595, 2405, 1835, 2615, 2076, 2235, accentGold));
+    g.add(box(1595, 2660, 1835, 2875, 2076, 2245, accentBlue));
     g.add(box(1595, 2420, 1825, 2690, 2321, 2480, matteWhite));
 
     const buildShoeDoubleDoor = (
@@ -815,23 +913,23 @@ export function buildNobleFurniture(
     ) => {
       const hitMeshes: THREE.Object3D[] = [];
       const northDoor = new THREE.Group();
-      const northBase = p2w(1531, 2328, z1);
+      const northBase = p2w(1538, 2384, z1);
       northDoor.position.copy(northBase);
-      hitMeshes.push(addLocalBox(northDoor, 1531, 2328, z1, 1520, 2324, 1542, 2637, z1, z2, oakSlatMat, id));
-      for (const ry of [2368, 2463, 2558]) {
-        addLocalBox(northDoor, 1531, 2328, z1, 1511, ry, 1520, ry + 32, z1 + 6, z2 - 6, platformTrim, id);
+      hitMeshes.push(addLocalBox(northDoor, 1538, 2384, z1, 1529, 2382, 1548, 2637, z1, z2, oakSlatMat, id));
+      for (const ry of [2402, 2484, 2566]) {
+        addLocalBox(northDoor, 1538, 2384, z1, 1520, ry, 1529, ry + 32, z1 + 6, z2 - 6, platformTrim, id);
       }
-      hitMeshes.push(addLocalBox(northDoor, 1531, 2328, z1, 1503, 2608, 1511, 2622, handleZ1, handleZ2, matteBlack, id));
+      hitMeshes.push(addLocalBox(northDoor, 1538, 2384, z1, 1512, 2610, 1520, 2624, handleZ1, handleZ2, matteBlack, id));
       g.add(northDoor);
 
       const southDoor = new THREE.Group();
-      const southBase = p2w(1531, 2952, z1);
+      const southBase = p2w(1538, 2896, z1);
       southDoor.position.copy(southBase);
-      hitMeshes.push(addLocalBox(southDoor, 1531, 2952, z1, 1520, 2643, 1542, 2956, z1, z2, oakSlatMat, id));
-      for (const ry of [2690, 2785, 2880]) {
-        addLocalBox(southDoor, 1531, 2952, z1, 1511, ry, 1520, ry + 32, z1 + 6, z2 - 6, platformTrim, id);
+      hitMeshes.push(addLocalBox(southDoor, 1538, 2896, z1, 1529, 2643, 1548, 2898, z1, z2, oakSlatMat, id));
+      for (const ry of [2682, 2764, 2846]) {
+        addLocalBox(southDoor, 1538, 2896, z1, 1520, ry, 1529, ry + 32, z1 + 6, z2 - 6, platformTrim, id);
       }
-      hitMeshes.push(addLocalBox(southDoor, 1531, 2952, z1, 1503, 2658, 1511, 2672, handleZ1, handleZ2, matteBlack, id));
+      hitMeshes.push(addLocalBox(southDoor, 1538, 2896, z1, 1512, 2656, 1520, 2670, handleZ1, handleZ2, matteBlack, id));
       g.add(southDoor);
 
       interactiveFurniture.push({
@@ -853,13 +951,15 @@ export function buildNobleFurniture(
     buildShoeDoubleDoor('foyer-pax-shoe-door-upper', 'Shoe Cabinet Upper Double Doors', 2074, 2546, 2105, 2225);
   } else {
   g.add(box(1884, 2340, 1900, 2960, 0, 2550, bissaOak)); // East back panel
-  g.add(box(1620, 2340, 1884, 2356, 0, 2550, bissaOak)); // North side panel
-  g.add(box(1620, 2944, 1884, 2960, 0, 2550, bissaOak)); // South side panel
-  g.add(box(1620, 2356, 1884, 2944, 2532, 2550, bissaOak)); // Top cap
-  g.add(box(1634, 2356, 1884, 2944, 2, 36, platformTrim)); // Base plinth
+  g.add(box(1665, 2340, 1884, 2356, 0, 2550, bissaOak)); // North side panel stopping at R=45 arc
+  g.add(box(1665, 2944, 1884, 2960, 0, 2550, bissaOak)); // South side panel stopping at R=45 arc
+  g.add(curvedArcStrip(1665, 2385, 29, 45, Math.PI / 2, Math.PI, 0, 2550, bissaOak, 20)); // Rounded NW corner
+  g.add(curvedArcStrip(1665, 2915, 29, 45, Math.PI, Math.PI * 1.5, 0, 2550, bissaOak, 20)); // Rounded SW corner
+  g.add(roundedBox(1620, 2340, 1884, 2960, 2532, 2550, bissaOak, { nw: 45, sw: 45 })); // Rounded top cap
+  g.add(roundedBox(1634, 2356, 1884, 2944, 2, 36, platformTrim, { nw: 34, sw: 34 })); // Rounded base plinth
   for (let i = 1; i < 6; i++) {
     const divZ = 38 + i * 414;
-    g.add(box(1636, 2356, 1884, 2944, divZ - 6, divZ + 4, bissaOak));
+    g.add(roundedBox(1636, 2356, 1884, 2944, divZ - 6, divZ + 4, bissaOak, { nw: 34, sw: 34 }));
   }
   // 6 individually clickable vertical tilt-out shoe compartments (hingeZ opening West -X)
   for (let idx = 0; idx < 6; idx++) {
@@ -873,12 +973,12 @@ export function buildNobleFurniture(
     const addB = (x1: number, y1: number, x2: number, y2: number, zb1: number, zb2: number, mat: THREE.Material) => {
       hits.push(addLocalBox(binGroup, 1634, 2650, z1, x1, y1, x2, y2, zb1, zb2, mat, id));
     };
-    addB(1620, 2358, 1638, 2942, z1, z2, bissaOak); // Front oak fascia
+    addB(1620, 2386, 1638, 2914, z1, z2, bissaOak); // Front oak fascia inside rounded corners
     addB(1615, 2560, 1622, 2740, z2 - 34, z2 - 14, darkBronzeFrame); // Recessed finger pull slot
-    addB(1638, 2364, 1860, 2374, z1, z1 + 290, matteWhite); // North cheek plate
-    addB(1638, 2926, 1860, 2936, z1, z1 + 290, matteWhite); // South cheek plate
-    addB(1745, 2374, 1758, 2926, z1 + 10, z1 + 275, matteWhite); // Inner vertical divider
-    addB(1638, 2374, 1860, 2926, z1, z1 + 14, matteWhite); // Bottom tray
+    addB(1638, 2392, 1860, 2402, z1, z1 + 290, matteWhite); // North cheek plate
+    addB(1638, 2898, 1860, 2908, z1, z1 + 290, matteWhite); // South cheek plate
+    addB(1745, 2402, 1758, 2898, z1 + 10, z1 + 275, matteWhite); // Inner vertical divider
+    addB(1638, 2402, 1860, 2898, z1, z1 + 14, matteWhite); // Bottom tray
     // 2 rows of vertical shoes stored nose-down inside compartment
     const rowMats = [shoeLeather, shoeWhite, bikeCarbon];
     for (const [sy, mIdx] of [
