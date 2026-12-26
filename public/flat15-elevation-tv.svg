@@ -1,0 +1,653 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1900" width="2400" height="1900">
+<defs>
+    <pattern id="slabHatchTv" width="14" height="14" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#64748b" stroke-width="1.6" stroke-opacity="0.38"/>
+    </pattern>
+    <linearGradient id="oakBackingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9976c"/>
+      <stop offset="50%" stop-color="#be8b60"/>
+      <stop offset="100%" stop-color="#ad7a50"/>
+    </linearGradient>
+    <linearGradient id="curvedShoeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c49268"/>
+      <stop offset="45%" stop-color="#b47f55"/>
+      <stop offset="78%" stop-color="#8c5f3b"/>
+      <stop offset="100%" stop-color="#6b472b"/>
+    </linearGradient>
+    <linearGradient id="oledGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="28%" stop-color="#0b0f17"/>
+      <stop offset="65%" stop-color="#05070b"/>
+      <stop offset="100%" stop-color="#172030"/>
+    </linearGradient>
+    <linearGradient id="flutedGlassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="ledGlowDownTv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ledGlowUpTv" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadowTv" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+<rect x="0" y="0" width="2400" height="1900" fill="#faf8f4"/>
+<text x="72" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — TV CABINET ELEVATION (PLAN C)</text>
+<text x="72" y="110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">South-Facing Elevation (facing +Y) · Raised TV Console + Yamaha P-125 Drawer + Open Study Niche (2 Floating Shelves) + Wall-Mounted Board-Game Cab + Fluted Shoe Cab (R60)</text>
+<line x1="72" y1="128" x2="2328" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="64" y="150" width="1700" height="1672" rx="10" fill="#fdfcfa" stroke="#e2e8f0" stroke-width="1.4"/>
+<line x1="242" y1="1260" x2="1577.8" y2="1260" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4 6" stroke-opacity="0.45"/>
+<line x1="242" y1="1045" x2="1577.8" y2="1045" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4 6" stroke-opacity="0.45"/>
+<line x1="242" y1="830" x2="1577.8" y2="830" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4 6" stroke-opacity="0.45"/>
+<line x1="242" y1="615" x2="1577.8" y2="615" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4 6" stroke-opacity="0.45"/>
+<rect x="250" y="354.5" width="1315.8" height="24" fill="#cbd5e1"/>
+<rect x="250" y="354.5" width="1315.8" height="24" fill="url(#slabHatchTv)"/>
+<line x1="250" y1="378.5" x2="1565.8" y2="378.5" stroke="#0f172a" stroke-width="2.2"/>
+<rect x="250" y="1475" width="1315.8" height="26" fill="#cbd5e1"/>
+<rect x="250" y="1475" width="1315.8" height="26" fill="url(#slabHatchTv)"/>
+<line x1="250" y1="1475" x2="1565.8" y2="1475" stroke="#0f172a" stroke-width="2.4"/>
+<rect x="250" y="378.5" width="154.8" height="1096.5" fill="#ece8df" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="271.5" y="593.5" width="105.35" height="881.5" fill="#e2ddd3" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="327.4" y="907.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#64748b" text-anchor="middle">CORRIDOR</text>
+<text x="327.4" y="933.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">TO BR1 &amp; BR2</text>
+<text x="327.4" y="993.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle">← CORNER CAB</text>
+<text x="327.4" y="1017.05" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#b45309" text-anchor="middle">DOORS OPEN</text>
+<text x="327.4" y="1038.55" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#b45309" text-anchor="middle">EAST (+X)</text>
+<rect x="1479.8" y="378.5" width="86" height="1096.5" fill="#f3f0ea" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1522.8" y="920.3" transform="rotate(-90 1522.8 920.3)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#94a3b8" text-anchor="middle" letter-spacing="1.4">FOYER PASSAGE</text>
+<rect x="404.8" y="378.5" width="911.6" height="769.7" fill="url(#oakBackingGrad)" stroke="#7c5230" stroke-width="1.2"/>
+<rect x="1274.69" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1288.45" y1="378.5" x2="1288.45" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1233.84" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1247.6" y1="378.5" x2="1247.6" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1192.99" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1206.75" y1="378.5" x2="1206.75" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1152.14" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1165.9" y1="378.5" x2="1165.9" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1111.29" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1125.05" y1="378.5" x2="1125.05" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1070.44" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1084.2" y1="378.5" x2="1084.2" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="1029.59" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1043.35" y1="378.5" x2="1043.35" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="988.74" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="1002.5" y1="378.5" x2="1002.5" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="947.89" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="961.65" y1="378.5" x2="961.65" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="907.04" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="920.8" y1="378.5" x2="920.8" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="866.19" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="879.95" y1="378.5" x2="879.95" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="825.34" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="839.1" y1="378.5" x2="839.1" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="784.49" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="798.25" y1="378.5" x2="798.25" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="743.64" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="757.4" y1="378.5" x2="757.4" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="702.79" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="716.55" y1="378.5" x2="716.55" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="661.94" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="675.7" y1="378.5" x2="675.7" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="621.09" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="634.85" y1="378.5" x2="634.85" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="580.24" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="594" y1="378.5" x2="594" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="539.39" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="553.15" y1="378.5" x2="553.15" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="498.54" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="512.3" y1="378.5" x2="512.3" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="457.69" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="471.45" y1="378.5" x2="471.45" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="416.84" y="378.5" width="13.76" height="769.7" fill="#9b6e46" fill-opacity="0.72"/>
+<line x1="430.6" y1="378.5" x2="430.6" y2="1148.2" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>
+<rect x="411.25" y="389.25" width="683.7" height="103.2" fill="url(#ledGlowDownTv)"/>
+<rect x="411.25" y="379.36" width="683.7" height="9.89" fill="#fef08a" stroke="#eab308" stroke-width="0.7"/>
+<rect x="411.25" y="1456.94" width="898.7" height="18.06" fill="url(#ledGlowUpTv)"/>
+<rect x="411.25" y="1466.4" width="898.7" height="6.02" fill="#fef08a"/>
+<rect x="404.8" y="1462.1" width="911.6" height="12.04" fill="#5a3c28" stroke="#2d1f16" stroke-width="0.9"/>
+<rect x="404.8" y="1246.24" width="696.6" height="215.86" fill="#1e1e1e"/>
+<rect x="405.66" y="1248.82" width="204.68" height="211.56" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>
+<rect x="477.9" y="1259.14" width="60.2" height="6.88" rx="2" fill="#1e1e1e"/>
+<text x="508" y="1350.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#475569" text-anchor="middle">CORNER CAB</text>
+<text x="508" y="1371.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#64748b" text-anchor="middle">FRONT DRAWER</text>
+<text x="508" y="1391.15" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">(476 × 492)</text>
+<rect x="613.35" y="1248.82" width="241.23" height="210.7" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
+<rect x="837.38" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="818.46" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="799.54" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="780.62" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="761.7" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="742.78" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="723.86" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="704.94" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="686.02" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="667.1" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="648.18" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="629.26" y="1252.26" width="6.02" height="203.82" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="704.08" y="1258.28" width="60.2" height="6.88" rx="2" fill="#0f172a"/>
+<rect x="668.18" y="1342.75" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>
+<text x="734.18" y="1356.75" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#fef3c7" text-anchor="middle">FLUTED OAK BAY</text>
+<text x="734.18" y="1376.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#fde68a" text-anchor="middle">561 × 490</text>
+<rect x="857.16" y="1248.82" width="241.66" height="210.7" fill="url(#flutedGlassGrad)" stroke="#0f172a" stroke-width="1.1"/>
+<line x1="1090.22" y1="1249.68" x2="1090.22" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1080.76" y1="1249.68" x2="1080.76" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1071.3" y1="1249.68" x2="1071.3" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1061.84" y1="1249.68" x2="1061.84" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1052.38" y1="1249.68" x2="1052.38" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1042.92" y1="1249.68" x2="1042.92" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1033.46" y1="1249.68" x2="1033.46" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1024" y1="1249.68" x2="1024" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1014.54" y1="1249.68" x2="1014.54" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="1005.08" y1="1249.68" x2="1005.08" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="995.62" y1="1249.68" x2="995.62" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="986.16" y1="1249.68" x2="986.16" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="976.7" y1="1249.68" x2="976.7" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="967.24" y1="1249.68" x2="967.24" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="957.78" y1="1249.68" x2="957.78" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="948.32" y1="1249.68" x2="948.32" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="938.86" y1="1249.68" x2="938.86" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="929.4" y1="1249.68" x2="929.4" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="919.94" y1="1249.68" x2="919.94" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="910.48" y1="1249.68" x2="910.48" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="901.02" y1="1249.68" x2="901.02" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="891.56" y1="1249.68" x2="891.56" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="882.1" y1="1249.68" x2="882.1" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="872.64" y1="1249.68" x2="872.64" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<line x1="863.18" y1="1249.68" x2="863.18" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
+<rect x="947.89" y="1258.28" width="60.2" height="6.88" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="0.6"/>
+<text x="977.99" y="1356.75" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#e2e8f0" text-anchor="middle">FLUTED GLASS</text>
+<text x="977.99" y="1376.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">AV MEDIA BAY</text>
+<rect x="404.8" y="1239.36" width="696.6" height="6.88" fill="#b08056" stroke="#5c3d22" stroke-width="0.8"/>
+<rect x="404.8" y="1155.94" width="696.6" height="83.42" fill="#261c15"/>
+<rect x="988.74" y="1155.94" width="112.66" height="83.42" fill="#4c3525" stroke="#2d1f16" stroke-width="0.8"/>
+<rect x="412.11" y="1161.1" width="570.18" height="38.7" fill="#14161b" stroke="#334155" stroke-width="0.8"/>
+<rect x="426.3" y="1183.46" width="541.8" height="4.73" fill="#cbd5e1"/>
+<rect x="426.3" y="1188.19" width="541.8" height="13.76" fill="#f8fafc" stroke="#64748b" stroke-width="0.6"/>
+<line x1="957.68" y1="1188.19" x2="957.68" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="947.26" y1="1188.19" x2="947.26" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="936.84" y1="1188.19" x2="936.84" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="926.42" y1="1188.19" x2="926.42" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="916" y1="1188.19" x2="916" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="905.58" y1="1188.19" x2="905.58" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="895.17" y1="1188.19" x2="895.17" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="884.75" y1="1188.19" x2="884.75" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="874.33" y1="1188.19" x2="874.33" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="863.91" y1="1188.19" x2="863.91" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="853.49" y1="1188.19" x2="853.49" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="843.07" y1="1188.19" x2="843.07" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="832.65" y1="1188.19" x2="832.65" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="822.23" y1="1188.19" x2="822.23" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="811.81" y1="1188.19" x2="811.81" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="801.39" y1="1188.19" x2="801.39" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="790.97" y1="1188.19" x2="790.97" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="780.55" y1="1188.19" x2="780.55" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="770.13" y1="1188.19" x2="770.13" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="759.72" y1="1188.19" x2="759.72" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="749.3" y1="1188.19" x2="749.3" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="738.88" y1="1188.19" x2="738.88" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="728.46" y1="1188.19" x2="728.46" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="718.04" y1="1188.19" x2="718.04" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="707.62" y1="1188.19" x2="707.62" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="697.2" y1="1188.19" x2="697.2" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="686.78" y1="1188.19" x2="686.78" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="676.36" y1="1188.19" x2="676.36" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="665.94" y1="1188.19" x2="665.94" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="655.52" y1="1188.19" x2="655.52" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="645.1" y1="1188.19" x2="645.1" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="634.68" y1="1188.19" x2="634.68" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="624.27" y1="1188.19" x2="624.27" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="613.85" y1="1188.19" x2="613.85" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="603.43" y1="1188.19" x2="603.43" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="593.01" y1="1188.19" x2="593.01" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="582.59" y1="1188.19" x2="582.59" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="572.17" y1="1188.19" x2="572.17" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="561.75" y1="1188.19" x2="561.75" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="551.33" y1="1188.19" x2="551.33" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="540.91" y1="1188.19" x2="540.91" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="530.49" y1="1188.19" x2="530.49" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="520.07" y1="1188.19" x2="520.07" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="509.65" y1="1188.19" x2="509.65" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="499.23" y1="1188.19" x2="499.23" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="488.82" y1="1188.19" x2="488.82" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="478.4" y1="1188.19" x2="478.4" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="467.98" y1="1188.19" x2="467.98" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="457.56" y1="1188.19" x2="457.56" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="447.14" y1="1188.19" x2="447.14" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<line x1="436.72" y1="1188.19" x2="436.72" y2="1201.95" stroke="#94a3b8" stroke-width="0.45"/>
+<rect x="942.63" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="932.21" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="911.37" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="900.95" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="890.53" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="869.7" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="859.28" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="838.44" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="828.02" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="817.6" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="796.76" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="786.34" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="765.5" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="755.08" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="744.67" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="723.83" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="713.41" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="692.57" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="682.15" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="671.73" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="650.89" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="640.47" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="619.63" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="609.22" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="598.8" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="577.96" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="567.54" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="546.7" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="536.28" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="525.86" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="505.02" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="494.6" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="473.77" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="463.35" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="452.93" y="1188.19" width="5.16" height="7.74" fill="#0f172a"/>
+<rect x="405.66" y="1199.8" width="583.08" height="38.7" fill="#8f633e" stroke="#442d1a" stroke-width="1"/>
+<rect x="652.05" y="1201.09" width="90.3" height="6.45" rx="2" fill="#0f172a"/>
+<text x="697.2" y="1221.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#fef3c7" text-anchor="middle">YAMAHA P-125 PULL-OUT DRAWER (1,326 mm · 88 KEYS)</text>
+<rect x="404.8" y="1148.2" width="911.6" height="7.74" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>
+<rect x="428.02" y="1118.1" width="529.76" height="30.1" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>
+<rect x="473.6" y="1131" width="17.2" height="5.59" rx="2" fill="#38bdf8"/>
+<text x="692.9" y="1137.02" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#cbd5e1" text-anchor="middle">SAMSUNG HW-Q950T SOUNDBAR (1,232 × 70)</text>
+<rect x="428.88" y="784.42" width="528.04" height="303.58" rx="4" fill="url(#oledGrad)" stroke="#475569" stroke-width="1.6"/>
+<polygon points="447.8,795.6 606.9,795.6 490.8,1075.1 447.8,1075.1" fill="#ffffff" fill-opacity="0.04"/>
+<text x="692.9" y="926.75" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.6">55&quot; LG CX OLED TV</text>
+<text x="692.9" y="950.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">1,228 × 706 mm · Wall-Mounted · Z 900–1,606</text>
+<line x1="692.9" y1="378.5" x2="692.9" y2="1475" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="7 5" stroke-opacity="0.65"/>
+<rect x="628.9" y="747.05" width="128" height="18" rx="3" fill="#0f172a" fill-opacity="0.78"/>
+<text x="692.9" y="759.05" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#7dd3fc" text-anchor="middle">SOFA CENTER X=3,350</text>
+<rect x="1101.4" y="1155.94" width="215" height="306.16" fill="#1e1e1e"/>
+<rect x="1103.98" y="1376.96" width="209.84" height="83.42" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
+<rect x="1297.48" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1278.56" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1259.64" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1240.72" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1221.8" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1202.88" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1183.96" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1165.04" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1146.12" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1127.2" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1108.28" y="1380.4" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1178.8" y="1386.42" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<text x="1208.9" y="1424.69" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#fef3c7" text-anchor="middle">DRW 1</text>
+<rect x="1103.98" y="1290.1" width="209.84" height="83.42" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
+<rect x="1297.48" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1278.56" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1259.64" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1240.72" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1221.8" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1202.88" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1183.96" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1165.04" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1146.12" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1127.2" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1108.28" y="1293.54" width="6.02" height="76.54" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1178.8" y="1299.56" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<text x="1208.9" y="1337.83" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#fef3c7" text-anchor="middle">DRW 2</text>
+<rect x="1103.98" y="1201.52" width="209.84" height="85.14" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
+<rect x="1297.48" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1278.56" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1259.64" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1240.72" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1221.8" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1202.88" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1183.96" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1165.04" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1146.12" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1127.2" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1108.28" y="1204.96" width="6.02" height="78.26" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1178.8" y="1210.98" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<text x="1208.9" y="1250.11" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#fef3c7" text-anchor="middle">DRW 3</text>
+<rect x="1110" y="1174.86" width="197.8" height="22.79" fill="#d4b282" stroke="#5c3d22" stroke-width="0.9"/>
+<rect x="1178.8" y="1178.3" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<rect x="1163.75" y="1165.4" width="133.3" height="6.02" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/>
+<rect x="1121.61" y="1165.4" width="27.95" height="6.88" rx="4" fill="#181a1f"/>
+<rect x="1142.25" y="1142.18" width="133.3" height="6.02" rx="2" fill="#94a3b8"/>
+<rect x="1142.25" y="1055.75" width="133.3" height="86.43" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+<rect x="1147.84" y="1061.34" width="122.12" height="75.25" rx="2" fill="#0ea5e9" fill-opacity="0.82"/>
+<text x="1208.9" y="1098.75" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" fill="#f8fafc" text-anchor="middle">LAPTOP</text>
+<rect x="1105.7" y="997.7" width="210.7" height="8.6" fill="#d4a97d" stroke="#5c3d22" stroke-width="1"/>
+<rect x="1183.1" y="947.82" width="18.06" height="47.3" rx="4" fill="#1e293b"/>
+<rect x="1282" y="947.82" width="18.06" height="47.3" rx="4" fill="#1e293b"/>
+<rect x="1198.58" y="948.25" width="86.43" height="49.45" rx="2" fill="#090b10" stroke="#475569" stroke-width="0.7"/>
+<rect x="1199.87" y="950.4" width="2.15" height="42.14" fill="#fb7185"/>
+<rect x="1282" y="950.4" width="2.15" height="42.14" fill="#38bdf8"/>
+<rect x="1127.2" y="956.85" width="30.1" height="40.85" rx="4" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>
+<text x="1211.05" y="934.06" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#fef3c7" text-anchor="middle">SWITCH 2 + MUG</text>
+<rect x="1105.7" y="864.4" width="210.7" height="8.6" fill="#d4a97d" stroke="#5c3d22" stroke-width="1"/>
+<rect x="1285.01" y="780.55" width="12.04" height="83.85" fill="#1d4ed8"/>
+<rect x="1272.54" y="787.86" width="11.18" height="76.54" fill="#b45309"/>
+<rect x="1259.21" y="777.54" width="12.04" height="86.86" fill="#eae4d8" stroke="#64748b" stroke-width="0.6"/>
+<rect x="1247.6" y="793.45" width="10.32" height="70.95" fill="#ca8a04"/>
+<rect x="1172.35" y="848.06" width="55.9" height="16.34" fill="#b8aa98" stroke="#57534e" stroke-width="0.6"/>
+<rect x="1176.65" y="834.3" width="47.3" height="13.76" fill="#4d7c0f"/>
+<rect x="1120.75" y="827.85" width="34.4" height="36.55" rx="4" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>
+<circle cx="1137.95" cy="810.65" r="22.36" fill="#3f6212"/>
+<text x="1211.05" y="767.22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#fef3c7" text-anchor="middle">BOOKS &amp; DECOR</text>
+<rect x="1110" y="749.16" width="197.8" height="60.2" fill="url(#ledGlowDownTv)"/>
+<rect x="1110" y="744" width="197.8" height="5.16" fill="#fef08a"/>
+<rect x="1101.4" y="378.5" width="215" height="365.5" fill="#5c3d22" stroke="#2d1f16" stroke-width="1.3"/>
+<rect x="1210.19" y="381.08" width="101.05" height="361.2" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
+<rect x="1296.62" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1277.7" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1258.78" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1239.86" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1220.94" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1216.64" y="630.05" width="5.16" height="86" rx="2" fill="#0f172a"/>
+<rect x="1106.56" y="381.08" width="101.05" height="361.2" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
+<rect x="1192.99" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1174.07" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1155.15" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1136.23" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1117.31" y="386.24" width="5.16" height="350.88" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="1196" y="630.05" width="5.16" height="86" rx="2" fill="#0f172a"/>
+<line x1="1109.14" y1="561.68" x2="1308.66" y2="561.68" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.78"/>
+<rect x="1112.9" y="456.95" width="192" height="42" rx="4" fill="#6e4b30" fill-opacity="0.92"/>
+<text x="1208.9" y="470.95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#fef3c7" text-anchor="middle">WALL BOARD-GAME CAB</text>
+<text x="1208.9" y="490.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="600" fill="#fde68a" text-anchor="middle">500 × 370 · H = 850 (Z 1,700–2,550)</text>
+<line x1="956.92" y1="784.42" x2="1114.3" y2="784.42" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>
+<line x1="1067" y1="744" x2="1110" y2="744" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="1030.45" y="762.06" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="800" fill="#0369a1" text-anchor="middle">+94 mm ABOVE TV</text>
+<rect x="1316.4" y="378.5" width="137.6" height="1096.5" fill="#c49268" stroke="#5c3d22" stroke-width="1.2"/>
+<rect x="1431.64" y="378.5" width="13.76" height="1096.5" fill="#8f633e" fill-opacity="0.78"/>
+<rect x="1390.79" y="378.5" width="13.76" height="1096.5" fill="#8f633e" fill-opacity="0.78"/>
+<rect x="1349.94" y="378.5" width="13.76" height="1096.5" fill="#8f633e" fill-opacity="0.78"/>
+<rect x="1454" y="378.5" width="25.8" height="1096.5" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="1.1"/>
+<line x1="1316.4" y1="584.9" x2="1479.8" y2="584.9" stroke="#fef3c7" stroke-width="1.1" stroke-dasharray="5 4" stroke-opacity="0.8"/>
+<text x="1385.2" y="924.6" transform="rotate(-90 1385.2 924.6)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#fef3c7" text-anchor="middle" letter-spacing="0.8">SHOE CAB SIDE (380 D · H2550)</text>
+<text x="1466.9" y="490.3" transform="rotate(-90 1466.9 490.3)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#fef3c7" text-anchor="middle">R60 ROUNDED</text>
+<polygon points="228,1475 221,1487 235,1487" fill="#0f172a"/>
+<text x="228" y="1517" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">FFL ±0</text>
+<polygon points="228,378.5 221,366.5 235,366.5" fill="#0f172a"/>
+<text x="228" y="348.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">CL +2,550</text>
+<line x1="124" y1="1475" x2="244" y2="1475" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="124" y1="1239.36" x2="244" y2="1239.36" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="124" y1="1148.2" x2="244" y2="1148.2" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="124" y1="1088" x2="244" y2="1088" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="124" y1="784.42" x2="244" y2="784.42" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="124" y1="378.5" x2="244" y2="378.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="192" y1="1239.36" x2="192" y2="1475" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="187" y1="1244.36" x2="197" y2="1234.36" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="187" y1="1480" x2="197" y2="1470" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="161.6" y="1350.2" width="25.4" height="15" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="183" y="1360.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="end">548</text>
+<line x1="192" y1="1148.2" x2="192" y2="1239.36" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="187" y1="1153.2" x2="197" y2="1143.2" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="187" y1="1244.36" x2="197" y2="1234.36" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="162.5" y="1187.0" width="24.5" height="14.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="183" y="1197.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="end">212</text>
+<line x1="192" y1="1088" x2="192" y2="1148.2" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="187" y1="1093" x2="197" y2="1083" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="187" y1="1153.2" x2="197" y2="1143.2" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="163.3" y="1111.6" width="23.7" height="14" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="183" y="1121.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="end">140</text>
+<line x1="192" y1="784.42" x2="192" y2="1088" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="187" y1="789.42" x2="197" y2="779.42" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="187" y1="1093" x2="197" y2="1083" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="161.6" y="929.2" width="25.4" height="15" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="183" y="939.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="end">706</text>
+<line x1="192" y1="378.5" x2="192" y2="784.42" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="187" y1="383.5" x2="197" y2="373.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="187" y1="789.42" x2="197" y2="779.42" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="161.6" y="574.5" width="25.4" height="15" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="183" y="585.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="end">944</text>
+<line x1="132" y1="378.5" x2="132" y2="1475" stroke="#991b1b" stroke-width="1.15"/>
+<line x1="127" y1="383.5" x2="137" y2="373.5" stroke="#991b1b" stroke-width="1.25"/>
+<line x1="127" y1="1480" x2="137" y2="1470" stroke="#991b1b" stroke-width="1.25"/>
+<rect x="84.2" y="918.8" width="42.8" height="17" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="123" y="931.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#991b1b" text-anchor="end">2,550</text>
+<line x1="1320.4" y1="1475" x2="1673.8" y2="1475" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="1197.65" x2="1673.8" y2="1197.65" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="1148.2" x2="1673.8" y2="1148.2" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="997.7" x2="1673.8" y2="997.7" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="864.4" x2="1673.8" y2="864.4" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="744" x2="1673.8" y2="744" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1320.4" y1="378.5" x2="1673.8" y2="378.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1597.8" y1="1197.65" x2="1597.8" y2="1475" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="1202.65" x2="1602.8" y2="1192.65" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="1480" x2="1602.8" y2="1470" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="1329.4" width="25.1" height="14.8" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="1339.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="800" fill="#b91c1c" text-anchor="start">645</text>
+<line x1="1597.8" y1="1148.2" x2="1597.8" y2="1197.65" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="1153.2" x2="1602.8" y2="1143.2" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="1202.65" x2="1602.8" y2="1192.65" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="1166.4" width="23.7" height="14" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="1176.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="start">115</text>
+<line x1="1597.8" y1="997.7" x2="1597.8" y2="1148.2" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="1002.7" x2="1602.8" y2="992.7" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="1153.2" x2="1602.8" y2="1143.2" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="1066.2" width="24.5" height="14.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="1076.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">350</text>
+<line x1="1597.8" y1="864.4" x2="1597.8" y2="997.7" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="869.4" x2="1602.8" y2="859.4" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="1002.7" x2="1602.8" y2="992.7" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="924.3" width="24.5" height="14.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="934.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">310</text>
+<line x1="1597.8" y1="744" x2="1597.8" y2="864.4" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="749" x2="1602.8" y2="739" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="869.4" x2="1602.8" y2="859.4" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="797.5" width="24.5" height="14.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="807.6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="start">280</text>
+<line x1="1597.8" y1="378.5" x2="1597.8" y2="744" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1592.8" y1="383.5" x2="1602.8" y2="373.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1592.8" y1="749" x2="1602.8" y2="739" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1602.8" y="554.3" width="25.4" height="15" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1606.8" y="564.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="start">850</text>
+<line x1="1665.8" y1="378.5" x2="1665.8" y2="1475" stroke="#991b1b" stroke-width="1.15"/>
+<line x1="1660.8" y1="383.5" x2="1670.8" y2="373.5" stroke="#991b1b" stroke-width="1.25"/>
+<line x1="1660.8" y1="1480" x2="1670.8" y2="1470" stroke="#991b1b" stroke-width="1.25"/>
+<rect x="1670.8" y="918.8" width="42.8" height="17" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1674.8" y="931.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#991b1b" text-anchor="start">2,550</text>
+<line x1="404.8" y1="266.5" x2="404.8" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="428.88" y1="266.5" x2="428.88" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="956.92" y1="266.5" x2="956.92" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1101.4" y1="266.5" x2="1101.4" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1316.4" y1="266.5" x2="1316.4" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1479.8" y1="266.5" x2="1479.8" y2="354.5" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="428.88" y1="322.5" x2="956.92" y2="322.5" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="423.88" y1="327.5" x2="433.88" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="951.92" y1="327.5" x2="961.92" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="649.5" y="307.7" width="86.8" height="15.8" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="692.9" y="318.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="800" fill="#b91c1c" text-anchor="middle">1,228 (55" TV)</text>
+<line x1="956.92" y1="322.5" x2="1101.4" y2="322.5" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="951.92" y1="327.5" x2="961.92" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1096.4" y1="327.5" x2="1106.4" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1016.4" y="308.3" width="25.5" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1029.2" y="318.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">336</text>
+<line x1="1101.4" y1="322.5" x2="1316.4" y2="322.5" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1096.4" y1="327.5" x2="1106.4" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1311.4" y1="327.5" x2="1321.4" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1166.7" y="308.0" width="84.5" height="15.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1208.9" y="318.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="middle">500 (WALL CAB)</text>
+<line x1="1316.4" y1="322.5" x2="1479.8" y2="322.5" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1311.4" y1="327.5" x2="1321.4" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1474.8" y1="327.5" x2="1484.8" y2="317.5" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1366.5" y="308.0" width="63.2" height="15.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1398.1" y="318.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="middle">380 (SHOE)</text>
+<line x1="404.8" y1="274.5" x2="1479.8" y2="274.5" stroke="#991b1b" stroke-width="1.15"/>
+<line x1="399.8" y1="279.5" x2="409.8" y2="269.5" stroke="#991b1b" stroke-width="1.25"/>
+<line x1="1474.8" y1="279.5" x2="1484.8" y2="269.5" stroke="#991b1b" stroke-width="1.25"/>
+<rect x="811.7" y="258.0" width="261.2" height="17.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="942.3" y="270.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">2,500 mm (TOTAL TV + STUDY + SHOE WALL)</text>
+<line x1="404.8" y1="1501" x2="404.8" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="611.2" y1="1501" x2="611.2" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="856.3" y1="1501" x2="856.3" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1101.4" y1="1501" x2="1101.4" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1316.4" y1="1501" x2="1316.4" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="1479.8" y1="1501" x2="1479.8" y2="1639" stroke="#dc2626" stroke-width="0.65" stroke-opacity="0.55"/>
+<line x1="404.8" y1="1535" x2="611.2" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="399.8" y1="1540" x2="409.8" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="606.2" y1="1540" x2="616.2" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="472.1" y="1520.8" width="71.8" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="508.0" y="1531.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">480 (CORNER)</text>
+<line x1="611.2" y1="1535" x2="856.3" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="606.2" y1="1540" x2="616.2" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="851.3" y1="1540" x2="861.3" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="705.6" y="1520.8" width="56.4" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="733.8" y="1531.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">570 (OAK)</text>
+<line x1="856.3" y1="1535" x2="1101.4" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="851.3" y1="1540" x2="861.3" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1096.4" y1="1540" x2="1106.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="945.5" y="1520.8" width="66.7" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="978.9" y="1531.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">570 (GLASS)</text>
+<line x1="1101.4" y1="1535" x2="1316.4" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1096.4" y1="1540" x2="1106.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1311.4" y1="1540" x2="1321.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1175.6" y="1520.8" width="66.7" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1208.9" y="1531.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">500 (STUDY)</text>
+<line x1="1316.4" y1="1535" x2="1479.8" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
+<line x1="1311.4" y1="1540" x2="1321.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<line x1="1474.8" y1="1540" x2="1484.8" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
+<rect x="1369.9" y="1520.8" width="56.4" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1398.1" y="1531.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">380 (R60)</text>
+<line x1="404.8" y1="1583" x2="1101.4" y2="1583" stroke="#5a3e2a" stroke-width="1.15"/>
+<line x1="399.8" y1="1588" x2="409.8" y2="1578" stroke="#5a3e2a" stroke-width="1.25"/>
+<line x1="1096.4" y1="1588" x2="1106.4" y2="1578" stroke="#5a3e2a" stroke-width="1.25"/>
+<rect x="665.0" y="1567.4" width="176.2" height="16.6" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="753.1" y="1579.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">1,620 mm (RAISED TV CONSOLE)</text>
+<line x1="1101.4" y1="1583" x2="1479.8" y2="1583" stroke="#0369a1" stroke-width="1.15"/>
+<line x1="1096.4" y1="1588" x2="1106.4" y2="1578" stroke="#0369a1" stroke-width="1.25"/>
+<line x1="1474.8" y1="1588" x2="1484.8" y2="1578" stroke="#0369a1" stroke-width="1.25"/>
+<rect x="1223.3" y="1567.4" width="134.7" height="16.6" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="1290.6" y="1579.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="middle">880 mm (STUDY + SHOE)</text>
+<line x1="404.8" y1="1631" x2="1479.8" y2="1631" stroke="#991b1b" stroke-width="1.15"/>
+<line x1="399.8" y1="1636" x2="409.8" y2="1626" stroke="#991b1b" stroke-width="1.25"/>
+<line x1="1474.8" y1="1636" x2="1484.8" y2="1626" stroke="#991b1b" stroke-width="1.25"/>
+<rect x="856.8" y="1614.5" width="171.0" height="17.5" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
+<text x="942.3" y="1627.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">2,500 mm (X: 1,520–4,020)</text>
+<text x="914" y="1768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">ELEVATION B — SOUTH LIVING WALL (PLAN C · TV CABINET, STUDY &amp; SHOE CAB) · SCALE 1 : 21 @ PRINT</text>
+<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">Depth: 370 mm (TV/Study/Wall Cab) · 640 mm (Shoe Cab W × 380 mm N-S) · Dashed blue lines mark TV-to-sofa center &amp; concealed shelves</text>
+<rect x="1796" y="150" width="532" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>
+<text x="1818" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">KEY PLAN · ELEVATION DIRECTION</text>
+<line x1="1818" y1="194" x2="2306" y2="194" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1830" y="212" width="165.0" height="113.1" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<rect x="1830" y="325.1" width="52.5" height="50.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<rect x="1868.0" y="270.0" width="62.5" height="9.3" fill="#f59e0b" fill-opacity="0.88" stroke="#92400e" stroke-width="1.2"/>
+<line x1="1904.0" y1="240.8" x2="1904.0" y2="263.3" stroke="#b91c1c" stroke-width="2.4"/>
+<polygon points="1904.0,267.0 1898.0,260.8 1910.0,260.8" fill="#b91c1c"/>
+<text x="1904.0" y="235.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#b91c1c" text-anchor="middle">VIEW</text>
+<text x="2026" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">South Living Wall · TV Zone</text>
+<text x="2026" y="266" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Looking South (+Y) from the sofa</text>
+<text x="2026" y="284" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">toward the highlighted amber run</text>
+<text x="2026" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">(X: 1,520–4,020 mm).</text>
+<text x="2026" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Left = East (Bedroom Corridor)</text>
+<text x="2026" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Right = West (Foyer / Shoe Cab)</text>
+<rect x="1796" y="418" width="532" height="528" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>
+<text x="1818" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">VERTICAL SPACE UTILIZATION (Z: 0–2,550)</text>
+<line x1="1818" y1="464" x2="2306" y2="464" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1818" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">TV COLUMN · 1,620 W × 370 D mm</text>
+<rect x="1818" y="502" width="488" height="31" rx="4" fill="#faf7f2"/>
+<text x="1828" y="521" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Fluted Wall + Cove LED</text>
+<text x="2054" y="521" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">1,606–2,550</text>
+<text x="2208" y="521" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">944 mm</text>
+<text x="2292" y="521" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">37.0%</text>
+<rect x="1818" y="538" width="488" height="31" rx="4" fill="#faf7f2"/>
+<text x="1828" y="557" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">55" LG CX OLED TV</text>
+<text x="2054" y="557" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">900–1,606</text>
+<text x="2208" y="557" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">706 mm</text>
+<text x="2292" y="557" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">27.7%</text>
+<rect x="1818" y="574" width="488" height="31" rx="4" fill="#faf7f2"/>
+<text x="1828" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Q950T Bar + Air Gap</text>
+<text x="2054" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">760–900</text>
+<text x="2208" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">140 mm</text>
+<text x="2292" y="593" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">5.5%</text>
+<rect x="1818" y="610" width="488" height="31" rx="4" fill="#faf7f2"/>
+<text x="1828" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Yamaha P-125 Drawer</text>
+<text x="2054" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">548–760</text>
+<text x="2208" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">212 mm</text>
+<text x="2292" y="629" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">8.3%</text>
+<rect x="1818" y="646" width="488" height="31" rx="4" fill="#faf7f2"/>
+<text x="1828" y="665" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Lower TV & Corner Cab</text>
+<text x="2054" y="665" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">0–548</text>
+<text x="2208" y="665" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">548 mm</text>
+<text x="2292" y="665" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">21.5%</text>
+<line x1="1818" y1="700" x2="2306" y2="700" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1818" y="726" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0369a1">OPEN STUDY & BOARD-GAME · 500 W × 370 D mm</text>
+<rect x="1818" y="736" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Wall Board-Game Cab</text>
+<text x="2054" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">1,700–2,550</text>
+<text x="2208" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">850 mm</text>
+<text x="2292" y="755" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">33.3%</text>
+<rect x="1818" y="772" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="791" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Upper Niche (Decor)</text>
+<text x="2054" y="791" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">1,420–1,700</text>
+<text x="2208" y="791" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">280 mm</text>
+<text x="2292" y="791" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">11.0%</text>
+<rect x="1818" y="808" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="827" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Mid Niche (Switch 2)</text>
+<text x="2054" y="827" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">1,110–1,420</text>
+<text x="2208" y="827" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">310 mm</text>
+<text x="2292" y="827" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">12.2%</text>
+<rect x="1818" y="844" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="863" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">Desk Niche (Laptop)</text>
+<text x="2054" y="863" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">760–1,110</text>
+<text x="2208" y="863" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">350 mm</text>
+<text x="2292" y="863" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">13.7%</text>
+<rect x="1818" y="880" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="899" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">KB/Mouse Drawer + Top</text>
+<text x="2054" y="899" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">645–760</text>
+<text x="2208" y="899" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">115 mm</text>
+<text x="2292" y="899" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">4.5%</text>
+<rect x="1818" y="916" width="488" height="31" rx="4" fill="#f8fafc"/>
+<text x="1828" y="935" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">3 Base Oak Drawers</text>
+<text x="2054" y="935" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">0–645</text>
+<text x="2208" y="935" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">645 mm</text>
+<text x="2292" y="935" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">25.3%</text>
+<rect x="1796" y="966" width="532" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>
+<text x="1818" y="1000" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">ERGONOMICS &amp; ALIGNMENT CHECKS</text>
+<line x1="1818" y1="1012" x2="2306" y2="1012" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1818" y="1042" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">TV / Soundbar / Sofa axis</text>
+<text x="2306" y="1042" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">Aligned at X = 3,350 mm</text>
+<text x="1818" y="1070" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">TV bottom → Soundbar top</text>
+<text x="2306" y="1070" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">70 mm gap (Z 900 vs 830)</text>
+<text x="1818" y="1098" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Wall cab → TV top clearance</text>
+<text x="2306" y="1098" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">+94 mm above TV (Z 1,700 vs 1,606)</text>
+<text x="1818" y="1126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Yamaha P-125 pull-out tray</text>
+<text x="2306" y="1126" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">1,326 mm wide · 88 keys (Z 548–740)</text>
+<text x="1818" y="1154" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Study laptop → back slats</text>
+<text x="2306" y="1154" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">35 mm clear behind tilted lid</text>
+<text x="1818" y="1182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Shoe cab NW/SW corner</text>
+<text x="2306" y="1182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">R = 60 mm curved fluted pillar</text>
+<rect x="1796" y="1234" width="532" height="316" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>
+<text x="1818" y="1268" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">MATERIAL LEGEND &amp; SCALE</text>
+<line x1="1818" y1="1280" x2="2306" y2="1280" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1818" y="1300" width="26" height="16" rx="3" fill="#c49268" stroke="#5c3d22" stroke-width="1.1"/>
+<text x="1856" y="1312" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Fluted Honey-Oak Wall, Doors &amp; Curved Shoe Cab</text>
+<rect x="1818" y="1330" width="26" height="16" rx="3" fill="#eae4d8" stroke="#9a9184" stroke-width="1.1"/>
+<text x="1856" y="1342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Matte-Cream Panel (Corner Cab Front Drawer)</text>
+<rect x="1818" y="1360" width="26" height="16" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>
+<text x="1856" y="1372" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Pure White Quartz Countertop / Study Desk Top</text>
+<rect x="1818" y="1390" width="26" height="16" rx="3" fill="#18181b" stroke="#475569" stroke-width="1.1"/>
+<text x="1856" y="1402" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">55" LG CX OLED / Q950T Bar / Fluted Dark Glass</text>
+<rect x="1818" y="1420" width="26" height="16" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.1"/>
+<text x="1856" y="1432" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">3000K Concealed Linear LED Cove &amp; Task Strips</text>
+<text x="1818" y="1470" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">GRAPHIC SCALE (1 : 21 @ PRINT)</text>
+<rect x="1818" y="1482" width="107.5" height="12" fill="#0f172a"/>
+<rect x="1925.5" y="1482" width="107.5" height="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>
+<rect x="2033" y="1482" width="215" height="12" fill="#0f172a"/>
+<text x="1818" y="1510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0</text>
+<text x="2033" y="1510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0.5 m</text>
+<text x="2248" y="1510" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">1.0 m</text>
+<rect x="1796" y="1570" width="532" height="152" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="1818" y="1604" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#92400e">TV WALL DESIGN HIGHLIGHTS</text>
+<text x="1818" y="1632" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Open study niche removes side divider plank for wider TV feel.</text>
+<text x="1818" y="1654" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Wall-mounted board-game cab floats 94 mm higher than the TV.</text>
+<text x="1818" y="1678" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Fluted honey-oak wraps seamlessly onto the shoe cabinet side.</text>
+<text x="1818" y="1700" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Shoe cab width: 380 mm · Entrance corners rounded R60 mm.</text>
+<line x1="72" y1="1844" x2="2328" y2="1844" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="72" y="1872" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b">Wui Hei Court Block A 4/F Flat 15 · TV Cabinet Area South-Facing Elevation (PLAN C) · Dimensions in mm</text>
+</svg>

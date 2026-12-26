@@ -1,0 +1,1053 @@
+/**
+ * South-Facing Interior Elevation SVG Generator (2400 × 1900)
+ * TV Cabinet Wall + Open Study Niche / Wall-Mounted Board-Game Cabinet + Fluted Shoe Cabinet
+ * All coordinates in millimeters, sourced directly from src/scene/buildFurniture.ts:
+ *   - Corridor Context:  X = 4,020..4,380 (east hallway to BR1 & BR2)
+ *   - Raised TV Console: X = 2,400..4,020 (Plan C H760 / Plan A H400)
+ *   - Study / Games:     X = 1,900..2,400 (Plan C open study + Z1700–2550 wall cab)
+ *   - Shoe Cabinet Side: X = 1,520..1,900 (Plan C 380D fluted R60 / Plan A 280D BISSA R45)
+ *   - Foyer Context:     X = 1,320..1,520 (walkway toward entrance)
+ *   - Clear Ceiling:     Z = 0..2,550 mm
+ */
+
+import type { PlanId } from '../data/plans';
+
+const W = 2400;
+const H = 1900;
+const SCALE = 0.43;
+const X_LEFT = 4380;
+const X_RIGHT = 1320;
+const ORIGIN_X = 250;
+const FLOOR_Y = 1475;
+
+const tx = (xMm: number): number => +(ORIGIN_X + (X_LEFT - xMm) * SCALE).toFixed(2);
+const tz = (zMm: number): number => +(FLOOR_Y - zMm * SCALE).toFixed(2);
+const sc = (mm: number): number => +(mm * SCALE).toFixed(2);
+
+function drawHDim(
+  parts: string[],
+  x1Mm: number,
+  x2Mm: number,
+  dimY: number,
+  label: string,
+  color = '#b91c1c',
+  fontSize = 10.5
+) {
+  const px1 = tx(x1Mm);
+  const px2 = tx(x2Mm);
+  const lx = Math.min(px1, px2);
+  const rx = Math.max(px1, px2);
+  const cx = (lx + rx) / 2;
+  const tick = 5;
+  parts.push(`<line x1="${lx}" y1="${dimY}" x2="${rx}" y2="${dimY}" stroke="${color}" stroke-width="1.15"/>`);
+  parts.push(
+    `<line x1="${lx - tick}" y1="${dimY + tick}" x2="${lx + tick}" y2="${dimY - tick}" stroke="${color}" stroke-width="1.25"/>`
+  );
+  parts.push(
+    `<line x1="${rx - tick}" y1="${dimY + tick}" x2="${rx + tick}" y2="${dimY - tick}" stroke="${color}" stroke-width="1.25"/>`
+  );
+  const estW = label.length * fontSize * 0.56 + 10;
+  parts.push(
+    `<rect x="${(cx - estW / 2).toFixed(1)}" y="${(dimY - fontSize - 5).toFixed(1)}" width="${estW.toFixed(1)}" height="${fontSize + 6}" rx="2" fill="#faf8f4" fill-opacity="0.93"/>`
+  );
+  parts.push(
+    `<text x="${cx.toFixed(1)}" y="${(dimY - 4).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="middle">${label}</text>`
+  );
+}
+
+function drawVDim(
+  parts: string[],
+  z1Mm: number,
+  z2Mm: number,
+  dimX: number,
+  label: string,
+  side: 'left' | 'right',
+  color = '#b91c1c',
+  fontSize = 10.5
+) {
+  const y1 = tz(z1Mm);
+  const y2 = tz(z2Mm);
+  const ty = Math.min(y1, y2);
+  const by = Math.max(y1, y2);
+  const cy = (ty + by) / 2;
+  const tick = 5;
+  parts.push(`<line x1="${dimX}" y1="${ty}" x2="${dimX}" y2="${by}" stroke="${color}" stroke-width="1.15"/>`);
+  parts.push(
+    `<line x1="${dimX - tick}" y1="${ty + tick}" x2="${dimX + tick}" y2="${ty - tick}" stroke="${color}" stroke-width="1.25"/>`
+  );
+  parts.push(
+    `<line x1="${dimX - tick}" y1="${by + tick}" x2="${dimX + tick}" y2="${by - tick}" stroke="${color}" stroke-width="1.25"/>`
+  );
+  const txPos = side === 'left' ? dimX - 9 : dimX + 9;
+  const anchor = side === 'left' ? 'end' : 'start';
+  const estW = label.length * fontSize * 0.58 + 8;
+  const rx = side === 'left' ? txPos - estW + 4 : txPos - 4;
+  parts.push(
+    `<rect x="${rx.toFixed(1)}" y="${(cy - fontSize / 2 - 2).toFixed(1)}" width="${estW.toFixed(1)}" height="${fontSize + 5}" rx="2" fill="#faf8f4" fill-opacity="0.93"/>`
+  );
+  parts.push(
+    `<text x="${txPos}" y="${(cy + fontSize * 0.36).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="${anchor}">${label}</text>`
+  );
+}
+
+function drawExtV(parts: string[], x: number, y1: number, y2: number, color = '#dc2626') {
+  parts.push(
+    `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="0.65" stroke-opacity="0.55"/>`
+  );
+}
+
+function drawExtH(parts: string[], y: number, x1: number, x2: number, color = '#dc2626') {
+  parts.push(
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="0.65" stroke-opacity="0.55"/>`
+  );
+}
+
+export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
+  const isPlanC = planId !== 'planA';
+  const planTitle = isPlanC ? 'PLAN C' : 'PLAN A';
+  const shoeWestX = isPlanC ? 1520 : 1620;
+  const shoeCurveR = isPlanC ? 60 : 45;
+  const shoeWidth = 1900 - shoeWestX;
+  const parts: string[] = [];
+
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
+  parts.push(`<defs>
+    <pattern id="slabHatchTv" width="14" height="14" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#64748b" stroke-width="1.6" stroke-opacity="0.38"/>
+    </pattern>
+    <linearGradient id="oakBackingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9976c"/>
+      <stop offset="50%" stop-color="#be8b60"/>
+      <stop offset="100%" stop-color="#ad7a50"/>
+    </linearGradient>
+    <linearGradient id="curvedShoeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c49268"/>
+      <stop offset="45%" stop-color="#b47f55"/>
+      <stop offset="78%" stop-color="#8c5f3b"/>
+      <stop offset="100%" stop-color="#6b472b"/>
+    </linearGradient>
+    <linearGradient id="oledGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="28%" stop-color="#0b0f17"/>
+      <stop offset="65%" stop-color="#05070b"/>
+      <stop offset="100%" stop-color="#172030"/>
+    </linearGradient>
+    <linearGradient id="flutedGlassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="50%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="ledGlowDownTv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ledGlowUpTv" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadowTv" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>`);
+
+  // Paper Background
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#faf8f4"/>`);
+
+  // Sheet Header
+  parts.push(
+    `<text x="72" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — TV CABINET ELEVATION (${planTitle})</text>`
+  );
+  parts.push(
+    `<text x="72" y="110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">${
+      isPlanC
+        ? 'South-Facing Elevation (facing +Y) · Raised TV Console + Yamaha P-125 Drawer + Open Study Niche (2 Floating Shelves) + Wall-Mounted Board-Game Cab + Fluted Shoe Cab (R60)'
+        : 'South-Facing Elevation (facing +Y) · Low H40 TV Console + Switch 2 + Soundbar Shelf + 55" LG CX OLED + Fluted Feature Wall + BISSA Shoe Cab (R45)'
+    }</text>`
+  );
+  parts.push(`<line x1="72" y1="128" x2="2328" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>`);
+
+  // Drawing canvas frame
+  parts.push(
+    `<rect x="64" y="150" width="1700" height="1672" rx="10" fill="#fdfcfa" stroke="#e2e8f0" stroke-width="1.4"/>`
+  );
+
+  // Subtle horizontal datum grid lines every 500 mm
+  for (const zg of [500, 1000, 1500, 2000]) {
+    parts.push(
+      `<line x1="${tx(X_LEFT) - 8}" y1="${tz(zg)}" x2="${tx(X_RIGHT) + 12}" y2="${tz(zg)}" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="4 6" stroke-opacity="0.45"/>`
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. Structural Context: Ceiling Slab, Floor Slab, East Corridor & West Foyer
+  // -------------------------------------------------------------------------
+  // Ceiling slab (above Z=2550)
+  parts.push(
+    `<rect x="${tx(X_LEFT)}" y="${tz(2550) - 24}" width="${sc(X_LEFT - X_RIGHT)}" height="24" fill="#cbd5e1"/>`
+  );
+  parts.push(
+    `<rect x="${tx(X_LEFT)}" y="${tz(2550) - 24}" width="${sc(X_LEFT - X_RIGHT)}" height="24" fill="url(#slabHatchTv)"/>`
+  );
+  parts.push(
+    `<line x1="${tx(X_LEFT)}" y1="${tz(2550)}" x2="${tx(X_RIGHT)}" y2="${tz(2550)}" stroke="#0f172a" stroke-width="2.2"/>`
+  );
+
+  // Floor slab (below Z=0)
+  parts.push(
+    `<rect x="${tx(X_LEFT)}" y="${tz(0)}" width="${sc(X_LEFT - X_RIGHT)}" height="26" fill="#cbd5e1"/>`
+  );
+  parts.push(
+    `<rect x="${tx(X_LEFT)}" y="${tz(0)}" width="${sc(X_LEFT - X_RIGHT)}" height="26" fill="url(#slabHatchTv)"/>`
+  );
+  parts.push(
+    `<line x1="${tx(X_LEFT)}" y1="${tz(0)}" x2="${tx(X_RIGHT)}" y2="${tz(0)}" stroke="#0f172a" stroke-width="2.4"/>`
+  );
+
+  // Left Context: Corridor opening toward Bedrooms 1 & 2 (X: 4020..4380)
+  parts.push(
+    `<rect x="${tx(4380)}" y="${tz(2550)}" width="${sc(360)}" height="${sc(2550)}" fill="#ece8df" stroke="#cbd5e1" stroke-width="1"/>`
+  );
+  // Subtle recessed doorway silhouette in distance
+  parts.push(
+    `<rect x="${tx(4330)}" y="${tz(2050)}" width="${sc(245)}" height="${sc(2050)}" fill="#e2ddd3" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>`
+  );
+  parts.push(
+    `<text x="${tx(4200)}" y="${tz(1320)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#64748b" text-anchor="middle">CORRIDOR</text>`
+  );
+  parts.push(
+    `<text x="${tx(4200)}" y="${tz(1260)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b" text-anchor="middle">TO BR1 &amp; BR2</text>`
+  );
+  parts.push(
+    `<text x="${tx(4200)}" y="${tz(1120)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#b45309" text-anchor="middle">← CORNER CAB</text>`
+  );
+  parts.push(
+    `<text x="${tx(4200)}" y="${tz(1065)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#b45309" text-anchor="middle">DOORS OPEN</text>`
+  );
+  parts.push(
+    `<text x="${tx(4200)}" y="${tz(1015)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#b45309" text-anchor="middle">EAST (+X)</text>`
+  );
+
+  // Right Context: Foyer walkway passage (X: 1320..shoeWestX)
+  parts.push(
+    `<rect x="${tx(shoeWestX)}" y="${tz(2550)}" width="${sc(shoeWestX - X_RIGHT)}" height="${sc(2550)}" fill="#f3f0ea" stroke="#cbd5e1" stroke-width="1"/>`
+  );
+  parts.push(
+    `<text x="${tx((shoeWestX + X_RIGHT) / 2)}" y="${tz(1290)}" transform="rotate(-90 ${tx((shoeWestX + X_RIGHT) / 2)} ${tz(1290)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#94a3b8" text-anchor="middle" letter-spacing="1.4">FOYER PASSAGE</text>`
+  );
+
+  // -------------------------------------------------------------------------
+  // 2. Unified Fluted Honey-Oak TV Feature Wall (X: 1900..4020)
+  // -------------------------------------------------------------------------
+  const wallBaseZ = isPlanC ? 760 : 400;
+  parts.push(
+    `<rect x="${tx(4020)}" y="${tz(2550)}" width="${sc(2120)}" height="${sc(2550 - wallBaseZ)}" fill="url(#oakBackingGrad)" stroke="#7c5230" stroke-width="1.2"/>`
+  );
+  // 3D vertical honey-oak slats (width 32 mm, pitch 95 mm)
+  const slatStart = isPlanC ? 1965 : 1940;
+  for (let sx = slatStart; sx < 4000; sx += 95) {
+    parts.push(
+      `<rect x="${tx(sx + 32)}" y="${tz(2550)}" width="${sc(32)}" height="${sc(2550 - wallBaseZ)}" fill="#9b6e46" fill-opacity="0.72"/>`
+    );
+    parts.push(
+      `<line x1="${tx(sx)}" y1="${tz(2550)}" x2="${tx(sx)}" y2="${tz(wallBaseZ)}" stroke="#5c3d22" stroke-width="0.65" stroke-opacity="0.5"/>`
+    );
+  }
+  // Top ceiling cove LED strip (Plan C stops at X=2415 before wall-mounted cabinet)
+  const coveX1 = isPlanC ? 2415 : 1915;
+  parts.push(
+    `<rect x="${tx(4005)}" y="${tz(2525)}" width="${sc(4005 - coveX1)}" height="${sc(240)}" fill="url(#ledGlowDownTv)"/>`
+  );
+  parts.push(
+    `<rect x="${tx(4005)}" y="${tz(2548)}" width="${sc(4005 - coveX1)}" height="${sc(23)}" fill="#fef08a" stroke="#eab308" stroke-width="0.7"/>`
+  );
+
+  // Under-cabinet concealed warm floor LED glow (Z: 6..20)
+  parts.push(
+    `<rect x="${tx(4005)}" y="${tz(42)}" width="${sc(2090)}" height="${sc(42)}" fill="url(#ledGlowUpTv)"/>`
+  );
+  parts.push(
+    `<rect x="${tx(4005)}" y="${tz(20)}" width="${sc(2090)}" height="${sc(14)}" fill="#fef08a"/>`
+  );
+
+  if (isPlanC) {
+    // -----------------------------------------------------------------------
+    // 3. Plan C Raised TV Cabinet (X: 2400..4020, Z: 0..760, D = 370 mm)
+    // -----------------------------------------------------------------------
+    // Base plinth (Z: 2..30)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(30)}" width="${sc(2120)}" height="${sc(28)}" fill="#5a3c28" stroke="#2d1f16" stroke-width="0.9"/>`
+    );
+    // Lower carcass shadow gap backing (X: 2400..4020, Z: 30..532)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(532)}" width="${sc(1620)}" height="${sc(502)}" fill="#1e1e1e"/>`
+    );
+    // Corner Cabinet Bottom Front Drawer (X: 3542..4018, Z: 34..526, matte cream)
+    parts.push(
+      `<rect x="${tx(4018)}" y="${tz(526)}" width="${sc(476)}" height="${sc(492)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3850)}" y="${tz(502)}" width="${sc(140)}" height="${sc(16)}" rx="2" fill="#1e1e1e"/>`
+    );
+    parts.push(
+      `<text x="${tx(3780)}" y="${tz(290)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#475569" text-anchor="middle">CORNER CAB</text>`
+    );
+    parts.push(
+      `<text x="${tx(3780)}" y="${tz(240)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#64748b" text-anchor="middle">FRONT DRAWER</text>`
+    );
+    parts.push(
+      `<text x="${tx(3780)}" y="${tz(195)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">(476 × 492)</text>`
+    );
+
+    // Lower TV East Bay (X: 2974..3535, fluted honey-oak door)
+    parts.push(
+      `<rect x="${tx(3535)}" y="${tz(526)}" width="${sc(561)}" height="${sc(490)}" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>`
+    );
+    for (let fx = 3000; fx < 3517; fx += 44) {
+      parts.push(
+        `<rect x="${tx(fx + 14)}" y="${tz(518)}" width="${sc(14)}" height="${sc(474)}" fill="#8f633e" fill-opacity="0.72"/>`
+      );
+    }
+    parts.push(
+      `<rect x="${tx(3324)}" y="${tz(504)}" width="${sc(140)}" height="${sc(16)}" rx="2" fill="#0f172a"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3254) - 66}" y="${tz(275) - 14}" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>`
+    );
+    parts.push(
+      `<text x="${tx(3254)}" y="${tz(275)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#fef3c7" text-anchor="middle">FLUTED OAK BAY</text>`
+    );
+    parts.push(
+      `<text x="${tx(3254)}" y="${tz(230)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#fde68a" text-anchor="middle">561 × 490</text>`
+    );
+
+    // Lower TV West Bay (X: 2406..2968, dark fluted glass AV media door)
+    parts.push(
+      `<rect x="${tx(2968)}" y="${tz(526)}" width="${sc(562)}" height="${sc(490)}" fill="url(#flutedGlassGrad)" stroke="#0f172a" stroke-width="1.1"/>`
+    );
+    for (let gx = 2426; gx < 2962; gx += 22) {
+      parts.push(
+        `<line x1="${tx(gx)}" y1="${tz(524)}" x2="${tx(gx)}" y2="${tz(38)}" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>`
+      );
+    }
+    parts.push(
+      `<rect x="${tx(2757)}" y="${tz(504)}" width="${sc(140)}" height="${sc(16)}" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="0.6"/>`
+    );
+    parts.push(
+      `<text x="${tx(2687)}" y="${tz(275)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#e2e8f0" text-anchor="middle">FLUTED GLASS</text>`
+    );
+    parts.push(
+      `<text x="${tx(2687)}" y="${tz(230)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">AV MEDIA BAY</text>`
+    );
+
+    // Horizontal oak divider under piano drawer (Z: 532..548)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(548)}" width="${sc(1620)}" height="${sc(16)}" fill="#b08056" stroke="#5c3d22" stroke-width="0.8"/>`
+    );
+
+    // Piano Drawer Cavity + Half-Hidden Pull-Out Yamaha P-125 (X: 2662..4018, Z: 550..740)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(742)}" width="${sc(1620)}" height="${sc(194)}" fill="#261c15"/>`
+    );
+    // Open side pocket (X: 2400..2662)
+    parts.push(
+      `<rect x="${tx(2662)}" y="${tz(742)}" width="${sc(262)}" height="${sc(194)}" fill="#4c3525" stroke="#2d1f16" stroke-width="0.8"/>`
+    );
+    // Piano upper body visible behind half-hidden fascia
+    parts.push(
+      `<rect x="${tx(4003)}" y="${tz(730)}" width="${sc(1326)}" height="${sc(90)}" fill="#14161b" stroke="#334155" stroke-width="0.8"/>`
+    );
+    // Silver accent stripe + speakers
+    parts.push(
+      `<rect x="${tx(3970)}" y="${tz(678)}" width="${sc(1260)}" height="${sc(11)}" fill="#cbd5e1"/>`
+    );
+    // 88-key white/black keybed visible cleanly (X: 2710..3970, Z: 635..667)
+    parts.push(
+      `<rect x="${tx(3970)}" y="${tz(667)}" width="${sc(1260)}" height="${sc(32)}" fill="#f8fafc" stroke="#64748b" stroke-width="0.6"/>`
+    );
+    const semiW = 1260 / 52;
+    const blackOffsets = [1, 2, 4, 5, 6];
+    for (let k = 1; k < 52; k++) {
+      const kx = 2710 + k * semiW;
+      parts.push(
+        `<line x1="${tx(kx)}" y1="${tz(667)}" x2="${tx(kx)}" y2="${tz(635)}" stroke="#94a3b8" stroke-width="0.45"/>`
+      );
+    }
+    for (let oct = 0; oct < 7; oct++) {
+      for (const b of blackOffsets) {
+        const bx = 2733 + (oct * 7 + b) * semiW;
+        if (bx + 12 <= 3965) {
+          parts.push(
+            `<rect x="${tx(bx + 12)}" y="${tz(667)}" width="${sc(12)}" height="${sc(18)}" fill="#0f172a"/>`
+          );
+        }
+      }
+    }
+    // Half-hidden wood drawer fascia (Z: 550..640) + center pull handle
+    parts.push(
+      `<rect x="${tx(4018)}" y="${tz(640)}" width="${sc(1356)}" height="${sc(90)}" fill="#8f633e" stroke="#442d1a" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3445)}" y="${tz(637)}" width="${sc(210)}" height="${sc(15)}" rx="2" fill="#0f172a"/>`
+    );
+    parts.push(
+      `<text x="${tx(3340)}" y="${tz(590)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#fef3c7" text-anchor="middle">YAMAHA P-125 PULL-OUT DRAWER (1,326 mm · 88 KEYS)</text>`
+    );
+
+    // Continuous Pure White Quartz Countertop / Study Desk Slab (X: 1900..4020, Z: 742..760)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(760)}" width="${sc(2120)}" height="${sc(18)}" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>`
+    );
+
+    // Samsung HW-Q950T Soundbar sitting DIRECTLY on quartz top (X: 2734..3966, Z: 760..830)
+    parts.push(
+      `<rect x="${tx(3966)}" y="${tz(830)}" width="${sc(1232)}" height="${sc(70)}" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3860)}" y="${tz(800)}" width="${sc(40)}" height="${sc(13)}" rx="2" fill="#38bdf8"/>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(786)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#cbd5e1" text-anchor="middle">SAMSUNG HW-Q950T SOUNDBAR (1,232 × 70)</text>`
+    );
+
+    // Wall-Mounted 55" LG CX OLED TV (X: 2736..3964, Z: 900..1606)
+    parts.push(
+      `<rect x="${tx(3964)}" y="${tz(1606)}" width="${sc(1228)}" height="${sc(706)}" rx="4" fill="url(#oledGrad)" stroke="#475569" stroke-width="1.6"/>`
+    );
+    // Subtle diagonal glass sheen
+    parts.push(
+      `<polygon points="${tx(3920)},${tz(1580)} ${tx(3550)},${tz(1580)} ${tx(3820)},${tz(930)} ${tx(3920)},${tz(930)}" fill="#ffffff" fill-opacity="0.04"/>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(1275)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.6">55&quot; LG CX OLED TV</text>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(1220)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">1,228 × 706 mm · Wall-Mounted · Z 900–1,606</text>`
+    );
+
+    // Vertical centerline aligned to Sofa (X = 3,350)
+    parts.push(
+      `<line x1="${tx(3350)}" y1="${tz(2550)}" x2="${tx(3350)}" y2="${tz(0)}" stroke="#38bdf8" stroke-width="0.9" stroke-dasharray="7 5" stroke-opacity="0.65"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3350) - 64}" y="${tz(1665) - 12}" width="128" height="18" rx="3" fill="#0f172a" fill-opacity="0.78"/>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(1665)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#7dd3fc" text-anchor="middle">SOFA CENTER X=3,350</text>`
+    );
+
+    // -----------------------------------------------------------------------
+    // 4. Plan C 500 mm Open Study Niche + Wall-Mounted Board-Game Cabinet (X: 1900..2400)
+    // -----------------------------------------------------------------------
+    // Lower Study Base Carcass (Z: 30..742)
+    parts.push(
+      `<rect x="${tx(2400)}" y="${tz(742)}" width="${sc(500)}" height="${sc(712)}" fill="#1e1e1e"/>`
+    );
+    // 3 Interactive Pull-Out Fluted Oak Drawers (Z: 34..228, 236..430, 438..636)
+    for (const [idx, [dz1, dz2]] of (
+      [
+        [34, 228],
+        [236, 430],
+        [438, 636],
+      ] as const
+    ).entries()) {
+      parts.push(
+        `<rect x="${tx(2394)}" y="${tz(dz2)}" width="${sc(488)}" height="${sc(dz2 - dz1)}" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>`
+      );
+      for (let fx = 1930; fx < 2376; fx += 44) {
+        parts.push(
+          `<rect x="${tx(fx + 14)}" y="${tz(dz2 - 8)}" width="${sc(14)}" height="${sc(dz2 - dz1 - 16)}" fill="#8f633e" fill-opacity="0.72"/>`
+        );
+      }
+      parts.push(
+        `<rect x="${tx(2220)}" y="${tz(dz2 - 22)}" width="${sc(140)}" height="${sc(14)}" rx="2" fill="#0f172a"/>`
+      );
+      parts.push(
+        `<text x="${tx(2150)}" y="${tz((dz1 + dz2) / 2 - 14)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#fef3c7" text-anchor="middle">DRW ${idx + 1}</text>`
+      );
+    }
+    // Half-Hidden KB & Mouse Pull-Out Drawer (Z: 645..738)
+    parts.push(
+      `<rect x="${tx(2380)}" y="${tz(698)}" width="${sc(460)}" height="${sc(53)}" fill="#d4b282" stroke="#5c3d22" stroke-width="0.9"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2220)}" y="${tz(690)}" width="${sc(140)}" height="${sc(14)}" rx="2" fill="#0f172a"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2255)}" y="${tz(720)}" width="${sc(310)}" height="${sc(14)}" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="0.6"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2353)}" y="${tz(720)}" width="${sc(65)}" height="${sc(16)}" rx="4" fill="#181a1f"/>`
+    );
+
+    // Open Laptop on Z=760 desktop (X: 1995..2305)
+    parts.push(
+      `<rect x="${tx(2305)}" y="${tz(774)}" width="${sc(310)}" height="${sc(14)}" rx="2" fill="#94a3b8"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2305)}" y="${tz(975)}" width="${sc(310)}" height="${sc(201)}" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2292)}" y="${tz(962)}" width="${sc(284)}" height="${sc(175)}" rx="2" fill="#0ea5e9" fill-opacity="0.82"/>`
+    );
+    parts.push(
+      `<text x="${tx(2150)}" y="${tz(875)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" fill="#f8fafc" text-anchor="middle">LAPTOP</text>`
+    );
+
+    // Floating Open Shelf 1 (X: 1900..2390, Z: 1090..1110) — Docked Nintendo Switch 2 + Mug
+    parts.push(
+      `<rect x="${tx(2390)}" y="${tz(1110)}" width="${sc(490)}" height="${sc(20)}" fill="#d4a97d" stroke="#5c3d22" stroke-width="1"/>`
+    );
+    // Switch 2 dock + Joy-Cons
+    parts.push(
+      `<rect x="${tx(2210)}" y="${tz(1226)}" width="${sc(42)}" height="${sc(110)}" rx="4" fill="#1e293b"/>`
+    );
+    parts.push(
+      `<rect x="${tx(1980)}" y="${tz(1226)}" width="${sc(42)}" height="${sc(110)}" rx="4" fill="#1e293b"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2174)}" y="${tz(1225)}" width="${sc(201)}" height="${sc(115)}" rx="2" fill="#090b10" stroke="#475569" stroke-width="0.7"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2171)}" y="${tz(1220)}" width="${sc(5)}" height="${sc(98)}" fill="#fb7185"/>`
+    );
+    parts.push(
+      `<rect x="${tx(1980)}" y="${tz(1220)}" width="${sc(5)}" height="${sc(98)}" fill="#38bdf8"/>`
+    );
+    // Mug
+    parts.push(
+      `<rect x="${tx(2340)}" y="${tz(1205)}" width="${sc(70)}" height="${sc(95)}" rx="4" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>`
+    );
+    parts.push(
+      `<text x="${tx(2145)}" y="${tz(1258)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#fef3c7" text-anchor="middle">SWITCH 2 + MUG</text>`
+    );
+
+    // Floating Open Shelf 2 (X: 1900..2390, Z: 1400..1420) — Books + Notebooks + Potted Plant
+    parts.push(
+      `<rect x="${tx(2390)}" y="${tz(1420)}" width="${sc(490)}" height="${sc(20)}" fill="#d4a97d" stroke="#5c3d22" stroke-width="1"/>`
+    );
+    parts.push(`<rect x="${tx(1973)}" y="${tz(1615)}" width="${sc(28)}" height="${sc(195)}" fill="#1d4ed8"/>`);
+    parts.push(`<rect x="${tx(2002)}" y="${tz(1598)}" width="${sc(26)}" height="${sc(178)}" fill="#b45309"/>`);
+    parts.push(`<rect x="${tx(2033)}" y="${tz(1622)}" width="${sc(28)}" height="${sc(202)}" fill="#eae4d8" stroke="#64748b" stroke-width="0.6"/>`);
+    parts.push(`<rect x="${tx(2060)}" y="${tz(1585)}" width="${sc(24)}" height="${sc(165)}" fill="#ca8a04"/>`);
+    parts.push(`<rect x="${tx(2235)}" y="${tz(1458)}" width="${sc(130)}" height="${sc(38)}" fill="#b8aa98" stroke="#57534e" stroke-width="0.6"/>`);
+    parts.push(`<rect x="${tx(2225)}" y="${tz(1490)}" width="${sc(110)}" height="${sc(32)}" fill="#4d7c0f"/>`);
+    parts.push(`<rect x="${tx(2355)}" y="${tz(1505)}" width="${sc(80)}" height="${sc(85)}" rx="4" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>`);
+    parts.push(`<circle cx="${tx(2315)}" cy="${tz(1545)}" r="${sc(52)}" fill="#3f6212"/>`);
+    parts.push(
+      `<text x="${tx(2145)}" y="${tz(1646)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#fef3c7" text-anchor="middle">BOOKS &amp; DECOR</text>`
+    );
+
+    // Wall-Mounted Reduced-Height Board-Game Cabinet (X: 1900..2400, Z: 1700..2550, H=850 mm)
+    parts.push(
+      `<rect x="${tx(2380)}" y="${tz(1688)}" width="${sc(460)}" height="${sc(140)}" fill="url(#ledGlowDownTv)"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2380)}" y="${tz(1700)}" width="${sc(460)}" height="${sc(12)}" fill="#fef08a"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2400)}" y="${tz(2550)}" width="${sc(500)}" height="${sc(850)}" fill="#5c3d22" stroke="#2d1f16" stroke-width="1.3"/>`
+    );
+    // Double fluted wood doors (Z: 1704..2544)
+    for (const [dx1, dx2, hx] of [
+      [1912, 2147, 2120],
+      [2153, 2388, 2168],
+    ] as const) {
+      parts.push(
+        `<rect x="${tx(dx2)}" y="${tz(2544)}" width="${sc(dx2 - dx1)}" height="${sc(840)}" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>`
+      );
+      for (let fx = dx1 + 22; fx < dx2 - 18; fx += 44) {
+        parts.push(
+          `<rect x="${tx(fx + 12)}" y="${tz(2532)}" width="${sc(12)}" height="${sc(816)}" fill="#8f633e" fill-opacity="0.72"/>`
+        );
+      }
+      parts.push(
+        `<rect x="${tx(hx + 12)}" y="${tz(1965)}" width="${sc(12)}" height="${sc(200)}" rx="2" fill="#0f172a"/>`
+      );
+    }
+    // Subtle dashed X-ray mid shelf & board-game boxes
+    parts.push(
+      `<line x1="${tx(2382)}" y1="${tz(2124)}" x2="${tx(1918)}" y2="${tz(2124)}" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.78"/>`
+    );
+    parts.push(
+      `<rect x="${tx(2150) - 96}" y="${tz(2335) - 14}" width="192" height="42" rx="4" fill="#6e4b30" fill-opacity="0.92"/>`
+    );
+    parts.push(
+      `<text x="${tx(2150)}" y="${tz(2335)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#fef3c7" text-anchor="middle">WALL BOARD-GAME CAB</text>`
+    );
+    parts.push(
+      `<text x="${tx(2150)}" y="${tz(2290)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="600" fill="#fde68a" text-anchor="middle">500 × 370 · H = 850 (Z 1,700–2,550)</text>`
+    );
+
+    // Alignment callout: +94 mm above TV top (Z=1,700 vs Z=1,606)
+    parts.push(
+      `<line x1="${tx(2736)}" y1="${tz(1606)}" x2="${tx(2370)}" y2="${tz(1606)}" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>`
+    );
+    parts.push(
+      `<line x1="${tx(2480)}" y1="${tz(1700)}" x2="${tx(2380)}" y2="${tz(1700)}" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>`
+    );
+    parts.push(
+      `<text x="${tx(2565)}" y="${tz(1658)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="800" fill="#0369a1" text-anchor="middle">+94 mm ABOVE TV</text>`
+    );
+  } else {
+    // -----------------------------------------------------------------------
+    // 3b. Plan A Low TV Cabinet (X: 1900..4020, Z: 0..400, D = 350 mm)
+    // -----------------------------------------------------------------------
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(30)}" width="${sc(2120)}" height="${sc(28)}" fill="#5a3c28"/>`
+    );
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(382)}" width="${sc(2120)}" height="${sc(352)}" fill="#1e1e1e"/>`
+    );
+    // Corner front drawer (cream, X: 3542..4018)
+    parts.push(
+      `<rect x="${tx(4018)}" y="${tz(378)}" width="${sc(476)}" height="${sc(344)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
+    );
+    parts.push(
+      `<text x="${tx(3780)}" y="${tz(205)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#475569" text-anchor="middle">CORNER CAB</text>`
+    );
+    // 3 lower bays (X: 2995..3535 oak, 2450..2990 glass, 1905..2445 oak)
+    for (const [idx, [bx1, bx2]] of (
+      [
+        [2995, 3535],
+        [2450, 2990],
+        [1905, 2445],
+      ] as const
+    ).entries()) {
+      parts.push(
+        `<rect x="${tx(bx2)}" y="${tz(378)}" width="${sc(bx2 - bx1)}" height="${sc(342)}" fill="${idx === 1 ? 'url(#flutedGlassGrad)' : '#c49268'}" stroke="#334155" stroke-width="0.9"/>`
+      );
+      parts.push(
+        `<rect x="${tx((bx1 + bx2) / 2 + 70)}" y="${tz(358)}" width="${sc(140)}" height="${sc(16)}" rx="2" fill="#0f172a"/>`
+      );
+    }
+    // Pure white quartz top (Z: 382..400)
+    parts.push(
+      `<rect x="${tx(4020)}" y="${tz(400)}" width="${sc(2120)}" height="${sc(18)}" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>`
+    );
+    // Docked Switch 2 (X: 2180..2452, Z: 400..516)
+    parts.push(`<rect x="${tx(2452)}" y="${tz(516)}" width="${sc(42)}" height="${sc(110)}" rx="4" fill="#1e293b"/>`);
+    parts.push(`<rect x="${tx(2222)}" y="${tz(516)}" width="${sc(42)}" height="${sc(110)}" rx="4" fill="#1e293b"/>`);
+    parts.push(`<rect x="${tx(2416)}" y="${tz(515)}" width="${sc(201)}" height="${sc(115)}" rx="2" fill="#090b10"/>`);
+    parts.push(
+      `<text x="${tx(2316)}" y="${tz(548)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="800" fill="#fef3c7" text-anchor="middle">SWITCH 2</text>`
+    );
+    // Oak open shelf plank (X: 2680..4015, Z: 680..708) + Q950T Soundbar (Z: 708..778)
+    parts.push(
+      `<rect x="${tx(4015)}" y="${tz(708)}" width="${sc(1335)}" height="${sc(28)}" fill="#d4a97d" stroke="#5c3d22" stroke-width="1"/>`
+    );
+    parts.push(
+      `<rect x="${tx(3966)}" y="${tz(778)}" width="${sc(1232)}" height="${sc(70)}" rx="4" fill="#181a1f" stroke="#475569" stroke-width="1"/>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(734)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#cbd5e1" text-anchor="middle">Q950T SOUNDBAR ON OAK SHELF</text>`
+    );
+    // Wall-mounted 55" LG CX OLED TV (X: 2736..3964, Z: 850..1556)
+    parts.push(
+      `<rect x="${tx(3964)}" y="${tz(1556)}" width="${sc(1228)}" height="${sc(706)}" rx="4" fill="url(#oledGrad)" stroke="#475569" stroke-width="1.6"/>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(1225)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#e2e8f0" text-anchor="middle">55&quot; LG CX OLED TV</text>`
+    );
+    parts.push(
+      `<text x="${tx(3350)}" y="${tz(1170)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">1,228 × 706 mm · Wall-Mounted · Z 850–1,556</text>`
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Full-Height Shoe Cabinet Side Facing Living Room (Plan C: R60 fluted / Plan A: R45 BISSA)
+  // -------------------------------------------------------------------------
+  if (isPlanC) {
+    // North straight fluted honey-oak side (X: 1580..1900)
+    parts.push(
+      `<rect x="${tx(1900)}" y="${tz(2550)}" width="${sc(320)}" height="${sc(2550)}" fill="#c49268" stroke="#5c3d22" stroke-width="1.2"/>`
+    );
+    for (const sx of [1600, 1695, 1790]) {
+      parts.push(
+        `<rect x="${tx(sx + 32)}" y="${tz(2550)}" width="${sc(32)}" height="${sc(2550)}" fill="#8f633e" fill-opacity="0.78"/>`
+      );
+    }
+    // Curved fluted tambour NW corner (X: 1520..1580, R60)
+    parts.push(
+      `<rect x="${tx(1580)}" y="${tz(2550)}" width="${sc(60)}" height="${sc(2550)}" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="1.1"/>`
+    );
+    // Dashed X-ray door split at Z=2070 (entrance face split)
+    parts.push(
+      `<line x1="${tx(1900)}" y1="${tz(2070)}" x2="${tx(1520)}" y2="${tz(2070)}" stroke="#fef3c7" stroke-width="1.1" stroke-dasharray="5 4" stroke-opacity="0.8"/>`
+    );
+    parts.push(
+      `<text x="${tx(1740)}" y="${tz(1280)}" transform="rotate(-90 ${tx(1740)} ${tz(1280)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#fef3c7" text-anchor="middle" letter-spacing="0.8">SHOE CAB SIDE (380 D · H2550)</text>`
+    );
+    parts.push(
+      `<text x="${tx(1550)}" y="${tz(2290)}" transform="rotate(-90 ${tx(1550)} ${tz(2290)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#fef3c7" text-anchor="middle">R60 ROUNDED</text>`
+    );
+  } else {
+    parts.push(
+      `<rect x="${tx(1900)}" y="${tz(2550)}" width="${sc(235)}" height="${sc(2550)}" fill="#e6cfa8" stroke="#78350f" stroke-width="1.2"/>`
+    );
+    parts.push(
+      `<rect x="${tx(1665)}" y="${tz(2550)}" width="${sc(45)}" height="${sc(2550)}" fill="url(#curvedShoeGrad)" stroke="#78350f" stroke-width="1"/>`
+    );
+    parts.push(
+      `<text x="${tx(1782)}" y="${tz(1280)}" transform="rotate(-90 ${tx(1782)} ${tz(1280)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#5a3e2a" text-anchor="middle">BISSA SHOE (280 D)</text>`
+    );
+    parts.push(
+      `<text x="${tx(1642)}" y="${tz(2300)}" transform="rotate(-90 ${tx(1642)} ${tz(2300)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#fef3c7" text-anchor="middle">R45</text>`
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // 6. Architectural Datum Triangles (FFL ±0, CL +2,550)
+  // -------------------------------------------------------------------------
+  parts.push(`<polygon points="${tx(X_LEFT) - 22},${tz(0)} ${tx(X_LEFT) - 29},${tz(0) + 12} ${tx(X_LEFT) - 15},${tz(0) + 12}" fill="#0f172a"/>`);
+  parts.push(
+    `<text x="${tx(X_LEFT) - 22}" y="${tz(0) + 42}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">FFL ±0</text>`
+  );
+  parts.push(`<polygon points="${tx(X_LEFT) - 22},${tz(2550)} ${tx(X_LEFT) - 29},${tz(2550) - 12} ${tx(X_LEFT) - 15},${tz(2550) - 12}" fill="#0f172a"/>`);
+  parts.push(
+    `<text x="${tx(X_LEFT) - 22}" y="${tz(2550) - 30}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">CL +2,550</text>`
+  );
+
+  // -------------------------------------------------------------------------
+  // 7. Multi-Tier Red Dimension Chains (#b91c1c)
+  // -------------------------------------------------------------------------
+  // LEFT Vertical Chain — TV Column
+  const dimLX1 = 192;
+  const dimLX2 = 132;
+  if (isPlanC) {
+    for (const zv of [0, 548, 760, 900, 1606, 2550]) {
+      drawExtH(parts, tz(zv), dimLX2 - 8, tx(X_LEFT) - 6);
+    }
+    drawVDim(parts, 0, 548, dimLX1, '548', 'left', '#b91c1c', 10);
+    drawVDim(parts, 548, 760, dimLX1, '212', 'left', '#b91c1c', 9.5);
+    drawVDim(parts, 760, 900, dimLX1, '140', 'left', '#b91c1c', 9);
+    drawVDim(parts, 900, 1606, dimLX1, '706', 'left', '#b91c1c', 10);
+    drawVDim(parts, 1606, 2550, dimLX1, '944', 'left', '#b91c1c', 10);
+    drawVDim(parts, 0, 2550, dimLX2, '2,550', 'left', '#991b1b', 12);
+  } else {
+    for (const zv of [0, 400, 708, 850, 1556, 2550]) {
+      drawExtH(parts, tz(zv), dimLX2 - 8, tx(X_LEFT) - 6);
+    }
+    drawVDim(parts, 0, 400, dimLX1, '400', 'left', '#b91c1c', 10);
+    drawVDim(parts, 400, 708, dimLX1, '308', 'left', '#b91c1c', 9.5);
+    drawVDim(parts, 708, 850, dimLX1, '142', 'left', '#b91c1c', 9);
+    drawVDim(parts, 850, 1556, dimLX1, '706', 'left', '#b91c1c', 10);
+    drawVDim(parts, 1556, 2550, dimLX1, '994', 'left', '#b91c1c', 10);
+    drawVDim(parts, 0, 2550, dimLX2, '2,550', 'left', '#991b1b', 12);
+  }
+
+  // RIGHT Vertical Chain — Study / Board-Game Column (Plan C) or Shoe Cab (Plan A)
+  const dimRX1 = tx(X_RIGHT) + 32;
+  const dimRX2 = tx(X_RIGHT) + 100;
+  if (isPlanC) {
+    for (const zv of [0, 645, 760, 1110, 1420, 1700, 2550]) {
+      drawExtH(parts, tz(zv), tx(1900) + 4, dimRX2 + 8);
+    }
+    drawVDim(parts, 0, 645, dimRX1, '645', 'right', '#b91c1c', 9.8);
+    drawVDim(parts, 645, 760, dimRX1, '115', 'right', '#b91c1c', 9);
+    drawVDim(parts, 760, 1110, dimRX1, '350', 'right', '#b91c1c', 9.5);
+    drawVDim(parts, 1110, 1420, dimRX1, '310', 'right', '#b91c1c', 9.5);
+    drawVDim(parts, 1420, 1700, dimRX1, '280', 'right', '#b91c1c', 9.5);
+    drawVDim(parts, 1700, 2550, dimRX1, '850', 'right', '#b91c1c', 10);
+    drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
+  } else {
+    for (const zv of [0, 2550]) {
+      drawExtH(parts, tz(zv), tx(X_RIGHT) + 6, dimRX2 + 8);
+    }
+    drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
+  }
+
+  // TOP Horizontal Chain
+  const dimTY1 = tz(2550) - 56;
+  const dimTY2 = tz(2550) - 104;
+  if (isPlanC) {
+    for (const xv of [4020, 3964, 2736, 2400, 1900, 1520]) {
+      drawExtV(parts, tx(xv), dimTY2 - 8, tz(2550) - 24);
+    }
+    drawHDim(parts, 3964, 2736, dimTY1, '1,228 (55" TV)', '#b91c1c', 9.8);
+    drawHDim(parts, 2736, 2400, dimTY1, '336', '#b91c1c', 9.2);
+    drawHDim(parts, 2400, 1900, dimTY1, '500 (WALL CAB)', '#b91c1c', 9.5);
+    drawHDim(parts, 1900, 1520, dimTY1, '380 (SHOE)', '#b91c1c', 9.5);
+    drawHDim(parts, 4020, 1520, dimTY2, '2,500 mm (TOTAL TV + STUDY + SHOE WALL)', '#991b1b', 11.5);
+  } else {
+    for (const xv of [4020, 3964, 2736, 1900, 1620]) {
+      drawExtV(parts, tx(xv), dimTY2 - 8, tz(2550) - 24);
+    }
+    drawHDim(parts, 3964, 2736, dimTY1, '1,228 (55" TV)', '#b91c1c', 9.8);
+    drawHDim(parts, 2736, 1900, dimTY1, '836', '#b91c1c', 9.8);
+    drawHDim(parts, 1900, 1620, dimTY1, '280', '#b91c1c', 9.5);
+    drawHDim(parts, 4020, 1620, dimTY2, '2,400 mm (TOTAL TV + BISSA WALL)', '#991b1b', 11.5);
+  }
+
+  // BOTTOM Horizontal Chain
+  const dimBY1 = tz(0) + 60;
+  const dimBY2 = tz(0) + 108;
+  const dimBY3 = tz(0) + 156;
+  if (isPlanC) {
+    for (const xv of [4020, 3540, 2970, 2400, 1900, 1520]) {
+      drawExtV(parts, tx(xv), tz(0) + 26, dimBY3 + 8);
+    }
+    drawHDim(parts, 4020, 3540, dimBY1, '480 (CORNER)', '#b91c1c', 9.2);
+    drawHDim(parts, 3540, 2970, dimBY1, '570 (OAK)', '#b91c1c', 9.2);
+    drawHDim(parts, 2970, 2400, dimBY1, '570 (GLASS)', '#b91c1c', 9.2);
+    drawHDim(parts, 2400, 1900, dimBY1, '500 (STUDY)', '#b91c1c', 9.2);
+    drawHDim(parts, 1900, 1520, dimBY1, '380 (R60)', '#b91c1c', 9.2);
+    drawHDim(parts, 4020, 2400, dimBY2, '1,620 mm (RAISED TV CONSOLE)', '#5a3e2a', 10.6);
+    drawHDim(parts, 2400, 1520, dimBY2, '880 mm (STUDY + SHOE)', '#0369a1', 10.6);
+    drawHDim(parts, 4020, 1520, dimBY3, '2,500 mm (X: 1,520–4,020)', '#991b1b', 11.5);
+  } else {
+    for (const xv of [4020, 3540, 1900, 1620]) {
+      drawExtV(parts, tx(xv), tz(0) + 26, dimBY3 + 8);
+    }
+    drawHDim(parts, 4020, 3540, dimBY1, '480 (CORNER)', '#b91c1c', 9.5);
+    drawHDim(parts, 3540, 1900, dimBY1, '1,640 (3 LOWER BAYS)', '#b91c1c', 9.8);
+    drawHDim(parts, 1900, 1620, dimBY1, '280 (R45)', '#b91c1c', 9.5);
+    drawHDim(parts, 4020, 1900, dimBY2, '2,120 mm (LOW TV CONSOLE)', '#5a3e2a', 10.8);
+    drawHDim(parts, 4020, 1620, dimBY3, '2,400 mm (X: 1,620–4,020)', '#991b1b', 11.5);
+  }
+
+  // Section Subtitle at Bottom of Drawing Viewport
+  parts.push(
+    `<text x="914" y="1768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">ELEVATION B — SOUTH LIVING WALL (${planTitle} · TV CABINET, STUDY &amp; SHOE CAB) · SCALE 1 : 21 @ PRINT</text>`
+  );
+  parts.push(
+    `<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">${
+      isPlanC
+        ? 'Depth: 370 mm (TV/Study/Wall Cab) · 640 mm (Shoe Cab W × 380 mm N-S) · Dashed blue lines mark TV-to-sofa center &amp; concealed shelves'
+        : 'Depth: 350 mm (TV Console) · 620 mm (BISSA Shoe Cab W × 280 mm N-S) · Wall-mounted 55" LG CX + Q950T on oak shelf'
+    }</text>`
+  );
+
+  // -------------------------------------------------------------------------
+  // 8. Right-Side Info, Key Plan & Vertical Space Utilization Schedule
+  // -------------------------------------------------------------------------
+  const panelX = 1796;
+  const panelW = 532;
+
+  // Card 1: Key Plan Inset
+  parts.push(
+    `<rect x="${panelX}" y="150" width="${panelW}" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">KEY PLAN · ELEVATION DIRECTION</text>`
+  );
+  parts.push(`<line x1="${panelX + 22}" y1="194" x2="${panelX + panelW - 22}" y2="194" stroke="#e2e8f0" stroke-width="1"/>`);
+  const kx = panelX + 34;
+  const ky = 212;
+  const ks = 0.025;
+  parts.push(
+    `<rect x="${kx}" y="${ky}" width="${(6600 * ks).toFixed(1)}" height="${(4525 * ks).toFixed(1)}" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>`
+  );
+  parts.push(
+    `<rect x="${kx}" y="${(ky + 4525 * ks).toFixed(1)}" width="${(2100 * ks).toFixed(1)}" height="${(2000 * ks).toFixed(1)}" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>`
+  );
+  // Highlighted TV + Study + Shoe wall (X: shoeWestX..4020, Y: 2320..2690)
+  parts.push(
+    `<rect x="${(kx + shoeWestX * ks).toFixed(1)}" y="${(ky + 2320 * ks).toFixed(1)}" width="${((4020 - shoeWestX) * ks).toFixed(1)}" height="${(370 * ks).toFixed(1)}" fill="#f59e0b" fill-opacity="0.88" stroke="#92400e" stroke-width="1.2"/>`
+  );
+  // Bold VIEW arrow pointing South (+Y)
+  const arrX = kx + 2960 * ks;
+  parts.push(
+    `<line x1="${arrX.toFixed(1)}" y1="${(ky + 1150 * ks).toFixed(1)}" x2="${arrX.toFixed(1)}" y2="${(ky + 2050 * ks).toFixed(1)}" stroke="#b91c1c" stroke-width="2.4"/>`
+  );
+  parts.push(
+    `<polygon points="${arrX.toFixed(1)},${(ky + 2200 * ks).toFixed(1)} ${(arrX - 6).toFixed(1)},${(ky + 1950 * ks).toFixed(1)} ${(arrX + 6).toFixed(1)},${(ky + 1950 * ks).toFixed(1)}" fill="#b91c1c"/>`
+  );
+  parts.push(
+    `<text x="${arrX.toFixed(1)}" y="${(ky + 950 * ks).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#b91c1c" text-anchor="middle">VIEW</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">South Living Wall · TV Zone</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="266" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Looking South (+Y) from the sofa</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="284" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">toward the highlighted amber run</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">(X: ${shoeWestX.toLocaleString()}–4,020 mm).</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Left = East (Bedroom Corridor)</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 230}" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Right = West (Foyer / Shoe Cab)</text>`
+  );
+
+  // Card 2: Vertical Space Utilization Schedule
+  parts.push(
+    `<rect x="${panelX}" y="418" width="${panelW}" height="528" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">VERTICAL SPACE UTILIZATION (Z: 0–2,550)</text>`
+  );
+  parts.push(`<line x1="${panelX + 22}" y1="464" x2="${panelX + panelW - 22}" y2="464" stroke="#e2e8f0" stroke-width="1"/>`);
+
+  // Column A: TV Column
+  parts.push(
+    `<text x="${panelX + 22}" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">TV COLUMN · ${isPlanC ? '1,620 W × 370 D' : '2,120 W × 350 D'} mm</text>`
+  );
+  const tvRows: Array<[string, string, string, string]> = isPlanC
+    ? [
+        ['Fluted Wall + Cove LED', '1,606–2,550', '944 mm', '37.0%'],
+        ['55" LG CX OLED TV', '900–1,606', '706 mm', '27.7%'],
+        ['Q950T Bar + Air Gap', '760–900', '140 mm', '5.5%'],
+        ['Yamaha P-125 Drawer', '548–760', '212 mm', '8.3%'],
+        ['Lower TV & Corner Cab', '0–548', '548 mm', '21.5%'],
+      ]
+    : [
+        ['Fluted Wall + Cove LED', '1,556–2,550', '994 mm', '39.0%'],
+        ['55" LG CX OLED TV', '850–1,556', '706 mm', '27.7%'],
+        ['Oak Shelf + Q950T', '680–850', '170 mm', '6.7%'],
+        ['Open Wall / Switch 2', '400–680', '280 mm', '11.0%'],
+        ['Low TV Console (H40)', '0–400', '400 mm', '15.7%'],
+      ];
+  let ry = 516;
+  for (const [name, span, hTxt, pct] of tvRows) {
+    parts.push(`<rect x="${panelX + 22}" y="${ry - 14}" width="${panelW - 44}" height="31" rx="4" fill="#faf7f2"/>`);
+    parts.push(`<text x="${panelX + 32}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">${name}</text>`);
+    parts.push(`<text x="${panelX + 258}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">${span}</text>`);
+    parts.push(`<text x="${panelX + 412}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
+    parts.push(`<text x="${panelX + 496}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#92400e" text-anchor="end">${pct}</text>`);
+    ry += 36;
+  }
+
+  parts.push(`<line x1="${panelX + 22}" y1="${ry + 4}" x2="${panelX + panelW - 22}" y2="${ry + 4}" stroke="#e2e8f0" stroke-width="1"/>`);
+  ry += 30;
+  parts.push(
+    `<text x="${panelX + 22}" y="${ry}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0369a1">${
+      isPlanC ? 'OPEN STUDY & BOARD-GAME · 500 W × 370 D mm' : 'SHOE CABINET COLUMN · 280 W × 620 D mm'
+    }</text>`
+  );
+  ry += 24;
+  const sideRows: Array<[string, string, string, string]> = isPlanC
+    ? [
+        ['Wall Board-Game Cab', '1,700–2,550', '850 mm', '33.3%'],
+        ['Upper Niche (Decor)', '1,420–1,700', '280 mm', '11.0%'],
+        ['Mid Niche (Switch 2)', '1,110–1,420', '310 mm', '12.2%'],
+        ['Desk Niche (Laptop)', '760–1,110', '350 mm', '13.7%'],
+        ['KB/Mouse Drawer + Top', '645–760', '115 mm', '4.5%'],
+        ['3 Base Oak Drawers', '0–645', '645 mm', '25.3%'],
+      ]
+    : [
+        ['BISSA Upper Bins 4–6', '1,284–2,550', '1,266 mm', '49.6%'],
+        ['BISSA Lower Bins 1–3', '38–1,284', '1,246 mm', '48.9%'],
+        ['Base Plinth', '0–38', '38 mm', '1.5%'],
+      ];
+  for (const [name, span, hTxt, pct] of sideRows) {
+    parts.push(`<rect x="${panelX + 22}" y="${ry - 14}" width="${panelW - 44}" height="31" rx="4" fill="#f8fafc"/>`);
+    parts.push(`<text x="${panelX + 32}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#1e293b">${name}</text>`);
+    parts.push(`<text x="${panelX + 258}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">${span}</text>`);
+    parts.push(`<text x="${panelX + 412}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
+    parts.push(`<text x="${panelX + 496}" y="${ry + 5}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#0369a1" text-anchor="end">${pct}</text>`);
+    ry += 36;
+  }
+
+  // Card 3: Ergonomics & Alignment Verification
+  parts.push(
+    `<rect x="${panelX}" y="966" width="${panelW}" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1000" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">ERGONOMICS &amp; ALIGNMENT CHECKS</text>`
+  );
+  parts.push(`<line x1="${panelX + 22}" y1="1012" x2="${panelX + panelW - 22}" y2="1012" stroke="#e2e8f0" stroke-width="1"/>`);
+  const checks: Array<[string, string]> = isPlanC
+    ? [
+        ['TV / Soundbar / Sofa axis', 'Aligned at X = 3,350 mm'],
+        ['TV bottom → Soundbar top', '70 mm gap (Z 900 vs 830)'],
+        ['Wall cab → TV top clearance', '+94 mm above TV (Z 1,700 vs 1,606)'],
+        ['Yamaha P-125 pull-out tray', '1,326 mm wide · 88 keys (Z 548–740)'],
+        ['Study laptop → back slats', '35 mm clear behind tilted lid'],
+        ['Shoe cab NW/SW corner', `R = ${shoeCurveR} mm curved fluted pillar`],
+      ]
+    : [
+        ['TV / Soundbar / Sofa axis', 'Aligned at X = 3,350 mm'],
+        ['TV bottom → Soundbar top', '72 mm gap (Z 850 vs 778)'],
+        ['Low TV console height', '400 mm × 350 mm deep'],
+        ['Switch 2 dock footprint', 'Left quartz top (X 2,180–2,452)'],
+        ['Corner cabinet pocket', 'Front drawer + East-opening doors'],
+        ['Shoe cab NW/SW corner', `R = ${shoeCurveR} mm rounded oak corner`],
+      ];
+  let cy = 1042;
+  for (const [k, v] of checks) {
+    parts.push(`<text x="${panelX + 22}" y="${cy}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">${k}</text>`);
+    parts.push(`<text x="${panelX + panelW - 22}" y="${cy}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">${v}</text>`);
+    cy += 28;
+  }
+
+  // Card 4: Material Legend & Graphic Scale
+  parts.push(
+    `<rect x="${panelX}" y="1234" width="${panelW}" height="316" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1268" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">MATERIAL LEGEND &amp; SCALE</text>`
+  );
+  parts.push(`<line x1="${panelX + 22}" y1="1280" x2="${panelX + panelW - 22}" y2="1280" stroke="#e2e8f0" stroke-width="1"/>`);
+  const mats: Array<[string, string, string]> = [
+    ['#c49268', '#5c3d22', 'Fluted Honey-Oak Wall, Doors &amp; Curved Shoe Cab'],
+    ['#eae4d8', '#9a9184', 'Matte-Cream Panel (Corner Cab Front Drawer)'],
+    ['#f8fafc', '#64748b', 'Pure White Quartz Countertop / Study Desk Top'],
+    ['#18181b', '#475569', '55" LG CX OLED / Q950T Bar / Fluted Dark Glass'],
+    ['#fef08a', '#ca8a04', '3000K Concealed Linear LED Cove &amp; Task Strips'],
+  ];
+  let my = 1312;
+  for (const [fill, stroke, label] of mats) {
+    parts.push(`<rect x="${panelX + 22}" y="${my - 12}" width="26" height="16" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>`);
+    parts.push(`<text x="${panelX + 60}" y="${my}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">${label}</text>`);
+    my += 30;
+  }
+
+  // Graphic Scale Bar (1:21 @ PRINT)
+  const scaleX = panelX + 22;
+  const scaleY = 1482;
+  parts.push(
+    `<text x="${scaleX}" y="${scaleY - 12}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">GRAPHIC SCALE (1 : 21 @ PRINT)</text>`
+  );
+  parts.push(`<rect x="${scaleX}" y="${scaleY}" width="${sc(250)}" height="12" fill="#0f172a"/>`);
+  parts.push(`<rect x="${scaleX + sc(250)}" y="${scaleY}" width="${sc(250)}" height="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>`);
+  parts.push(`<rect x="${scaleX + sc(500)}" y="${scaleY}" width="${sc(500)}" height="12" fill="#0f172a"/>`);
+  parts.push(`<text x="${scaleX}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0</text>`);
+  parts.push(`<text x="${scaleX + sc(500)}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0.5 m</text>`);
+  parts.push(`<text x="${scaleX + sc(1000)}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">1.0 m</text>`);
+
+  // Card 5: Design Notes
+  parts.push(
+    `<rect x="${panelX}" y="1570" width="${panelW}" height="152" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1604" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#92400e">TV WALL DESIGN HIGHLIGHTS</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1632" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">${
+      isPlanC
+        ? '• Open study niche removes side divider plank for wider TV feel.'
+        : '• Slim 400 mm low console keeps the living room light and airy.'
+    }</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1654" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">${
+      isPlanC
+        ? '• Wall-mounted board-game cab floats 94 mm higher than the TV.'
+        : '• Q950T soundbar sits on a floating oak shelf beneath the OLED.'
+    }</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1678" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">${
+      isPlanC
+        ? '• Fluted honey-oak wraps seamlessly onto the shoe cabinet side.'
+        : '• Corner cabinet pocket maximizes storage behind the TV wall.'
+    }</text>`
+  );
+  parts.push(
+    `<text x="${panelX + 22}" y="1700" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Shoe cab width: ${shoeWidth} mm · Entrance corners rounded R${shoeCurveR} mm.</text>`
+  );
+
+  // Footer
+  parts.push(`<line x1="72" y1="1844" x2="2328" y2="1844" stroke="#e2e8f0" stroke-width="1.2"/>`);
+  parts.push(
+    `<text x="72" y="1872" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b">Wui Hei Court Block A 4/F Flat 15 · TV Cabinet Area South-Facing Elevation (${planTitle}) · Dimensions in mm</text>`
+  );
+
+  parts.push(`</svg>`);
+  return parts.join('\n');
+}

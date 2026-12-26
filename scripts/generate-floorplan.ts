@@ -3,6 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildFloorPlanSvg } from '../src/utils/floorplanSvg';
 import { buildDisplayBikeElevationSvg } from '../src/utils/elevationSvg';
+import { buildTvCabinetElevationSvg } from '../src/utils/tvElevationSvg';
 import type { PlanId } from '../src/data/plans';
 
 const scratchDir =
@@ -92,6 +93,24 @@ fs.copyFileSync(
 );
 fs.copyFileSync(elevationPlanCPath, path.join(brainDir, 'flat15-elevation-display-bike.png'));
 
+const tvElevationPlanAPath = renderSvgSheet(
+  buildTvCabinetElevationSvg('planA'),
+  'flat15-elevation-tv-planA'
+);
+const tvElevationPlanCPath = renderSvgSheet(
+  buildTvCabinetElevationSvg('planC'),
+  'flat15-elevation-tv-planC'
+);
+
+// Keep default TV elevation PNG/SVG pointing to latest Plan C
+fs.copyFileSync(tvElevationPlanCPath, path.resolve('flat15-elevation-tv.png'));
+fs.copyFileSync(tvElevationPlanCPath, path.resolve('public', 'flat15-elevation-tv.png'));
+fs.copyFileSync(
+  path.resolve('public', 'flat15-elevation-tv-planC.svg'),
+  path.resolve('public', 'flat15-elevation-tv.svg')
+);
+fs.copyFileSync(tvElevationPlanCPath, path.join(brainDir, 'flat15-elevation-tv.png'));
+
 // Also keep flat15-floorplan.png pointing to latest Plan A (default plan)
 fs.copyFileSync(planAPath, path.resolve('flat15-floorplan.png'));
 fs.copyFileSync(planAPath, path.resolve('public', 'flat15-floorplan.png'));
@@ -103,3 +122,5 @@ console.log(' - Plan B:', planBPath);
 console.log(' - Plan C:', planCPath);
 console.log(' - Display & Bike Elevation (Plan A):', elevationPlanAPath);
 console.log(' - Display & Bike Elevation (Plan C):', elevationPlanCPath);
+console.log(' - TV Cabinet Elevation (Plan A):', tvElevationPlanAPath);
+console.log(' - TV Cabinet Elevation (Plan C):', tvElevationPlanCPath);

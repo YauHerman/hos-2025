@@ -96,6 +96,12 @@ const FLOOR_PLAN_FILES = new Map<string, string>([
   ['flat15-elevation-display-bike-planA.svg', 'image/svg+xml; charset=utf-8'],
   ['flat15-elevation-display-bike-planC.png', 'image/png'],
   ['flat15-elevation-display-bike-planC.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-elevation-tv.png', 'image/png'],
+  ['flat15-elevation-tv.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-elevation-tv-planA.png', 'image/png'],
+  ['flat15-elevation-tv-planA.svg', 'image/svg+xml; charset=utf-8'],
+  ['flat15-elevation-tv-planC.png', 'image/png'],
+  ['flat15-elevation-tv-planC.svg', 'image/svg+xml; charset=utf-8'],
   ['flat15-original-overlay.png', 'image/png'],
 ]);
 
