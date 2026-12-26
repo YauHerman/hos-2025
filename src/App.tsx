@@ -27,7 +27,13 @@ import {
 } from 'lucide-react';
 import { FLAT_METADATA } from './data/flat15';
 import { getPlanConfig, type PlanId } from './data/plans';
-import type { FinishMode } from './scene/buildFlatScene';
+import {
+  computeHongKongSun,
+  type EffectiveShadowScope,
+  type FinishMode,
+  type ShadowScope,
+  type SunSeason,
+} from './scene/buildFlatScene';
 import {
   deriveWalkFromPosLook,
   loadCameraAngles,
@@ -52,15 +58,20 @@ import {
 import { MiniMap } from './components/MiniMap';
 import { FloorPlanModal } from './components/FloorPlanModal';
 
-function formatHour(h: number): string {
+function formatSunReadout(h: number, season: SunSeason): { timeStr: string; detail: string } {
   const hr = Math.floor(h);
   const min = Math.round((h - hr) * 60);
-  const hh = String(hr).padStart(2, '0');
+  const hh = String(min === 60 ? hr + 1 : hr).padStart(2, '0');
   const mm = String(min === 60 ? 0 : min).padStart(2, '0');
-  if (h < 11.5) return `${hh}:${mm} Morning (ESE Direct Sun)`;
-  if (h < 16.5) return `${hh}:${mm} Afternoon Daylight`;
-  if (h < 18.5) return `${hh}:${mm} Dusk`;
-  return `${hh}:${mm} Evening Lights`;
+  const timeStr = `${hh}:${mm} HKT`;
+  const solar = computeHongKongSun(h, season);
+  if (!solar.isDaylight) {
+    return { timeStr, detail: 'Below Horizon · Night Lights' };
+  }
+  return {
+    timeStr,
+    detail: `Alt ${Math.round(solar.altitudeDeg)}° · Az ${Math.round(solar.azimuthDeg)}° ${solar.compassLabel}`,
+  };
 }
 
 function parseTriplet(raw: string | null): [number, number, number] | null {
@@ -83,6 +94,9 @@ export default function App() {
         doorsOpen: false,
         plan: 'planA' as PlanId,
         time: 9.5,
+        season: 'equinox' as SunSeason,
+        buildingShadows: true,
+        shadowScope: 'auto' as ShadowScope,
         autoExportGlb: false,
         cameraOverride: undefined as CameraOverrideSpec | undefined,
       };
@@ -94,6 +108,13 @@ export default function App() {
     const fov = fovRaw && Number.isFinite(Number(fovRaw)) ? Number(fovRaw) : undefined;
     const timeRaw = qs.get('time');
     const time = timeRaw && Number.isFinite(Number(timeRaw)) ? Number(timeRaw) : 9.5;
+    const seasonParam = qs.get('season');
+    const season: SunSeason =
+      seasonParam === 'summer' ? 'summer' : seasonParam === 'winter' ? 'winter' : 'equinox';
+    const shadowsParam = qs.get('shadows');
+    const buildingShadows = shadowsParam !== 'off';
+    const shadowScope: ShadowScope =
+      shadowsParam === 'flat' ? 'flat' : shadowsParam === 'site' ? 'site' : 'auto';
     const planParam = qs.get('plan');
     const plan: PlanId =
       planParam === 'planB' ? 'planB' : planParam === 'planC' ? 'planC' : 'planA';
@@ -105,6 +126,9 @@ export default function App() {
       doorsOpen: qs.get('doors') === 'open',
       plan,
       time,
+      season,
+      buildingShadows,
+      shadowScope,
       autoExportGlb: qs.get('autoExportGlb') === '1',
       cameraOverride: pos && look ? { posMm: pos, lookMm: look, fov } : undefined,
     };
@@ -179,6 +203,12 @@ export default function App() {
   const [showFurniture, setShowFurniture] = useState(true);
   const [measureMode, setMeasureMode] = useState(false);
   const [timeOfDay, setTimeOfDay] = useState(urlOpts.time);
+  const [sunSeason, setSunSeason] = useState<SunSeason>(urlOpts.season);
+  const [buildingShadows, setBuildingShadows] = useState(urlOpts.buildingShadows);
+  const [shadowScope, setShadowScope] = useState<ShadowScope>(urlOpts.shadowScope);
+  const [effectiveShadowScope, setEffectiveShadowScope] = useState<EffectiveShadowScope>(
+    urlOpts.shadowScope === 'site' ? 'site' : 'flat'
+  );
   const [panelOpen, setPanelOpen] = useState(() =>
     urlOpts.hideHud ? false : typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
@@ -347,6 +377,10 @@ export default function App() {
         showFurniture={showFurniture}
         measureMode={measureMode}
         timeOfDay={timeOfDay}
+        sunSeason={sunSeason}
+        buildingShadows={buildingShadows}
+        shadowScope={shadowScope}
+        onEffectiveShadowScopeChange={setEffectiveShadowScope}
         initialCameraOverride={urlOpts.cameraOverride}
         initialDoorsOpen={urlOpts.doorsOpen}
         onMeasurementsChange={setMeasurements}
@@ -538,27 +572,108 @@ export default function App() {
       {/* COLLAPSIBLE RIGHT STUDIO INSPECTOR */}
       {panelOpen && (
         <aside className="pointer-events-auto absolute top-16 right-4 z-20 flex max-h-[calc(100dvh-9rem)] sm:max-h-[calc(100dvh-7rem)] w-72 flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-700/70 bg-slate-900/85 p-3.5 shadow-2xl backdrop-blur-md">
-          {/* Sunlight / Time of Day */}
-          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
-                <Sun className="h-3.5 w-3.5 text-amber-400" />
-                ESE Sunlight
-              </span>
-            </div>
-            <input
-              type="range"
-              min={6}
-              max={21.5}
-              step={0.25}
-              value={timeOfDay}
-              onChange={(e) => setTimeOfDay(parseFloat(e.target.value))}
-              className="studio-slider w-full"
-            />
-            <div className="mt-1.5 text-[11px] font-medium text-amber-300">
-              {formatHour(timeOfDay)}
-            </div>
-          </div>
+          {/* Sunlight / Time of Day & Real-Time Building Obstruction */}
+          {(() => {
+            const sunInfo = formatSunReadout(timeOfDay, sunSeason);
+            return (
+              <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
+                    <Sun className="h-3.5 w-3.5 text-amber-400" />
+                    Sunlight
+                  </span>
+                  <span className="text-[10px] font-medium text-sky-300/90">22.4°N · ESE 120°</span>
+                </div>
+
+                {/* Season Preset Selector */}
+                <div className="grid grid-cols-3 gap-1">
+                  {([
+                    ['summer', 'Summer'],
+                    ['equinox', 'Equinox'],
+                    ['winter', 'Winter'],
+                  ] as const).map(([key, label]) => (
+                    <button
+                      key={key}
+                      onClick={() => setSunSeason(key)}
+                      className={`rounded-md px-1.5 py-1 text-[10px] font-semibold transition ${
+                        sunSeason === key
+                          ? 'bg-amber-500 text-slate-950 shadow'
+                          : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <div>
+                  <input
+                    type="range"
+                    min={5.5}
+                    max={21.5}
+                    step={0.25}
+                    value={timeOfDay}
+                    onChange={(e) => setTimeOfDay(parseFloat(e.target.value))}
+                    className="studio-slider w-full"
+                  />
+                  <div className="mt-1.5 flex items-center justify-between gap-1 text-[11px]">
+                    <span className="font-semibold text-amber-300">{sunInfo.timeStr}</span>
+                    <span className="truncate text-[10px] text-slate-300">{sunInfo.detail}</span>
+                  </div>
+                </div>
+
+                <div className="border-t border-slate-800/80 pt-2 space-y-2">
+                  <label className="flex cursor-pointer items-center justify-between text-[11px] text-slate-200">
+                    <span className="inline-flex items-center gap-1.5 font-medium">
+                      <Building2 className="h-3.5 w-3.5 text-amber-400" />
+                      Building Shadows
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={buildingShadows}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setBuildingShadows(checked);
+                        if (checked && !showExterior) {
+                          setShowExterior(true);
+                        }
+                      }}
+                      className="accent-amber-500"
+                    />
+                  </label>
+
+                  {buildingShadows && (
+                    <>
+                      <div className="grid grid-cols-3 gap-1">
+                        {([
+                          ['auto', effectiveShadowScope === 'site' ? 'Auto (Site)' : 'Auto (Flat)'],
+                          ['flat', 'Flat 15'],
+                          ['site', 'Full Site'],
+                        ] as const).map(([key, label]) => (
+                          <button
+                            key={key}
+                            onClick={() => setShadowScope(key)}
+                            className={`rounded-md px-1 py-1 text-[10px] font-semibold transition ${
+                              shadowScope === key
+                                ? 'bg-sky-500 text-slate-950 shadow'
+                                : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                      {!showCeiling && (
+                        <p className="text-[10px] leading-snug text-amber-300/85">
+                          Tip: Enable Ceiling or Walk mode to include 5/F–16/F overhang shadows above Flat 15.
+                        </p>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Interior Finish Style */}
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">

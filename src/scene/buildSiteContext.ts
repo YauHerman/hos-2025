@@ -310,7 +310,8 @@ function buildPerimeterWallMesh(
   tileWidthM: number,
   tileHeightM: number,
   zUvOrigin = 0,
-  doubleSided = false
+  doubleSided = false,
+  castShadow = true
 ): THREE.Mesh {
   const positions: number[] = [];
   const normals: number[] = [];
@@ -376,7 +377,7 @@ function buildPerimeterWallMesh(
   geom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
   geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   const mesh = new THREE.Mesh(geom, mat);
-  mesh.castShadow = false;
+  mesh.castShadow = castShadow;
   mesh.receiveShadow = true;
   return mesh;
 }
@@ -385,7 +386,13 @@ function buildPerimeterWallMesh(
  * Builds a flat horizontal polygon cap at elevation zElev (meters).
  * Mapping: shape.x = xM - CX_M, shape.y = -(yM - CY_M) -> rotated -PI/2 around X gives world (xM-CX_M, zElev, yM-CY_M).
  */
-function buildFlatCapMesh(ptsM: Pt2M[], zElev: number, mat: THREE.Material, uvScale = 1): THREE.Mesh {
+function buildFlatCapMesh(
+  ptsM: Pt2M[],
+  zElev: number,
+  mat: THREE.Material,
+  uvScale = 1,
+  castShadow = false
+): THREE.Mesh {
   const shape = new THREE.Shape();
   ptsM.forEach(([xM, yM], idx) => {
     const sx = xM - CX_M;
@@ -406,6 +413,7 @@ function buildFlatCapMesh(ptsM: Pt2M[], zElev: number, mat: THREE.Material, uvSc
   const mesh = new THREE.Mesh(geom, mat);
   mesh.rotation.x = -Math.PI / 2;
   mesh.position.y = zElev;
+  mesh.castShadow = castShadow;
   mesh.receiveShadow = true;
   return mesh;
 }
@@ -420,12 +428,27 @@ function addBuildingVolume(
   tileWidthM: number,
   tileHeightM: number,
   zUvOrigin = 0,
-  addBottomCap = false
+  addBottomCap = false,
+  shadowCasters?: THREE.Mesh[]
 ): void {
-  parent.add(buildPerimeterWallMesh(ptsM, zBottom, zTop, wallMat, tileWidthM, tileHeightM, zUvOrigin));
-  parent.add(buildFlatCapMesh(ptsM, zTop, roofMat));
+  const wallMesh = buildPerimeterWallMesh(
+    ptsM,
+    zBottom,
+    zTop,
+    wallMat,
+    tileWidthM,
+    tileHeightM,
+    zUvOrigin,
+    false,
+    true
+  );
+  const topCap = buildFlatCapMesh(ptsM, zTop, roofMat, 1, true);
+  parent.add(wallMesh, topCap);
+  shadowCasters?.push(wallMesh, topCap);
   if (addBottomCap) {
-    parent.add(buildFlatCapMesh(ptsM, zBottom, roofMat));
+    const bottomCap = buildFlatCapMesh(ptsM, zBottom, roofMat, 1, true);
+    parent.add(bottomCap);
+    shadowCasters?.push(bottomCap);
   }
 }
 
@@ -434,25 +457,32 @@ function addRoofPlants(
   plants: RoofPlantBox[],
   baseZ: number,
   wallMat: THREE.Material,
-  capMat: THREE.Material
+  capMat: THREE.Material,
+  shadowCasters?: THREE.Mesh[]
 ): void {
   for (const pl of plants) {
     const geom = new THREE.BoxGeometry(pl.width, pl.height, pl.depth);
     const mesh = new THREE.Mesh(geom, wallMat);
     mesh.position.copy(p2w(pl.centerX, pl.centerY, baseZ + pl.height * 0.5));
     mesh.rotation.y = -pl.rotRad;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     parent.add(mesh);
 
     const cap = new THREE.Mesh(new THREE.BoxGeometry(pl.width + 0.3, 0.28, pl.depth + 0.3), capMat);
     cap.position.copy(p2w(pl.centerX, pl.centerY, baseZ + pl.height + 0.14));
     cap.rotation.y = -pl.rotRad;
+    cap.castShadow = true;
+    cap.receiveShadow = true;
     parent.add(cap);
+    shadowCasters?.push(mesh, cap);
   }
 }
 
 export interface BuiltWuiHeiSiteContext {
   group: THREE.Group;
   upperSwGroup: THREE.Group;
+  shadowCasterMeshes: THREE.Mesh[];
 }
 
 /**
@@ -473,6 +503,8 @@ export function buildWuiHeiSiteContext(
 
   const upperSwGroup = new THREE.Group();
   upperSwGroup.name = 'WuiHei_BlockA_SW_Upper';
+
+  const shadowCasterMeshes: THREE.Mesh[] = [];
 
   const hosFacadeTex = createHosFacadeTexture();
   const hosPodiumTex = createHosPodiumTexture();
@@ -611,24 +643,26 @@ export function buildWuiHeiSiteContext(
   // 1. 1/F PODIUM & TRANSFER CANOPY APRON (Outer Brochure p.19 outline, G/F-1/F ONLY)
   // =========================================================================
   for (const podPoly of [BLOCK_A_PODIUM_POLY, BLOCK_B_PODIUM_POLY]) {
-    addBuildingVolume(group, podPoly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street);
-    addBuildingVolume(group, podPoly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop);
+    addBuildingVolume(group, podPoly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street, false, shadowCasterMeshes);
+    addBuildingVolume(group, podPoly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop, false, shadowCasterMeshes);
     // Subtle 0.35 m canopy parapet lip around outer 1/F flat roof edge (wall ring only)
-    group.add(buildPerimeterWallMesh(podPoly, E.transferTop2F, E.transferTop2F + 0.35, facadeCreamMat, 8.0, 1.0, E.transferTop2F));
+    const parapetLip = buildPerimeterWallMesh(podPoly, E.transferTop2F, E.transferTop2F + 0.35, facadeCreamMat, 8.0, 1.0, E.transferTop2F, false, true);
+    group.add(parapetLip);
+    shadowCasterMeshes.push(parapetLip);
   }
 
   // =========================================================================
   // 2. BLOCK A — NE WING, NW WING & CORE (2/F-16/F Stepped Residential Footprint)
   // =========================================================================
-  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
-  addRoofPlants(group, BLOCK_A_NORTH_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
+  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, false, shadowCasterMeshes);
+  addBuildingVolume(group, BLOCK_A_NORTH_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab, false, shadowCasterMeshes);
+  addRoofPlants(group, BLOCK_A_NORTH_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat, shadowCasterMeshes);
 
   // =========================================================================
   // 3. BLOCK A — SW WING LOWER (2/F-3/F) & 4/F NEIGHBORS (Flat 15 + 2.35 m lightwell OPEN)
   // =========================================================================
-  addBuildingVolume(group, BLOCK_A_SW_RES_POLY, E.transferTop2F, -0.2, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  addBuildingVolume(group, BLOCK_A_SW_4F_RES_POLY, -0.2, 2.75, facadeCreamMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
+  addBuildingVolume(group, BLOCK_A_SW_RES_POLY, E.transferTop2F, -0.2, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, false, shadowCasterMeshes);
+  addBuildingVolume(group, BLOCK_A_SW_4F_RES_POLY, -0.2, 2.75, facadeCreamMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, false, shadowCasterMeshes);
 
   // Flat 16 mirror windows across the exact 2.35 m lightwell (traced wall at Y = 7.31, kitchen X = 2.03)
   const addLightwellWindow = (x1: number, x2: number, yWall: number, z1: number, z2: number, frosted: boolean, onXAxis: boolean) => {
@@ -662,16 +696,16 @@ export function buildWuiHeiSiteContext(
   // =========================================================================
   // 4. BLOCK A — SW WING UPPER (5/F-16/F, toggled with showCeiling / Walkthrough)
   // =========================================================================
-  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.floor5F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, true);
-  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
-  addRoofPlants(upperSwGroup, BLOCK_A_SW_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
+  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.floor5F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, true, shadowCasterMeshes);
+  addBuildingVolume(upperSwGroup, BLOCK_A_SW_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab, false, shadowCasterMeshes);
+  addRoofPlants(upperSwGroup, BLOCK_A_SW_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat, shadowCasterMeshes);
 
   // =========================================================================
   // 5. BLOCK B — COMPLETE 3-WING STEPPED 2/F-16/F TOWER ACROSS COURTYARD
   // =========================================================================
-  addBuildingVolume(group, BLOCK_B_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F);
-  addBuildingVolume(group, BLOCK_B_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab);
-  addRoofPlants(group, BLOCK_B_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat);
+  addBuildingVolume(group, BLOCK_B_RES_POLY, E.transferTop2F, E.roofSlab, hosFacadeMat, roofMat, FACADE_TILE_W, FACADE_TILE_H, E.floor4F, false, shadowCasterMeshes);
+  addBuildingVolume(group, BLOCK_B_RES_POLY, E.roofSlab, E.parapetTop, facadeCreamMat, facadeDarkMat, 8.0, 1.5, E.roofSlab, false, shadowCasterMeshes);
+  addRoofPlants(group, BLOCK_B_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat, shadowCasterMeshes);
 
   // =========================================================================
   // 6. COURTYARD RETAIL BLOCK, LANDSCAPED PLAZA, ROADS & KAM TIN HORIZON
@@ -685,7 +719,9 @@ export function buildWuiHeiSiteContext(
     roofMat,
     14.0,
     9.5,
-    E.street
+    E.street,
+    false,
+    shadowCasterMeshes
   );
   // Dark charcoal parapet coping around retail block roof
   addBuildingVolume(
@@ -697,7 +733,9 @@ export function buildWuiHeiSiteContext(
     roofMat,
     10.0,
     0.5,
-    E.courtyardBlockTop
+    E.courtyardBlockTop,
+    false,
+    shadowCasterMeshes
   );
   // Subtle rooftop skylight / planter frames on courtyard retail roof (Page 19, shifted +2.21, -0.61)
   const retailRot = -Math.atan2(47.43 - 31.07, 39.42 - 7.35);
@@ -728,12 +766,17 @@ export function buildWuiHeiSiteContext(
     const trunk = new THREE.Mesh(trunkGeom, treeTrunkMat);
     trunk.scale.set(1, trunkH, 1);
     trunk.position.copy(p2w(tx, ty, E.street + 0.1 + trunkH * 0.5));
+    trunk.castShadow = true;
+    trunk.receiveShadow = true;
     group.add(trunk);
 
     const crown = new THREE.Mesh(crownGeom, treeFoliageMat);
     crown.scale.set(cr, cr * 0.85, cr);
     crown.position.copy(p2w(tx, ty, E.street + 0.1 + trunkH + cr * 0.5));
+    crown.castShadow = true;
+    crown.receiveShadow = true;
     group.add(crown);
+    shadowCasterMeshes.push(trunk, crown);
   }
 
   // Kam Yee Road (south) & Ho Pui Channel (north)
@@ -745,6 +788,7 @@ export function buildWuiHeiSiteContext(
   const terrainMesh = new THREE.Mesh(terrainGeom, terrainMat);
   terrainMesh.rotation.x = -Math.PI / 2;
   terrainMesh.position.copy(p2w(45.0, 8.0, E.street - 0.05));
+  terrainMesh.receiveShadow = true;
   group.add(terrainMesh);
 
   // Distant low Kam Tin hills silhouette ring (12 polygonal hills at 185-285 m radius)
@@ -764,5 +808,5 @@ export function buildWuiHeiSiteContext(
     group.add(hill);
   }
 
-  return { group, upperSwGroup };
+  return { group, upperSwGroup, shadowCasterMeshes };
 }

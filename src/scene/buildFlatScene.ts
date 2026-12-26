@@ -18,6 +18,77 @@ import {
 } from './textures';
 
 export type FinishMode = 'oak' | 'bare';
+export type SunSeason = 'summer' | 'equinox' | 'winter';
+export type ShadowScope = 'auto' | 'flat' | 'site';
+export type EffectiveShadowScope = 'flat' | 'site';
+
+export interface SolarPositionInfo {
+  altitudeDeg: number;
+  azimuthDeg: number;
+  isDaylight: boolean;
+  compassLabel: string;
+  dirToSun: THREE.Vector3;
+}
+
+const COMPASS_16 = [
+  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
+] as const;
+
+const SEASON_PARAMS: Record<SunSeason, { declDeg: number; eqTimeMin: number }> = {
+  summer: { declDeg: 23.44, eqTimeMin: -1.5 },   // Jun 21 solstice
+  equinox: { declDeg: 0.0, eqTimeMin: 0.0 },     // Mar 21 / Sep 23
+  winter: { declDeg: -23.44, eqTimeMin: 1.8 },   // Dec 21 solstice
+};
+
+/**
+ * Computes astronomical solar altitude, compass azimuth, and Three.js world unit direction
+ * vector for Wui Hei Court, Kam Tin, Hong Kong (22.43° N, 114.07° E, HKT UTC+8).
+ * Flat 15 main east facade faces ESE (120°), mapped to world +X (+Z = SSW 210°).
+ */
+export function computeHongKongSun(
+  hour: number,
+  season: SunSeason = 'equinox'
+): SolarPositionInfo {
+  const DEG2RAD = Math.PI / 180;
+  const RAD2DEG = 180 / Math.PI;
+  const latRad = 22.43 * DEG2RAD;
+  const lonOffsetMin = (114.07 - 120.0) * 4.0; // -23.72 min relative to UTC+8 meridian
+  const { declDeg, eqTimeMin } = SEASON_PARAMS[season];
+  const declRad = declDeg * DEG2RAD;
+
+  const solarTime = hour + (lonOffsetMin + eqTimeMin) / 60.0;
+  const hourAngleRad = (solarTime - 12.0) * 15.0 * DEG2RAD;
+
+  const sinAlt =
+    Math.sin(latRad) * Math.sin(declRad) +
+    Math.cos(latRad) * Math.cos(declRad) * Math.cos(hourAngleRad);
+  const altRad = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+  const altitudeDeg = altRad * RAD2DEG;
+
+  const eastComp = -Math.cos(declRad) * Math.sin(hourAngleRad);
+  const northComp =
+    Math.sin(declRad) * Math.cos(latRad) -
+    Math.cos(declRad) * Math.sin(latRad) * Math.cos(hourAngleRad);
+  const azimuthDeg = ((Math.atan2(eastComp, northComp) * RAD2DEG) + 360) % 360;
+
+  const relAzRad = (azimuthDeg - 120.0) * DEG2RAD;
+  const cosAlt = Math.cos(altRad);
+  const dirToSun = new THREE.Vector3(
+    cosAlt * Math.cos(relAzRad),
+    Math.sin(altRad),
+    cosAlt * Math.sin(relAzRad)
+  ).normalize();
+
+  const compassIdx = Math.round(azimuthDeg / 22.5) % 16;
+  return {
+    altitudeDeg,
+    azimuthDeg,
+    isDaylight: altitudeDeg > 0.5,
+    compassLabel: COMPASS_16[compassIdx],
+    dirToSun,
+  };
+}
 
 export interface InteractiveDoorHandle {
   spec: DoorSpec;
@@ -68,6 +139,7 @@ export interface BuiltFlatScene {
   furnitureGroup: THREE.Group;
   exteriorGroup: THREE.Group;
   exteriorUpperSwGroup: THREE.Group;
+  exteriorShadowCasters: THREE.Mesh[];
   fallbackGround: THREE.Mesh;
   interactiveDoors: InteractiveDoorHandle[];
   interactiveFurniture: InteractiveFurnitureHandle[];
@@ -441,7 +513,11 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   disposables.push(groundMat);
 
   // Dimension-accurate Wui Hei Court Block A & Block B exterior window-view context
-  const { group: exteriorGroup, upperSwGroup: exteriorUpperSwGroup } = buildWuiHeiSiteContext(disposables);
+  const {
+    group: exteriorGroup,
+    upperSwGroup: exteriorUpperSwGroup,
+    shadowCasterMeshes: exteriorShadowCasters,
+  } = buildWuiHeiSiteContext(disposables);
   root.add(exteriorGroup, exteriorUpperSwGroup);
 
   // 2. ROOM FLOORS
@@ -1072,18 +1148,20 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   root.add(hemiLight);
 
   const sunLight = new THREE.DirectionalLight('#fff7ed', 2.2);
-  sunLight.position.set(10, 8, 2);
+  sunLight.position.set(180, 120, 40);
+  sunLight.target.position.set(0, 1.2, 0);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.near = 1;
-  sunLight.shadow.camera.far = 30;
-  sunLight.shadow.camera.left = -8;
-  sunLight.shadow.camera.right = 8;
-  sunLight.shadow.camera.top = 8;
-  sunLight.shadow.camera.bottom = -8;
-  sunLight.shadow.bias = -0.0002;
-  sunLight.shadow.normalBias = 0.025;
+  sunLight.shadow.camera.near = 10;
+  sunLight.shadow.camera.far = 340;
+  sunLight.shadow.camera.left = -9;
+  sunLight.shadow.camera.right = 9;
+  sunLight.shadow.camera.top = 9;
+  sunLight.shadow.camera.bottom = -9;
+  sunLight.shadow.bias = -0.0006;
+  sunLight.shadow.normalBias = 0.05;
   root.add(sunLight);
+  root.add(sunLight.target);
 
   const fillLight = new THREE.PointLight('#e0f2fe', 0.3, 20);
   fillLight.position.set(-4, 5, 3);
@@ -1096,6 +1174,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     furnitureGroup,
     exteriorGroup,
     exteriorUpperSwGroup,
+    exteriorShadowCasters,
     fallbackGround: groundPlane,
     interactiveDoors,
     interactiveFurniture,
@@ -1135,39 +1214,70 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
 }
 
 /**
- * Updates sun position, color temperature, and interior artificial lights based on hour of day (6..22).
- * Flat 15's main windows face ESE (+X in scene).
+ * Updates Hong Kong astronomical sun position, dual-scope shadow frustum (Flat 15 precision vs
+ * full estate ground shadows), color temperature, and interior artificial lights.
  */
 export function updateTimeOfDayLighting(
   lighting: BuiltFlatScene['lighting'],
   hour: number,
   sceneBg: THREE.Color,
-  sceneFog?: THREE.Fog | null
-): void {
-  // Clamp 6..22
-  const h = Math.max(6, Math.min(22, hour));
+  sceneFog?: THREE.Fog | null,
+  season: SunSeason = 'equinox',
+  effectiveScope: EffectiveShadowScope = 'flat'
+): SolarPositionInfo {
+  const h = Math.max(5.5, Math.min(22, hour));
+  const solar = computeHongKongSun(h, season);
 
-  if (h >= 6 && h <= 18.5) {
-    // Daylight arc: morning (6..11) shines directly from +X (ESE) into the Living/Dining windows!
-    const t = (h - 6) / 12.5; // 0 at sunrise, 0.5 around 12:15, 1 at sunset
-    const elevation = Math.sin(t * Math.PI); // 0..1..0
-    const sunX = 12 * Math.cos(t * Math.PI * 0.85); // +12 (east morning) -> -10 (west afternoon)
-    const sunY = 2.5 + 14 * elevation;
-    const sunZ = 4.5 - 3 * t;
+  const isSite = effectiveScope === 'site';
+  const targetX = isSite ? 48 : 0;
+  const targetY = isSite ? 4 : 1.2;
+  const targetZ = isSite ? 8 : 0;
+  const sunDist = isSite ? 230 : 180;
+  const halfSpan = isSite ? 105 : 9;
+  const nearPlane = isSite ? 20 : 10;
+  const farPlane = isSite ? 480 : 340;
+  const shadowBias = isSite ? -0.0008 : -0.0006;
+  const normalBias = isSite ? 0.14 : 0.05;
 
-    lighting.sunLight.position.set(sunX, sunY, sunZ);
-    lighting.sunLight.intensity = 0.6 + 2.1 * elevation;
+  const cam = lighting.sunLight.shadow.camera;
+  if (
+    cam.left !== -halfSpan ||
+    cam.right !== halfSpan ||
+    cam.top !== halfSpan ||
+    cam.bottom !== -halfSpan ||
+    cam.near !== nearPlane ||
+    cam.far !== farPlane
+  ) {
+    cam.left = -halfSpan;
+    cam.right = halfSpan;
+    cam.top = halfSpan;
+    cam.bottom = -halfSpan;
+    cam.near = nearPlane;
+    cam.far = farPlane;
+    cam.updateProjectionMatrix();
+  }
+  lighting.sunLight.shadow.bias = shadowBias;
+  lighting.sunLight.shadow.normalBias = normalBias;
 
-    // Warm golden morning/evening vs crisp midday white
-    const warmth = 1 - elevation;
-    lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.14, 0.92 - warmth * 0.28);
-    lighting.hemiLight.intensity = 0.5 + 0.45 * elevation;
+  lighting.sunLight.target.position.set(targetX, targetY, targetZ);
+  lighting.sunLight.target.updateMatrixWorld();
 
-    // Realistic Hong Kong daylight sky (soft dawn -> clear bright sky #8ec5eb -> dusk)
-    sceneBg.setHSL(0.57, 0.44, 0.25 + 0.48 * elevation);
+  if (solar.isDaylight) {
+    const elev = Math.sin((solar.altitudeDeg * Math.PI) / 180);
+    lighting.sunLight.castShadow = true;
+    lighting.sunLight.position
+      .copy(lighting.sunLight.target.position)
+      .addScaledVector(solar.dirToSun, sunDist);
+    lighting.sunLight.intensity = 0.55 + 2.25 * Math.pow(elev, 0.7);
 
-    // Interior lights dim during bright daylight
-    const artBoost = Math.max(0.2, 1 - elevation * 0.75);
+    // Warm golden light near sunrise/sunset, crisp daylight at higher solar altitude
+    const warmth = Math.max(0, 1 - solar.altitudeDeg / 35);
+    lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.18, 0.92 - warmth * 0.34);
+    lighting.hemiLight.intensity = 0.45 + 0.48 * Math.pow(elev, 0.75);
+
+    sceneBg.setHSL(0.57, 0.44, 0.22 + 0.5 * Math.pow(elev, 0.65));
+
+    const artBoost = Math.max(0.18, 1 - elev * 0.8);
     lighting.interiorPointLights.forEach((pl, idx) => {
       const base = idx === 0 ? 0.6 : 0.35;
       pl.intensity = base * artBoost;
@@ -1176,10 +1286,11 @@ export function updateTimeOfDayLighting(
       m.emissiveIntensity = 0.25 + 0.5 * artBoost;
     });
   } else {
-    // Evening / Night mode (18.5 .. 22): cozy interior downlights
-    lighting.sunLight.intensity = 0.15;
+    // Night / below horizon: disable directional shadow casting to prevent upward light leaks
+    lighting.sunLight.castShadow = false;
+    lighting.sunLight.intensity = 0.12;
     lighting.sunLight.color.set('#64748b');
-    lighting.hemiLight.intensity = 0.25;
+    lighting.hemiLight.intensity = 0.24;
     sceneBg.set('#0b1324');
 
     lighting.interiorPointLights.forEach((pl, idx) => {
@@ -1192,4 +1303,5 @@ export function updateTimeOfDayLighting(
   if (sceneFog) {
     sceneFog.color.copy(sceneBg);
   }
+  return solar;
 }

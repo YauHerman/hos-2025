@@ -7,7 +7,10 @@ import {
   updateTimeOfDayLighting,
   worldToPlan,
   type BuiltFlatScene,
+  type EffectiveShadowScope,
   type FinishMode,
+  type ShadowScope,
+  type SunSeason,
 } from '../scene/buildFlatScene';
 import { exportBuiltFlatToGlb } from '../scene/exportGlb';
 import {
@@ -65,6 +68,10 @@ interface FlatViewport3DProps {
   showFurniture: boolean;
   measureMode: boolean;
   timeOfDay: number;
+  sunSeason: SunSeason;
+  buildingShadows: boolean;
+  shadowScope: ShadowScope;
+  onEffectiveShadowScopeChange?: (scope: EffectiveShadowScope) => void;
   initialCameraOverride?: CameraOverrideSpec;
   initialDoorsOpen?: boolean;
   onMeasurementsChange: (items: MeasurementReadout[]) => void;
@@ -128,6 +135,10 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       showFurniture,
       measureMode,
       timeOfDay,
+      sunSeason,
+      buildingShadows,
+      shadowScope,
+      onEffectiveShadowScopeChange,
       initialCameraOverride,
       initialDoorsOpen,
       onMeasurementsChange,
@@ -150,6 +161,52 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
     finishModeRef.current = finishMode;
     const showStructuralColorsRef = useRef(showStructuralColors);
     showStructuralColorsRef.current = showStructuralColors;
+    const timeOfDayRef = useRef(timeOfDay);
+    timeOfDayRef.current = timeOfDay;
+    const sunSeasonRef = useRef(sunSeason);
+    sunSeasonRef.current = sunSeason;
+    const buildingShadowsRef = useRef(buildingShadows);
+    buildingShadowsRef.current = buildingShadows;
+    const shadowScopeRef = useRef(shadowScope);
+    shadowScopeRef.current = shadowScope;
+    const effectiveScopeRef = useRef<EffectiveShadowScope>(
+      shadowScope === 'site' ? 'site' : 'flat'
+    );
+    const onEffectiveShadowScopeChangeRef = useRef(onEffectiveShadowScopeChange);
+    onEffectiveShadowScopeChangeRef.current = onEffectiveShadowScopeChange;
+    const flatCenterWorldRef = useRef(new THREE.Vector3(0, 1.2, 0));
+
+    const applyShadowsAndLighting = (s: {
+      scene: THREE.Scene;
+      built: BuiltFlatScene;
+    }) => {
+      const castExt = buildingShadowsRef.current;
+      for (const m of s.built.exteriorShadowCasters) {
+        m.castShadow = castExt;
+      }
+      let nextScope: EffectiveShadowScope;
+      if (!castExt) {
+        nextScope = 'flat';
+      } else if (shadowScopeRef.current === 'flat' || shadowScopeRef.current === 'site') {
+        nextScope = shadowScopeRef.current;
+      } else {
+        nextScope = effectiveScopeRef.current;
+      }
+      if (effectiveScopeRef.current !== nextScope) {
+        effectiveScopeRef.current = nextScope;
+        onEffectiveShadowScopeChangeRef.current?.(nextScope);
+      }
+      const bg = s.scene.background as THREE.Color;
+      const fog = s.scene.fog instanceof THREE.Fog ? s.scene.fog : null;
+      updateTimeOfDayLighting(
+        s.built.lighting,
+        timeOfDayRef.current,
+        bg,
+        fog,
+        sunSeasonRef.current,
+        nextScope
+      );
+    };
 
     const sceneRef = useRef<{
       scene: THREE.Scene;
@@ -236,6 +293,11 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         s.orbit.enabled = true;
         s.camera.fov = 52;
         s.camera.updateProjectionMatrix();
+        if (buildingShadowsRef.current && shadowScopeRef.current === 'auto') {
+          effectiveScopeRef.current = 'site';
+          onEffectiveShadowScopeChangeRef.current?.('site');
+          applyShadowsAndLighting(s);
+        }
         s.animPreset = {
           active: true,
           t: 0,
@@ -438,6 +500,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         }
       }
       scene.add(built.root);
+      applyShadowsAndLighting({ scene, built });
 
       const measureGroup = new THREE.Group();
       scene.add(measureGroup);
@@ -769,6 +832,20 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           camera.lookAt(camera.position.clone().add(lookDir));
         }
 
+        // Auto-switch shadow frustum between crisp Flat 15 precision and full estate ground shadows
+        if (buildingShadowsRef.current && shadowScopeRef.current === 'auto') {
+          const dist = camera.position.distanceTo(flatCenterWorldRef.current);
+          if (effectiveScopeRef.current === 'flat' && dist > 22) {
+            effectiveScopeRef.current = 'site';
+            applyShadowsAndLighting(state);
+            onEffectiveShadowScopeChangeRef.current?.('site');
+          } else if (effectiveScopeRef.current === 'site' && dist < 17) {
+            effectiveScopeRef.current = 'flat';
+            applyShadowsAndLighting(state);
+            onEffectiveShadowScopeChangeRef.current?.('flat');
+          }
+        }
+
         // Report live camera pose to mini-map ~15 Hz
         poseReportTimer += dt;
         if (poseReportTimer > 0.065) {
@@ -841,10 +918,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       for (const wm of nextBuilt.wallMeshes) {
         wm.mesh.material = showStructuralColors ? wm.structuralMat : isBare ? fs.wallBareMat : wm.normalMat;
       }
-      const bg = s.scene.background as THREE.Color;
-      const fog = s.scene.fog instanceof THREE.Fog ? s.scene.fog : null;
-      updateTimeOfDayLighting(nextBuilt.lighting, timeOfDay, bg, fog);
-    }, [planId, showCeiling, showExterior, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay]);
+      applyShadowsAndLighting(s);
+    }, [planId, showCeiling, showExterior, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay, sunSeason, buildingShadows, shadowScope]);
 
     // Sync viewMode transitions (skip overriding initial camera preset on first mount / StrictMode remount)
     const prevViewModeRef = useRef<ViewMode>(viewMode);
@@ -930,14 +1005,12 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       }
     }, [finishMode, showStructuralColors]);
 
-    // Sync time-of-day ESE sunlight
+    // Sync Hong Kong sunlight, season, building obstruction casters & shadow scope
     useEffect(() => {
       const s = sceneRef.current;
       if (!s) return;
-      const bg = s.scene.background as THREE.Color;
-      const fog = s.scene.fog instanceof THREE.Fog ? s.scene.fog : null;
-      updateTimeOfDayLighting(s.built.lighting, timeOfDay, bg, fog);
-    }, [timeOfDay]);
+      applyShadowsAndLighting(s);
+    }, [timeOfDay, sunSeason, buildingShadows, shadowScope]);
 
     return (
       <div className="relative w-full h-full touch-none select-none">
