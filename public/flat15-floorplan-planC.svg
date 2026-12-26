@@ -113,13 +113,13 @@
 <rect x="620.5" y="767.4" width="97.5" height="72.15" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>
 <rect x="620.5" y="767.4" width="97.5" height="67.28" fill="#d8b384" fill-opacity="0.28" stroke="#78350f" stroke-width="1.3" stroke-dasharray="5 3"/>
 <rect x="639.03" y="787.88" width="60.45" height="39" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
-<text x="669.25" y="780.08" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1700+</text>
+<text x="669.25" y="780.08" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1600+</text>
 <text x="669.25" y="809.33" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · 2 SHELVES</text>
 <text x="669.25" y="830.77" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>
 <rect x="769.09" y="770.33" width="264.42" height="62.4" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>
 <rect x="783.13" y="791.78" width="240.24" height="26.91" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="783.52" y="823.95" width="239.46" height="9.36" fill="#05070b"/>
-<text x="903.25" y="783" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>
+<text x="903.25" y="783" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H660·D370)</text>
 <rect x="940.3" y="839.55" width="93.6" height="49.73" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>
 <line x1="940.3" y1="839.55" x2="1033.9" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
 <line x1="1033.9" y1="839.55" x2="940.3" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
@@ -695,7 +695,7 @@
       <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5">
         <text x="26" y="84" font-weight="700" fill="#1e293b">Living / Dining + Foyer (客/飯廳 + 玄關)</text>
         <text x="509" y="84" font-weight="700" fill="#0f172a" text-anchor="end">13.93 m² (149.9 ft²)</text>
-        <text x="26" y="104" font-size="12" fill="#64748b">Raised H76 TV+P-125, board-game cab, Zone W study tower (no air purifier)</text>
+        <text x="26" y="104" font-size="12" fill="#64748b">Raised H66 TV+P-125, board-game cab, Zone W study tower (no air purifier)</text>
 
         <text x="26" y="138" font-weight="700" fill="#1e293b">Bedroom 3 — Master (睡房 3 · 沿上窗)</text>
         <text x="509" y="138" font-weight="700" fill="#0f172a" text-anchor="end">3.01 m² (32.4 ft²)</text>

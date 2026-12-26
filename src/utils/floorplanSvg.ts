@@ -449,7 +449,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(2120)}" height="${sc(370)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
-    // Left 500mm Open Study Desk (X: 1900..2400, Y: 2320..2690) + Wall-Mounted Board-Game Cabinet (dashed Z1700+)
+    // Left 500mm Open Study Desk (X: 1900..2400, Y: 2320..2690) + Wall-Mounted Board-Game Cabinet (dashed Z1600+)
     svgParts.push(
       `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(370)}" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>`
     );
@@ -461,7 +461,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(1995)}" y="${py(2425)}" width="${sc(310)}" height="${sc(200)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2385)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1700+</text>`
+      `<text x="${px(2150)}" y="${py(2385)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1600+</text>`
     );
     svgParts.push(
       `<text x="${px(2150)}" y="${py(2535)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · 2 SHELVES</text>`
@@ -482,7 +482,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(2736)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
     );
     svgParts.push(
-      `<text x="${px(3350)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H760·D370)</text>`
+      `<text x="${px(3350)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H660·D370)</text>`
     );
 
     // Full-height corner cabinet pocket (connected to raised TV cab)
@@ -1405,7 +1405,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
           planId === 'planB'
             ? 'Living room (4,300mm wide), sofa (1900×770), TV wall &amp; open 3-door hub'
             : planId === 'planC'
-              ? 'Raised H76 TV+P-125, board-game cab, Zone W study tower (no air purifier)'
+              ? 'Raised H66 TV+P-125, board-game cab, Zone W study tower (no air purifier)'
               : 'TÖRNSBORG sofa-bed, ÅLHULT 120/170, LG CX 55&quot;+Q950T, Switch 2, Air Purifier'
         }</text>
 

@@ -46,12 +46,12 @@ const TV_ZONES_PLANA = [
 ];
 
 const TV_ZONES_PLANC = [
-  { id: 'tv-lower', name: 'Lower TV Cab', detail: 'Oak/Glass/Corner', value: '548 mm' },
+  { id: 'tv-lower', name: 'Lower TV Cab', detail: 'Oak/Glass/Corner', value: '448 mm' },
   { id: 'p125', name: 'Yamaha P-125', detail: 'Pull-out tray', value: '212 mm' },
   { id: 'q950t', name: 'Q950T Soundbar', detail: 'Direct on quartz', value: '70 mm' },
-  { id: 'lg-cx', name: '55" LG CX OLED', detail: 'Z 900–1,606', value: '706 mm' },
-  { id: 'open-shelves', name: '2 Open Shelves', detail: 'Switch 2 + decor', value: 'Z 760–1,700' },
-  { id: 'bg-cab', name: 'Board-Game Cab', detail: 'Wall-mounted', value: '850 mm' },
+  { id: 'lg-cx', name: '55" LG CX OLED', detail: 'Z 800–1,506', value: '706 mm' },
+  { id: 'open-shelves', name: '2 Open Shelves', detail: 'Switch 2 + decor', value: 'Z 660–1,600' },
+  { id: 'bg-cab', name: 'Board-Game Cab', detail: 'Wall-mounted', value: '950 mm' },
   { id: 'shoe-r60', name: 'Shoe Cab R60', detail: 'Fluted tambour', value: '380×640' },
 ];
 
