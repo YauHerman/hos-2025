@@ -51,149 +51,167 @@ function signedArea(pts: Pt2M[]): number {
 }
 
 /**
- * Procedural Hong Kong HOS facade texture modeled after the Wui Hei Court photo
- * and Brochure Elevations 81-86:
- *   - 4 storeys tall (11.0 m = 4 × 2.75 m) × 2 typical flat bays wide (9.6 m)
- *   - Warm cream/ivory precast panels + sand-beige vertical corner/column bands
- *   - Charcoal-bronze casement frames + reflective slate-blue sky glazing
- *   - Signature warm terracotta / burnt-orange horizontal A/C bay bars
+ * Procedural Hong Kong HOS facade texture matched directly to the real Wui Hei Court photo:
+ *   - 4 storeys tall (11.0 m = 4 × 2.75 m) × 4 alternating flat bays wide (19.2 m)
+ *   - Bay 0: Cool dove-grey recessed spandrels + crisp white horizontal sunshade ledges
+ *   - Bay 1: Bright off-white precast bay + soft grey spandrels + slender grey stair/corridor window strip
+ *   - Bay 2: Signature terracotta / burnt-orange (#cf6e3c) vertical framing strips & spandrel bars
+ *   - Bay 3: Warm champagne-sand / pale beige (#d5c2a8) bay with white mullions & pale taupe spandrels
+ *   - Crisp white/light-silver aluminum window frames (#eef1f4) over dark slate glass
  */
 function createHosFacadeTexture(): THREE.CanvasTexture {
-  const W = 1024;
+  const W = 2048;
   const H = 1024;
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
 
-  // Base warm cream precast wall
-  ctx.fillStyle = '#ece4d7';
+  // Base crisp modern HOS off-white precast concrete
+  ctx.fillStyle = '#f2f4f6';
   ctx.fillRect(0, 0, W, H);
-
-  // Subtle concrete panel tonal grain
-  for (let i = 0; i < 650; i++) {
-    const rx = (i * 197) % W;
-    const ry = (i * 353) % H;
-    const rw = 20 + ((i * 37) % 44);
-    const rh = 12 + ((i * 29) % 30);
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(205, 192, 173, 0.14)' : 'rgba(255, 250, 242, 0.12)';
-    ctx.fillRect(rx, ry, rw, rh);
-  }
 
   const floors = 4;
   const floorH = H / floors; // 256 px per 2.75 m floor
-  const bays = 2;
+  const bays = 4;
   const bayW = W / bays; // 512 px per 4.8 m flat bay
 
-  // Continuous sand-beige vertical column pilasters between flat bays
+  // Per-bay palette matching real construction photo (media_1798125834498_8cd47542.jpg)
+  const bayThemes = [
+    { wall: '#eef0f2', pilaster: '#9ba3aa', spandrel: '#97a0a8', fin: '#f4f6f8', accentStrip: '#8d969f', hasCorridorStrip: false },
+    { wall: '#f2f4f6', pilaster: '#b5bdc4', spandrel: '#adb6be', fin: '#f5f6f8', accentStrip: '#8f98a0', hasCorridorStrip: true },
+    { wall: '#f1f2f4', pilaster: '#cf6e3c', spandrel: '#cc6c3a', fin: '#f4f5f7', accentStrip: '#b65b2d', hasCorridorStrip: false },
+    { wall: '#ece7df', pilaster: '#d5c2a8', spandrel: '#c8b49b', fin: '#f2eee7', accentStrip: '#b9a388', hasCorridorStrip: false },
+  ] as const;
+
   for (let b = 0; b < bays; b++) {
     const bx = b * bayW;
-    ctx.fillStyle = '#d7c3a8';
-    ctx.fillRect(bx, 0, 56, H);
-    ctx.fillRect(bx + bayW - 34, 0, 34, H);
-    // Thin dark architectural vertical accent strip
-    ctx.fillStyle = '#33363b';
-    ctx.fillRect(bx + 54, 0, 5, H);
-    ctx.fillRect(bx + bayW - 39, 0, 5, H);
+    const t = bayThemes[b];
+
+    // Bay background precast tone
+    ctx.fillStyle = t.wall;
+    ctx.fillRect(bx, 0, bayW, H);
+
+    // Subtle tonal concrete grain
+    for (let i = 0; i < 180; i++) {
+      const rx = bx + ((i * 197) % bayW);
+      const ry = (i * 353) % H;
+      const rw = 24 + ((i * 37) % 42);
+      const rh = 12 + ((i * 29) % 28);
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(180, 188, 196, 0.08)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(rx, ry, rw, rh);
+    }
+
+    // Protruding crisp vertical color-coded side cheeks / architectural fins
+    ctx.fillStyle = t.pilaster;
+    ctx.fillRect(bx, 0, 52, H);
+    ctx.fillRect(bx + bayW - 44, 0, 44, H);
+
+    // Bright white narrow precast return fins framing each bay
+    ctx.fillStyle = t.fin;
+    ctx.fillRect(bx + 52, 0, 14, H);
+    ctx.fillRect(bx + bayW - 58, 0, 14, H);
+
+    // Subtle shadow seam beside color band
+    ctx.fillStyle = 'rgba(28, 34, 42, 0.18)';
+    ctx.fillRect(bx + 50, 0, 2, H);
+    ctx.fillRect(bx + bayW - 44, 0, 2, H);
   }
 
   for (let f = 0; f < floors; f++) {
     const fy = f * floorH;
 
-    // Subtle horizontal slab joint shadow line
-    ctx.fillStyle = '#c8bdad';
-    ctx.fillRect(0, fy, W, 8);
-    ctx.fillStyle = 'rgba(30, 34, 40, 0.16)';
-    ctx.fillRect(0, fy + 8, W, 5);
-
-    // Precast horizontal panel groove
-    ctx.fillStyle = 'rgba(130, 120, 108, 0.28)';
-    ctx.fillRect(0, fy + floorH - 2, W, 2);
-
-    const hasTerracottaBand = f % 2 === 0;
-
     for (let b = 0; b < bays; b++) {
       const bx = b * bayW;
+      const t = bayThemes[b];
 
-      // Subtle vertical cream/beige panel break
-      ctx.fillStyle = 'rgba(130, 120, 108, 0.2)';
-      ctx.fillRect(bx + 292, fy + 8, 2, floorH - 10);
+      // Slab edge line & soft overhang shadow
+      ctx.fillStyle = '#d4d9de';
+      ctx.fillRect(bx + 66, fy, bayW - 124, 9);
+      ctx.fillStyle = 'rgba(22, 28, 36, 0.18)';
+      ctx.fillRect(bx + 66, fy + 9, bayW - 124, 7);
 
-      // --- Left Main Living / Bedroom Double Casement Window ---
-      const wx = bx + 78;
-      const wy = fy + 44;
-      const ww = 196;
-      const wh = 128;
+      // Colored horizontal spandrel bar directly beneath the windows (matches photo orange/grey/sand bands!)
+      ctx.fillStyle = t.spandrel;
+      ctx.fillRect(bx + 66, fy + floorH - 72, bayW - 124, 62);
+      ctx.fillStyle = t.accentStrip;
+      ctx.fillRect(bx + 66, fy + floorH - 14, bayW - 124, 6);
 
-      // Outer charcoal-bronze window reveal & frame
-      ctx.fillStyle = '#2b2f35';
-      ctx.fillRect(wx - 6, wy - 6, ww + 12, wh + 12);
-      // Reflective cool Hong Kong sky glazing
+      // Main 3-tier casement window (dark slate reflective glass + crisp WHITE aluminum mullions)
+      const wx = bx + 84;
+      const wy = fy + 40;
+      const ww = t.hasCorridorStrip ? 176 : 210;
+      const wh = 132;
+
+      ctx.fillStyle = '#eef1f4';
+      ctx.fillRect(wx - 7, wy - 7, ww + 14, wh + 14);
       const grad = ctx.createLinearGradient(wx, wy, wx, wy + wh);
-      grad.addColorStop(0, '#5a7690');
-      grad.addColorStop(0.55, '#3b5165');
-      grad.addColorStop(1, '#26323e');
+      grad.addColorStop(0, '#53687c');
+      grad.addColorStop(0.5, '#354352');
+      grad.addColorStop(1, '#232c36');
       ctx.fillStyle = grad;
       ctx.fillRect(wx, wy, ww, wh);
-      // Soft diagonal sky reflection band
-      ctx.fillStyle = 'rgba(220, 238, 255, 0.16)';
+      // Sky highlight streak
+      ctx.fillStyle = 'rgba(225, 240, 255, 0.15)';
       ctx.beginPath();
-      ctx.moveTo(wx + 10, wy);
-      ctx.lineTo(wx + 74, wy);
-      ctx.lineTo(wx + 24, wy + wh);
+      ctx.moveTo(wx + 8, wy);
+      ctx.lineTo(wx + 68, wy);
+      ctx.lineTo(wx + 20, wy + wh);
       ctx.lineTo(wx, wy + wh);
       ctx.closePath();
       ctx.fill();
-      // Interior subtle curtain/blind hint on alternating windows
-      if ((f + b) % 3 === 0) {
-        ctx.fillStyle = 'rgba(235, 226, 210, 0.22)';
-        ctx.fillRect(wx + 4, wy + 4, 48, wh - 8);
-      }
-      // Casement mullions
-      ctx.fillStyle = '#272b30';
-      ctx.fillRect(wx + ww * 0.34, wy, 6, wh);
-      ctx.fillRect(wx + ww * 0.67, wy, 6, wh);
-      ctx.fillRect(wx, wy + wh * 0.28, ww, 5);
-      // Window sill drip molding
-      ctx.fillStyle = '#dfd4c4';
-      ctx.fillRect(wx - 10, wy + wh + 6, ww + 20, 7);
+      // White aluminum casement mullions
+      ctx.fillStyle = '#eceff2';
+      ctx.fillRect(wx + ww * 0.34 - 3, wy, 6, wh);
+      ctx.fillRect(wx + ww * 0.67 - 3, wy, 6, wh);
+      ctx.fillRect(wx, wy + wh * 0.3, ww, 6);
+      ctx.fillRect(wx, wy + wh * 0.72, ww, 5);
 
-      // --- Right A/C Hood + Signature Terracotta Accent + Secondary Window ---
-      const ax = bx + 314;
-      const aw = 148;
-      // Secondary room/kitchen window
-      const swy = fy + 44;
-      const swh = 94;
-      ctx.fillStyle = '#2b2f35';
-      ctx.fillRect(ax - 5, swy - 5, aw + 10, swh + 10);
+      // Crisp white horizontal window sunshade ledge
+      ctx.fillStyle = '#f5f7f9';
+      ctx.fillRect(wx - 12, wy + wh + 7, ww + 24, 10);
+      ctx.fillStyle = 'rgba(22, 28, 36, 0.22)';
+      ctx.fillRect(wx - 12, wy + wh + 17, ww + 24, 5);
+
+      // Secondary right bay window + protruding white A/C ledge hood
+      const ax = bx + (t.hasCorridorStrip ? 286 : 316);
+      const aw = t.hasCorridorStrip ? 104 : 122;
+      const swy = fy + 40;
+      const swh = 96;
+      ctx.fillStyle = '#eef1f4';
+      ctx.fillRect(ax - 6, swy - 6, aw + 12, swh + 12);
       const sgrad = ctx.createLinearGradient(ax, swy, ax, swy + swh);
-      sgrad.addColorStop(0, '#516a82');
-      sgrad.addColorStop(1, '#293542');
+      sgrad.addColorStop(0, '#4c6073');
+      sgrad.addColorStop(1, '#26303b');
       ctx.fillStyle = sgrad;
       ctx.fillRect(ax, swy, aw, swh);
-      ctx.fillStyle = '#272b30';
+      ctx.fillStyle = '#eceff2';
       ctx.fillRect(ax + aw * 0.5 - 3, swy, 6, swh);
-      ctx.fillRect(ax, swy + swh * 0.35, aw, 5);
+      ctx.fillRect(ax, swy + swh * 0.36, aw, 5);
 
-      // Recessed dark A/C louver hood directly beneath secondary window
-      const ly = swy + swh + 14;
-      const lh = 52;
-      ctx.fillStyle = '#2f3339';
-      ctx.fillRect(ax - 4, ly, aw + 8, lh);
-      for (let slat = 0; slat < 5; slat++) {
-        ctx.fillStyle = slat % 2 === 0 ? '#494e56' : '#23272c';
-        ctx.fillRect(ax, ly + 6 + slat * 9, aw, 4);
+      // White A/C projecting platform ledge & recessed dark condenser vent below
+      ctx.fillStyle = '#f5f7f9';
+      ctx.fillRect(ax - 8, swy + swh + 6, aw + 16, 10);
+      ctx.fillStyle = '#2d333b';
+      ctx.fillRect(ax + 4, swy + swh + 18, aw - 8, 28);
+      for (let slat = 0; slat < 3; slat++) {
+        ctx.fillStyle = '#4f5761';
+        ctx.fillRect(ax + 6, swy + swh + 22 + slat * 8, aw - 12, 3);
       }
 
-      // Signature warm terracotta/burnt-orange accent band (from photo & Elevations 81-86)
-      if (hasTerracottaBand) {
-        ctx.fillStyle = '#be6431';
-        ctx.fillRect(bx + 70, fy + floorH - 36, ww + 12, 18);
-        ctx.fillStyle = '#a35124';
-        ctx.fillRect(ax - 4, ly + lh + 6, aw + 8, 12);
-      } else {
-        ctx.fillStyle = '#d3bea3';
-        ctx.fillRect(bx + 70, fy + floorH - 34, ww + 12, 12);
+      // Optional narrow grey corridor 2×2 square window strip (seen left of orange bay in photo)
+      if (t.hasCorridorStrip) {
+        const cx = bx + 408;
+        const cy = fy + 92;
+        ctx.fillStyle = '#9aa3ac';
+        ctx.fillRect(cx - 10, fy, 52, floorH);
+        ctx.fillStyle = '#eef1f4';
+        ctx.fillRect(cx - 2, cy - 2, 36, 42);
+        ctx.fillStyle = '#26303a';
+        ctx.fillRect(cx + 2, cy + 2, 28, 34);
+        ctx.fillStyle = '#eef1f4';
+        ctx.fillRect(cx + 14, cy + 2, 4, 34);
+        ctx.fillRect(cx + 2, cy + 17, 28, 4);
       }
     }
   }
@@ -548,6 +566,7 @@ function buildPerimeterWallMesh(
 
   // Orient normals strictly outward using signed area in (xM, yM)
   const ccw = signedArea(ptsM) > 0;
+  let uCursor = 0;
 
   for (let i = 0; i < ptsM.length; i++) {
     const [x1, y1] = ptsM[i];
@@ -561,9 +580,10 @@ function buildPerimeterWallMesh(
     const nx = ccw ? dy / len : -dy / len;
     const nz = ccw ? -dx / len : dx / len;
 
-    // Reset U per wall segment so stepped flat bays keep crisp vertical framing
-    const u0 = 0;
-    const u1 = len / tileWidthM;
+    // Advance U continuously along the perimeter so multi-bay palettes (grey / white / orange / sand) appear properly
+    const u0 = uCursor;
+    uCursor += len / tileWidthM;
+    const u1 = uCursor;
     const v0 = (zBottom - zUvOrigin) / tileHeightM;
     const v1 = (zTop - zUvOrigin) / tileHeightM;
 
@@ -832,14 +852,15 @@ function buildFlatCapMesh(
   uvScale = 1,
   castShadow = false
 ): THREE.Mesh {
-  const shape = new THREE.Shape();
-  ptsM.forEach(([xM, yM], idx) => {
-    const sx = xM - CX_M;
-    const sy = -(yM - CY_M);
-    if (idx === 0) shape.moveTo(sx, sy);
-    else shape.lineTo(sx, sy);
-  });
-  shape.closePath();
+  const vecs = ptsM.map(([xM, yM]) => new THREE.Vector2(xM - CX_M, -(yM - CY_M)));
+  let area = 0;
+  for (let i = 0; i < vecs.length; i++) {
+    const p1 = vecs[i];
+    const p2 = vecs[(i + 1) % vecs.length];
+    area += p1.x * p2.y - p2.x * p1.y;
+  }
+  if (area < 0) vecs.reverse(); // Guarantee CCW winding => upward (+Y) normal
+  const shape = new THREE.Shape(vecs);
 
   const geom = new THREE.ShapeGeometry(shape);
   if (uvScale !== 1) {
@@ -1011,13 +1032,13 @@ export function buildWuiHeiSiteContext(
   });
   const voidWallMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_void_wall',
-    color: '#b8b2a7',
+    color: '#c2c6ca',
     roughness: 0.88,
     side: THREE.DoubleSide,
   });
   const parapetCreamMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_parapet_cream',
-    color: '#ded8cc',
+    color: '#e8eaec',
     roughness: 0.78,
     metalness: 0.04,
   });
@@ -1078,33 +1099,33 @@ export function buildWuiHeiSiteContext(
   );
   const facadeCreamMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_facade_cream',
-    color: '#ece4d7',
+    color: '#f0f2f4',
     roughness: 0.82,
     metalness: 0.03,
     side: THREE.DoubleSide,
   });
   const facadeBeigeMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_facade_beige',
-    color: '#d7c3a8',
+    color: '#aeb6bd',
     roughness: 0.84,
     metalness: 0.03,
   });
   const facadeDarkMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_facade_dark',
-    color: '#2c3036',
+    color: '#323840',
     roughness: 0.65,
-    metalness: 0.25,
+    metalness: 0.22,
     side: THREE.DoubleSide,
   });
   const terracottaMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_facade_terracotta',
-    color: '#be6431',
+    color: '#cf6e3c',
     roughness: 0.68,
     metalness: 0.05,
   });
   const roofMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_roof',
-    color: '#9e9b93',
+    color: '#b9bec4',
     roughness: 0.92,
     metalness: 0.02,
     side: THREE.DoubleSide,
@@ -1134,8 +1155,8 @@ export function buildWuiHeiSiteContext(
   });
   const roadMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_road',
-    color: '#484d54',
-    roughness: 0.92,
+    color: '#5a6068',
+    roughness: 0.9,
   });
   const waterMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_water',
@@ -1187,7 +1208,7 @@ export function buildWuiHeiSiteContext(
     mirrorFrostedMat
   );
 
-  const FACADE_TILE_W = 9.6; // 2 typical flat bays
+  const FACADE_TILE_W = 19.2; // 4 alternating flat bays (grey / white / orange / sand)
   const FACADE_TILE_H = 11.0; // 4 × 2.75 m storeys
 
   // =========================================================================
@@ -1357,6 +1378,24 @@ export function buildWuiHeiSiteContext(
   // Sunken G/F EVA / Carpark road apron visible inside both voids
   for (const rPoly of SUNKEN_EVA_ROAD_POLYS) {
     group.add(buildFlatCapMesh(rPoly, E.street + 0.08, roadMat));
+  }
+  // Subtle dashed white EVA road markings along both sunken corridors
+  const evaDashMat = new THREE.MeshBasicMaterial({ color: '#d8dde2' });
+  disposables.push(evaDashMat);
+  for (const [x1, y1, x2, y2, dashes] of [
+    [12.0, 6.0, 42.0, -2.0, 6],   // Diagonal EVA corridor beside Block A NE wing
+    [54.0, 32.0, 56.0, 4.0, 6],   // N-S Carpark / EVA driveway beside Block B
+  ] as const) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const rot = -Math.atan2(dy, dx);
+    for (let i = 0; i < dashes; i++) {
+      const t = (i + 0.5) / dashes;
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.03, 0.22), evaDashMat);
+      dash.position.copy(p2w(x1 + dx * t, y1 + dy * t, E.street + 0.11));
+      dash.rotation.y = rot;
+      group.add(dash);
+    }
   }
   // Vehicular Run In/Out dark arched underpass recess on Kam Yee Road beneath podium bridge
   const [archX, archY] = PODIUM_VEHICULAR_ARCH_M;

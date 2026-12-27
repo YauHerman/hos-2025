@@ -1155,15 +1155,23 @@ def hide_exterior_ground_void() -> int:
     for obj in bpy.data.objects:
         if obj.type != "MESH" or obj.data is None:
             continue
+        # Never hide real Wui Hei Court exterior tower, podium, deck, or roof meshes!
+        anc = obj
+        is_wuihei = False
+        while anc is not None:
+            if anc.name.startswith("WuiHei_"):
+                is_wuihei = True
+                break
+            anc = anc.parent
         mat_keys = {base_mat_key(m.name) for m in obj.data.materials if m is not None}
-        _, _, _, size = world_bbox(obj)
-        is_ground = "mat_ground_exterior" in mat_keys or (max(size.x, size.y) > 15.0 and size.z < 0.25)
-        if is_ground:
+        if is_wuihei or any(k.startswith("mat_ext_") for k in mat_keys):
+            continue
+        if "mat_ground_exterior" in mat_keys:
             obj.hide_render = True
             obj.hide_viewport = True
             hidden += 1
     if hidden:
-        print(f"[Cycles] Hidden {hidden} dark flat exterior ground slab(s)")
+        print(f"[Cycles] Hidden {hidden} placeholder dark exterior ground slab(s)")
     return hidden
 
 
@@ -1545,7 +1553,16 @@ def apply_micro_bevels(bevel_mm: float, skip_ptrs: set[int]) -> int:
             continue
         if obj.as_pointer() in skip_ptrs:
             continue
-        if obj.name.startswith("HK_"):
+        if obj.name.startswith("HK_") or obj.name.startswith("WuiHei_"):
+            continue
+        anc = obj.parent
+        is_wuihei_child = False
+        while anc is not None:
+            if anc.name.startswith("WuiHei_"):
+                is_wuihei_child = True
+                break
+            anc = anc.parent
+        if is_wuihei_child:
             continue
         mesh = obj.data
         if len(mesh.vertices) == 0 or len(mesh.vertices) > 2000:
@@ -1553,6 +1570,8 @@ def apply_micro_bevels(bevel_mm: float, skip_ptrs: set[int]) -> int:
         if "ceiling" in obj.name.lower():
             continue
         mat_keys = {base_mat_key(m.name) for m in mesh.materials if m is not None}
+        if any(k.startswith("mat_ext_") for k in mat_keys):
+            continue
         if mat_keys and mat_keys.issubset(SKIP_BEVEL_MATS):
             continue
         if max(obj.dimensions.x, obj.dimensions.y, obj.dimensions.z) > 12.0:
