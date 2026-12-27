@@ -243,7 +243,7 @@
 <line x1="1818" y1="194" x2="2306" y2="194" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="1830" y="212" width="165.0" height="113.1" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
 <rect x="1830" y="325.1" width="52.5" height="50.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
-<rect x="1870.5" y="270.0" width="60.0" height="9.3" fill="#f59e0b" fill-opacity="0.88" stroke="#92400e" stroke-width="1.2"/>
+<rect x="1870.5" y="270.5" width="60.0" height="8.8" fill="#f59e0b" fill-opacity="0.88" stroke="#92400e" stroke-width="1.2"/>
 <line x1="1904.0" y1="240.8" x2="1904.0" y2="263.3" stroke="#b91c1c" stroke-width="2.4"/>
 <polygon points="1904.0,267.0 1898.0,260.8 1910.0,260.8" fill="#b91c1c"/>
 <text x="1904.0" y="235.8" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.2" font-weight="800" fill="#b91c1c" text-anchor="middle">視角</text>

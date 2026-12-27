@@ -54,13 +54,13 @@ const TV_ZONES_PLANA = [
 ];
 
 const TV_ZONES_PLANC = [
-  { id: 'tv-lower', name: '下部電視櫃', detail: '橡木／玻璃／轉角', value: '448 mm' },
-  { id: 'p125', name: 'Yamaha P-125', detail: '拉出式琴架抽屜', value: '212 mm' },
-  { id: 'q950t', name: 'Q950T Soundbar', detail: '直放石英石面', value: '70 mm' },
-  { id: 'lg-cx', name: '55吋 LG CX OLED', detail: '高度 800–1,506', value: '706 mm' },
-  { id: 'open-shelves', name: '兩層開放層架', detail: 'Switch 2 及擺設', value: '660–1,600' },
-  { id: 'bg-cab', name: '掛牆桌遊櫃', detail: '掛牆式木門櫃', value: '950 mm' },
-  { id: 'shoe-r60', name: '弧形條子鞋櫃', detail: '圓角 R60 條子門', value: '380×640' },
+  { id: 'tv-lower', name: '下部電視櫃', detail: '掩門 · R45／R35', value: '498 mm' },
+  { id: 'p125', name: 'Yamaha P-125', detail: '圍邊拉出琴架抽屜', value: '212 mm' },
+  { id: 'q950t', name: 'Q950T Soundbar', detail: '直放石英石面 (710)', value: '70 mm' },
+  { id: 'lg-cx', name: '55吋 LG CX OLED', detail: '高度 850–1,556', value: '706 mm' },
+  { id: 'open-shelves', name: '兩層開放層架', detail: 'R35 · Switch 2/擺設', value: '710–1,650' },
+  { id: 'bg-cab', name: '掛牆桌遊櫃', detail: '木門 · 圓角 R45', value: '900 mm' },
+  { id: 'shoe-r60', name: '弧形條子鞋櫃', detail: '圓角 R60 · 對齊 2350', value: '380×610' },
 ];
 
 export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({

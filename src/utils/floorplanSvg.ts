@@ -298,28 +298,28 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(505)}" y="${py(2295)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">墊高160拖鞋位 · 400木蓋板</text>`
   );
 
-  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550, R=45 NW/SW; Plan C: Full-height 640×380×2550 aligned w/ TV cab, R=60 NW/SW)
+  // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550, R=45 NW/SW; Plan C: Full-height 610×380×2550 aligned north w/ D=340 TV cab, R=60 NW/SW)
   if (isPlanC) {
     svgParts.push(
-      `<path d="M ${px(1580)} ${py(2320)} H ${px(1900)} V ${py(2960)} H ${px(1580)} Q ${px(1520)} ${py(2960)} ${px(1520)} ${py(2900)} V ${py(2380)} Q ${px(1520)} ${py(2320)} ${px(1580)} ${py(2320)} Z" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>`
+      `<path d="M ${px(1580)} ${py(2350)} H ${px(1900)} V ${py(2960)} H ${px(1580)} Q ${px(1520)} ${py(2960)} ${px(1520)} ${py(2900)} V ${py(2410)} Q ${px(1520)} ${py(2350)} ${px(1580)} ${py(2350)} Z" fill="#d8b384" stroke="#6f4e35" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2380)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#92400e" stroke-width="1.2"/>`
+      `<line x1="${px(1542)}" y1="${py(2410)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<line x1="${px(1520)}" y1="${py(2640)}" x2="${px(1542)}" y2="${py(2640)}" stroke="#92400e" stroke-width="1.2"/>`
+      `<line x1="${px(1520)}" y1="${py(2655)}" x2="${px(1542)}" y2="${py(2655)}" stroke="#92400e" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<line x1="${px(1542)}" y1="${py(2380)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1542)}" y1="${py(2410)}" x2="${px(1900)}" y2="${py(2960)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#c2a382" stroke-width="0.9"/>`
+      `<line x1="${px(1900)}" y1="${py(2350)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<text x="${px(1720)}" y="${py(2640)}" transform="rotate(-90 ${px(1720)} ${py(2640)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">條子鞋櫃</text>`
+      `<text x="${px(1720)}" y="${py(2655)}" transform="rotate(-90 ${px(1720)} ${py(2655)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">條子鞋櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(1795)}" y="${py(2640)}" transform="rotate(-90 ${px(1795)} ${py(2640)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">640×380 · H2550</text>`
+      `<text x="${px(1795)}" y="${py(2655)}" transform="rotate(-90 ${px(1795)} ${py(2655)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">610×380 · H2550</text>`
     );
   } else {
     svgParts.push(
@@ -445,64 +445,74 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   }
 
   if (isPlanC) {
-    // Raised TV Cabinet (H760 · D370, X: 1900..4020, Y: 2320..2690) + Narrower Wood Board-Game Cab + Top Piano Drawer + Direct Soundbar
+    // Elevated TV Cabinet (H710 · D340, X: 1900..4020, Y: 2350..2690, NE R45) + Rounded Board-Game Cab + Enclosed Piano Drawer + Hinged Doors + Direct Soundbar
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(2120)}" height="${sc(370)}" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
+      `<path d="M ${px(1900)} ${py(2350)} H ${px(3975)} Q ${px(4020)} ${py(2350)} ${px(4020)} ${py(2395)} V ${py(2690)} H ${px(1900)} Z" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
-    // Left 500mm Open Study Desk (X: 1900..2400, Y: 2320..2690) + Wall-Mounted Board-Game Cabinet (dashed Z1600+)
+    // Left 500mm Open Study Desk (X: 1900..2400, Y: 2350..2690) + Wall-Mounted Board-Game Cabinet (dashed Z1650+, NE R45)
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(370)}" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>`
+      `<rect x="${px(1900)}" y="${py(2350)}" width="${sc(500)}" height="${sc(340)}" fill="#f8fafc" stroke="#78350f" stroke-width="1.5"/>`
     );
     svgParts.push(
-      `<rect x="${px(1900)}" y="${py(2320)}" width="${sc(500)}" height="${sc(345)}" fill="#d8b384" fill-opacity="0.28" stroke="#78350f" stroke-width="1.3" stroke-dasharray="5 3"/>`
+      `<path d="M ${px(1900)} ${py(2350)} H ${px(2355)} Q ${px(2400)} ${py(2350)} ${px(2400)} ${py(2395)} V ${py(2665)} H ${px(1900)} Z" fill="#d8b384" fill-opacity="0.28" stroke="#78350f" stroke-width="1.3" stroke-dasharray="5 3"/>`
     );
     // Open laptop indicator on study desk + 2 floating open shelves note
     svgParts.push(
-      `<rect x="${px(1995)}" y="${py(2425)}" width="${sc(310)}" height="${sc(200)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
+      `<rect x="${px(1995)}" y="${py(2420)}" width="${sc(310)}" height="${sc(195)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2385)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">掛牆櫃 高1600+</text>`
+      `<text x="${px(2150)}" y="${py(2395)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">掛牆櫃 高1650+ · R45</text>`
     );
     svgParts.push(
       `<text x="${px(2150)}" y="${py(2535)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">手提電腦 · 兩層架</text>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2645)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · 抽屜</text>`
+      `<text x="${px(2150)}" y="${py(2645)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×340 · 抽屜</text>`
     );
 
-    // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2662..4018, aligned w/ sofa X=3350)
+    // West enclosed sheet-music cubby (X: 2400..2596)
     svgParts.push(
-      `<rect x="${px(2662)}" y="${py(2335)}" width="${sc(1356)}" height="${sc(320)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
+      `<rect x="${px(2400)}" y="${py(2350)}" width="${sc(196)}" height="${sc(332)}" fill="#f3eadc" fill-opacity="0.65" stroke="#78350f" stroke-width="0.9"/>`
     );
-    // Direct-mounted Q950T soundbar on top of raised TV cabinet + wall-mounted 55" LG CX (aligned dead-on w/ sofa at X=3350)
+    // Dashed enclosed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2600..3966, Y: 2365..2665)
     svgParts.push(
-      `<rect x="${px(2734)}" y="${py(2445)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
+      `<rect x="${px(2600)}" y="${py(2365)}" width="${sc(1366)}" height="${sc(300)}" fill="none" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="5 3"/>`
+    );
+    // Hinged door front meeting line ticks (2400 | 2970 | 3540 | 3970)
+    for (const dx of [2970, 3540, 3970]) {
+      svgParts.push(
+        `<line x1="${px(dx)}" y1="${py(2350)}" x2="${px(dx)}" y2="${py(2376)}" stroke="#334155" stroke-width="1"/>`
+      );
+    }
+    // Direct-mounted Q950T soundbar on top of elevated TV cabinet + wall-mounted 55" LG CX (aligned dead-on w/ sofa at X=3350)
+    svgParts.push(
+      `<rect x="${px(2734)}" y="${py(2455)}" width="${sc(1232)}" height="${sc(138)}" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>`
     );
     svgParts.push(
       `<rect x="${px(2736)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
     );
     svgParts.push(
-      `<text x="${px(3350)}" y="${py(2400)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 琴架（高660·深370）</text>`
+      `<text x="${px(3350)}" y="${py(2415)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·掩門·R45）</text>`
     );
 
-    // Full-height corner cabinet pocket (connected to raised TV cab)
+    // Full-height corner cabinet pocket (connected to elevated TV cab, rounded corridor-facing NE/SE R35)
     svgParts.push(
-      `<rect x="${px(3540)}" y="${py(2690)}" width="${sc(480)}" height="${sc(255)}" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>`
+      `<path d="M ${px(3540)} ${py(2690)} H ${px(4020)} V ${py(2910)} Q ${px(4020)} ${py(2945)} ${px(3985)} ${py(2945)} H ${px(3540)} Z" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(3540)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#cbd5e1" stroke-width="1"/>`
+      `<line x1="${px(3540)}" y1="${py(2690)}" x2="${px(4005)}" y2="${py(2935)}" stroke="#cbd5e1" stroke-width="1"/>`
     );
     svgParts.push(
       `<line x1="${px(4020)}" y1="${py(2690)}" x2="${px(3540)}" y2="${py(2945)}" stroke="#cbd5e1" stroke-width="1"/>`
     );
     svgParts.push(
-      `<line x1="${px(4020)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#b45309" stroke-width="2.6"/>`
+      `<line x1="${px(4020)}" y1="${py(2700)}" x2="${px(4020)}" y2="${py(2910)}" stroke="#b45309" stroke-width="2.6"/>`
     );
     svgParts.push(
-      `<text x="${px(3780)}" y="${py(2790)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">轉角櫃</text>`
+      `<text x="${px(3770)}" y="${py(2790)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">轉角櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(3780)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">右側開</text>`
+      `<text x="${px(3770)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.1" font-weight="700" fill="#92400e" text-anchor="middle">右側開 · R35</text>`
     );
   } else {
   // Extended TV Cabinet (X: 1900..4020, Y: 2340..2690, H400 × D350) + Full-Height Corner Cabinet (X: 3540..4020, Y: 2690..2945)
