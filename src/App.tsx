@@ -12,6 +12,7 @@ import {
   Download,
   Eye,
   Footprints,
+  Images,
   Layers,
   Map as MapIcon,
   Orbit,
@@ -49,6 +50,11 @@ import {
   syncExportToDevServer,
 } from './scene/exportGlb';
 import {
+  findBlenderRenderForAngle,
+  getTotalBlenderRenderCount,
+  type BlenderRenderItem,
+} from './data/blenderRenders';
+import {
   FlatViewport3D,
   type CameraOverrideSpec,
   type CameraPoseInfo,
@@ -58,6 +64,7 @@ import {
 } from './components/FlatViewport3D';
 import { MiniMap } from './components/MiniMap';
 import { FloorPlanModal, type SheetView } from './components/FloorPlanModal';
+import { BlenderRendersModal } from './components/BlenderRendersModal';
 
 function formatSunReadout(h: number, season: SunSeason): { timeStr: string; detail: string } {
   const hr = Math.floor(h);
@@ -216,6 +223,9 @@ export default function App() {
   const [mobileHeaderExpanded, setMobileHeaderExpanded] = useState(false);
   const [planModalOpen, setPlanModalOpen] = useState(false);
   const [modalSheetView, setModalSheetView] = useState<SheetView>('floorplan');
+  const [rendersModalOpen, setRendersModalOpen] = useState(false);
+  const [initialRenderId, setInitialRenderId] = useState<string | null>(null);
+  const totalBlenderRenders = getTotalBlenderRenderCount();
   const [measurements, setMeasurements] = useState<MeasurementReadout[]>([]);
   const [cameraPose, setCameraPose] = useState<CameraPoseInfo>({
     xMm: 1100,
@@ -361,6 +371,49 @@ export default function App() {
     );
     showToast(`已下載 ${filename}`);
   };
+
+  const handleOpenRenders = useCallback(
+    (preferredRenderId?: string | null) => {
+      setInitialRenderId(preferredRenderId ?? activeAngleId ?? null);
+      setRendersModalOpen(true);
+    },
+    [activeAngleId]
+  );
+
+  const handleJumpTo3DAngle = useCallback(
+    (targetPlanId: PlanId, item: BlenderRenderItem) => {
+      if (!item.posMm || !item.lookMm) {
+        setRendersModalOpen(false);
+        return;
+      }
+      const walkInfo = deriveWalkFromPosLook(item.posMm, item.lookMm);
+      const angle: SavedCameraAngle = {
+        id: item.id,
+        label: item.label,
+        posMm: item.posMm,
+        lookMm: item.lookMm,
+        fov: item.fov ?? 72,
+        ...walkInfo,
+        isOverview: false,
+        includeInRender: true,
+      };
+      setRendersModalOpen(false);
+      setShowCeiling(true);
+      setActiveAngleId(item.id);
+      if (targetPlanId !== planId) {
+        setPlanId(targetPlanId);
+        setCameraAngles(loadCameraAngles(targetPlanId));
+        setEditingAngleId(null);
+        window.setTimeout(() => {
+          viewportRef.current?.applyCameraAngle(angle);
+        }, 150);
+      } else {
+        viewportRef.current?.applyCameraAngle(angle);
+      }
+      showToast(`已同步 3D 鏡頭：${item.label}`);
+    },
+    [planId, showToast]
+  );
 
   const activePlan = getPlanConfig(planId);
 
@@ -552,11 +605,34 @@ export default function App() {
             <MapIcon className="h-3.5 w-3.5 text-amber-400" />
             2D 平面圖
           </button>
+
+          {/* Blender Cycles Renders Button */}
+          <button
+            onClick={() => handleOpenRenders(activeAngleId)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 transition hover:border-emerald-400/70 hover:bg-emerald-500/25"
+            title="瀏覽 Blender Cycles 路徑追蹤效果圖"
+          >
+            <Images className="h-3.5 w-3.5 text-emerald-400" />
+            效果圖
+          </button>
         </div>
       </div>
 
       {/* TOP-RIGHT PANEL CONTROLS */}
       <div className="pointer-events-auto absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center gap-1.5 sm:gap-2">
+        <button
+          onClick={() => handleOpenRenders(activeAngleId)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-slate-900/85 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-emerald-200 shadow-xl backdrop-blur-md transition hover:border-emerald-400/70 hover:bg-slate-800"
+          title="瀏覽 Blender Cycles 路徑追蹤效果圖"
+        >
+          <Images className="h-4 w-4 text-emerald-400" />
+          效果圖
+          {totalBlenderRenders > 0 && (
+            <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+              {totalBlenderRenders}
+            </span>
+          )}
+        </button>
         <button
           onClick={() => {
             setModalSheetView('floorplan');
@@ -875,6 +951,7 @@ export default function App() {
               {cameraAngles.map((angle) => {
                 const isEditing = editingAngleId === angle.id;
                 const isActive = activeAngleId === angle.id;
+                const matchedRender = findBlenderRenderForAngle(planId, angle.id);
                 return (
                   <div
                     key={angle.id}
@@ -894,6 +971,15 @@ export default function App() {
                       >
                         {angle.label}
                       </button>
+                      {matchedRender && (
+                        <button
+                          onClick={() => handleOpenRenders(matchedRender.id)}
+                          className="rounded p-1 text-emerald-400 transition hover:bg-slate-800 hover:text-emerald-300"
+                          title="檢視此視角 Cycles 效果圖"
+                        >
+                          <Images className="h-3 w-3" />
+                        </button>
+                      )}
                       <button
                         onClick={() => handleUpdateAngleFromCurrent(angle.id)}
                         className="rounded p-1 text-slate-400 transition hover:bg-slate-800 hover:text-sky-300"
@@ -1023,6 +1109,13 @@ export default function App() {
               </span>
               <span className="text-[10px] font-medium text-slate-500">1:1 比例</span>
             </div>
+            <button
+              onClick={() => handleOpenRenders(activeAngleId)}
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+            >
+              <Images className="h-3.5 w-3.5 text-emerald-400" />
+              檢視 Cycles 效果圖 ({totalBlenderRenders})
+            </button>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={handleExportBlenderGlb}
@@ -1117,6 +1210,15 @@ export default function App() {
         open={planModalOpen}
         initialSheetView={modalSheetView}
         onClose={() => setPlanModalOpen(false)}
+      />
+
+      {/* BLENDER CYCLES RENDERS MODAL */}
+      <BlenderRendersModal
+        planId={planId}
+        open={rendersModalOpen}
+        initialRenderId={initialRenderId}
+        onClose={() => setRendersModalOpen(false)}
+        onJumpTo3DAngle={handleJumpTo3DAngle}
       />
         </>
       )}
