@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { buildFloorPlanSvg } from '../src/utils/floorplanSvg';
 import { buildDisplayBikeElevationSvg } from '../src/utils/elevationSvg';
 import { buildTvCabinetElevationSvg } from '../src/utils/tvElevationSvg';
+import { buildSolarInfographicSvg } from '../src/utils/solarInfographicSvg';
 import type { PlanId } from '../src/data/plans';
 
 const scratchDir =
@@ -116,7 +117,12 @@ fs.copyFileSync(planAPath, path.resolve('flat15-floorplan.png'));
 fs.copyFileSync(planAPath, path.resolve('public', 'flat15-floorplan.png'));
 fs.copyFileSync(planAPath, path.join(brainDir, 'flat15-floorplan.png'));
 
-console.log('Generated floor plan & elevation PNGs:');
+const solarInfographicPath = renderSvgSheet(
+  buildSolarInfographicSvg(),
+  'flat15-solar-infographic'
+);
+
+console.log('Generated floor plan, elevation & sunlight study PNGs:');
 console.log(' - Plan A:', planAPath);
 console.log(' - Plan B:', planBPath);
 console.log(' - Plan C:', planCPath);
@@ -124,3 +130,4 @@ console.log(' - Display & Bike Elevation (Plan A):', elevationPlanAPath);
 console.log(' - Display & Bike Elevation (Plan C):', elevationPlanCPath);
 console.log(' - TV Cabinet Elevation (Plan A):', tvElevationPlanAPath);
 console.log(' - TV Cabinet Elevation (Plan C):', tvElevationPlanCPath);
+console.log(' - Annual Sunlight Infographic:', solarInfographicPath);

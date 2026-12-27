@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BarChart3,
   Box,
   Building2,
   Camera,
@@ -56,7 +57,7 @@ import {
   type Viewport3DHandle,
 } from './components/FlatViewport3D';
 import { MiniMap } from './components/MiniMap';
-import { FloorPlanModal } from './components/FloorPlanModal';
+import { FloorPlanModal, type SheetView } from './components/FloorPlanModal';
 
 function formatSunReadout(h: number, season: SunSeason): { timeStr: string; detail: string } {
   const hr = Math.floor(h);
@@ -214,6 +215,7 @@ export default function App() {
   );
   const [mobileHeaderExpanded, setMobileHeaderExpanded] = useState(false);
   const [planModalOpen, setPlanModalOpen] = useState(false);
+  const [modalSheetView, setModalSheetView] = useState<SheetView>('floorplan');
   const [measurements, setMeasurements] = useState<MeasurementReadout[]>([]);
   const [cameraPose, setCameraPose] = useState<CameraPoseInfo>({
     xMm: 1100,
@@ -541,7 +543,10 @@ export default function App() {
 
           {/* 2D Floor Plan Modal Button */}
           <button
-            onClick={() => setPlanModalOpen(true)}
+            onClick={() => {
+              setModalSheetView('floorplan');
+              setPlanModalOpen(true);
+            }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-amber-500/60 hover:bg-slate-800"
           >
             <MapIcon className="h-3.5 w-3.5 text-amber-400" />
@@ -553,7 +558,10 @@ export default function App() {
       {/* TOP-RIGHT PANEL CONTROLS */}
       <div className="pointer-events-auto absolute top-3 right-3 sm:top-4 sm:right-4 z-30 flex items-center gap-1.5 sm:gap-2">
         <button
-          onClick={() => setPlanModalOpen(true)}
+          onClick={() => {
+            setModalSheetView('floorplan');
+            setPlanModalOpen(true);
+          }}
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:border-amber-500/60 hover:bg-slate-800"
           title="Open 2D Floor Plan"
         >
@@ -670,6 +678,18 @@ export default function App() {
                       )}
                     </>
                   )}
+
+                  <button
+                    onClick={() => {
+                      setModalSheetView('solar');
+                      setPlanModalOpen(true);
+                    }}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 transition hover:bg-amber-500/25"
+                    title="Open 12-month direct sunlight infographic for Flat 15"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 text-amber-400" />
+                    Monthly Sunlight Infographic
+                  </button>
                 </div>
               </div>
             );
@@ -1095,6 +1115,7 @@ export default function App() {
         planId={planId}
         onSelectPlan={setPlanId}
         open={planModalOpen}
+        initialSheetView={modalSheetView}
         onClose={() => setPlanModalOpen(false)}
       />
         </>

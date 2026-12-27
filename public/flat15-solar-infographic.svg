@@ -1,0 +1,610 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1900" width="2400" height="1900">
+<defs>
+    <linearGradient id="sunDirectGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="sunPartialGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+    <pattern id="blockBHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#fee2e2"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ef4444" stroke-width="2" stroke-opacity="0.32"/>
+    </pattern>
+    <pattern id="blockAHatch" width="10" height="10" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#dbeafe"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#3b82f6" stroke-width="1.8" stroke-opacity="0.28"/>
+    </pattern>
+    <linearGradient id="barBr3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="barBr2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="barBr1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="cardShadowSol" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+<rect x="0" y="0" width="2400" height="1900" fill="#faf8f4"/>
+<text x="72" y="76" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — ANNUAL DIRECT SUNLIGHT STUDY</text>
+<text x="72" y="109" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">Hong Kong Astronomical Sun-Path (22.43° N, 114.07° E · HKT UTC+8) · Main Facade ESE 120° · 3D Ray-Traced Clear-Sky Obstruction Analysis</text>
+<line x1="72" y1="128" x2="2328" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="64" y="150" width="1700" height="1672" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#cardShadowSol)"/>
+<text x="104" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f172a" letter-spacing="0.4">DAILY DIRECT SUNLIGHT TIME WINDOW BY MONTH (21st OF EACH MONTH · HKT)</text>
+<text x="104" y="220" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748b">Golden bars indicate unobstructed sunbeams hitting Bedroom 3 / Bedroom 2 (East) or Bedroom 1 (South lightwell) glass planes</text>
+<rect x="92" y="350" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<rect x="92" y="498" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<rect x="92" y="646" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<rect x="92" y="794" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<rect x="92" y="942" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<rect x="92" y="1090" width="1644" height="74" fill="#f8fafc" rx="4"/>
+<line x1="274.86" y1="264" x2="274.86" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="274.86" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">06:00</text>
+<text x="274.86" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">06:00</text>
+<line x1="372.57" y1="264" x2="372.57" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="372.57" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">07:00</text>
+<text x="372.57" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">07:00</text>
+<line x1="470.29" y1="264" x2="470.29" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="470.29" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">08:00</text>
+<text x="470.29" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">08:00</text>
+<line x1="568" y1="264" x2="568" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="568" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">09:00</text>
+<text x="568" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">09:00</text>
+<line x1="665.71" y1="264" x2="665.71" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="665.71" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">10:00</text>
+<text x="665.71" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">10:00</text>
+<line x1="763.43" y1="264" x2="763.43" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="763.43" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">11:00</text>
+<text x="763.43" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">11:00</text>
+<line x1="861.14" y1="264" x2="861.14" y2="1170" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="861.14" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">12:00</text>
+<text x="861.14" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">12:00</text>
+<line x1="958.86" y1="264" x2="958.86" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="958.86" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">13:00</text>
+<text x="958.86" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">13:00</text>
+<line x1="1056.57" y1="264" x2="1056.57" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1056.57" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">14:00</text>
+<text x="1056.57" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">14:00</text>
+<line x1="1154.29" y1="264" x2="1154.29" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1154.29" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">15:00</text>
+<text x="1154.29" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">15:00</text>
+<line x1="1252" y1="264" x2="1252" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1252" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">16:00</text>
+<text x="1252" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">16:00</text>
+<line x1="1349.71" y1="264" x2="1349.71" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1349.71" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">17:00</text>
+<text x="1349.71" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">17:00</text>
+<line x1="1447.43" y1="264" x2="1447.43" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1447.43" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">18:00</text>
+<text x="1447.43" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">18:00</text>
+<line x1="1545.14" y1="264" x2="1545.14" y2="1170" stroke="#cbd5e1" stroke-width="0.85" stroke-dasharray="3 5"/>
+<text x="1545.14" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">19:00</text>
+<text x="1545.14" y="1190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">19:00</text>
+<line x1="900.23" y1="270" x2="900.23" y2="1166" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.7"/>
+<rect x="858.2" y="1198" width="84" height="19" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="0.9"/>
+<text x="900.23" y="1211" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">Solar Noon</text>
+<text x="1668" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">TOTAL</text>
+<text x="155" y="254" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">MONTH</text>
+<text x="155" y="318" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">JAN</text>
+<text x="155" y="327" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Jan 21</text>
+<rect x="226" y="291" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip0"><rect x="226" y="291" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip0)">
+<rect x="392.11" y="291" width="198.69" height="44" fill="url(#blockBHatch)"/>
+<rect x="590.8" y="291" width="3.26" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="590.8" y="291" width="3.26" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="594.06" y="291" width="381.08" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="594.06" y="291" width="381.08" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="975.14" y="291" width="35.83" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="975.14" y="291" width="35.83" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="1010.97" y="291" width="42.34" height="44" fill="url(#blockAHatch)"/>
+<rect x="1053.31" y="291" width="390.86" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="392.11" y1="289" x2="392.11" y2="337" stroke="#334155" stroke-width="1.6"/>
+<line x1="1440.91" y1="289" x2="1440.91" y2="337" stroke="#334155" stroke-width="1.6"/>
+<rect x="752.9" y="301" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="800.9" y="317" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">09:14–13:32</text>
+<rect x="1616" y="299" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="318" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 18m</text>
+<text x="155" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">FEB</text>
+<text x="155" y="401" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Feb 21</text>
+<rect x="226" y="365" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip1"><rect x="226" y="365" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip1)">
+<rect x="372.57" y="365" width="188.92" height="44" fill="url(#blockBHatch)"/>
+<rect x="561.49" y="365" width="374.57" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="561.49" y="365" width="374.57" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="936.06" y="365" width="58.63" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="936.06" y="365" width="58.63" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="994.69" y="365" width="29.31" height="44" fill="url(#blockAHatch)"/>
+<rect x="1024" y="365" width="452.74" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="372.57" y1="363" x2="372.57" y2="411" stroke="#334155" stroke-width="1.6"/>
+<line x1="1473.49" y1="363" x2="1473.49" y2="411" stroke="#334155" stroke-width="1.6"/>
+<rect x="730.1" y="375" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="778.1" y="391" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">08:56–13:22</text>
+<rect x="1616" y="373" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="392" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 26m</text>
+<text x="155" y="458" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">MAR</text>
+<text x="155" y="475" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">Vernal Eq.</text>
+<rect x="226" y="439" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip2"><rect x="226" y="439" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip2)">
+<rect x="333.49" y="439" width="127.02" height="44" fill="url(#blockAHatch)"/>
+<rect x="460.51" y="439" width="26.06" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="460.51" y="439" width="26.06" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="486.57" y="439" width="13.03" height="44" fill="url(#blockBHatch)"/>
+<rect x="499.6" y="439" width="16.29" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="499.6" y="439" width="16.29" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="515.89" y="439" width="364.80" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="515.89" y="439" width="364.80" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="880.69" y="439" width="74.91" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="880.69" y="439" width="74.91" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="955.6" y="439" width="22.80" height="44" fill="url(#blockAHatch)"/>
+<rect x="978.4" y="439" width="517.89" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="333.49" y1="437" x2="333.49" y2="485" stroke="#334155" stroke-width="1.6"/>
+<line x1="1493.03" y1="437" x2="1493.03" y2="485" stroke="#334155" stroke-width="1.6"/>
+<rect x="638.0" y="449" width="179.2" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="727.6" y="465" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">07:54–08:10, 08:18–12:58</text>
+<rect x="1616" y="447" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="466" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 56m</text>
+<text x="155" y="540" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">APR</text>
+<text x="155" y="549" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Apr 21</text>
+<rect x="226" y="513" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip3"><rect x="226" y="513" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip3)">
+<rect x="284.63" y="513" width="309.43" height="44" fill="url(#blockAHatch)"/>
+<rect x="594.06" y="513" width="22.80" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="594.06" y="513" width="22.80" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="616.86" y="513" width="195.43" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="616.86" y="513" width="195.43" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="812.29" y="513" width="65.14" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="812.29" y="513" width="65.14" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="877.43" y="513" width="45.60" height="44" fill="url(#blockAHatch)"/>
+<rect x="923.03" y="513" width="589.54" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="284.63" y1="511" x2="284.63" y2="559" stroke="#334155" stroke-width="1.6"/>
+<line x1="1509.31" y1="511" x2="1509.31" y2="559" stroke="#334155" stroke-width="1.6"/>
+<rect x="687.7" y="523" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="735.7" y="539" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">09:16–12:10</text>
+<rect x="1616" y="521" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="540" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">2h 54m</text>
+<text x="155" y="614" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">MAY</text>
+<text x="155" y="623" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">May 21</text>
+<rect x="226" y="587" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip4"><rect x="226" y="587" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip4)">
+<rect x="255.31" y="587" width="433.20" height="44" fill="url(#blockAHatch)"/>
+<rect x="688.51" y="587" width="26.06" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="688.51" y="587" width="26.06" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="714.57" y="587" width="55.37" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="714.57" y="587" width="55.37" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="769.94" y="587" width="117.26" height="44" fill="url(#blockAHatch)"/>
+<rect x="887.2" y="587" width="9.77" height="44" fill="#e2e8f0"/>
+<rect x="896.97" y="587" width="19.54" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="896.97" y="587" width="19.54" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="916.51" y="587" width="618.86" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="255.31" y1="585" x2="255.31" y2="633" stroke="#334155" stroke-width="1.6"/>
+<line x1="1532.11" y1="585" x2="1532.11" y2="633" stroke="#334155" stroke-width="1.6"/>
+<rect x="777.9" y="597" width="179.2" height="24" rx="5" fill="#78350f" fill-opacity="0.92"/>
+<text x="867.5" y="613" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#fef3c7" text-anchor="middle">10:14–11:04, 12:22–12:34</text>
+<rect x="1616" y="595" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="614" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">1h 02m</text>
+<text x="155" y="680" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">JUN</text>
+<text x="155" y="697" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">Summer Sol.</text>
+<rect x="226" y="661" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip5"><rect x="226" y="661" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip5)">
+<rect x="255.31" y="661" width="478.80" height="44" fill="url(#blockAHatch)"/>
+<rect x="734.11" y="661" width="26.06" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="734.11" y="661" width="26.06" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="760.17" y="661" width="120.52" height="44" fill="url(#blockAHatch)"/>
+<rect x="880.69" y="661" width="670.97" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="255.31" y1="659" x2="255.31" y2="707" stroke="#334155" stroke-width="1.6"/>
+<line x1="1548.4" y1="659" x2="1548.4" y2="707" stroke="#334155" stroke-width="1.6"/>
+<rect x="768.2" y="671" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.92"/>
+<text x="816.2" y="687" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#fef3c7" text-anchor="middle">10:42–10:58</text>
+<rect x="1616" y="669" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="688" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">16m</text>
+<text x="155" y="762" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">JUL</text>
+<text x="155" y="771" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Jul 21</text>
+<rect x="226" y="735" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip6"><rect x="226" y="735" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip6)">
+<rect x="271.6" y="735" width="433.20" height="44" fill="url(#blockAHatch)"/>
+<rect x="704.8" y="735" width="29.31" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="704.8" y="735" width="29.31" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="734.11" y="735" width="48.86" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="734.11" y="735" width="48.86" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="782.97" y="735" width="117.26" height="44" fill="url(#blockAHatch)"/>
+<rect x="900.23" y="735" width="22.80" height="44" fill="#e2e8f0"/>
+<rect x="923.03" y="735" width="19.54" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="923.03" y="735" width="19.54" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="942.57" y="735" width="609.09" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="271.6" y1="733" x2="271.6" y2="781" stroke="#334155" stroke-width="1.6"/>
+<line x1="1548.4" y1="733" x2="1548.4" y2="781" stroke="#334155" stroke-width="1.6"/>
+<rect x="791.0" y="745" width="179.2" height="24" rx="5" fill="#78350f" fill-opacity="0.92"/>
+<text x="880.6" y="761" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="800" fill="#fef3c7" text-anchor="middle">10:24–11:12, 12:38–12:50</text>
+<rect x="1616" y="743" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="762" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">1h</text>
+<text x="155" y="836" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">AUG</text>
+<text x="155" y="845" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Aug 21</text>
+<rect x="226" y="809" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip7"><rect x="226" y="809" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip7)">
+<rect x="291.14" y="809" width="322.46" height="44" fill="url(#blockAHatch)"/>
+<rect x="613.6" y="809" width="16.29" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="613.6" y="809" width="16.29" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="629.89" y="809" width="188.91" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="629.89" y="809" width="188.91" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="818.8" y="809" width="9.77" height="44" fill="url(#blockAHatch)"/>
+<rect x="828.57" y="809" width="58.63" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="828.57" y="809" width="58.63" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="887.2" y="809" width="42.34" height="44" fill="url(#blockAHatch)"/>
+<rect x="929.54" y="809" width="592.80" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="291.14" y1="807" x2="291.14" y2="855" stroke="#334155" stroke-width="1.6"/>
+<line x1="1519.09" y1="807" x2="1519.09" y2="855" stroke="#334155" stroke-width="1.6"/>
+<rect x="626.6" y="819" width="179.2" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="716.2" y="835" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">09:28–11:34, 11:40–12:16</text>
+<rect x="1616" y="817" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="836" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">2h 42m</text>
+<text x="155" y="902" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">SEP</text>
+<text x="155" y="919" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">Autumn Eq.</text>
+<rect x="226" y="883" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip8"><rect x="226" y="883" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip8)">
+<rect x="304.17" y="883" width="149.83" height="44" fill="url(#blockAHatch)"/>
+<rect x="454" y="883" width="19.54" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="454" y="883" width="19.54" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="473.54" y="883" width="377.83" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="473.54" y="883" width="377.83" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="851.37" y="883" width="78.17" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="851.37" y="883" width="78.17" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="929.54" y="883" width="22.80" height="44" fill="url(#blockAHatch)"/>
+<rect x="952.34" y="883" width="524.40" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="304.17" y1="881" x2="304.17" y2="929" stroke="#334155" stroke-width="1.6"/>
+<line x1="1473.49" y1="881" x2="1473.49" y2="929" stroke="#334155" stroke-width="1.6"/>
+<rect x="643.8" y="893" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="691.8" y="909" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">07:50–12:42</text>
+<rect x="1616" y="891" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="910" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 52m</text>
+<text x="155" y="984" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">OCT</text>
+<text x="155" y="993" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Oct 21</text>
+<rect x="226" y="957" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip9"><rect x="226" y="957" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip9)">
+<rect x="320.46" y="957" width="192.17" height="44" fill="url(#blockBHatch)"/>
+<rect x="512.63" y="957" width="374.57" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="512.63" y="957" width="374.57" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="887.2" y="957" width="58.63" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="887.2" y="957" width="58.63" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="945.83" y="957" width="29.31" height="44" fill="url(#blockAHatch)"/>
+<rect x="975.14" y="957" width="456.00" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="320.46" y1="955" x2="320.46" y2="1003" stroke="#334155" stroke-width="1.6"/>
+<line x1="1427.89" y1="955" x2="1427.89" y2="1003" stroke="#334155" stroke-width="1.6"/>
+<rect x="681.2" y="967" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="729.2" y="983" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">08:26–12:52</text>
+<rect x="1616" y="965" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="984" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 26m</text>
+<text x="155" y="1058" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">NOV</text>
+<text x="155" y="1067" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#94a3b8" text-anchor="middle">Nov 21</text>
+<rect x="226" y="1031" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip10"><rect x="226" y="1031" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip10)">
+<rect x="353.03" y="1031" width="195.43" height="44" fill="url(#blockBHatch)"/>
+<rect x="548.46" y="1031" width="6.51" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="548.46" y="1031" width="6.51" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="554.97" y="1031" width="377.83" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="554.97" y="1031" width="377.83" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="932.8" y="1031" width="39.09" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="932.8" y="1031" width="39.09" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="971.89" y="1031" width="39.08" height="44" fill="url(#blockAHatch)"/>
+<rect x="1010.97" y="1031" width="394.12" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="353.03" y1="1029" x2="353.03" y2="1077" stroke="#334155" stroke-width="1.6"/>
+<line x1="1401.83" y1="1029" x2="1401.83" y2="1077" stroke="#334155" stroke-width="1.6"/>
+<rect x="712.2" y="1041" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="760.2" y="1057" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">08:48–13:08</text>
+<rect x="1616" y="1039" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="1058" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 20m</text>
+<text x="155" y="1124" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="900" fill="#0f172a" text-anchor="middle">DEC</text>
+<text x="155" y="1141" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">Winter Sol.</text>
+<rect x="226" y="1105" width="1368" height="44" rx="7" fill="#e2e8f0" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="0.9"/>
+<clipPath id="solRowClip11"><rect x="226" y="1105" width="1368" height="44" rx="7"/></clipPath>
+<g clip-path="url(#solRowClip11)">
+<rect x="382.34" y="1105" width="205.20" height="44" fill="url(#blockBHatch)"/>
+<rect x="587.54" y="1105" width="6.52" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="587.54" y="1105" width="6.52" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="594.06" y="1105" width="377.83" height="44" fill="url(#sunDirectGrad)"/>
+<rect x="594.06" y="1105" width="377.83" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="971.89" y="1105" width="26.05" height="44" fill="url(#sunPartialGrad)"/>
+<rect x="971.89" y="1105" width="26.05" height="44" fill="none" stroke="#b45309" stroke-width="1"/>
+<rect x="997.94" y="1105" width="45.60" height="44" fill="url(#blockAHatch)"/>
+<rect x="1043.54" y="1105" width="371.32" height="44" fill="#e2e8f0"/>
+</g>
+<line x1="382.34" y1="1103" x2="382.34" y2="1151" stroke="#334155" stroke-width="1.6"/>
+<line x1="1411.6" y1="1103" x2="1411.6" y2="1151" stroke="#334155" stroke-width="1.6"/>
+<rect x="744.7" y="1115" width="96.0" height="24" rx="5" fill="#78350f" fill-opacity="0.88"/>
+<text x="792.7" y="1131" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#fef3c7" text-anchor="middle">09:12–13:24</text>
+<rect x="1616" y="1113" width="104" height="28" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.1"/>
+<text x="1668" y="1132" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">4h 12m</text>
+<line x1="92" y1="1238" x2="1736" y2="1238" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="104" y="1280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f172a" letter-spacing="0.4">DIRECT SUNLIGHT HOURS BY BEDROOM (EAST MAIN WINDOWS VS SOUTH LIGHTWELL)</text>
+<rect x="1192" y="1264" width="16" height="12" rx="2" fill="url(#barBr3)"/>
+<text x="1215" y="1274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Bedroom 3 (East + A/C Low)</text>
+<rect x="1398" y="1264" width="16" height="12" rx="2" fill="url(#barBr2)"/>
+<text x="1421" y="1274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Bedroom 2 (East)</text>
+<rect x="1548" y="1264" width="16" height="12" rx="2" fill="url(#barBr1)"/>
+<text x="1571" y="1274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155">Bedroom 1 (Lightwell)</text>
+<line x1="152" y1="1720" x2="1712" y2="1720" stroke="#334155" stroke-width="1.6"/>
+<text x="138" y="1724" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">0h</text>
+<line x1="152" y1="1641.2" x2="1712" y2="1641.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="138" y="1645.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">1h</text>
+<line x1="152" y1="1562.4" x2="1712" y2="1562.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="138" y="1566.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">2h</text>
+<line x1="152" y1="1483.6" x2="1712" y2="1483.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="138" y="1487.6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">3h</text>
+<line x1="152" y1="1404.8" x2="1712" y2="1404.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="138" y="1408.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">4h</text>
+<line x1="152" y1="1326" x2="1712" y2="1326" stroke="#e2e8f0" stroke-width="1"/>
+<text x="138" y="1330" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="end">5h</text>
+<rect x="169.0" y="1412.7" width="28" height="307.3" rx="3" fill="url(#barBr3)"/>
+<text x="183.0" y="1406.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.9</text>
+<rect x="203.0" y="1383.8" width="28" height="336.2" rx="3" fill="url(#barBr2)"/>
+<text x="217.0" y="1377.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.3</text>
+<rect x="237.0" y="1517.7" width="28" height="202.3" rx="3" fill="url(#barBr1)"/>
+<text x="251.0" y="1511.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">2.6</text>
+<text x="217.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">JAN</text>
+<rect x="299.0" y="1417.9" width="28" height="302.1" rx="3" fill="url(#barBr3)"/>
+<text x="313.0" y="1411.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.8</text>
+<rect x="333.0" y="1370.7" width="28" height="349.3" rx="3" fill="url(#barBr2)"/>
+<text x="347.0" y="1364.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.4</text>
+<rect x="367.0" y="1536.1" width="28" height="183.9" rx="3" fill="url(#barBr1)"/>
+<text x="381.0" y="1530.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">2.3</text>
+<text x="347.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">FEB</text>
+<rect x="429.0" y="1407.4" width="28" height="312.6" rx="3" fill="url(#barBr3)"/>
+<text x="443.0" y="1401.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">4.0</text>
+<rect x="463.0" y="1349.6" width="28" height="370.4" rx="3" fill="url(#barBr2)"/>
+<text x="477.0" y="1343.6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.7</text>
+<rect x="497.0" y="1596.5" width="28" height="123.5" rx="3" fill="url(#barBr1)"/>
+<text x="511.0" y="1590.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">1.6</text>
+<text x="477.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">MAR</text>
+<rect x="559.0" y="1562.4" width="28" height="157.6" rx="3" fill="url(#barBr3)"/>
+<text x="573.0" y="1556.4" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">2.0</text>
+<rect x="593.0" y="1544.0" width="28" height="176.0" rx="3" fill="url(#barBr2)"/>
+<text x="607.0" y="1538.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">2.2</text>
+<rect x="627.0" y="1667.5" width="28" height="52.5" rx="3" fill="url(#barBr1)"/>
+<text x="641.0" y="1661.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">0.7</text>
+<text x="607.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">APR</text>
+<rect x="689.0" y="1675.3" width="28" height="44.7" rx="3" fill="url(#barBr3)"/>
+<text x="703.0" y="1669.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">0.6</text>
+<rect x="723.0" y="1654.3" width="28" height="65.7" rx="3" fill="url(#barBr2)"/>
+<text x="737.0" y="1648.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">0.8</text>
+<rect x="757.0" y="1704.2" width="28" height="15.8" rx="3" fill="url(#barBr1)"/>
+<text x="771.0" y="1698.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">0.2</text>
+<text x="737.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">MAY</text>
+<rect x="819.0" y="1718.0" width="28" height="2" fill="#cbd5e1"/>
+<rect x="853.0" y="1699.0" width="28" height="21.0" rx="3" fill="url(#barBr2)"/>
+<text x="867.0" y="1693.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">0.3</text>
+<rect x="887.0" y="1718.0" width="28" height="2" fill="#cbd5e1"/>
+<text x="867.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">JUN</text>
+<rect x="949.0" y="1680.6" width="28" height="39.4" rx="3" fill="url(#barBr3)"/>
+<text x="963.0" y="1674.6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">0.5</text>
+<rect x="983.0" y="1657.0" width="28" height="63.0" rx="3" fill="url(#barBr2)"/>
+<text x="997.0" y="1651.0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">0.8</text>
+<rect x="1017.0" y="1704.2" width="28" height="15.8" rx="3" fill="url(#barBr1)"/>
+<text x="1031.0" y="1698.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">0.2</text>
+<text x="997.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">JUL</text>
+<rect x="1079.0" y="1567.7" width="28" height="152.3" rx="3" fill="url(#barBr3)"/>
+<text x="1093.0" y="1561.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">1.9</text>
+<rect x="1113.0" y="1554.5" width="28" height="165.5" rx="3" fill="url(#barBr2)"/>
+<text x="1127.0" y="1548.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">2.1</text>
+<rect x="1147.0" y="1672.7" width="28" height="47.3" rx="3" fill="url(#barBr1)"/>
+<text x="1161.0" y="1666.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">0.6</text>
+<text x="1127.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">AUG</text>
+<rect x="1209.0" y="1415.3" width="28" height="304.7" rx="3" fill="url(#barBr3)"/>
+<text x="1223.0" y="1409.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.9</text>
+<rect x="1243.0" y="1336.5" width="28" height="383.5" rx="3" fill="url(#barBr2)"/>
+<text x="1257.0" y="1330.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.9</text>
+<rect x="1277.0" y="1601.8" width="28" height="118.2" rx="3" fill="url(#barBr1)"/>
+<text x="1291.0" y="1595.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">1.5</text>
+<text x="1257.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">SEP</text>
+<rect x="1339.0" y="1417.9" width="28" height="302.1" rx="3" fill="url(#barBr3)"/>
+<text x="1353.0" y="1411.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.8</text>
+<rect x="1373.0" y="1370.7" width="28" height="349.3" rx="3" fill="url(#barBr2)"/>
+<text x="1387.0" y="1364.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.4</text>
+<rect x="1407.0" y="1538.8" width="28" height="181.2" rx="3" fill="url(#barBr1)"/>
+<text x="1421.0" y="1532.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">2.3</text>
+<text x="1387.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">OCT</text>
+<rect x="1469.0" y="1415.3" width="28" height="304.7" rx="3" fill="url(#barBr3)"/>
+<text x="1483.0" y="1409.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.9</text>
+<rect x="1503.0" y="1383.8" width="28" height="336.2" rx="3" fill="url(#barBr2)"/>
+<text x="1517.0" y="1377.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.3</text>
+<rect x="1537.0" y="1515.1" width="28" height="204.9" rx="3" fill="url(#barBr1)"/>
+<text x="1551.0" y="1509.1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">2.6</text>
+<text x="1517.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">NOV</text>
+<rect x="1599.0" y="1412.7" width="28" height="307.3" rx="3" fill="url(#barBr3)"/>
+<text x="1613.0" y="1406.7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">3.9</text>
+<rect x="1633.0" y="1394.3" width="28" height="325.7" rx="3" fill="url(#barBr2)"/>
+<text x="1647.0" y="1388.3" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">4.1</text>
+<rect x="1667.0" y="1538.8" width="28" height="181.2" rx="3" fill="url(#barBr1)"/>
+<text x="1681.0" y="1532.8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">2.3</text>
+<text x="1647.0" y="1746" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">DEC</text>
+<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748b" text-anchor="middle">Sampled every 2 minutes from 05:30–19:30 HKT on the 21st of each month · Clear-sky direct beam only (excludes diffuse sky bounce &amp; weather/clouds)</text>
+<rect x="1796" y="150" width="532" height="248" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowSol)"/>
+<text x="1818" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">ANNUAL DIRECT SUNLIGHT SUMMARY</text>
+<line x1="1818" y1="194" x2="2306" y2="194" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1818" y="212" width="236" height="74" rx="8" fill="#fef3c7"/>
+<text x="1832" y="232" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.5">DAILY AVERAGE</text>
+<text x="1832" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" fill="#0f172a">3h 17m</text>
+<text x="1832" y="274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">~1196 hrs / year clear-sky</text>
+<rect x="2066" y="212" width="236" height="74" rx="8" fill="#e0f2fe"/>
+<text x="2080" y="232" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.5">PEAK MONTH</text>
+<text x="2080" y="256" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" fill="#0f172a">MAR (4h 56m)</text>
+<text x="2080" y="274" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">07:54–08:10, 08:18–12:58</text>
+<rect x="1818" y="298" width="236" height="74" rx="8" fill="#fee2e2"/>
+<text x="1832" y="318" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.5">SHORTEST MONTH</text>
+<text x="1832" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" fill="#0f172a">JUN (16m)</text>
+<text x="1832" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">10:42–10:58</text>
+<rect x="2066" y="298" width="236" height="74" rx="8" fill="#f3e8ff"/>
+<text x="2080" y="318" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#475569" letter-spacing="0.5">MAIN EXPOSURE</text>
+<text x="2080" y="342" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="900" fill="#0f172a">ESE 120°</text>
+<text x="2080" y="360" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">East BR3/BR2 + S Lightwell BR1</text>
+<rect x="1796" y="418" width="532" height="296" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowSol)"/>
+<text x="1818" y="450" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">SITE OBSTRUCTION &amp; SUN-SECTOR MAP</text>
+<line x1="1818" y1="462" x2="2306" y2="462" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1818" y="476" width="320" height="218" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<clipPath id="siteKeyClip"><rect x="1818" y="476" width="320" height="218" rx="8"/></clipPath>
+<g clip-path="url(#siteKeyClip)">
+<path d="M 1917.5 593.1 L 1965.3 368.2 A 230 230 0 0 1 2098.8 451.5 Z" fill="#3b82f6" fill-opacity="0.16"/>
+<path d="M 1917.5 593.1 L 2098.8 451.5 A 230 230 0 0 1 2140.7 648.8 Z" fill="#ef4444" fill-opacity="0.16"/>
+<path d="M 1917.5 593.1 L 2140.7 648.8 A 230 230 0 0 1 1917.5 823.1 Z" fill="#f59e0b" fill-opacity="0.22"/>
+<polygon points="1919.1,651.7 1984.8,685.2 2003.5,648.6 1937.8,615.0" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9"/>
+<polygon points="1888.8,587.9 1910.7,588.0 1910.0,587.1 1910.2,585.8 1918.8,583.5 1920.2,581.2 1920.6,580.6 1918.4,572.3 1920.6,571.3 1921.4,571.5 1924.1,581.7 1924.7,581.6 1924.7,580.7 1930.4,579.1 1932.9,578.5 1934.2,579.0 1931.7,569.6 1933.1,568.8 1936.2,568.4 1938.7,577.6 1939.2,577.4 1939.2,576.7 1940.2,576.3 1947.4,574.4 1948.1,575.1 1948.8,574.9 1947.4,570.0 1951.3,568.5 1951.9,568.7 1953.3,573.8 1953.9,573.7 1953.9,572.9 1957.1,571.9 1962.3,570.6 1962.8,571.3 1963.3,571.1 1961.0,561.8 1964.4,560.4 1965.3,560.5 1967.9,569.9 1968.5,569.8 1968.5,569.0 1969.6,568.6 1976.9,566.7 1977.4,567.5 1983.6,565.4 1980.5,554.2 1982.0,553.5 1983.4,553.4 1986.6,564.8 1987.1,564.7 1987.0,563.9 1992.0,562.6 1991.1,557.6 1993.7,556.8 1992.7,553.0 1993.7,552.5 1996.6,551.9 1997.9,555.7 2000.5,555.0 2002.3,559.8 2006.8,558.5 2007.6,559.2 2008.5,558.1 2013.0,557.0 2012.1,552.0 2014.8,551.1 2013.9,547.2 2016.3,546.7 2013.6,547.2 2014.5,550.7 2011.9,551.6 2012.7,556.8 2008.0,558.1 2004.3,545.6 2015.0,542.5 2014.3,542.4 2013.9,541.3 2013.6,540.0 2014.3,539.5 2013.1,535.3 2010.6,535.7 2009.7,532.1 2007.0,532.6 2005.2,527.8 2000.8,529.2 1999.7,528.5 1999.1,529.6 1994.5,530.6 1995.4,535.8 1992.7,536.6 1993.7,540.2 1990.3,541.4 1989.6,541.3 1988.6,537.7 1985.9,538.2 1984.2,533.5 1979.7,534.8 1978.3,534.2 1981.9,547.1 1977.7,548.6 1976.1,543.7 1971.9,544.5 1969.7,536.4 1969.0,537.4 1962.7,539.3 1961.0,539.7 1959.6,539.1 1962.1,548.5 1958.3,550.0 1957.7,549.8 1955.1,540.4 1954.5,540.5 1954.5,541.3 1947.0,543.5 1946.1,543.6 1945.3,542.9 1947.0,550.3 1945.8,551.0 1942.5,551.6 1940.6,544.5 1939.9,544.6 1939.9,545.4 1936.8,546.3 1931.5,547.7 1931.0,547.0 1930.5,547.1 1932.9,556.3 1929.1,557.8 1928.5,557.6 1925.9,548.2 1925.3,548.3 1925.2,549.1 1920.5,550.6 1917.1,551.4 1916.2,550.8 1916.0,551.7 1919.4,564.0 1916.7,565.0 1915.1,560.1 1906.5,561.9 1904.7,558.8 1904.7,557.7 1911.9,553.6 1911.6,553.0 1910.6,553.0 1909.0,550.5 1906.8,546.4 1906.7,544.5 1898.1,549.4 1896.1,546.5 1895.8,545.2 1904.3,540.4 1904.0,539.8 1903.1,539.9 1901.7,537.9 1899.1,533.2 1899.1,531.4 1893.8,534.5 1892.5,534.4 1891.7,532.2 1897.6,528.8 1897.3,528.2 1896.4,528.3 1894.8,525.8 1892.4,521.6 1892.4,519.7 1883.8,524.6 1882.1,522.3 1881.6,520.5 1890.0,515.7 1889.8,515.1 1888.7,515.0 1885.5,509.5 1884.7,507.7 1885.0,506.9 1878.5,510.1 1876.2,506.2 1868.3,510.9 1867.7,511.1 1866.8,510.3 1855.7,516.8 1858.6,522.1 1859.7,522.2 1861.6,525.6 1862.0,526.7 1860.6,527.7 1863.0,532.2 1871.4,527.5 1873.3,530.3 1873.5,531.6 1865.4,536.2 1868.1,540.6 1870.0,540.0 1871.9,543.4 1871.8,544.7 1873.1,545.4 1874.4,547.5 1875.3,549.5 1873.8,550.5 1876.2,555.0 1884.5,550.4 1886.5,553.1 1886.5,554.5 1878.1,559.3 1879.2,560.3 1880.9,563.7 1881.8,563.3 1882.3,563.7 1883.5,565.9 1883.8,568.0 1889.7,564.8 1892.0,568.7 1894.8,566.8 1896.5,566.6 1897.5,570.3 1895.7,571.0 1896.4,573.5 1896.3,578.0 1886.7,578.2 1886.9,583.4 1888.6,583.6" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
+<polygon points="1885.0,635.3 1918.7,635.2 1917.3,633.7 1917.4,629.4 1912.5,629.0 1912.0,628.2 1912.2,626.2 1908.8,626.3 1908.2,625.4 1908.4,622.1 1912.2,621.9 1912.2,619.3 1917.5,618.6 1917.3,614.2 1918.3,612.8 1917.7,612.7 1917.4,612.1 1917.5,604.1 1918.3,603.7 1918.3,603.0 1908.8,603.0 1908.2,602.1 1908.2,599.0 1909.1,598.3 1918.3,598.3 1917.4,597.0 1917.4,591.8 1917.4,589.2 1918.4,588.1 1888.9,588.0 1888.1,588.7 1888.9,590.4 1888.8,594.3 1886.9,594.8 1886.7,599.9 1895.9,600.0 1896.5,601.0 1896.6,604.0 1895.6,604.6 1892.5,604.6 1892.5,607.2 1888.5,608.0 1887.4,607.7 1887.5,612.3 1886.7,613.0 1886.7,619.6 1899.9,619.6 1900.4,623.0 1899.4,623.6 1896.3,623.6 1896.3,626.0 1892.5,626.2 1892.4,628.7 1888.6,629.5 1887.3,629.2 1887.5,633.9 1886.6,634.8" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
+<polygon points="2057.6,721.3 2058.9,720.8 2057.8,719.5 2060.2,716.0 2056.6,713.0 2056.4,712.4 2057.7,710.5 2054.9,708.6 2055.1,707.0 2057.2,705.0 2060.1,706.9 2060.9,705.4 2061.9,704.8 2066.3,707.2 2068.5,703.6 2070.2,702.8 2066.1,700.2 2065.9,699.2 2067.7,696.6 2068.6,696.2 2072.8,698.9 2073.2,698.4 2072.7,697.4 2074.0,695.3 2076.9,691.0 2078.3,690.8 2078.6,690.2 2071.0,685.1 2070.7,684.3 2072.2,682.0 2073.3,681.1 2081.4,686.4 2081.8,686.0 2081.3,685.0 2084.9,679.5 2085.8,678.4 2086.9,678.4 2087.2,677.8 2077.6,671.4 2077.4,670.7 2079.3,667.5 2081.0,667.8 2089.9,673.9 2089.8,672.5 2091.2,670.3 2094.3,665.8 2095.7,665.3 2087.9,660.1 2087.8,658.9 2089.4,656.6 2090.3,656.1 2098.4,661.4 2098.3,660.0 2099.7,657.8 2102.5,653.7 2104.2,652.8 2096.6,647.7 2096.5,646.5 2097.4,645.9 2098.0,643.7 2098.9,643.5 2107.7,645.5 2107.2,643.7 2109.0,636.7 2110.1,636.4 2110.1,635.7 2105.1,634.4 2104.5,633.4 2105.1,630.7 2106.2,629.8 2111.4,631.2 2110.9,629.5 2112.1,625.3 2107.5,623.6 2108.0,620.9 2104.5,620.0 2104.6,617.2 2100.6,616.3 2099.7,617.3 2096.8,616.5 2096.2,618.8 2095.2,619.0 2087.4,616.8 2087.1,615.9 2090.2,604.6 2097.2,602.8 2097.2,601.2 2107.7,598.4 2111.5,611.5 2112.0,611.6 2112.4,610.6 2115.4,609.7 2120.3,608.5 2121.6,609.0 2119.1,599.5 2120.9,598.7 2123.6,598.4 2126.2,607.8 2127.8,606.3 2134.8,604.5 2136.2,605.1 2136.3,604.0 2139.4,603.0 2140.6,603.0 2140.8,603.9 2141.7,602.8 2147.2,601.2 2149.5,600.6 2150.9,601.2 2148.4,591.7 2149.5,591.0 2152.8,590.5 2155.4,600.0 2156.0,599.8 2156.2,598.8 2164.1,596.7 2164.9,597.4 2165.4,597.2 2165.5,596.3 2170.2,595.0 2169.4,590.0 2172.0,589.3 2171.0,585.5 2173.5,584.8 2173.3,584.0 2172.4,580.5 2168.6,581.3 2167.8,578.6 2171.6,577.5 2167.5,578.3 2165.1,571.1 2166.8,570.6 2167.9,574.1 2166.9,570.2 2164.9,570.6 2163.2,565.4 2157.8,567.3 2157.0,566.4 2156.4,567.5 2148.2,569.7 2147.7,568.9 2147.1,569.0 2149.7,578.6 2146.1,579.9 2145.3,579.9 2142.7,570.5 2142.0,570.7 2141.8,571.6 2136.1,573.2 2133.6,573.8 2133.2,573.0 2132.7,573.2 2133.9,578.0 2131.8,579.1 2129.4,579.5 2128.0,574.2 2127.3,574.4 2127.2,575.3 2120.2,577.3 2119.2,577.5 2118.6,576.8 2118.0,576.9 2120.5,586.4 2119.0,587.2 2116.0,587.7 2113.4,578.3 2112.6,579.4 2110.4,580.1 2104.8,581.5 2103.4,580.9 2102.8,581.3 2103.4,581.4 2104.5,586.2 2099.5,587.4 2100.0,589.0 2098.7,589.6 2098.7,590.6 2094.2,591.9 2093.7,591.0 2093.2,591.1 2093.3,592.1 2091.6,592.6 2092.4,596.5 2087.9,597.7 2085.2,588.6 2089.0,587.2 2087.0,580.4 2096.6,577.5 2096.5,577.0 2095.7,577.0 2094.9,574.5 2093.4,568.8 2094.2,568.1 2093.9,567.5 2085.2,569.8 2083.9,566.8 2083.9,565.3 2092.5,563.0 2092.4,562.4 2091.6,562.4 2090.6,559.2 2089.3,554.0 2090.0,553.2 2080.6,555.5 2079.2,551.6 2079.4,550.9 2088.6,548.4 2088.5,547.8 2087.7,547.8 2085.5,539.6 2086.7,539.2 2085.8,537.9 2087.2,536.9 2077.6,539.4 2077.0,539.2 2075.9,535.4 2070.8,536.9 2071.4,539.0 2070.7,539.4 2071.5,539.7 2072.5,543.9 2069.8,544.5 2069.3,542.9 2055.3,546.6 2055.4,547.2 2056.3,547.2 2058.2,553.8 2058.5,555.2 2058.0,556.6 2066.9,554.2 2068.0,554.6 2068.6,558.6 2059.2,561.2 2060.3,562.1 2062.0,567.9 2062.5,569.9 2061.9,571.3 2063.0,571.1 2063.6,573.2 2064.1,575.2 2063.2,576.2 2064.1,576.4 2065.8,582.2 2066.4,584.5 2065.8,585.8 2075.4,583.3 2075.9,584.4 2076.6,587.9 2072.9,588.9 2073.5,591.4 2068.7,593.2 2070.0,597.7 2069.3,598.5 2070.4,599.4 2071.6,603.9 2076.5,603.0 2077.5,605.7 2081.1,604.6 2082.0,607.7 2081.5,609.4 2080.5,609.8 2080.1,611.9 2079.4,612.2 2070.2,609.8 2070.7,611.3 2068.7,618.8 2067.7,619.3 2068.3,620.8 2066.3,628.2 2065.1,629.3 2074.0,631.6 2074.7,632.7 2073.9,634.5 2081.2,636.4 2081.8,637.7 2080.7,641.8 2079.7,642.6 2074.8,639.2 2074.4,639.7 2074.9,640.7 2073.5,642.9 2070.6,647.1 2069.2,647.3 2068.9,647.9 2076.8,653.2 2077.0,654.1 2075.3,656.7 2074.3,657.2 2073.4,656.7 2066.3,651.8 2066.4,653.3 2064.9,655.5 2061.8,659.9 2060.6,660.1 2060.8,661.6 2056.6,667.7 2055.3,667.9 2055.4,668.9 2062.9,673.8 2063.1,674.7 2061.1,677.5 2059.5,677.3 2052.3,672.4 2051.9,672.9 2052.3,674.1 2048.2,680.2 2046.8,680.5 2046.5,681.0 2047.2,682.0 2046.7,682.9 2045.1,685.1 2043.9,685.0 2044.0,686.5 2041.4,690.2 2045.0,693.2 2045.2,693.9 2043.8,695.7 2046.7,697.6 2046.9,698.3 2045.1,701.1 2044.4,701.3 2041.3,699.5 2040.6,700.9 2039.6,701.4 2035.3,699.1 2033.0,702.7 2031.6,702.7 2031.4,703.5 2033.0,703.6 2043.2,710.3 2043.2,711.5 2044.0,711.0 2045.8,712.1 2045.8,713.3 2046.7,712.9 2047.7,713.4 2056.1,718.9 2057.0,719.5" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.1"/>
+<circle cx="1917.5" cy="593.1" r="5" fill="#f59e0b" stroke="#78350f" stroke-width="1.6"/>
+<rect x="2074.8" y="595.4" width="52" height="14" rx="3" fill="#ffffff" fill-opacity="0.86"/>
+<text x="2100.8" y="605.9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#7f1d1d" text-anchor="middle">BLOCK B</text>
+<rect x="1927.2" y="525.7" width="52" height="14" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+<text x="1953.2" y="536.2" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#1e293b" text-anchor="middle">BLK A NE</text>
+</g>
+<circle cx="1850" cy="508" r="18" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+<g transform="translate(1850, 508) rotate(-30)">
+<polygon points="0,-13 -5,3 0,-1 5,3" fill="#dc2626"/>
+</g>
+<text x="1850" y="538" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#0f172a" text-anchor="middle">NORTH</text>
+<text x="2152" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Obstruction Zones</text>
+<rect x="2152" y="518" width="12" height="12" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="0.8"/>
+<text x="2170" y="528" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Block A NE Wing</text>
+<text x="2170" y="542" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" fill="#64748b">Summer early morning</text>
+<rect x="2152" y="560" width="12" height="12" rx="2" fill="#fca5a5" stroke="#dc2626" stroke-width="0.8"/>
+<text x="2170" y="570" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Block B (17-Storey)</text>
+<text x="2170" y="584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" fill="#64748b">Blocks low morning sun</text>
+<rect x="2152" y="602" width="12" height="12" rx="2" fill="#fbbf24" stroke="#b45309" stroke-width="0.8"/>
+<text x="2170" y="612" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Open Sky Corridor</text>
+<text x="2170" y="626" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" fill="#64748b">SE / SSE courtyard gap</text>
+<text x="2152" y="660" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#475569">Flat 15 main facade</text>
+<text x="2152" y="674" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.4" font-weight="700" fill="#b45309">faces ESE (120°).</text>
+<rect x="1796" y="734" width="532" height="528" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowSol)"/>
+<text x="1818" y="766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">MONTHLY DIRECT SUNLIGHT SCHEDULE (HKT)</text>
+<line x1="1818" y1="778" x2="2306" y2="778" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1820" y="804" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#64748b">MON</text>
+<text x="1874" y="804" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#64748b">DAYLIGHT</text>
+<text x="1984" y="804" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#64748b">DIRECT SUN RANGE</text>
+<text x="2218" y="804" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#64748b" text-anchor="end">DUR.</text>
+<text x="2302" y="804" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#64748b" text-anchor="end">BLOCKER</text>
+<rect x="1814" y="814" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="834" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">JAN</text>
+<text x="1874" y="834" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">07:12–17:56</text>
+<text x="1984" y="834" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">09:14–13:32</text>
+<text x="2218" y="834" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 18m</text>
+<text x="2302" y="834" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b91c1c" text-anchor="end">Block B</text>
+<text x="1820" y="869.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">FEB</text>
+<text x="1874" y="869.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">07:00–18:16</text>
+<text x="1984" y="869.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">08:56–13:22</text>
+<text x="2218" y="869.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 26m</text>
+<text x="2302" y="869.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b91c1c" text-anchor="end">Block B</text>
+<rect x="1814" y="885" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">MAR</text>
+<text x="1874" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:36–18:28</text>
+<text x="1984" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">07:54–08:10, 08:18–12:58</text>
+<text x="2218" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 56m</text>
+<text x="2302" y="905" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<text x="1820" y="940.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">APR</text>
+<text x="1874" y="940.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:06–18:38</text>
+<text x="1984" y="940.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">09:16–12:10</text>
+<text x="2218" y="940.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">2h 54m</text>
+<text x="2302" y="940.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<rect x="1814" y="956" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="976" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">MAY</text>
+<text x="1874" y="976" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">05:48–18:52</text>
+<text x="1984" y="976" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">10:14–11:04, 12:22–12:34</text>
+<text x="2218" y="976" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">1h 02m</text>
+<text x="2302" y="976" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<text x="1820" y="1011.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">JUN</text>
+<text x="1874" y="1011.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">05:48–19:02</text>
+<text x="1984" y="1011.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">10:42–10:58</text>
+<text x="2218" y="1011.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">16m</text>
+<text x="2302" y="1011.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<rect x="1814" y="1027" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="1047" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">JUL</text>
+<text x="1874" y="1047" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">05:58–19:02</text>
+<text x="1984" y="1047" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">10:24–11:12, 12:38–12:50</text>
+<text x="2218" y="1047" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">1h</text>
+<text x="2302" y="1047" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<text x="1820" y="1082.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">AUG</text>
+<text x="1874" y="1082.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:10–18:44</text>
+<text x="1984" y="1082.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">09:28–11:34, 11:40–12:16</text>
+<text x="2218" y="1082.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">2h 42m</text>
+<text x="2302" y="1082.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<rect x="1814" y="1098" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="1118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">SEP</text>
+<text x="1874" y="1118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:18–18:16</text>
+<text x="1984" y="1118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">07:50–12:42</text>
+<text x="2218" y="1118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 52m</text>
+<text x="2302" y="1118" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1d4ed8" text-anchor="end">Block A</text>
+<text x="1820" y="1153.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">OCT</text>
+<text x="1874" y="1153.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:28–17:48</text>
+<text x="1984" y="1153.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">08:26–12:52</text>
+<text x="2218" y="1153.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 26m</text>
+<text x="2302" y="1153.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b91c1c" text-anchor="end">Block B</text>
+<rect x="1814" y="1169" width="496" height="32" rx="4" fill="#faf7f2"/>
+<text x="1820" y="1189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">NOV</text>
+<text x="1874" y="1189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">06:48–17:32</text>
+<text x="1984" y="1189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">08:48–13:08</text>
+<text x="2218" y="1189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 20m</text>
+<text x="2302" y="1189" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b91c1c" text-anchor="end">Block B</text>
+<text x="1820" y="1224.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a">DEC</text>
+<text x="1874" y="1224.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748b">07:06–17:38</text>
+<text x="1984" y="1224.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">09:12–13:24</text>
+<text x="2218" y="1224.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="end">4h 12m</text>
+<text x="2302" y="1224.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#b91c1c" text-anchor="end">Block B</text>
+<rect x="1796" y="1282" width="532" height="540" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowSol)"/>
+<text x="1818" y="1316" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">LEGEND &amp; METHODOLOGY</text>
+<line x1="1818" y1="1328" x2="2306" y2="1328" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="1818" y="1344" width="30" height="18" rx="4" fill="url(#sunDirectGrad)" stroke="#b45309" stroke-width="1"/>
+<text x="1860" y="1355" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Direct Sun (Full)</text>
+<text x="1860" y="1368.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#64748b">Both East bedrooms (BR2 &amp; BR3) lit</text>
+<rect x="1818" y="1382" width="30" height="18" rx="4" fill="url(#sunPartialGrad)" stroke="#ca8a04" stroke-width="1"/>
+<text x="1860" y="1393" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Direct Sun (Partial)</text>
+<text x="1860" y="1406.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#64748b">1 bedroom lit (oblique / edge grazing)</text>
+<rect x="1818" y="1420" width="30" height="18" rx="4" fill="url(#blockBHatch)" stroke="#dc2626" stroke-width="1"/>
+<text x="1860" y="1431" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Blocked by Block B</text>
+<text x="1860" y="1444.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#64748b">17-storey tower &amp; courtyard retail block</text>
+<rect x="1818" y="1458" width="30" height="18" rx="4" fill="url(#blockAHatch)" stroke="#2563eb" stroke-width="1"/>
+<text x="1860" y="1469" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Blocked by Block A</text>
+<text x="1860" y="1482.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#64748b">NE wing, Flat 16, or 5/F–16/F overhang</text>
+<rect x="1818" y="1496" width="30" height="18" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+<text x="1860" y="1507" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">Behind Facade</text>
+<text x="1860" y="1520.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#64748b">Afternoon sun on opposite west side</text>
+<line x1="1818" y1="1542" x2="2306" y2="1542" stroke="#e2e8f0" stroke-width="1"/>
+<text x="1818" y="1564" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="800" fill="#92400e">KEY TAKEAWAYS FOR FLAT 15</text>
+<text x="1818" y="1584" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Best daylight: March (4h 56m/day direct beam).</text>
+<text x="1818" y="1602.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Lowest direct sun: June (16m/day direct beam).</text>
+<text x="1818" y="1621" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Bedroom 3 averages 2h 41m/day; Bedroom 2 averages 3h 07m/day.</text>
+<text x="1818" y="1639.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Bedroom 1 (lightwell) receives 1h 24m/day direct beam</text>
+<text x="1818" y="1658" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">  due to Flat 16 and the 2.35 m re-entrant lightwell.</text>
+<text x="1818" y="1676.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Diffuse skylight still brightens all rooms even when blocked.</text>
+<text x="1818" y="1695" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.4" font-weight="500" fill="#334155">• Valid for Plans A, B &amp; C (identical exterior shell &amp; windows).</text>
+<rect x="1818" y="1742" width="488" height="58" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="1832" y="1766" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#92400e">3D GEOMETRY SOURCE</text>
+<text x="1832" y="1784" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="500" fill="#78350f">HOS 2025 Sales Booklet p.6 + Brochure p.19/26/28/79–86 · 2-min steps</text>
+<line x1="72" y1="1844" x2="2328" y2="1844" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="72" y="1872" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b">Wui Hei Court Block A 4/F Flat 15 · Annual Direct Sunlight Infographic · Computed via 3D Ray-Casting (22.43° N, 114.07° E, HKT UTC+8)</text>
+</svg>
