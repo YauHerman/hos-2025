@@ -108,7 +108,7 @@ function makeMeasureLabel(distMm: number): THREE.Sprite {
   ctx.stroke();
 
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 22px Inter, Segoe UI, sans-serif';
+  ctx.font = '700 21px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Inter, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 210, 39);
@@ -1032,8 +1032,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         {measureMode && (
           <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-20 rounded-full bg-sky-500/90 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-lg backdrop-blur">
             {pendingStart
-              ? 'Tape Measure: Click second point to complete measurement'
-              : 'Tape Measure Active: Click any point on floor, wall, or fixture'}
+              ? '量度工具：點擊第二點以完成量度'
+              : '量度工具已啟用：點擊地板、牆身或傢俬任意位置'}
           </div>
         )}
       </div>

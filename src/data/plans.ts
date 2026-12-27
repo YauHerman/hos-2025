@@ -62,7 +62,7 @@ const BASE_DOORS: DoorSpec[] = PLAN_A_DOORS.slice(0, 3).map((d) => {
   if (d.id === 'door-kitchen') {
     return {
       id: 'door-kitchen',
-      name: 'Kitchen Fire-Rated Door',
+      name: '廚房防火門',
       nameZh: '廚房門',
       wallAxis: 'x',
       x1: 905,
@@ -92,9 +92,9 @@ const BASE_FOYER = PLAN_A_ROOMS.find((r) => r.id === 'foyer')!;
 // ============================================================================
 export const PLAN_A: FlatPlanConfig = {
   id: 'planA',
-  shortLabel: 'Plan A',
-  name: 'Plan A — Stepped Acoustic Layout',
-  subtitle: 'Horizontal BR1 bunk against left wall + stepped BR2/BR3 acoustic seal',
+  shortLabel: '方案 A',
+  name: '方案 A — 錯位隔音三房間隔',
+  subtitle: '睡房 1 靠左高架床 + 睡房 2／3 錯位隔音牆 + 客廳連身琴櫃',
   rooms: PLAN_A_ROOMS,
   doors: PLAN_A_DOORS,
   wallBoxes: PLAN_A_WALL_BOXES,
@@ -135,7 +135,7 @@ const PLAN_B_DOORS: DoorSpec[] = [
   ...BASE_DOORS,
   {
     id: 'door-br3',
-    name: 'Bedroom 3 Sliding Door',
+    name: '睡房 3 玻璃趟門',
     nameZh: '睡房 3 玻璃趟門',
     wallAxis: 'y',
     x1: 4550,
@@ -157,7 +157,7 @@ const PLAN_B_DOORS: DoorSpec[] = [
   },
   {
     id: 'door-br2',
-    name: 'Bedroom 2 Frosted Hinged Door',
+    name: '睡房 2 磨砂玻璃掩門',
     nameZh: '睡房 2 磨砂玻璃門',
     wallAxis: 'y',
     x1: 4965,
@@ -177,7 +177,7 @@ const PLAN_B_DOORS: DoorSpec[] = [
   },
   {
     id: 'door-br1',
-    name: 'Bedroom 1 Frosted Door',
+    name: '睡房 1 磨砂玻璃門',
     nameZh: '睡房 1 磨砂玻璃門',
     wallAxis: 'x',
     x1: 4405,
@@ -200,8 +200,8 @@ const PLAN_B_DOORS: DoorSpec[] = [
 const PLAN_B_ROOMS: RoomSpec[] = [
   {
     id: 'living',
-    name: 'Living / Dining',
-    nameZh: '客/飯廳',
+    name: '客／飯廳',
+    nameZh: '客／飯廳',
     floorType: 'oak',
     rects: [
       { x1: 250, y1: 250, x2: 4550, y2: 1955 },
@@ -215,8 +215,8 @@ const PLAN_B_ROOMS: RoomSpec[] = [
   BASE_FOYER,
   {
     id: 'bedroom3',
-    name: 'Bedroom 3 (Master)',
-    nameZh: '睡房 3 (主人房)',
+    name: '睡房 3（主人房）',
+    nameZh: '睡房 3（主人房）',
     floorType: 'oak',
     rects: [
       { x1: 4625, y1: 250, x2: 6415, y2: 1880 },
@@ -230,7 +230,7 @@ const PLAN_B_ROOMS: RoomSpec[] = [
   },
   {
     id: 'bedroom2',
-    name: 'Bedroom 2',
+    name: '睡房 2',
     nameZh: '睡房 2',
     floorType: 'oak',
     rects: [
@@ -244,8 +244,8 @@ const PLAN_B_ROOMS: RoomSpec[] = [
   },
   {
     id: 'bedroom1',
-    name: 'Bedroom 1 (Loft)',
-    nameZh: '睡房 1 (高架床)',
+    name: '睡房 1（高架床）',
+    nameZh: '睡房 1（高架床）',
     floorType: 'oak',
     rects: [
       { x1: 3540, y1: 2765, x2: 4355, y2: 3145 },
@@ -486,9 +486,9 @@ const PLAN_B_FURNITURE: FurnitureItem[] = [
 
 export const PLAN_B: FlatPlanConfig = {
   id: 'planB',
-  shortLabel: 'Plan B',
-  name: 'Plan B — Rotated BR1 Bunk & Aligned 3-Door Hub',
-  subtitle: 'BR1 76×198 · BR2 91×198 (hinged door) · BR3 122×198 (stepped west wall X: 4,550)',
+  shortLabel: '方案 B',
+  name: '方案 B — 直向三門中樞間隔',
+  subtitle: '睡房 1 轉向靠左高架床（76×198）· 睡房 2 掩門（91×198）· 睡房 3（122×198）',
   rooms: PLAN_B_ROOMS,
   doors: PLAN_B_DOORS,
   wallBoxes: PLAN_B_WALLS,
@@ -761,9 +761,9 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
 
 export const PLAN_C: FlatPlanConfig = {
   id: 'planC',
-  shortLabel: 'Plan C',
-  name: 'Plan C — Daylight Glass Wall + Piano TV Console + 50cm Study/Game Cab',
-  subtitle: '64×38 full-height wood shoe cab · sub between sofa & 60×50 wardrobe · expanded dining · TV-aligned sofa · curtains',
+  shortLabel: '方案 C',
+  name: '方案 C — 電視琴櫃及開放書桌間隔',
+  subtitle: '電視櫃內置拉出式電鋼琴 + 掛牆桌遊櫃 + 弧形條子鞋櫃 + 擴闊飯廳',
   rooms: PLAN_A_ROOMS,
   doors: PLAN_A_DOORS,
   wallBoxes: PLAN_A_WALL_BOXES,

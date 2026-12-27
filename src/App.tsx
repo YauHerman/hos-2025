@@ -64,14 +64,14 @@ function formatSunReadout(h: number, season: SunSeason): { timeStr: string; deta
   const min = Math.round((h - hr) * 60);
   const hh = String(min === 60 ? hr + 1 : hr).padStart(2, '0');
   const mm = String(min === 60 ? 0 : min).padStart(2, '0');
-  const timeStr = `${hh}:${mm} HKT`;
+  const timeStr = `${hh}:${mm} 香港時間`;
   const solar = computeHongKongSun(h, season);
   if (!solar.isDaylight) {
-    return { timeStr, detail: 'Below Horizon · Night Lights' };
+    return { timeStr, detail: '日落後 · 開啟室內燈光' };
   }
   return {
     timeStr,
-    detail: `Alt ${Math.round(solar.altitudeDeg)}° · Az ${Math.round(solar.azimuthDeg)}° ${solar.compassLabel}`,
+    detail: `仰角 ${Math.round(solar.altitudeDeg)}° · 方位 ${Math.round(solar.azimuthDeg)}° ${solar.compassLabel}`,
   };
 }
 
@@ -251,7 +251,7 @@ export default function App() {
   const handleAddCameraAngle = () => {
     const snap = viewportRef.current?.getCurrentCameraSnapshot();
     if (!snap) return;
-    const label = newAngleName.trim() || `View ${cameraAngles.length + 1}`;
+    const label = newAngleName.trim() || `視角 ${cameraAngles.length + 1}`;
     const newAngle: SavedCameraAngle = {
       id: `cam-${Date.now().toString(36)}`,
       label,
@@ -263,7 +263,7 @@ export default function App() {
     saveCameraAngles(planId, next);
     setNewAngleName('');
     setActiveAngleId(newAngle.id);
-    showToast(`Saved camera angle: ${label}`);
+    showToast(`已儲存鏡頭視角：${label}`);
   };
 
   const handleUpdateAngleFromCurrent = (id: string) => {
@@ -278,7 +278,7 @@ export default function App() {
     setCameraAngles(next);
     saveCameraAngles(planId, next);
     setActiveAngleId(id);
-    if (updatedLabel) showToast(`Updated '${updatedLabel}' to current view`);
+    if (updatedLabel) showToast(`已更新「${updatedLabel}」為目前畫面`);
   };
 
   const handleEditAngleFields = (
@@ -312,7 +312,7 @@ export default function App() {
     saveCameraAngles(planId, next);
     if (editingAngleId === id) setEditingAngleId(null);
     if (activeAngleId === id) setActiveAngleId(null);
-    showToast('Removed camera angle');
+    showToast('已刪除鏡頭視角');
   };
 
   const handleResetCameraAngles = () => {
@@ -320,14 +320,14 @@ export default function App() {
     setCameraAngles(defaults);
     setEditingAngleId(null);
     setActiveAngleId(defaults[0]?.id ?? null);
-    showToast('Reset camera angles to default');
+    showToast('已重設為預設鏡頭視角');
   };
 
   const handleToggleAllDoors = () => {
     const next = !doorsOpenAll;
     setDoorsOpenAll(next);
     viewportRef.current?.setAllDoorsOpen(next);
-    showToast(next ? 'All doors opened' : 'All doors closed');
+    showToast(next ? '已開啟全部門扇' : '已關閉全部門扇');
   };
 
   const handleExportBlenderGlb = async () => {
@@ -340,13 +340,13 @@ export default function App() {
       const filename = `wuihei-flat15-${planId}.glb`;
       downloadBlob(new Blob([glbBuffer], { type: 'model/gltf-binary' }), filename);
       if (syncResult.savedToDisk) {
-        showToast(`Saved ${syncResult.glbPath} + downloaded`);
+        showToast(`已儲存 ${syncResult.glbPath} 並下載`);
       } else {
-        showToast(`Downloaded ${filename} (use Cameras JSON for angles)`);
+        showToast(`已下載 ${filename}（鏡頭角度請按「鏡頭 JSON」）`);
       }
     } catch (err) {
       console.error('GLB export failed:', err);
-      showToast('GLB export failed — see console');
+      showToast('匯出 GLB 失敗，請查看主控台');
     } finally {
       setIsExportingGlb(false);
     }
@@ -359,7 +359,7 @@ export default function App() {
       new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
       filename
     );
-    showToast(`Downloaded ${filename}`);
+    showToast(`已下載 ${filename}`);
   };
 
   const activePlan = getPlanConfig(planId);
@@ -387,7 +387,7 @@ export default function App() {
         initialDoorsOpen={urlOpts.doorsOpen}
         onMeasurementsChange={setMeasurements}
         onCameraMove={setCameraPose}
-        onDoorToggled={(name, open) => showToast(`${name} ${open ? 'opened' : 'closed'}`)}
+        onDoorToggled={(name, open) => showToast(`${name}${open ? '已開啟' : '已關閉'}`)}
       />
 
       {!urlOpts.hideHud && (
@@ -396,11 +396,11 @@ export default function App() {
       <button
         onClick={() => setMobileHeaderExpanded((v) => !v)}
         aria-expanded={mobileHeaderExpanded}
-        aria-label="Toggle flat header"
+        aria-label="切換單位標題列"
         className="pointer-events-auto absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-2.5 py-1.5 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition hover:bg-slate-800 sm:hidden"
       >
         <span className="inline-flex h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.8)]" />
-        <span>{planId === 'planA' ? 'Plan A' : planId === 'planB' ? 'Plan B' : 'Plan C'}</span>
+        <span>{planId === 'planA' ? '方案 A' : planId === 'planB' ? '方案 B' : '方案 C'}</span>
         {mobileHeaderExpanded ? (
           <ChevronUp className="h-3.5 w-3.5 text-amber-400" />
         ) : (
@@ -419,7 +419,7 @@ export default function App() {
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]" />
               <h1 className="text-sm font-bold tracking-tight text-slate-100 sm:text-base">
-                {FLAT_METADATA.development} {FLAT_METADATA.developmentZh} · {FLAT_METADATA.block} {FLAT_METADATA.floor} {FLAT_METADATA.flatNumber}
+                {FLAT_METADATA.development} · {FLAT_METADATA.block} {FLAT_METADATA.floor} {FLAT_METADATA.flatNumber}
               </h1>
             </div>
             <div className="flex items-center rounded-lg border border-slate-700 bg-slate-950/90 p-0.5 text-[11px]">
@@ -430,7 +430,7 @@ export default function App() {
                     setPlanId(pid);
                     setCameraAngles(loadCameraAngles(pid));
                     setEditingAngleId(null);
-                    showToast(`Switched to ${pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}`);
+                    showToast(`已切換至${pid === 'planA' ? '方案 A' : pid === 'planB' ? '方案 B' : '方案 C'}`);
                   }}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     planId === pid
@@ -438,27 +438,27 @@ export default function App() {
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}
+                  {pid === 'planA' ? '方案 A' : pid === 'planB' ? '方案 B' : '方案 C'}
                 </button>
               ))}
             </div>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300">
-            <span><strong className="text-amber-300">{activePlan.shortLabel}</strong> · ~{activePlan.areas.saleableEstSqft} ft² Saleable</span>
+            <span><strong className="text-amber-300">{activePlan.shortLabel}</strong> · 實用面積約 {activePlan.areas.saleableEstSqft} 呎</span>
             <span className="text-slate-600">•</span>
-            <span>Net Floor: <strong className="text-slate-100">{activePlan.areas.internalTotalSqm} m²</strong></span>
+            <span>室內淨面積：<strong className="text-slate-100">{activePlan.areas.internalTotalSqm} m²</strong></span>
             <span className="text-slate-600">•</span>
-            <span>Ceiling: <strong className="text-slate-100">2.55 m</strong></span>
+            <span>樓底高度：<strong className="text-slate-100">2.55 m</strong></span>
             <span className="text-slate-600">•</span>
             <span className="inline-flex items-center gap-1 text-sky-300">
-              <Compass className="h-3 w-3" /> ESE 120°
+              <Compass className="h-3 w-3" /> 東東南 120°
             </span>
           </div>
         </div>
 
         {viewMode === 'walk' && (
           <div className="hidden sm:block rounded-xl border border-amber-500/30 bg-slate-900/80 px-3 py-1.5 text-[11px] text-amber-200 backdrop-blur-md">
-            <strong>Walkthrough:</strong> <kbd className="rounded bg-slate-800 px-1 py-0.5 text-[10px]">WASD</kbd> / Arrows or Touch Joystick to move · Drag to look · Tap doors to open
+            <strong>漫遊模式：</strong> <kbd className="rounded bg-slate-800 px-1 py-0.5 text-[10px]">WASD</kbd> ／ 方向鍵或虛擬搖桿移動 · 拖曳畫面轉向 · 點擊門扇或傢俬互動
           </div>
         )}
       </div>
@@ -486,7 +486,7 @@ export default function App() {
               }`}
             >
               <Orbit className="h-3.5 w-3.5" />
-              Orbit
+              旋轉
             </button>
             <button
               onClick={() => handleModeChange('walk')}
@@ -497,7 +497,7 @@ export default function App() {
               }`}
             >
               <Footprints className="h-3.5 w-3.5" />
-              Walk
+              漫遊
             </button>
           </div>
 
@@ -520,7 +520,7 @@ export default function App() {
           <button
             onClick={() => setPanelOpen(true)}
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/70 text-slate-300 transition hover:border-amber-500/60 hover:text-amber-300"
-            title="Add or manage camera angles in Studio"
+            title="於控制台新增或管理鏡頭視角"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -535,10 +535,10 @@ export default function App() {
                 ? 'bg-sky-500 text-slate-950 shadow'
                 : 'text-slate-200 hover:bg-slate-800'
             }`}
-            title="Click two points in 3D to measure exact distance"
+            title="在 3D 場景點擊兩點以量度實際距離"
           >
             <Ruler className="h-3.5 w-3.5" />
-            Measure
+            量度
           </button>
 
           {/* 2D Floor Plan Modal Button */}
@@ -550,7 +550,7 @@ export default function App() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-amber-500/60 hover:bg-slate-800"
           >
             <MapIcon className="h-3.5 w-3.5 text-amber-400" />
-            2D Plan
+            2D 平面圖
           </button>
         </div>
       </div>
@@ -563,17 +563,17 @@ export default function App() {
             setPlanModalOpen(true);
           }}
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:border-amber-500/60 hover:bg-slate-800"
-          title="Open 2D Floor Plan"
+          title="開啟 2D 平面圖及資訊圖"
         >
           <MapIcon className="h-4 w-4 text-amber-400" />
-          2D Plan
+          2D 平面圖
         </button>
         <button
           onClick={() => setPanelOpen((v) => !v)}
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/75 bg-slate-900/85 px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-slate-200 shadow-xl backdrop-blur-md transition hover:bg-slate-800"
         >
           {panelOpen ? <PanelRightClose className="h-4 w-4 text-amber-400" /> : <PanelRightOpen className="h-4 w-4 text-amber-400" />}
-          {panelOpen ? 'Hide Studio' : 'Studio'}
+          {panelOpen ? '隱藏控制台' : '控制台'}
         </button>
       </div>
 
@@ -588,17 +588,17 @@ export default function App() {
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
                     <Sun className="h-3.5 w-3.5 text-amber-400" />
-                    Sunlight
+                    日照模擬
                   </span>
-                  <span className="text-[10px] font-medium text-sky-300/90">22.4°N · ESE 120°</span>
+                  <span className="text-[10px] font-medium text-sky-300/90">北緯 22.4° · 東東南 120°</span>
                 </div>
 
                 {/* Season Preset Selector */}
                 <div className="grid grid-cols-3 gap-1">
                   {([
-                    ['summer', 'Summer'],
-                    ['equinox', 'Equinox'],
-                    ['winter', 'Winter'],
+                    ['summer', '夏季'],
+                    ['equinox', '春秋分'],
+                    ['winter', '冬季'],
                   ] as const).map(([key, label]) => (
                     <button
                       key={key}
@@ -634,7 +634,7 @@ export default function App() {
                   <label className="flex cursor-pointer items-center justify-between text-[11px] text-slate-200">
                     <span className="inline-flex items-center gap-1.5 font-medium">
                       <Building2 className="h-3.5 w-3.5 text-amber-400" />
-                      Building Shadows
+                      樓宇陰影
                     </span>
                     <input
                       type="checkbox"
@@ -654,9 +654,9 @@ export default function App() {
                     <>
                       <div className="grid grid-cols-3 gap-1">
                         {([
-                          ['auto', effectiveShadowScope === 'site' ? 'Auto (Site)' : 'Auto (Flat)'],
-                          ['flat', 'Flat 15'],
-                          ['site', 'Full Site'],
+                          ['auto', effectiveShadowScope === 'site' ? '自動（全苑）' : '自動（15室）'],
+                          ['flat', '15室'],
+                          ['site', '全苑'],
                         ] as const).map(([key, label]) => (
                           <button
                             key={key}
@@ -673,7 +673,7 @@ export default function App() {
                       </div>
                       {!showCeiling && (
                         <p className="text-[10px] leading-snug text-amber-300/85">
-                          Tip: Enable Ceiling or Walk mode to include 5/F–16/F overhang shadows above Flat 15.
+                          提示：開啟天花或切換至漫遊模式，可同時顯示 5樓至 16樓上層遮陰。
                         </p>
                       )}
                     </>
@@ -685,10 +685,10 @@ export default function App() {
                       setPlanModalOpen(true);
                     }}
                     className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1.5 text-[11px] font-semibold text-amber-200 transition hover:bg-amber-500/25"
-                    title="Open 12-month direct sunlight infographic for Flat 15"
+                    title="開啟 15室全年每月直接日照資訊圖"
                   >
                     <BarChart3 className="h-3.5 w-3.5 text-amber-400" />
-                    Monthly Sunlight Infographic
+                    全年每月日照資訊圖
                   </button>
                 </div>
               </div>
@@ -699,7 +699,7 @@ export default function App() {
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
               <SlidersHorizontal className="h-3.5 w-3.5 text-amber-400" />
-              Finish Preset
+              飾面風格
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               <button
@@ -710,7 +710,7 @@ export default function App() {
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
                 }`}
               >
-                Modern Oak
+                現代木系
               </button>
               <button
                 onClick={() => setFinishMode('bare')}
@@ -720,7 +720,7 @@ export default function App() {
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
                 }`}
               >
-                HOS Bare Shell
+                居屋清水樓
               </button>
             </div>
           </div>
@@ -729,12 +729,12 @@ export default function App() {
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
               <Layers className="h-3.5 w-3.5 text-amber-400" />
-              Scene Layers
+              場景圖層
             </div>
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Sofa className="h-3.5 w-3.5 text-slate-400" /> Show Video Furniture
+                <Sofa className="h-3.5 w-3.5 text-slate-400" /> 顯示傢俬佈置
               </span>
               <input
                 type="checkbox"
@@ -746,7 +746,7 @@ export default function App() {
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Eye className="h-3.5 w-3.5 text-slate-400" /> Show Ceiling & Lights
+                <Eye className="h-3.5 w-3.5 text-slate-400" /> 顯示天花及燈光
               </span>
               <input
                 type="checkbox"
@@ -758,7 +758,7 @@ export default function App() {
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-slate-400" /> Window View (Block A &amp; B)
+                <Building2 className="h-3.5 w-3.5 text-slate-400" /> 窗外景觀（A座及B座）
               </span>
               <input
                 type="checkbox"
@@ -770,7 +770,7 @@ export default function App() {
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Ruler className="h-3.5 w-3.5 text-slate-400" /> 3D Dimension Labels
+                <Ruler className="h-3.5 w-3.5 text-slate-400" /> 3D 尺寸標註
               </span>
               <input
                 type="checkbox"
@@ -782,7 +782,7 @@ export default function App() {
 
             <label className="flex cursor-pointer items-center justify-between text-xs text-slate-200">
               <span className="inline-flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5 text-slate-400" /> Structural Wall Guide
+                <Layers className="h-3.5 w-3.5 text-slate-400" /> 結構牆身圖例
               </span>
               <input
                 type="checkbox"
@@ -795,19 +795,19 @@ export default function App() {
             {showStructuralColors && (
               <div className="rounded-lg bg-slate-900 p-2 text-[10px] space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-red-500" /> Structural RC (Do not alter)
+                  <span className="h-2.5 w-2.5 rounded-sm bg-red-500" /> 結構主力牆（不可改動）
                 </div>
                 {planId !== 'planB' && (
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-sm bg-rose-600" /> Kitchen &amp; Bath Walls (Non-alterable)
+                    <span className="h-2.5 w-2.5 rounded-sm bg-rose-600" /> 廚廁間隔牆（不可改動）
                   </div>
                 )}
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-sm bg-sky-400" />{' '}
-                  {planId !== 'planB' ? '75 mm Bedroom Partition (Alterable)' : '85 mm Partition (Removable)'}
+                  {planId !== 'planB' ? '75 mm 睡房間牆（可改動）' : '85 mm 間隔牆（可拆改）'}
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 100 mm Flat 16 Party Wall
+                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> 100 mm 16室分隔牆
                 </div>
               </div>
             )}
@@ -823,7 +823,7 @@ export default function App() {
               className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-2.5 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
             >
               <Building2 className="h-3.5 w-3.5 text-sky-300" />
-              Site Overview (Block A &amp; B)
+              屋苑全景（A座及B座）
             </button>
 
             <button
@@ -831,7 +831,7 @@ export default function App() {
               className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
             >
               <DoorOpen className="h-3.5 w-3.5 text-amber-400" />
-              {doorsOpenAll ? 'Close All Doors' : 'Open All Doors'}
+              {doorsOpenAll ? '關閉全部門扇' : '開啟全部門扇'}
             </button>
           </div>
 
@@ -840,14 +840,14 @@ export default function App() {
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
                 <Camera className="h-3.5 w-3.5 text-amber-400" />
-                Camera Angles ({cameraAngles.length})
+                鏡頭視角 ({cameraAngles.length})
               </span>
               <button
                 onClick={handleResetCameraAngles}
                 className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-slate-400 transition hover:bg-slate-800 hover:text-amber-300"
-                title="Reset camera angles to defaults"
+                title="重設為預設鏡頭視角"
               >
-                <RotateCcw className="h-3 w-3" /> Reset
+                <RotateCcw className="h-3 w-3" /> 重設
               </button>
             </div>
 
@@ -859,15 +859,15 @@ export default function App() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleAddCameraAngle();
                 }}
-                placeholder="New angle name..."
+                placeholder="輸入新視角名稱…"
                 className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] text-slate-100 placeholder-slate-500 outline-none focus:border-amber-500/70"
               />
               <button
                 onClick={handleAddCameraAngle}
                 className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-500 px-2 py-1 text-[11px] font-semibold text-slate-950 transition hover:bg-amber-400"
-                title="Save current 3D view as a new camera angle"
+                title="將目前 3D 畫面儲存為新鏡頭視角"
               >
-                <Plus className="h-3 w-3" /> Add
+                <Plus className="h-3 w-3" /> 新增
               </button>
             </div>
 
@@ -890,14 +890,14 @@ export default function App() {
                         className={`min-w-0 flex-1 truncate text-left text-[11px] font-medium transition ${
                           isActive ? 'text-amber-300' : 'text-slate-200 hover:text-amber-300'
                         }`}
-                        title={`Jump to ${angle.label}`}
+                        title={`切換至 ${angle.label}`}
                       >
                         {angle.label}
                       </button>
                       <button
                         onClick={() => handleUpdateAngleFromCurrent(angle.id)}
                         className="rounded p-1 text-slate-400 transition hover:bg-slate-800 hover:text-sky-300"
-                        title="Update this angle to current 3D view"
+                        title="將此視角更新為目前 3D 畫面"
                       >
                         <Crosshair className="h-3 w-3" />
                       </button>
@@ -906,14 +906,14 @@ export default function App() {
                         className={`rounded p-1 transition hover:bg-slate-800 ${
                           isEditing ? 'text-amber-300' : 'text-slate-400 hover:text-amber-300'
                         }`}
-                        title="Adjust angle label, coordinates & FOV"
+                        title="調整視角名稱、座標及焦距"
                       >
                         <Pencil className="h-3 w-3" />
                       </button>
                       <button
                         onClick={() => handleRemoveCameraAngle(angle.id)}
                         className="rounded p-1 text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
-                        title="Remove camera angle"
+                        title="刪除鏡頭視角"
                       >
                         <Trash2 className="h-3 w-3" />
                       </button>
@@ -926,10 +926,10 @@ export default function App() {
                           value={angle.label}
                           onChange={(e) => handleEditAngleFields(angle.id, { label: e.target.value })}
                           className="w-full rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-[11px] text-slate-100 outline-none focus:border-amber-500/70"
-                          placeholder="Angle name"
+                          placeholder="視角名稱"
                         />
                         <div>
-                          <div className="mb-0.5 text-slate-400">Pos (mm) X / Y / Z</div>
+                          <div className="mb-0.5 text-slate-400">位置 (mm) X / Y / Z</div>
                           <div className="grid grid-cols-3 gap-1">
                             {([0, 1, 2] as const).map((idx) => (
                               <input
@@ -950,7 +950,7 @@ export default function App() {
                           </div>
                         </div>
                         <div>
-                          <div className="mb-0.5 text-slate-400">Look (mm) X / Y / Z</div>
+                          <div className="mb-0.5 text-slate-400">目標 (mm) X / Y / Z</div>
                           <div className="grid grid-cols-3 gap-1">
                             {([0, 1, 2] as const).map((idx) => (
                               <input
@@ -971,7 +971,7 @@ export default function App() {
                           </div>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="shrink-0 text-slate-400">FOV {angle.fov ?? 52}°</span>
+                          <span className="shrink-0 text-slate-400">視角 {angle.fov ?? 52}°</span>
                           <input
                             type="range"
                             min={35}
@@ -987,7 +987,7 @@ export default function App() {
                             onClick={() => setEditingAngleId(null)}
                             className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 hover:bg-slate-700"
                           >
-                            Done
+                            完成
                           </button>
                         </div>
                         <label className="flex cursor-pointer items-center gap-1.5 pt-0.5 text-[10px] text-slate-300">
@@ -999,7 +999,7 @@ export default function App() {
                             }
                             className="accent-amber-500"
                           />
-                          Include in renders
+                          納入渲染清單
                         </label>
                       </div>
                     )}
@@ -1008,7 +1008,7 @@ export default function App() {
               })}
               {cameraAngles.length === 0 && (
                 <div className="py-2 text-center text-[11px] text-slate-500">
-                  No saved angles. Click Add or Reset.
+                  暫無已儲存視角，請按「新增」或「重設」。
                 </div>
               )}
             </div>
@@ -1021,7 +1021,7 @@ export default function App() {
                 <Box className="h-3.5 w-3.5 text-emerald-400" />
                 Blender Cycles (.glb)
               </span>
-              <span className="text-[10px] font-medium text-slate-500">1:1 scale</span>
+              <span className="text-[10px] font-medium text-slate-500">1:1 比例</span>
             </div>
             <div className="flex items-center gap-1.5">
               <button
@@ -1030,18 +1030,18 @@ export default function App() {
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-[11px] font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download className="h-3.5 w-3.5" />
-                {isExportingGlb ? 'Exporting...' : 'Export .glb for Blender'}
+                {isExportingGlb ? '匯出中…' : '匯出 Blender .glb'}
               </button>
               <button
                 onClick={handleDownloadCamerasJson}
                 className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-slate-800/80 px-2 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-slate-700"
-                title="Download camera angles JSON for render_cycles.py"
+                title="下載供 render_cycles.py 使用的鏡頭角度 JSON"
               >
-                Cameras JSON
+                鏡頭 JSON
               </button>
             </div>
             <div className="text-[10px] leading-relaxed text-slate-400">
-              Path-trace locally with{' '}
+              本地路徑追蹤指令：{' '}
               <code className="rounded bg-slate-900 px-1 py-0.5 text-emerald-300">
                 npm run render:cycles
               </code>
@@ -1053,13 +1053,13 @@ export default function App() {
             <div className="rounded-xl border border-sky-500/40 bg-slate-950/70 p-3">
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-sky-300">
-                  Measurements ({measurements.length})
+                  量度記錄 ({measurements.length})
                 </span>
                 <button
                   onClick={() => viewportRef.current?.clearMeasurements()}
                   className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-red-400"
                 >
-                  <Trash2 className="h-3 w-3" /> Clear
+                  <Trash2 className="h-3 w-3" /> 清除
                 </button>
               </div>
               <div className="space-y-1 text-[11px]">
@@ -1078,15 +1078,15 @@ export default function App() {
           {/* Room Dimensions Quick Reference */}
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
             <div className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-              Room Schedule ({activePlan.shortLabel})
+              房間面積表（{activePlan.shortLabel}）
             </div>
             <div className="space-y-1.5 text-[11px]">
               {activePlan.rooms.map((r) => (
                 <div key={r.id} className="flex items-center justify-between">
                   <span className="text-slate-300">
-                    {r.name} <span className="text-slate-500">{r.nameZh}</span>
+                    {r.name} <span className="text-slate-500">({r.areaSqm} m²)</span>
                   </span>
-                  <span className="font-semibold text-amber-400">{r.areaSqft} ft²</span>
+                  <span className="font-semibold text-amber-400">{r.areaSqft} 呎</span>
                 </div>
               ))}
             </div>
@@ -1096,9 +1096,9 @@ export default function App() {
           <div className="rounded-xl border border-amber-500/35 bg-slate-950/60 p-3 text-[11px] text-slate-300">
             <div className="mb-1 flex items-center gap-1.5 font-semibold text-amber-300">
               <Sofa className="h-3.5 w-3.5 text-amber-400" />
-              {activePlan.shortLabel} Furniture ({activePlan.furniture.length} items)
+              {activePlan.shortLabel} 傢俬配置（共 {activePlan.furniture.length} 件）
             </div>
-            {activePlan.subtitle}.
+            {activePlan.subtitle}。
           </div>
         </aside>
       )}

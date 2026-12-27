@@ -10,13 +10,25 @@ import {
   BLOCK_B_PODIUM_POLY,
   BLOCK_B_RES_POLY,
   BLOCK_B_ROOF_PLANTS,
-  COURTYARD_PLANTERS,
   COURTYARD_RETAIL_POLY,
-  COURTYARD_TREES,
   HO_PUI_CHANNEL_POLY,
   KAM_YEE_ROAD_POLY,
+  PODIUM_CARPARK_VOID_POLY,
+  PODIUM_DECK_OUTER_POLY,
+  PODIUM_EAST_PLAY_AREA_POLY,
+  PODIUM_EVA_VOID_POLY,
+  PODIUM_JOGGING_TRACK_PATHS,
+  PODIUM_LAWN_BEDS,
+  PODIUM_PERGOLAS,
+  PODIUM_PLAY_AREA_POLY,
+  PODIUM_PLAY_INNER_POLY,
+  PODIUM_TREES,
+  PODIUM_VEHICULAR_ARCH_M,
+  RETAIL_GREEN_ROOF_BEDS,
+  RETAIL_STAIR_HOOD_POLY,
   SITE_ELEVATIONS_M,
   SITE_LOT_POLY,
+  SUNKEN_EVA_ROAD_POLYS,
   type Pt2M,
   type RoofPlantBox,
 } from '../data/wuiHeiSite';
@@ -257,6 +269,223 @@ function createHosPodiumTexture(): THREE.CanvasTexture {
 }
 
 /**
+ * Kam Yee Road G/F Street-Level Arcade & Wet Market shopfront texture:
+ * charcoal coping band, illuminated glazed retail bays, warm cream columns,
+ * and signature terracotta/orange vertical accent fins (matches miniature model Photos 1-3).
+ */
+function createStreetArcadeTexture(): THREE.CanvasTexture {
+  const W = 1024;
+  const H = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+
+  // Base warm stone concrete
+  ctx.fillStyle = '#d6cfc2';
+  ctx.fillRect(0, 0, W, H);
+
+  // Top dark charcoal podium slab fascia & drip trim
+  ctx.fillStyle = '#2d3239';
+  ctx.fillRect(0, 0, W, 38);
+  ctx.fillStyle = '#474e57';
+  ctx.fillRect(0, 38, W, 8);
+
+  // Shopfront & arcade bays (8 bays across 1024 px)
+  const bayW = W / 8;
+  for (let i = 0; i < 8; i++) {
+    const x = i * bayW;
+    // Terracotta accent pier on every 3rd bay (matches Kam Yee Rd frontage)
+    ctx.fillStyle = i % 3 === 1 ? '#bf6433' : '#3a4048';
+    ctx.fillRect(x, 46, 16, H - 46);
+    ctx.fillStyle = '#e6dfd3';
+    ctx.fillRect(x + 16, 46, 8, H - 46);
+
+    // Glazed illuminated shopfront opening
+    const wx = x + 26;
+    const ww = bayW - 36;
+    const wy = 66;
+    const wh = H - 72;
+    ctx.fillStyle = '#262b32';
+    ctx.fillRect(wx - 4, wy - 4, ww + 8, wh + 4);
+
+    if (i % 4 !== 3) {
+      // Warm softly lit Wet Market / Retail interior glass
+      const g = ctx.createLinearGradient(0, wy, 0, wy + wh);
+      g.addColorStop(0, '#fff7e6');
+      g.addColorStop(0.55, '#e8dfd1');
+      g.addColorStop(1, '#a9b5be');
+      ctx.fillStyle = g;
+      ctx.fillRect(wx, wy, ww, wh);
+      // Interior signage strip
+      ctx.fillStyle = 'rgba(185, 102, 52, 0.35)';
+      ctx.fillRect(wx + 6, wy + 10, ww - 12, 18);
+    } else {
+      // Recessed louvered ventilation / entrance bay
+      ctx.fillStyle = '#394048';
+      ctx.fillRect(wx, wy, ww, wh);
+      for (let sy = wy + 10; sy < wy + wh - 6; sy += 12) {
+        ctx.fillStyle = '#525a65';
+        ctx.fillRect(wx + 4, sy, ww - 8, 4);
+      }
+    }
+    // Mullions
+    ctx.fillStyle = '#262b32';
+    ctx.fillRect(wx + ww * 0.5 - 2, wy, 4, wh);
+    ctx.fillRect(wx, wy + 40, ww, 4);
+  }
+
+  // Dark curb plinth
+  ctx.fillStyle = '#565a5e';
+  ctx.fillRect(0, H - 14, W, 14);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Warm bronze/timber vertical louver facade texture for the upper Wet Market / Retail block
+ * (Z = -11.8 .. -8.2 m, directly supporting the 5 green-roof lawn trays).
+ */
+function createTimberLouverTexture(): THREE.CanvasTexture {
+  const W = 512;
+  const H = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#473c32';
+  ctx.fillRect(0, 0, W, H);
+
+  // Top & bottom dark bronze coping rails
+  ctx.fillStyle = '#2e2a26';
+  ctx.fillRect(0, 0, W, 24);
+  ctx.fillRect(0, H - 18, W, 18);
+
+  // Vertical warm cedar/bronze louver fins
+  for (let x = 0; x < W; x += 12) {
+    ctx.fillStyle = x % 24 === 0 ? '#9e7552' : '#856042';
+    ctx.fillRect(x + 2, 24, 6, H - 42);
+    ctx.fillStyle = 'rgba(255, 232, 204, 0.14)';
+    ctx.fillRect(x + 2, 24, 2, H - 42);
+  }
+
+  // Subtle horizontal structural mullions
+  ctx.fillStyle = '#332d28';
+  ctx.fillRect(0, H * 0.48, W, 6);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Recessed 1/F residential lift-lobby glass colonnade texture (warm inviting glow under towers).
+ */
+function createLobbyColonnadeTexture(): THREE.CanvasTexture {
+  const W = 512;
+  const H = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#d7cbb8';
+  ctx.fillRect(0, 0, W, H);
+  // Dark soffit shadow band at top
+  ctx.fillStyle = '#32363c';
+  ctx.fillRect(0, 0, W, 28);
+
+  for (let x = 0; x < W; x += 128) {
+    // Warm timber/sand feature wall
+    ctx.fillStyle = '#c8aa86';
+    ctx.fillRect(x + 8, 28, 112, H - 28);
+    // Warm glowing glazed lobby screen
+    const g = ctx.createLinearGradient(0, 48, 0, H);
+    g.addColorStop(0, '#fff3dc');
+    g.addColorStop(0.55, '#ead4b3');
+    g.addColorStop(1, '#9e8d79');
+    ctx.fillStyle = g;
+    ctx.fillRect(x + 20, 52, 88, H - 62);
+    ctx.fillStyle = '#2d3137';
+    ctx.fillRect(x + 62, 52, 4, H - 62);
+    ctx.fillRect(x + 18, 48, 92, 6);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
+ * Vivid sky-blue rubberized Jogging Track (緩跑徑) texture with crisp white outer lane
+ * stripes and periodic white directional chevron arrows `>>>` (matching Photos 1–3).
+ */
+function createJoggingTrackTexture(): THREE.CanvasTexture {
+  const W = 512;
+  const H = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#2b88c9';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle rubber granule variation
+  for (let i = 0; i < 420; i++) {
+    const rx = (i * 137) % W;
+    const ry = (i * 89) % H;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(12,60,104,0.08)';
+    ctx.fillRect(rx, ry, 4, 4);
+  }
+
+  // White crisp outer edge stripes
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 7, W, 5);
+  ctx.fillRect(0, H - 12, W, 5);
+
+  // Subtle dashed center divider
+  ctx.fillStyle = 'rgba(255,255,255,0.52)';
+  for (let x = 16; x < W; x += 64) {
+    ctx.fillRect(x, H / 2 - 2, 26, 4);
+  }
+
+  // Directional chevrons `>>>` every 256 px
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const cx of [120, 376]) {
+    for (const dx of [-18, 0, 18]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + dx - 10, H * 0.34);
+      ctx.lineTo(cx + dx + 6, H * 0.5);
+      ctx.lineTo(cx + dx - 10, H * 0.66);
+      ctx.stroke();
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/**
  * Paved Hong Kong estate courtyard plaza tile texture.
  */
 function createCourtyardGroundTexture(): THREE.CanvasTexture {
@@ -380,6 +609,216 @@ function buildPerimeterWallMesh(
   mesh.castShadow = castShadow;
   mesh.receiveShadow = true;
   return mesh;
+}
+
+/**
+ * Builds a flat horizontal polygon cap at elevation zElev (meters) with optional cutout holes.
+ * Mapping: shape.x = xM - CX_M, shape.y = -(yM - CY_M) -> rotated -PI/2 around X gives world (xM-CX_M, zElev, yM-CY_M).
+ */
+function buildHoledCapMesh(
+  outerPtsM: Pt2M[],
+  holePolysM: Pt2M[][],
+  zElev: number,
+  mat: THREE.Material,
+  uvScale = 1,
+  castShadow = false
+): THREE.Mesh {
+  const toShapePts = (pts: Pt2M[]) =>
+    pts.map(([xM, yM]) => new THREE.Vector2(xM - CX_M, -(yM - CY_M)));
+  const area2D = (pts: THREE.Vector2[]) => {
+    let a = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % pts.length];
+      a += p1.x * p2.y - p2.x * p1.y;
+    }
+    return a * 0.5;
+  };
+
+  const outerVec = toShapePts(outerPtsM);
+  if (area2D(outerVec) < 0) outerVec.reverse();
+  const shape = new THREE.Shape(outerVec);
+
+  for (const hPoly of holePolysM) {
+    const hv = toShapePts(hPoly);
+    if (area2D(hv) > 0) hv.reverse(); // opposite winding for holes
+    shape.holes.push(new THREE.Path(hv));
+  }
+
+  const geom = new THREE.ShapeGeometry(shape);
+  if (uvScale !== 1) {
+    const uvAttr = geom.getAttribute('uv');
+    for (let i = 0; i < uvAttr.count; i++) {
+      uvAttr.setXY(i, uvAttr.getX(i) * uvScale, uvAttr.getY(i) * uvScale);
+    }
+    uvAttr.needsUpdate = true;
+  }
+  const mesh = new THREE.Mesh(geom, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = zElev;
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+/**
+ * Builds a flat continuous ribbon mesh along a 2D [xM, yM] centerline (for the Jogging Track).
+ */
+function buildTrackRibbonMesh(
+  ptsM: Pt2M[],
+  widthM: number,
+  zElev: number,
+  mat: THREE.Material,
+  repeatLenM = 8.0
+): THREE.Mesh {
+  const halfW = widthM * 0.5;
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+
+  let distAcc = 0;
+  for (let i = 0; i < ptsM.length; i++) {
+    const prev = ptsM[Math.max(0, i - 1)];
+    const curr = ptsM[i];
+    const next = ptsM[Math.min(ptsM.length - 1, i + 1)];
+    if (i > 0) {
+      distAcc += Math.hypot(curr[0] - prev[0], curr[1] - prev[1]);
+    }
+    let tx = next[0] - prev[0];
+    let ty = next[1] - prev[1];
+    const tlen = Math.hypot(tx, ty) || 1;
+    tx /= tlen;
+    ty /= tlen;
+    const nx = -ty;
+    const ny = tx;
+
+    const l = p2w(curr[0] + nx * halfW, curr[1] + ny * halfW, zElev);
+    const r = p2w(curr[0] - nx * halfW, curr[1] - ny * halfW, zElev);
+    positions.push(l.x, l.y, l.z, r.x, r.y, r.z);
+    normals.push(0, 1, 0, 0, 1, 0);
+    const u = distAcc / repeatLenM;
+    uvs.push(u, 0, u, 1);
+
+    if (i < ptsM.length - 1) {
+      const base = i * 2;
+      indices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+    }
+  }
+
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geom.setIndex(indices);
+  const mesh = new THREE.Mesh(geom, mat);
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+/**
+ * Builds a thickened curved safety parapet wall around a closed [xM, yM] polygon rim.
+ */
+function buildParapetRing(
+  ptsM: Pt2M[],
+  zBottom: number,
+  zTop: number,
+  thicknessM: number,
+  wallMat: THREE.Material,
+  copingMat: THREE.Material,
+  parent: THREE.Group,
+  shadowCasters?: THREE.Mesh[]
+): void {
+  const h = zTop - zBottom;
+  const wallH = Math.max(0.1, h - 0.12);
+  for (let i = 0; i < ptsM.length; i++) {
+    const [x1, y1] = ptsM[i];
+    const [x2, y2] = ptsM[(i + 1) % ptsM.length];
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.08) continue;
+    const cx = (x1 + x2) * 0.5;
+    const cy = (y1 + y2) * 0.5;
+    const rot = -Math.atan2(dy, dx);
+
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(len + thicknessM * 0.7, wallH, thicknessM), wallMat);
+    wall.position.copy(p2w(cx, cy, zBottom + wallH * 0.5));
+    wall.rotation.y = rot;
+    wall.castShadow = true;
+    wall.receiveShadow = true;
+    parent.add(wall);
+
+    const cap = new THREE.Mesh(new THREE.BoxGeometry(len + thicknessM * 0.8, 0.12, thicknessM + 0.1), copingMat);
+    cap.position.copy(p2w(cx, cy, zBottom + wallH + 0.06));
+    cap.rotation.y = rot;
+    cap.castShadow = true;
+    cap.receiveShadow = true;
+    parent.add(cap);
+    shadowCasters?.push(wall, cap);
+  }
+}
+
+/**
+ * Scales a polygon slightly inward toward its centroid (for inset lit 1/F colonnade lobby cores).
+ */
+function scalePolyInward(pts: Pt2M[], factor = 0.84): Pt2M[] {
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  return pts.map(([x, y]) => [cx + (x - cx) * factor, cy + (y - cy) * factor] as const);
+}
+
+/**
+ * Adds a compact stylized timber shade pergola (PE 蔭棚) sitting on the raised podium deck.
+ */
+function addTimberPergola(
+  parent: THREE.Group,
+  cx: number,
+  cy: number,
+  baseZ: number,
+  width: number,
+  depth: number,
+  rotRad: number,
+  postMat: THREE.Material,
+  slatMat: THREE.Material,
+  shadowCasters?: THREE.Mesh[]
+): void {
+  const grp = new THREE.Group();
+  grp.position.copy(p2w(cx, cy, baseZ));
+  grp.rotation.y = -rotRad;
+
+  const h = 2.85;
+  const pxOff = width * 0.5 - 0.16;
+  const pzOff = depth * 0.5 - 0.16;
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, h, 0.18), postMat);
+      post.position.set(sx * pxOff, h * 0.5, sz * pzOff);
+      post.castShadow = true;
+      post.receiveShadow = true;
+      grp.add(post);
+      shadowCasters?.push(post);
+    }
+  }
+  // Perimeter fascia beams
+  for (const sz of [-1, 1]) {
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(width + 0.35, 0.22, 0.18), postMat);
+    beam.position.set(0, h, sz * pzOff);
+    beam.castShadow = true;
+    grp.add(beam);
+  }
+  // Spaced warm cedar overhead roof louvers
+  const slatCount = Math.max(5, Math.floor(width / 0.55));
+  for (let i = 0; i < slatCount; i++) {
+    const x = -width * 0.5 + (i / (slatCount - 1)) * width;
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, depth + 0.3), slatMat);
+    slat.position.set(x, h + 0.12, 0);
+    slat.castShadow = true;
+    slat.receiveShadow = true;
+    grp.add(slat);
+    shadowCasters?.push(slat);
+  }
+  parent.add(grp);
 }
 
 /**
@@ -508,8 +947,20 @@ export function buildWuiHeiSiteContext(
 
   const hosFacadeTex = createHosFacadeTexture();
   const hosPodiumTex = createHosPodiumTexture();
+  const streetArcadeTex = createStreetArcadeTexture();
+  const timberLouverTex = createTimberLouverTexture();
+  const lobbyColonnadeTex = createLobbyColonnadeTexture();
+  const joggingTrackTex = createJoggingTrackTexture();
   const courtyardTex = createCourtyardGroundTexture();
-  disposables.push(hosFacadeTex, hosPodiumTex, courtyardTex);
+  disposables.push(
+    hosFacadeTex,
+    hosPodiumTex,
+    streetArcadeTex,
+    timberLouverTex,
+    lobbyColonnadeTex,
+    joggingTrackTex,
+    courtyardTex
+  );
 
   const hosFacadeMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_hos_facade',
@@ -525,6 +976,106 @@ export function buildWuiHeiSiteContext(
     metalness: 0.08,
     side: THREE.DoubleSide,
   });
+  const streetArcadeMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_street_arcade',
+    map: streetArcadeTex,
+    roughness: 0.68,
+    metalness: 0.12,
+    side: THREE.DoubleSide,
+  });
+  const timberLouverMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_timber_louver',
+    map: timberLouverTex,
+    roughness: 0.74,
+    metalness: 0.12,
+    side: THREE.DoubleSide,
+  });
+  const lobbyMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_lobby_colonnade',
+    map: lobbyColonnadeTex,
+    roughness: 0.56,
+    metalness: 0.1,
+    emissive: '#3d2c19',
+    emissiveIntensity: 0.25,
+    side: THREE.DoubleSide,
+  });
+  const joggingTrackMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_jogging_track',
+    map: joggingTrackTex,
+    roughness: 0.85,
+    metalness: 0.02,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    polygonOffsetUnits: -3,
+  });
+  const voidWallMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_void_wall',
+    color: '#b8b2a7',
+    roughness: 0.88,
+    side: THREE.DoubleSide,
+  });
+  const parapetCreamMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_parapet_cream',
+    color: '#ded8cc',
+    roughness: 0.78,
+    metalness: 0.04,
+  });
+  const playPeachMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_play_peach',
+    color: '#de9a6d',
+    roughness: 0.88,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const playCreamMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_play_cream',
+    color: '#f1e3ce',
+    roughness: 0.88,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+  });
+  const pergolaPostMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_pergola_post',
+    color: '#46382f',
+    roughness: 0.72,
+    metalness: 0.18,
+  });
+  const pergolaSlatMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_pergola_slat',
+    color: '#9c6e49',
+    roughness: 0.8,
+  });
+  const foliageMats = [
+    new THREE.MeshStandardMaterial({ name: 'mat_ext_foliage_0', color: '#4c753e', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ name: 'mat_ext_foliage_1', color: '#618f47', roughness: 0.9 }),
+    new THREE.MeshStandardMaterial({ name: 'mat_ext_foliage_2', color: '#3b6132', roughness: 0.92 }),
+  ];
+  const greenRoofMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ext_green_roof',
+    color: '#73984a',
+    roughness: 0.96,
+  });
+  const playAccentCoral = new THREE.MeshStandardMaterial({ name: 'mat_ext_play_coral', color: '#d96b43', roughness: 0.65 });
+  const playAccentTeal = new THREE.MeshStandardMaterial({ name: 'mat_ext_play_teal', color: '#3e92a3', roughness: 0.65 });
+  const playAccentYellow = new THREE.MeshStandardMaterial({ name: 'mat_ext_play_yellow', color: '#e5b248', roughness: 0.65 });
+  disposables.push(
+    streetArcadeMat,
+    timberLouverMat,
+    lobbyMat,
+    joggingTrackMat,
+    voidWallMat,
+    parapetCreamMat,
+    playPeachMat,
+    playCreamMat,
+    pergolaPostMat,
+    pergolaSlatMat,
+    greenRoofMat,
+    playAccentCoral,
+    playAccentTeal,
+    playAccentYellow,
+    ...foliageMats
+  );
   const facadeCreamMat = new THREE.MeshStandardMaterial({
     name: 'mat_ext_facade_cream',
     color: '#ece4d7',
@@ -640,11 +1191,37 @@ export function buildWuiHeiSiteContext(
   const FACADE_TILE_H = 11.0; // 4 × 2.75 m storeys
 
   // =========================================================================
-  // 1. 1/F PODIUM & TRANSFER CANOPY APRON (Outer Brochure p.19 outline, G/F-1/F ONLY)
+  // 1. 1/F OPEN COLONNADE & TRANSFER CANOPY (Under Block A & Block B)
   // =========================================================================
   for (const podPoly of [BLOCK_A_PODIUM_POLY, BLOCK_B_PODIUM_POLY]) {
-    addBuildingVolume(group, podPoly, E.street, E.podiumColonnadeTop, hosPodiumMat, roofMat, 14.0, 11.3, E.street, false, shadowCasterMeshes);
-    addBuildingVolume(group, podPoly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop, false, shadowCasterMeshes);
+    // Inset warm-lit 1/F glazed lift-lobby core sitting atop the raised podium deck
+    const corePoly = scalePolyInward(podPoly, 0.84);
+    addBuildingVolume(group, corePoly, E.podiumDeck, E.podiumColonnadeTop, lobbyMat, roofMat, 10.0, 5.4, E.podiumDeck, false, shadowCasterMeshes);
+
+    // Perimeter colonnade columns supporting the overhanging Transfer Structure deck
+    const colGeom = new THREE.BoxGeometry(0.76, E.podiumColonnadeTop - E.podiumDeck, 0.76);
+    for (let i = 0; i < podPoly.length; i++) {
+      const [x1, y1] = podPoly[i];
+      const [x2, y2] = podPoly[(i + 1) % podPoly.length];
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const count = Math.max(1, Math.floor(len / 6.5));
+      for (let k = 0; k < count; k++) {
+        const t = k / count;
+        const cx = x1 + (x2 - x1) * t;
+        const cy = y1 + (y2 - y1) * t;
+        const col = new THREE.Mesh(colGeom, parapetCreamMat);
+        col.position.copy(p2w(cx, cy, (E.podiumDeck + E.podiumColonnadeTop) * 0.5));
+        col.castShadow = true;
+        col.receiveShadow = true;
+        group.add(col);
+        shadowCasterMeshes.push(col);
+      }
+    }
+
+    // Solid G/F structural plinth below the podium deck
+    addBuildingVolume(group, podPoly, E.street, E.podiumDeck, streetArcadeMat, roofMat, 18.0, 5.9, E.street, false, shadowCasterMeshes);
+    // Transfer Structure dark louver band + soffit underside cap
+    addBuildingVolume(group, podPoly, E.podiumColonnadeTop, E.transferTop2F, facadeDarkMat, roofMat, 8.0, 1.0, E.podiumColonnadeTop, true, shadowCasterMeshes);
     // Subtle 0.35 m canopy parapet lip around outer 1/F flat roof edge (wall ring only)
     const parapetLip = buildPerimeterWallMesh(podPoly, E.transferTop2F, E.transferTop2F + 0.35, facadeCreamMat, 8.0, 1.0, E.transferTop2F, false, true);
     group.add(parapetLip);
@@ -708,76 +1285,272 @@ export function buildWuiHeiSiteContext(
   addRoofPlants(group, BLOCK_B_ROOF_PLANTS, E.roofSlab, facadeCreamMat, facadeDarkMat, shadowCasterMeshes);
 
   // =========================================================================
-  // 6. COURTYARD RETAIL BLOCK, LANDSCAPED PLAZA, ROADS & KAM TIN HORIZON
+  // 6. RAISED 1/F LEISURE PODIUM, VOIDS, RETAIL GREEN ROOF & LANDSCAPED GARDENS
   // =========================================================================
+  // 6a. Sculpted Raised Podium Deck Top (Z = -11.8 m) with 2 open-air cutout voids
+  const podiumDeckTop = buildHoledCapMesh(
+    PODIUM_DECK_OUTER_POLY,
+    [PODIUM_EVA_VOID_POLY, PODIUM_CARPARK_VOID_POLY],
+    E.podiumDeck,
+    courtyardMat,
+    0.045,
+    true
+  );
+  group.add(podiumDeckTop);
+  shadowCasterMeshes.push(podiumDeckTop);
+
+  // Outer G/F street-level arcade skirt wall (lit Wet Market / Retail frontage along Kam Yee Rd)
+  const outerSkirt = buildPerimeterWallMesh(
+    PODIUM_DECK_OUTER_POLY,
+    E.street,
+    E.podiumDeck,
+    streetArcadeMat,
+    22.0,
+    5.9,
+    E.street,
+    true,
+    true
+  );
+  group.add(outerSkirt);
+  shadowCasterMeshes.push(outerSkirt);
+
+  // Outer podium deck safety parapet (1.05 m tall, cream + charcoal coping)
+  buildParapetRing(
+    PODIUM_DECK_OUTER_POLY,
+    E.podiumDeck,
+    E.podiumDeck + 1.05,
+    0.28,
+    parapetCreamMat,
+    facadeDarkMat,
+    group,
+    shadowCasterMeshes
+  );
+
+  // Inner shaft walls + sleek curved safety parapets around BOTH open-air voids
+  for (const voidPoly of [PODIUM_EVA_VOID_POLY, PODIUM_CARPARK_VOID_POLY]) {
+    const shaftWall = buildPerimeterWallMesh(
+      voidPoly,
+      E.street,
+      E.podiumDeck,
+      voidWallMat,
+      10.0,
+      5.9,
+      E.street,
+      true,
+      true
+    );
+    group.add(shaftWall);
+    shadowCasterMeshes.push(shaftWall);
+
+    buildParapetRing(
+      voidPoly,
+      E.podiumDeck,
+      E.podiumDeck + 1.18,
+      0.34,
+      parapetCreamMat,
+      facadeDarkMat,
+      group,
+      shadowCasterMeshes
+    );
+  }
+
+  // Sunken G/F EVA / Carpark road apron visible inside both voids
+  for (const rPoly of SUNKEN_EVA_ROAD_POLYS) {
+    group.add(buildFlatCapMesh(rPoly, E.street + 0.08, roadMat));
+  }
+  // Vehicular Run In/Out dark arched underpass recess on Kam Yee Road beneath podium bridge
+  const [archX, archY] = PODIUM_VEHICULAR_ARCH_M;
+  const archW = 10.6;
+  const archH = 4.9;
+  const archGroup = new THREE.Group();
+  archGroup.position.copy(p2w(archX, archY, E.street));
+  // Align tangent with Kam Yee Road direction
+  const kamDx = KAM_YEE_ROAD_POLY[1][0] - KAM_YEE_ROAD_POLY[0][0];
+  const kamDy = KAM_YEE_ROAD_POLY[1][1] - KAM_YEE_ROAD_POLY[0][1];
+  archGroup.rotation.y = -Math.atan2(kamDy, kamDx);
+  const darkRecess = new THREE.Mesh(
+    new THREE.BoxGeometry(archW, archH, 1.4),
+    new THREE.MeshStandardMaterial({ color: '#333942', roughness: 0.92 })
+  );
+  darkRecess.position.set(0, archH * 0.5, 0.25);
+  archGroup.add(darkRecess);
+  const archTrimTop = new THREE.Mesh(new THREE.BoxGeometry(archW + 1.2, 0.45, 1.7), terracottaMat);
+  archTrimTop.position.set(0, archH + 0.22, 0.2);
+  archGroup.add(archTrimTop);
+  for (const sx of [-1, 1]) {
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.65, archH + 0.45, 1.65), terracottaMat);
+    pier.position.set(sx * (archW * 0.5 + 0.3), (archH + 0.45) * 0.5, 0.2);
+    archGroup.add(pier);
+  }
+  group.add(archGroup);
+  // Subtle descending carpark ramp inside Block B carpark void
+  const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.24, 14.0), roadMat);
+  rampMesh.position.copy(p2w(archX + 6.0, archY - 12.0, E.street + 0.4));
+  rampMesh.rotation.y = -Math.atan2(kamDy, kamDx);
+  rampMesh.rotation.x = 0.09;
+  group.add(rampMesh);
+
+  // 6b. Courtyard Retail / Wet Market Block (lit G/F + timber louver upper + 5 Green Roof trays)
   addBuildingVolume(
     group,
     COURTYARD_RETAIL_POLY,
     E.street,
-    E.courtyardBlockTop,
-    hosPodiumMat,
+    E.podiumDeck,
+    streetArcadeMat,
     roofMat,
-    14.0,
-    9.5,
+    18.0,
+    5.9,
     E.street,
     false,
     shadowCasterMeshes
   );
-  // Dark charcoal parapet coping around retail block roof
   addBuildingVolume(
     group,
     COURTYARD_RETAIL_POLY,
+    E.podiumDeck,
     E.courtyardBlockTop,
-    E.courtyardBlockTop + 0.45,
-    facadeDarkMat,
+    timberLouverMat,
     roofMat,
     10.0,
-    0.5,
-    E.courtyardBlockTop,
+    3.6,
+    E.podiumDeck,
     false,
     shadowCasterMeshes
   );
-  // Subtle rooftop skylight / planter frames on courtyard retail roof (Page 19, shifted +2.21, -0.61)
-  const retailRot = -Math.atan2(47.43 - 31.07, 39.42 - 7.35);
-  for (const offset of [-10.0, 0.0, 10.0]) {
-    const ux = Math.cos(-retailRot);
-    const uy = Math.sin(-retailRot);
-    const sx = 27.95 + ux * offset;
-    const sy = 30.3 + uy * offset;
-    const pad = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.5, 11.5), lawnMat);
-    pad.position.copy(p2w(sx, sy, E.courtyardBlockTop + 0.48));
-    pad.rotation.y = retailRot;
-    group.add(pad);
+  buildParapetRing(
+    COURTYARD_RETAIL_POLY,
+    E.courtyardBlockTop,
+    E.courtyardBlockTop + 0.55,
+    0.32,
+    facadeDarkMat,
+    parapetCreamMat,
+    group,
+    shadowCasterMeshes
+  );
+  // 5 recessed modular Green Roof trays matching Brochure Page 19 & Miniature Models
+  for (const gb of RETAIL_GREEN_ROOF_BEDS) {
+    const curb = buildPerimeterWallMesh(gb, E.courtyardBlockTop, E.courtyardBlockTop + 0.24, parapetCreamMat, 4, 1, E.courtyardBlockTop, true, false);
+    const turf = buildFlatCapMesh(gb, E.courtyardBlockTop + 0.22, greenRoofMat, 1, false);
+    group.add(curb, turf);
+  }
+  // Staircase roof hood protruding north of retail block
+  addBuildingVolume(
+    group,
+    RETAIL_STAIR_HOOD_POLY,
+    E.podiumDeck,
+    E.courtyardBlockTop + 1.0,
+    facadeCreamMat,
+    roofMat,
+    6.0,
+    4.6,
+    E.podiumDeck,
+    false,
+    shadowCasterMeshes
+  );
+
+  // 6c. Vivid Sky-Blue Curved Jogging Track (緩跑徑) across raised podium deck
+  for (const trackPath of PODIUM_JOGGING_TRACK_PATHS) {
+    group.add(buildTrackRibbonMesh(trackPath, 2.05, E.podiumDeck + 0.07, joggingTrackMat, 8.5));
   }
 
-  // Site lot courtyard apron
-  group.add(buildFlatCapMesh(SITE_LOT_POLY, E.street + 0.05, courtyardMat, 0.05));
+  // 6d. Central Children's / Common Play Area + Block B East Garden Play Plaza
+  group.add(buildFlatCapMesh(PODIUM_PLAY_AREA_POLY, E.podiumDeck + 0.06, playPeachMat));
+  group.add(buildFlatCapMesh(PODIUM_PLAY_INNER_POLY, E.podiumDeck + 0.08, playCreamMat));
+  group.add(buildFlatCapMesh(PODIUM_EAST_PLAY_AREA_POLY, E.podiumDeck + 0.06, playPeachMat));
 
-  // Landscaped lawn planters
-  for (const planter of COURTYARD_PLANTERS) {
-    group.add(buildFlatCapMesh(planter, E.street + 0.14, lawnMat));
+  // Stylized colorful play equipment at central Common Play Area center
+  const playCx = PODIUM_PLAY_INNER_POLY.reduce((s, p) => s + p[0], 0) / PODIUM_PLAY_INNER_POLY.length;
+  const playCy = PODIUM_PLAY_INNER_POLY.reduce((s, p) => s + p[1], 0) / PODIUM_PLAY_INNER_POLY.length;
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 1.4), pergolaSlatMat);
+  tower.position.copy(p2w(playCx, playCy, E.podiumDeck + 1.18));
+  tower.castShadow = true;
+  group.add(tower);
+  const towerRoof = new THREE.Mesh(new THREE.ConeGeometry(1.3, 1.0, 4), playAccentCoral);
+  towerRoof.position.copy(p2w(playCx, playCy, E.podiumDeck + 2.75));
+  towerRoof.rotation.y = Math.PI * 0.25;
+  towerRoof.castShadow = true;
+  group.add(towerRoof);
+  const slide = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.16, 2.3), playAccentYellow);
+  slide.position.copy(p2w(playCx + 0.4, playCy + 1.4, E.podiumDeck + 0.85));
+  slide.rotation.x = 0.55;
+  slide.castShadow = true;
+  group.add(slide);
+  const climbArch = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.12, 8, 18, Math.PI), playAccentTeal);
+  climbArch.position.copy(p2w(playCx - 1.9, playCy - 0.8, E.podiumDeck + 0.08));
+  climbArch.castShadow = true;
+  group.add(climbArch);
+  shadowCasterMeshes.push(tower, towerRoof, slide, climbArch);
+
+  // Park benches flanking the central play area
+  const benchOffsets: Array<[number, number, number]> = [
+    [-2.8, 2.2, 0.3],
+    [2.6, 2.1, -0.4],
+    [2.8, -2.0, 1.2],
+  ];
+  for (const [bx, by, brot] of benchOffsets) {
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.45, 0.5), pergolaSlatMat);
+    bench.position.copy(p2w(playCx + bx, playCy + by, E.podiumDeck + 0.3));
+    bench.rotation.y = brot;
+    bench.castShadow = true;
+    bench.receiveShadow = true;
+    group.add(bench);
   }
 
-  // Stylized courtyard trees (trunk + spherical foliage crown)
-  const trunkGeom = new THREE.CylinderGeometry(0.18, 0.28, 1.0, 7);
+  // 6e. Raised Green Lawn Mounds with Concrete Planter Curbs
+  for (const bed of PODIUM_LAWN_BEDS) {
+    const curb = buildPerimeterWallMesh(bed, E.podiumDeck, E.podiumDeck + 0.3, parapetCreamMat, 6.0, 0.4, E.podiumDeck, true, false);
+    const turf = buildFlatCapMesh(bed, E.podiumDeck + 0.28, lawnMat, 1, false);
+    group.add(curb, turf);
+  }
+
+  // 6f. Timber Shade Pergolas (PE 蔭棚)
+  for (const pg of PODIUM_PERGOLAS) {
+    addTimberPergola(
+      group,
+      pg.centerX,
+      pg.centerY,
+      E.podiumDeck + 0.05,
+      pg.width,
+      pg.depth,
+      pg.rotRad,
+      pergolaPostMat,
+      pergolaSlatMat,
+      shadowCasterMeshes
+    );
+  }
+
+  // 6g. Multi-Tone Lush Trees & Low Shrubs strictly on the raised 1/F podium deck
+  const trunkGeom = new THREE.CylinderGeometry(0.17, 0.27, 1.0, 7);
   const crownGeom = new THREE.IcosahedronGeometry(1.0, 1);
-  for (const [tx, ty, th, cr] of COURTYARD_TREES) {
-    const trunkH = th * 0.48;
+  for (const [tx, ty, th, cr, variant] of PODIUM_TREES) {
+    const mat = foliageMats[variant % foliageMats.length];
+    const trunkH = th * 0.45;
+    const baseZ = E.podiumDeck + 0.16;
     const trunk = new THREE.Mesh(trunkGeom, treeTrunkMat);
     trunk.scale.set(1, trunkH, 1);
-    trunk.position.copy(p2w(tx, ty, E.street + 0.1 + trunkH * 0.5));
+    trunk.position.copy(p2w(tx, ty, baseZ + trunkH * 0.5));
     trunk.castShadow = true;
     trunk.receiveShadow = true;
     group.add(trunk);
 
-    const crown = new THREE.Mesh(crownGeom, treeFoliageMat);
-    crown.scale.set(cr, cr * 0.85, cr);
-    crown.position.copy(p2w(tx, ty, E.street + 0.1 + trunkH + cr * 0.5));
+    const crown = new THREE.Mesh(crownGeom, mat);
+    crown.scale.set(cr, cr * 0.82, cr);
+    crown.position.copy(p2w(tx, ty, baseZ + trunkH + cr * 0.48));
     crown.castShadow = true;
     crown.receiveShadow = true;
     group.add(crown);
-    shadowCasterMeshes.push(trunk, crown);
+
+    // Subtle secondary lower foliage cluster for natural silhouette
+    const shrub = new THREE.Mesh(crownGeom, foliageMats[(variant + 1) % foliageMats.length]);
+    shrub.scale.set(cr * 0.48, cr * 0.36, cr * 0.48);
+    shrub.position.copy(p2w(tx + cr * 0.42, ty - cr * 0.25, baseZ + cr * 0.28));
+    shrub.castShadow = true;
+    group.add(shrub);
+    shadowCasterMeshes.push(trunk, crown, shrub);
   }
+
+  // Street-level site lot apron underneath/around podium
+  group.add(buildFlatCapMesh(SITE_LOT_POLY, E.street + 0.04, courtyardMat, 0.05));
 
   // Kam Yee Road (south) & Ho Pui Channel (north)
   group.add(buildFlatCapMesh(KAM_YEE_ROAD_POLY, E.street + 0.02, roadMat));

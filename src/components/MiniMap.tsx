@@ -36,8 +36,8 @@ export const MiniMap: React.FC<MiniMapProps> = ({ planId, pose, onTeleport }) =>
   return (
     <div className="rounded-xl border border-slate-700/70 bg-slate-900/80 p-2.5 shadow-2xl backdrop-blur-md">
       <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-        <span>Mini-Map ({plan.shortLabel})</span>
-        <span className="text-amber-400">N ↖</span>
+        <span>平面導覽圖（{plan.shortLabel}）</span>
+        <span className="text-amber-400">北 ↖</span>
       </div>
       <svg
         width={W}

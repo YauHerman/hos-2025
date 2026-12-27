@@ -89,7 +89,7 @@ export const TouchWalkControls: React.FC<TouchWalkControlsProps> = ({ onMove }) 
             ? 'border-amber-400/70 bg-slate-900/75 shadow-[0_0_20px_rgba(245,158,11,0.22)]'
             : 'border-slate-600/60 bg-slate-900/55 shadow-xl'
         }`}
-        aria-label="Virtual movement joystick"
+        aria-label="虛擬移動搖桿"
       >
         {/* Subtle inner ring */}
         <div className="pointer-events-none absolute inset-3 rounded-full border border-slate-500/25" />
@@ -115,7 +115,7 @@ export const TouchWalkControls: React.FC<TouchWalkControlsProps> = ({ onMove }) 
         </div>
       </div>
       <span className="rounded-full bg-slate-900/75 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-slate-300 backdrop-blur">
-        Drag to Walk
+        拖曳移動
       </span>
     </div>
   );

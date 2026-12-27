@@ -63,11 +63,11 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   // Title Header Bar
   svgParts.push(`
     <g transform="translate(80, 72)">
-      <text x="0" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="800" fill="#0f172a" letter-spacing="0.4">
-        WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — ${plan.shortLabel.toUpperCase()}
+      <text x="0" y="34" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="33" font-weight="800" fill="#0f172a" letter-spacing="0.4">
+        匯熙苑 · A座 4樓 15室 — ${plan.shortLabel}
       </text>
-      <text x="0" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#475569">
-        ${plan.subtitle} · Base Envelope: HOS 2025 Booklet Page 6 · Clear Ceiling: 2,550 mm
+      <text x="0" y="68" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="18.5" font-weight="500" fill="#475569">
+        ${plan.subtitle} · 原圖結構依據：居屋 2025 售樓簡介第 6 頁 · 淨樓底高度：2,550 mm
       </text>
       <line x1="0" y1="88" x2="1520" y2="88" stroke="#cbd5e1" stroke-width="1.5"/>
     </g>
@@ -75,10 +75,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
 
   // Context Labels
   svgParts.push(`
-    <text x="${px(-170)}" y="${py(1450)}" transform="rotate(-90 ${px(-170)} ${py(1450)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#94a3b8" letter-spacing="2.5" text-anchor="middle">PUBLIC CORRIDOR 公共走廊</text>
-    <text x="${px(3200)}" y="${py(-460)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">ELEC. METER ROOM 電錶房 &amp; LIFT LOBBY</text>
-    <text x="${px(1050)}" y="${py(6550)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">FLAT 16 (ADJACENT UNIT)</text>
-    <text x="${px(4300)}" y="${py(5850)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">RE-ENTRANT / LIGHTWELL 通風井</text>
+    <text x="${px(-170)}" y="${py(1450)}" transform="rotate(-90 ${px(-170)} ${py(1450)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="16" font-weight="600" fill="#94a3b8" letter-spacing="2.5" text-anchor="middle">公共走廊</text>
+    <text x="${px(3200)}" y="${py(-460)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">電錶房及升降機大堂</text>
+    <text x="${px(1050)}" y="${py(6550)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">16室（毗鄰單位）</text>
+    <text x="${px(4300)}" y="${py(5850)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15" font-weight="600" fill="#94a3b8" letter-spacing="2" text-anchor="middle">通風井</text>
   `);
 
   // 1. ROOM FLOOR FILLS
@@ -113,7 +113,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(305)}" y1="${py(420)}" x2="${px(305)}" y2="${py(2280)}" stroke="#94a3b8" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(455)}" y="${py(1350)}" transform="rotate(-90 ${px(455)} ${py(1350)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">SHOE / DISPLAY CABINET</text>`
+      `<text x="${px(455)}" y="${py(1350)}" transform="rotate(-90 ${px(455)} ${py(1350)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">鞋櫃／飾櫃</text>`
     );
 
     // 2b. Living/Dining (Plan B: open 3-door hub + sofa shifted left)
@@ -124,7 +124,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(2050)}" y="${py(255)}" width="${sc(1900)}" height="${sc(175)}" fill="#d4ccc0" stroke="#475569" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<text x="${px(3000)}" y="${py(740)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">SOFA (1900×770)</text>`
+      `<text x="${px(3000)}" y="${py(740)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">梳化（1900×770）</text>`
     );
 
     svgParts.push(
@@ -140,7 +140,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(2480)}" y="${py(2605)}" width="${sc(1200)}" height="${sc(50)}" fill="#0f172a"/>`
     );
     svgParts.push(
-      `<text x="${px(3105)}" y="${py(2485)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">TV &amp; CONSOLE (1690×375)</text>`
+      `<text x="${px(3105)}" y="${py(2485)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">電視及電視櫃（1690×375）</text>`
     );
 
     svgParts.push(
@@ -153,7 +153,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(950)}" y="${py(1450)}" width="${sc(720)}" height="${sc(550)}" rx="4" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<text x="${px(1310)}" y="${py(1745)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">DINING</text>`
+      `<text x="${px(1310)}" y="${py(1745)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">餐枱</text>`
     );
 
     // 2d. BEDROOM 3 (Plan B: 1220×1980 bed along upper windows + wardrobe + alcove cabinet)
@@ -167,7 +167,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(5185)}" y1="${py(255)}" x2="${px(4630)}" y2="${py(855)}" stroke="#cbd5e1" stroke-width="1.1"/>`
     );
     svgParts.push(
-      `<text x="${px(4908)}" y="${py(560)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE</text>`
+      `<text x="${px(4908)}" y="${py(560)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">衣櫃</text>`
     );
     svgParts.push(
       `<rect x="${px(5195)}" y="${py(255)}" width="${sc(1220)}" height="${sc(1980)}" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>`
@@ -185,13 +185,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(5225)}" y1="${py(840)}" x2="${px(6385)}" y2="${py(840)}" stroke="#94a3b8" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<text x="${px(5805)}" y="${py(1480)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">BED (1220×1980)</text>`
+      `<text x="${px(5805)}" y="${py(1480)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">雙人床（1220×1980）</text>`
     );
     svgParts.push(
       `<rect x="${px(5765)}" y="${py(2255)}" width="${sc(640)}" height="${sc(425)}" fill="#ffffff" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>`
     );
     svgParts.push(
-      `<text x="${px(6085)}" y="${py(2480)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">CABINET</text>`
+      `<text x="${px(6085)}" y="${py(2480)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">儲物櫃</text>`
     );
 
     // 2e. BEDROOM 2 (Plan B: 910×1980 bed along lower windows + desk + 600mm hinged door vestibule)
@@ -208,13 +208,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(5535)}" y1="${py(3480)}" x2="${px(6385)}" y2="${py(3480)}" stroke="#94a3b8" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<text x="${px(5960)}" y="${py(4120)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">BED (910×1980)</text>`
+      `<text x="${px(5960)}" y="${py(4120)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">單人床（910×1980）</text>`
     );
     svgParts.push(
       `<rect x="${px(5045)}" y="${py(4000)}" width="${sc(450)}" height="${sc(760)}" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>`
     );
     svgParts.push(
-      `<text x="${px(5270)}" y="${py(4390)}" transform="rotate(-90 ${px(5270)} ${py(4390)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">DESK (450×760)</text>`
+      `<text x="${px(5270)}" y="${py(4390)}" transform="rotate(-90 ${px(5270)} ${py(4390)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">書桌（450×760）</text>`
     );
 
     // 2f. BEDROOM 1 (Plan B: Rotated 90° Vertical Bunk / Loft 760×1980 in Left Alcove Against Bath Wall)
@@ -222,13 +222,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(3550)}" y="${py(2785)}" width="${sc(520)}" height="${sc(715)}" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<text x="${px(3810)}" y="${py(3155)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE</text>`
+      `<text x="${px(3810)}" y="${py(3155)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">衣櫃</text>`
     );
     svgParts.push(
       `<rect x="${px(3550)}" y="${py(3520)}" width="${sc(520)}" height="${sc(1240)}" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>`
     );
     svgParts.push(
-      `<text x="${px(3810)}" y="${py(4150)}" transform="rotate(-90 ${px(3810)} ${py(4150)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">DESK (520×1240)</text>`
+      `<text x="${px(3810)}" y="${py(4150)}" transform="rotate(-90 ${px(3810)} ${py(4150)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">書桌（520×1240）</text>`
     );
     // 5-step Loft Ladder on east side of vertical bunk (X: 4270..4350, Y: 3920..4300)
     svgParts.push(
@@ -244,7 +244,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(3545)}" y="${py(2785)}" width="${sc(760)}" height="${sc(1980)}" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 5"/>`
     );
     svgParts.push(
-      `<text x="${px(4175)}" y="${py(3800)}" transform="rotate(-90 ${px(4175)} ${py(3800)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">LOFT BUNK (760×1980 · Z+1480)</text>`
+      `<text x="${px(4175)}" y="${py(3800)}" transform="rotate(-90 ${px(4175)} ${py(3800)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#6d28d9" text-anchor="middle">高架床（760×1980 · 高1480）</text>`
     );
   } else {
   const isPlanC = planId === 'planC';
@@ -256,7 +256,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(735)}" y1="${py(255)}" x2="${px(735)}" y2="${py(1310)}" stroke="#78350f" stroke-width="1.2"/>`
   );
   svgParts.push(
-    `<text x="${px(495)}" y="${py(780)}" transform="rotate(-90 ${px(495)} ${py(780)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#5a3e2a" text-anchor="middle">SIDEBOARD (500×1055)</text>`
+    `<text x="${px(495)}" y="${py(780)}" transform="rotate(-90 ${px(495)} ${py(780)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="700" fill="#5a3e2a" text-anchor="middle">飾櫃（500×1055）</text>`
   );
   if (isPlanC) {
     svgParts.push(
@@ -292,10 +292,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<ellipse cx="${px(505)}" cy="${py(1960)}" rx="${sc(55)}" ry="${sc(70)}" fill="#334155"/>`
   );
   svgParts.push(
-    `<text x="${px(505)}" y="${py(2210)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>`
+    `<text x="${px(505)}" y="${py(2210)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="800" fill="#0369a1" text-anchor="middle">DOGMA F12</text>`
   );
   svgParts.push(
-    `<text x="${px(505)}" y="${py(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">+160 SLIPPERS · 400 COVER</text>`
+    `<text x="${px(505)}" y="${py(2295)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#0369a1" text-anchor="middle">墊高160拖鞋位 · 400木蓋板</text>`
   );
 
   // Location A — Shoe Cabinet (Plan A: IKEA BISSA 280×620×2550, R=45 NW/SW; Plan C: Full-height 640×380×2550 aligned w/ TV cab, R=60 NW/SW)
@@ -316,10 +316,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(1900)}" y1="${py(2320)}" x2="${px(1542)}" y2="${py(2900)}" stroke="#c2a382" stroke-width="0.9"/>`
     );
     svgParts.push(
-      `<text x="${px(1720)}" y="${py(2640)}" transform="rotate(-90 ${px(1720)} ${py(2640)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">PAX SHOE</text>`
+      `<text x="${px(1720)}" y="${py(2640)}" transform="rotate(-90 ${px(1720)} ${py(2640)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="800" fill="#5a3e2a" text-anchor="middle">條子鞋櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(1795)}" y="${py(2640)}" transform="rotate(-90 ${px(1795)} ${py(2640)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">640×380 · H2550</text>`
+      `<text x="${px(1795)}" y="${py(2640)}" transform="rotate(-90 ${px(1795)} ${py(2640)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="700" fill="#78350f" text-anchor="middle">640×380 · H2550</text>`
     );
   } else {
     svgParts.push(
@@ -329,10 +329,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(1640)}" y1="${py(2385)}" x2="${px(1640)}" y2="${py(2915)}" stroke="#92400e" stroke-width="1.1"/>`
     );
     svgParts.push(
-      `<text x="${px(1750)}" y="${py(2650)}" transform="rotate(-90 ${px(1750)} ${py(2650)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="800" fill="#78350f" text-anchor="middle">SHOE CAB</text>`
+      `<text x="${px(1750)}" y="${py(2650)}" transform="rotate(-90 ${px(1750)} ${py(2650)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#78350f" text-anchor="middle">鞋櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(1818)}" y="${py(2650)}" transform="rotate(-90 ${px(1818)} ${py(2650)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">280×620 · H2550</text>`
+      `<text x="${px(1818)}" y="${py(2650)}" transform="rotate(-90 ${px(1818)} ${py(2650)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">280×620 · H2550</text>`
     );
   }
 
@@ -347,10 +347,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(830)}" y1="${py(3370)}" x2="${px(830)}" y2="${py(3970)}" stroke="#475569" stroke-width="1.1"/>`
   );
   svgParts.push(
-    `<text x="${px(555)}" y="${py(3640)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">FRIDGE (H1600)</text>`
+    `<text x="${px(555)}" y="${py(3640)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">雪櫃（高1600）</text>`
   );
   svgParts.push(
-    `<text x="${px(555)}" y="${py(3745)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">+ OH CAB (H2550)</text>`
+    `<text x="${px(555)}" y="${py(3745)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">連頂吊櫃（高2550）</text>`
   );
 
   // Location C — Small 14.5 cm Deep Cabinet flush with kitchen/bath structural wall (X: 1755..1900, Y: 3665..3995, H850)
@@ -358,7 +358,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(1755)}" y="${py(3665)}" width="${sc(145)}" height="${sc(330)}" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`
   );
   svgParts.push(
-    `<text x="${px(1827)}" y="${py(3830)}" transform="rotate(-90 ${px(1827)} ${py(3830)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">CAB 145</text>`
+    `<text x="${px(1827)}" y="${py(3830)}" transform="rotate(-90 ${px(1827)} ${py(3830)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">薄櫃 145</text>`
   );
 
   // U-Shaped Overhead Cabinets Above Kitchen Door & Bathroom Door (dashed, Z: 2070..2550)
@@ -366,13 +366,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(880)}" y="${py(3650)}" width="${sc(1020)}" height="${sc(350)}" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>`
   );
   svgParts.push(
-    `<text x="${px(1390)}" y="${py(3795)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7" font-weight="800" fill="#334155" text-anchor="middle">OH CAB (KIT DOOR)</text>`
+    `<text x="${px(1390)}" y="${py(3795)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7" font-weight="800" fill="#334155" text-anchor="middle">廚房門上吊櫃</text>`
   );
   svgParts.push(
     `<rect x="${px(1620)}" y="${py(2960)}" width="${sc(280)}" height="${sc(690)}" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>`
   );
   svgParts.push(
-    `<text x="${px(1760)}" y="${py(3305)}" transform="rotate(-90 ${px(1760)} ${py(3305)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle">OH CAB (BATH)</text>`
+    `<text x="${px(1760)}" y="${py(3305)}" transform="rotate(-90 ${px(1760)} ${py(3305)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#334155" text-anchor="middle">浴室門上吊櫃</text>`
   );
 
   // 2b. Living/Dining: IKEA TÖRNSBORG Sofa-Bed (aligned dead-on with TV at X_center=3350)
@@ -382,10 +382,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(2580 + sfx)}" y="${py(1205)}" width="${sc(1540)}" height="${sc(1000)}" rx="5" fill="#f5f0e6" fill-opacity="0.38" stroke="#b45309" stroke-width="1.6" stroke-dasharray="7 5"/>`
   );
   svgParts.push(
-    `<text x="${px(3350 + sfx)}" y="${py(1690)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED SOFA-BED</text>`
+    `<text x="${px(3350 + sfx)}" y="${py(1690)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">梳化床展開區</text>`
   );
   svgParts.push(
-    `<text x="${px(3350 + sfx)}" y="${py(1795)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">(1540×1950 · 605.861.02)</text>`
+    `<text x="${px(3350 + sfx)}" y="${py(1795)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">(1540×1950 · 605.861.02)</text>`
   );
 
   // IKEA TÖRNSBORG 2-Seat Sofa-Bed folded
@@ -405,10 +405,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(3350 + sfx)}" y1="${py(410)}" x2="${px(3350 + sfx)}" y2="${py(1205)}" stroke="#94a3b8" stroke-width="1.1"/>`
   );
   svgParts.push(
-    `<text x="${px(3350 + sfx)}" y="${py(775)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">TÖRNSBORG SOFA-BED</text>`
+    `<text x="${px(3350 + sfx)}" y="${py(775)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">TÖRNSBORG 梳化床</text>`
   );
   svgParts.push(
-    `<text x="${px(3350 + sfx)}" y="${py(885)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>`
+    `<text x="${px(3350 + sfx)}" y="${py(885)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="700" fill="#475569" text-anchor="middle">(1540×950)</text>`
   );
 
   // Samsung HW-Q950T Wireless Subwoofer (Plan A: left of sofa X=2335; Plan C: between sofa & 60×50 wardrobe X=4152)
@@ -421,7 +421,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<circle cx="${px(sbX + 105)}" cy="${py(471)}" r="${sc(60)}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>`
     );
     svgParts.push(
-      `<text x="${px(sbX + 105)}" y="${py(471)}" transform="rotate(-90 ${px(sbX + 105)} ${py(471)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">Q950T SUB</text>`
+      `<text x="${px(sbX + 105)}" y="${py(471)}" transform="rotate(-90 ${px(sbX + 105)} ${py(471)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#f8fafc" text-anchor="middle">低音炮</text>`
     );
   }
 
@@ -437,10 +437,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<circle cx="${px(4292)}" cy="${py(418)}" r="${sc(22)}" fill="#22c55e"/>`
     );
     svgParts.push(
-      `<text x="${px(4292)}" y="${py(625)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.3" font-weight="800" fill="#0f172a" text-anchor="middle">AIR PURIFIER</text>`
+      `<text x="${px(4292)}" y="${py(625)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.3" font-weight="800" fill="#0f172a" text-anchor="middle">空氣清新機</text>`
     );
     svgParts.push(
-      `<text x="${px(4292)}" y="${py(705)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="700" fill="#475569" text-anchor="middle">4 PRO</text>`
+      `<text x="${px(4292)}" y="${py(705)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="700" fill="#475569" text-anchor="middle">4 PRO</text>`
     );
   }
 
@@ -461,13 +461,13 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(1995)}" y="${py(2425)}" width="${sc(310)}" height="${sc(200)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2385)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">WALL CAB Z1600+</text>`
+      `<text x="${px(2150)}" y="${py(2385)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">掛牆櫃 高1600+</text>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2535)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP · 2 SHELVES</text>`
+      `<text x="${px(2150)}" y="${py(2535)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.4" font-weight="700" fill="#1e293b" text-anchor="middle">手提電腦 · 兩層架</text>`
     );
     svgParts.push(
-      `<text x="${px(2150)}" y="${py(2645)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · DRW</text>`
+      `<text x="${px(2150)}" y="${py(2645)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.4" font-weight="700" fill="#475569" text-anchor="middle">500×370 · 抽屜</text>`
     );
 
     // Dashed Yamaha P-125 pull-out drawer inside top section of TV cabinet (X: 2662..4018, aligned w/ sofa X=3350)
@@ -482,7 +482,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(2736)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
     );
     svgParts.push(
-      `<text x="${px(3350)}" y="${py(2400)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T + P-125 DRAWER (H660·D370)</text>`
+      `<text x="${px(3350)}" y="${py(2400)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 琴架（高660·深370）</text>`
     );
 
     // Full-height corner cabinet pocket (connected to raised TV cab)
@@ -499,10 +499,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(4020)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#b45309" stroke-width="2.6"/>`
     );
     svgParts.push(
-      `<text x="${px(3780)}" y="${py(2790)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">CORNER CAB</text>`
+      `<text x="${px(3780)}" y="${py(2790)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">轉角櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(3780)}" y="${py(2875)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">R-OPEN</text>`
+      `<text x="${px(3780)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">右側開</text>`
     );
   } else {
   // Extended TV Cabinet (X: 1900..4020, Y: 2340..2690, H400 × D350) + Full-Height Corner Cabinet (X: 3540..4020, Y: 2690..2945)
@@ -526,10 +526,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(4020)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#b45309" stroke-width="2.6"/>`
   );
   svgParts.push(
-    `<text x="${px(3780)}" y="${py(2790)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">CORNER CAB</text>`
+    `<text x="${px(3780)}" y="${py(2790)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">轉角櫃</text>`
   );
   svgParts.push(
-    `<text x="${px(3780)}" y="${py(2875)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">R-OPEN</text>`
+    `<text x="${px(3780)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#92400e" text-anchor="middle">右側開</text>`
   );
 
   // Wooden open shelf plank + Samsung HW-Q950T soundbar + Wall-mounted 55" LG CX TV
@@ -553,10 +553,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(2418)}" y="${py(2472)}" width="${sc(34)}" height="${sc(46)}" rx="2" fill="#fb7185"/>`
   );
   svgParts.push(
-    `<text x="${px(2316)}" y="${py(2420)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#0f172a" text-anchor="middle">SWITCH 2</text>`
+    `<text x="${px(2316)}" y="${py(2420)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#0f172a" text-anchor="middle">SWITCH 2</text>`
   );
   svgParts.push(
-    `<text x="${px(3348)}" y="${py(2430)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55&quot; + Q950T BAR · TV CAB (H400·D350)</text>`
+    `<text x="${px(3348)}" y="${py(2430)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T · 電視櫃（高400·深350）</text>`
   );
   } // end isPlanC TV cabinet
 
@@ -569,10 +569,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(1125 + ddx)}" y="${py(1455)}" width="${sc(800)}" height="${sc(500)}" rx="5" fill="#f3eadc" fill-opacity="0.45" stroke="#92400e" stroke-width="1.6" stroke-dasharray="7 5"/>`
   );
   svgParts.push(
-    `<text x="${px(1525 + ddx)}" y="${py(1685)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">EXTENDED</text>`
+    `<text x="${px(1525 + ddx)}" y="${py(1685)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#92400e" text-anchor="middle">展開區</text>`
   );
   svgParts.push(
-    `<text x="${px(1525 + ddx)}" y="${py(1775)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#92400e" text-anchor="middle">(800×1700)</text>`
+    `<text x="${px(1525 + ddx)}" y="${py(1775)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="700" fill="#92400e" text-anchor="middle">(800×1700)</text>`
   );
   for (const cy of [375, 915]) {
     svgParts.push(
@@ -595,10 +595,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(1525 + ddx)}" y1="${py(255)}" x2="${px(1525 + ddx)}" y2="${py(1455)}" stroke="#d6c5ad" stroke-width="1"/>`
   );
   svgParts.push(
-    `<text x="${px(1525 + ddx)}" y="${py(820)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">ÅLHULT</text>`
+    `<text x="${px(1525 + ddx)}" y="${py(820)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">ÅLHULT</text>`
   );
   svgParts.push(
-    `<text x="${px(1525 + ddx)}" y="${py(930)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>`
+    `<text x="${px(1525 + ddx)}" y="${py(930)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">(800×1200)</text>`
   );
 
   if (isPlanC) {
@@ -619,10 +619,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(4695)}" y1="${py(735)}" x2="${px(4695)}" y2="${py(755)}" stroke="#334155" stroke-width="1.2"/>`
     );
     svgParts.push(
-      `<text x="${px(4695)}" y="${py(485)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">WARDROBE</text>`
+      `<text x="${px(4695)}" y="${py(485)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">衣櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(4695)}" y="${py(575)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×500</text>`
+      `<text x="${px(4695)}" y="${py(575)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×500</text>`
     );
   } else {
   // 2c2. Custom Cabinets 1 & 2 (50cm deep, shifted west -160mm for BR3 122×190 bed, X: 4495..4995)
@@ -636,10 +636,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(4995)}" y1="${py(255)}" x2="${px(4495)}" y2="${py(935)}" stroke="#cbd5e1" stroke-width="1.1"/>`
   );
   svgParts.push(
-    `<text x="${px(4785)}" y="${py(575)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#334155" text-anchor="middle">CAB 1</text>`
+    `<text x="${px(4785)}" y="${py(575)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#334155" text-anchor="middle">1號櫃</text>`
   );
   svgParts.push(
-    `<text x="${px(4785)}" y="${py(675)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE</text>`
+    `<text x="${px(4785)}" y="${py(675)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#475569" text-anchor="middle">衣櫃</text>`
   );
   svgParts.push(
     `<rect x="${px(4495)}" y="${py(935)}" width="${sc(500)}" height="${sc(680)}" fill="#f3eadc" stroke="#57412b" stroke-width="1.8"/>`
@@ -648,20 +648,20 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(4670)}" y="${py(1105)}" width="${sc(210)}" height="${sc(330)}" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>`
   );
   svgParts.push(
-    `<text x="${px(4785)}" y="${py(1045)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" fill="#334155" text-anchor="middle">CAB 2 (H1125)</text>`
+    `<text x="${px(4785)}" y="${py(1045)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#334155" text-anchor="middle">2號櫃（高1125）</text>`
   );
   svgParts.push(
-    `<text x="${px(4775)}" y="${py(1285)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#1e293b" text-anchor="middle">LAPTOP</text>`
+    `<text x="${px(4775)}" y="${py(1285)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#1e293b" text-anchor="middle">手提電腦</text>`
   );
   svgParts.push(
-    `<text x="${px(4785)}" y="${py(1535)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="700" fill="#57412b" text-anchor="middle">GAMES / KB</text>`
+    `<text x="${px(4785)}" y="${py(1535)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#57412b" text-anchor="middle">桌遊／鍵盤</text>`
   );
   // Dashed shared Yamaha P-125 piano drawer & east KB drawer indicators
   svgParts.push(
     `<rect x="${px(4505)}" y="${py(272)}" width="${sc(295)}" height="${sc(1326)}" fill="none" stroke="#0f172a" stroke-width="1.1" stroke-dasharray="5 3"/>`
   );
   svgParts.push(
-    `<text x="${px(4550)}" y="${py(935)}" transform="rotate(-90 ${px(4550)} ${py(935)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0f172a" text-anchor="middle">YAMAHA P-125</text>`
+    `<text x="${px(4550)}" y="${py(935)}" transform="rotate(-90 ${px(4550)} ${py(935)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#0f172a" text-anchor="middle">YAMAHA P-125</text>`
   );
   } // end isPlanC Zone W vs Cab 1 & 2
 
@@ -715,10 +715,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     drawCurtainWave(5212, 262, 5212, 2154, 15, 22); // BR3 sliding-door privacy curtain
   }
   svgParts.push(
-    `<text x="${px(5805)}" y="${py(1440)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">MATTRESS (1220×1900)</text>`
+    `<text x="${px(5805)}" y="${py(1440)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">床褥（1220×1900）</text>`
   );
   svgParts.push(
-    `<text x="${px(5805)}" y="${py(1555)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">ON +350mm STORAGE FLOOR</text>`
+    `<text x="${px(5805)}" y="${py(1555)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">設於 +350mm 儲物地台</text>`
   );
 
   // 2e. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L", 910 × 1900 mm · Blush Accent)
@@ -735,7 +735,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(5575)}" y1="${py(3530)}" x2="${px(6415)}" y2="${py(3530)}" stroke="#94a3b8" stroke-width="1.2"/>`
   );
   svgParts.push(
-    `<text x="${px(5995)}" y="${py(4150)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">BED (910×1900)</text>`
+    `<text x="${px(5995)}" y="${py(4150)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">單人床（910×1900）</text>`
   );
   // Full-height 50cm deep west-facing wardrobe between north wall and BR2 bed (500 × 610 mm)
   svgParts.push(
@@ -754,10 +754,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(6030)}" y1="${py(2245)}" x2="${px(5552)}" y2="${py(2855)}" stroke="#cbd5e1" stroke-width="1.1"/>`
   );
   svgParts.push(
-    `<text x="${px(5790)}" y="${py(2515)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE</text>`
+    `<text x="${px(5790)}" y="${py(2515)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="700" fill="#475569" text-anchor="middle">衣櫃</text>`
   );
   svgParts.push(
-    `<text x="${px(5790)}" y="${py(2595)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle">(500×610)</text>`
+    `<text x="${px(5790)}" y="${py(2595)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#475569" text-anchor="middle">(500×610)</text>`
   );
 
   // 2f. BEDROOM 1 (Bunk / Loft Bed 1900 × 1060 mm: left gaming desk + 2 monitors + under-desk PC + gaming chair + right 50cm wardrobe)
@@ -783,10 +783,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(3590)}" y="${py(4485)}" width="${sc(460)}" height="${sc(220)}" rx="3" fill="#e2e8f0" fill-opacity="0.55" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="4 2"/>`
   );
   svgParts.push(
-    `<text x="${px(3820)}" y="${py(4610)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">PC</text>`
+    `<text x="${px(3820)}" y="${py(4610)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#0369a1" text-anchor="middle">PC</text>`
   );
   svgParts.push(
-    `<text x="${px(3795)}" y="${py(4180)}" transform="rotate(-90 ${px(3795)} ${py(4180)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#475569" text-anchor="middle">DESK · 2×24&quot; (H+V)</text>`
+    `<text x="${px(3795)}" y="${py(4180)}" transform="rotate(-90 ${px(3795)} ${py(4180)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.2" font-weight="800" fill="#475569" text-anchor="middle">書桌 · 雙 24吋 螢幕</text>`
   );
   // Sculpted top-down racing gaming chair facing west (-X)
   svgParts.push(
@@ -812,10 +812,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(4990)}" y="${py(4216)}" width="${sc(14)}" height="${sc(528)}" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/>`
   );
   svgParts.push(
-    `<text x="${px(5260)}" y="${py(4185)}" transform="rotate(-90 ${px(5260)} ${py(4185)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">WARDROBE (500×1050)</text>`
+    `<text x="${px(5260)}" y="${py(4185)}" transform="rotate(-90 ${px(5260)} ${py(4185)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">衣櫃（500×1050）</text>`
   );
   svgParts.push(
-    `<text x="${px(5360)}" y="${py(4185)}" transform="rotate(-90 ${px(5360)} ${py(4185)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">SLIDING DOORS</text>`
+    `<text x="${px(5360)}" y="${py(4185)}" transform="rotate(-90 ${px(5360)} ${py(4185)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">三扇趟門</text>`
   );
   // 5-step Loft Ladder shifted LEFT (X: 3555..3935, Y: 3625..3705)
   svgParts.push(
@@ -831,7 +831,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<rect x="${px(3545)}" y="${py(3705)}" width="${sc(1950)}" height="${sc(1060)}" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 5"/>`
   );
   svgParts.push(
-    `<text x="${px(4520)}" y="${py(3865)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">BUNK / LOFT BED (1900×1060 · Z+1480)</text>`
+    `<text x="${px(4520)}" y="${py(3865)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="middle">高架床（1900×1060 · 高1480）</text>`
   );
 
   // 2g. Plan A: 4 Wall-Mounted Split-Type Air Conditioners (overhead dashed symbols)
@@ -845,7 +845,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<line x1="${px(x1 + 35)}" y1="${py(ventY)}" x2="${px(x2 - 35)}" y2="${py(ventY)}" stroke="#0369a1" stroke-width="1.3"/>`
     );
     svgParts.push(
-      `<text x="${px(cx)}" y="${py(cy + 14)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">SPLIT A/C</text>`
+      `<text x="${px(cx)}" y="${py(cy + 14)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#0369a1" text-anchor="middle">分體冷氣</text>`
     );
   };
   drawSplitAC(2900, 255, 3800, 465, 425); // Living room top wall (above sofa, centered at X=3350)
@@ -934,16 +934,16 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     );
     svgParts.push(`<circle cx="${px(3145)}" cy="${py(2830)}" r="3.6" fill="#334155"/>`);
     svgParts.push(
-      `<text x="${px(3145)}" y="${py(3060)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#1e293b" text-anchor="middle">SINK / WASHER</text>`
+      `<text x="${px(3145)}" y="${py(3060)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#1e293b" text-anchor="middle">洗手盆／洗衣機</text>`
     );
     svgParts.push(
-      `<text x="${px(3145)}" y="${py(3145)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="700" fill="#475569" text-anchor="middle">(600×450 + TUBES)</text>`
+      `<text x="${px(3145)}" y="${py(3145)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.2" font-weight="700" fill="#475569" text-anchor="middle">（600×450 連喉位）</text>`
     );
     svgParts.push(
-      `<text x="${px(2322)}" y="${py(2915)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.8" font-weight="800" fill="#78350f" text-anchor="middle">UNDER-CAB</text>`
+      `<text x="${px(2322)}" y="${py(2915)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#78350f" text-anchor="middle">地台下櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(2745)}" y="${py(3090)}" transform="rotate(-90 ${px(2745)} ${py(3090)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#78350f" text-anchor="middle">UNDER-CAB</text>`
+      `<text x="${px(2745)}" y="${py(3090)}" transform="rotate(-90 ${px(2745)} ${py(3090)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.2" font-weight="800" fill="#78350f" text-anchor="middle">地台下櫃</text>`
     );
   }
 
@@ -956,7 +956,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(250)}" y="${py(4380)}" width="${sc(480)}" height="${sc(570)}" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>`
     );
     svgParts.push(
-      `<text x="${px(490)}" y="${py(4680)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">WASHER</text>`
+      `<text x="${px(490)}" y="${py(4680)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">洗衣機</text>`
     );
 
     const kc = FIXTURES.kitchenCounter;
@@ -990,10 +990,10 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(245)}" y="${py(4105)}" width="${sc(570)}" height="${sc(595)}" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>`
     );
     svgParts.push(
-      `<text x="${px(530)}" y="${py(4375)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="800" fill="#0f172a" text-anchor="middle">DISHWASHER</text>`
+      `<text x="${px(530)}" y="${py(4375)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#0f172a" text-anchor="middle">洗碗機</text>`
     );
     svgParts.push(
-      `<text x="${px(530)}" y="${py(4475)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.4" font-weight="700" fill="#475569" text-anchor="middle">UNDER COUNTER</text>`
+      `<text x="${px(530)}" y="${py(4475)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="700" fill="#475569" text-anchor="middle">檯面下嵌</text>`
     );
 
     // Location B — Single-bowl Stainless Sink + Faucet (X: 330..730, Y: 4840..5440)
@@ -1005,7 +1005,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     );
     svgParts.push(`<circle cx="${px(280)}" cy="${py(5140)}" r="4.2" fill="#0f172a"/>`);
     svgParts.push(
-      `<text x="${px(530)}" y="${py(5155)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#f8fafc" text-anchor="middle">SINK</text>`
+      `<text x="${px(530)}" y="${py(5155)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#f8fafc" text-anchor="middle">星盆</text>`
     );
 
     // Location C — Centered Larger Dual Induction Cooktop + Under-Cooktop Oven (X_center = 1290)
@@ -1020,7 +1020,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       svgParts.push(`<circle cx="${px(ix)}" cy="${py(5835)}" r="${sc(58)}" fill="none" stroke="#64748b" stroke-width="1.1"/>`);
     }
     svgParts.push(
-      `<text x="${px(1290)}" y="${py(6015)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">INDUCTION + OVEN</text>`
+      `<text x="${px(1290)}" y="${py(6015)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">雙頭電磁爐＋焗爐</text>`
     );
 
     // Wall-Mounted L-Shaped Corner Open Shelf (between sink and induction cooktop)
@@ -1036,7 +1036,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<polygon points="${shelfPoly}" fill="#e8d5bc" fill-opacity="0.72" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 2"/>`
     );
     svgParts.push(
-      `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">WALL L-SHELF</text>`
+      `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">掛牆 L 形層架</text>`
     );
   }
 
@@ -1050,7 +1050,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     );
     if (isHood) {
       svgParts.push(
-        `<text x="${px((ext.x1 + ext.x2) / 2)}" y="${py((ext.y1 + ext.y2) / 2 + 30)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">A/C</text>`
+        `<text x="${px((ext.x1 + ext.x2) / 2)}" y="${py((ext.y1 + ext.y2) / 2 + 30)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">A/C</text>`
       );
     }
   }
@@ -1066,7 +1066,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     <line x1="${px(7140)}" y1="${py(125)}" x2="${px(7690)}" y2="${py(125)}" stroke="#475569" stroke-width="1.4"/>
     <line x1="${px(7140)}" y1="${py(4900)}" x2="${px(7690)}" y2="${py(4900)}" stroke="#475569" stroke-width="1.4"/>
     <rect x="${px(7690) - 12}" y="${py(2512) - 165}" width="24" height="330" fill="#faf8f4"/>
-    <text x="${px(7690) + 5}" y="${py(2512)}" transform="rotate(-90 ${px(7690) + 5} ${py(2512)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#475569" letter-spacing="1.2" text-anchor="middle">ARCHITECTURAL FEATURE 建築裝飾</text>
+    <text x="${px(7690) + 5}" y="${py(2512)}" transform="rotate(-90 ${px(7690) + 5} ${py(2512)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" font-weight="600" fill="#475569" letter-spacing="1.2" text-anchor="middle">建築裝飾線條</text>
   `);
 
   // =========================================================================
@@ -1103,7 +1103,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
         `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bae6fd" fill-opacity="0.45" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 3"/>`
       );
       svgParts.push(
-        `<text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2).toFixed(1)}" transform="rotate(-90 ${(x + w / 2).toFixed(1)} ${(y + h / 2).toFixed(1)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#0c4a6e" text-anchor="middle" dominant-baseline="central">HI A/C</text>`
+        `<text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2).toFixed(1)}" transform="rotate(-90 ${(x + w / 2).toFixed(1)} ${(y + h / 2).toFixed(1)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.2" font-weight="800" fill="#0c4a6e" text-anchor="middle" dominant-baseline="central">HI A/C</text>`
       );
       continue;
     }
@@ -1140,7 +1140,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(`
       <g transform="translate(${px(xMm)}, ${py(yMm)})">
         <rect x="${-w / 2}" y="-9.5" width="${w}" height="19" rx="4" fill="${bg}" fill-opacity="0.95" stroke="${border}" stroke-width="1.2"/>
-        <text x="0" y="3.5" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="${color}" text-anchor="middle">${label}</text>
+        <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="${color}" text-anchor="middle">${label}</text>
       </g>
     `);
   };
@@ -1152,7 +1152,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     const r = sc(900);
     svgParts.push(`<rect x="${hx}" y="${hy - sc(45)}" width="${r}" height="${sc(45)}" fill="#6d7074" stroke="#334155" stroke-width="1.5"/>`);
     svgParts.push(`<path d="M ${hx} ${hy - r} A ${r} ${r} 0 0 1 ${hx + r} ${hy}" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="6 4"/>`);
-    drawDoorTag(680, 3000, 'ENTRANCE 900 mm', 'wood');
+    drawDoorTag(680, 3000, '大門 900 mm', 'wood');
   }
   // 5b. Bathroom Door (Plan B: 800mm at 2860; Plan A: 650mm at 3010)
   if (planId === 'planB') {
@@ -1185,7 +1185,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<line x1="${px(1145)}" y1="${py(4042)}" x2="${px(1645)}" y2="${py(4042)}" stroke="#3b2e26" stroke-width="1.4"/>`
     );
-    drawDoorTag(1395, 3915, 'SLIDING 720 mm', 'glass');
+    drawDoorTag(1395, 3915, '玻璃趟門 720 mm', 'glass');
   }
   if (planId === 'planB') {
     // 5d. Bedroom 3 Clear-Glass Sliding Door (X: 4550..4625, Y: 1080..1880)
@@ -1231,7 +1231,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(
       `<line x1="${px(5151)}" y1="${py(1600)}" x2="${px(5151)}" y2="${py(2020)}" stroke="#8c5a32" stroke-width="1.6"/>`
     );
-    drawDoorTag(4735, 1810, '3-SEC 1915 mm', 'glass');
+    drawDoorTag(4735, 1810, '三扇趟門 1915 mm', 'glass');
     // 5e. Bedroom 2 Frosted-Glass Hinged Door (top-hinged at 4825, 2270, width 650mm, swings +X)
     {
       const hx = px(4825);
@@ -1255,32 +1255,31 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   // =========================================================================
   // 6. ROOM LABELS
   // =========================================================================
-  const drawRoomLabel = (xMm: number, yMm: number, title: string, zh: string, area: string, w = 160) => {
+  const drawRoomLabel = (xMm: number, yMm: number, title: string, area: string, w = 148) => {
     svgParts.push(`
       <g transform="translate(${px(xMm)}, ${py(yMm)})">
-        <rect x="${-w / 2}" y="-30" width="${w}" height="60" rx="7" fill="#ffffff" fill-opacity="0.88" stroke="#cbd5e1" stroke-width="1"/>
-        <text x="0" y="-9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">${title}</text>
-        <text x="0" y="8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">${zh}</text>
-        <text x="0" y="23" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">${area}</text>
+        <rect x="${-w / 2}" y="-24" width="${w}" height="48" rx="7" fill="#ffffff" fill-opacity="0.9" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="0" y="-4" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="800" fill="#0f172a" text-anchor="middle">${title}</text>
+        <text x="0" y="15" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">${area}</text>
       </g>
     `);
   };
   if (planId === 'planB') {
-    drawRoomLabel(2700, 1580, 'LIV / DIN', '客 / 飯廳', '11.01 m² · 118.5 ft²', 164);
-    drawRoomLabel(1420, 3420, 'FOYER', '玄關', '2.16 m² · 23.3 ft²', 140);
-    drawRoomLabel(4910, 1460, 'BEDROOM 3', '睡房 3 (主人房)', '3.82 m² · 41.1 ft²', 102);
-    drawRoomLabel(5275, 3420, 'BEDROOM 2', '睡房 2', '3.13 m² · 33.7 ft²', 92);
-    drawRoomLabel(4690, 4440, 'BEDROOM 1', '睡房 1 (高架床)', '2.63 m² · 28.3 ft²', 104);
-    drawRoomLabel(2720, 3420, 'BATH', '浴室', '2.94 m² · 31.6 ft²', 142);
-    drawRoomLabel(1160, 4960, 'KIT', '廚房', '3.28 m² · 35.3 ft²', 142);
+    drawRoomLabel(2700, 1580, '客／飯廳', '11.01 m² · 118.5 呎', 150);
+    drawRoomLabel(1420, 3420, '玄關', '2.16 m² · 23.3 呎', 128);
+    drawRoomLabel(4910, 1460, '睡房 3（主人房）', '3.82 m² · 41.1 呎', 118);
+    drawRoomLabel(5275, 3420, '睡房 2', '3.13 m² · 33.7 呎', 100);
+    drawRoomLabel(4690, 4440, '睡房 1（高架床）', '2.63 m² · 28.3 呎', 118);
+    drawRoomLabel(2720, 3420, '浴室', '2.94 m² · 31.6 呎', 128);
+    drawRoomLabel(1160, 4960, '廚房', '3.28 m² · 35.3 呎', 128);
   } else {
-    drawRoomLabel(2250, 1780, 'LIV / DIN', '客 / 飯廳', '11.77 m² · 126.7 ft²', 132);
-    drawRoomLabel(1320, 3560, 'FOYER', '玄關', '2.16 m² · 23.3 ft²', 120);
-    drawRoomLabel(5805, 980, 'BEDROOM 3', '睡房 3 (地台房)', '3.01 m² · 32.4 ft²', 106);
-    drawRoomLabel(5180, 3250, 'BEDROOM 2', '睡房 2', '3.06 m² · 33.0 ft²', 100);
-    drawRoomLabel(4085, 3395, 'BEDROOM 1', '睡房 1 (高架床)', '2.93 m² · 31.5 ft²', 108);
-    drawRoomLabel(2930, 3660, 'BATH', '浴室', '2.94 m² · 31.6 ft²', 126);
-    drawRoomLabel(1290, 4880, 'KIT', '廚房', '3.28 m² · 35.3 ft²', 118);
+    drawRoomLabel(2250, 1780, '客／飯廳', '11.77 m² · 126.7 呎', 132);
+    drawRoomLabel(1320, 3560, '玄關', '2.16 m² · 23.3 呎', 120);
+    drawRoomLabel(5805, 980, '睡房 3（地台房）', '3.01 m² · 32.4 呎', 116);
+    drawRoomLabel(5180, 3250, '睡房 2', '3.06 m² · 33.0 呎', 104);
+    drawRoomLabel(4085, 3395, '睡房 1（高架床）', '2.93 m² · 31.5 呎', 116);
+    drawRoomLabel(2930, 3660, '浴室', '2.94 m² · 31.6 呎', 124);
+    drawRoomLabel(1290, 4880, '廚房', '3.28 m² · 35.3 呎', 118);
   }
 
   // =========================================================================
@@ -1298,7 +1297,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       <line x1="${X1 - 4}" y1="${YL + 4}" x2="${X1 + 4}" y2="${YL - 4}" stroke="${dimColor}" stroke-width="1.8"/>
       <line x1="${X2 - 4}" y1="${YL + 4}" x2="${X2 + 4}" y2="${YL - 4}" stroke="${dimColor}" stroke-width="1.8"/>
       <rect x="${mid - 23}" y="${ty - 13}" width="46" height="16" rx="3" fill="#faf8f4" fill-opacity="0.88"/>
-      <text x="${mid}" y="${ty}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="${dimColor}" text-anchor="middle">${label}</text>
+      <text x="${mid}" y="${ty}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="${dimColor}" text-anchor="middle">${label}</text>
     `);
   };
 
@@ -1312,7 +1311,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       <line x1="${XL}" y1="${Y1}" x2="${XL}" y2="${Y2}" stroke="${dimColor}" stroke-width="1.5"/>
       <line x1="${XL - 4}" y1="${Y1 + 4}" x2="${XL + 4}" y2="${Y1 - 4}" stroke="${dimColor}" stroke-width="1.8"/>
       <line x1="${XL - 4}" y1="${Y2 + 4}" x2="${XL + 4}" y2="${Y2 - 4}" stroke="${dimColor}" stroke-width="1.8"/>
-      <text x="${tx}" y="${mid}" transform="rotate(-90 ${tx} ${mid})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="${dimColor}" text-anchor="middle">${label}</text>
+      <text x="${tx}" y="${mid}" transform="rotate(-90 ${tx} ${mid})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="${dimColor}" text-anchor="middle">${label}</text>
     `);
   };
 
@@ -1383,22 +1382,22 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
     <g transform="translate(${sx}, 75)" filter="url(#cardShadow)">
       <rect x="0" y="0" width="535" height="215" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-      <text x="26" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">ORIENTATION &amp; DAYLIGHT</text>
+      <text x="26" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">坐向及採光分析</text>
       <g transform="translate(105, 126)">
         <circle cx="0" cy="0" r="56" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
         <circle cx="0" cy="0" r="42" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
         <g transform="rotate(${FLAT_METADATA.northAngleOnPlanDeg})">
           <polygon points="0,-48 -12,-6 0,-15 12,-6" fill="#dc2626"/>
           <polygon points="0,48 -12,6 0,15 12,6" fill="#94a3b8"/>
-          <text x="0" y="-56" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="900" fill="#dc2626" text-anchor="middle">N</text>
+          <text x="0" y="-56" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15" font-weight="900" fill="#dc2626" text-anchor="middle">北</text>
         </g>
       </g>
-      <text x="195" y="86" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1e293b">Main Facade: ESE (120°)</text>
-      <text x="195" y="112" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" fill="#475569">Bedrooms 2 &amp; 3 receive direct</text>
-      <text x="195" y="132" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" fill="#475569">morning sun; Bedroom 1 has</text>
-      <text x="195" y="152" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" fill="#475569">its own lightwell window.</text>
-      <text x="195" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0369a1">Glass bedroom doors share natural</text>
-      <text x="195" y="200" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0369a1">daylight into the living room.</text>
+      <text x="195" y="86" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#1e293b">主外牆坐向：東東南（120°）</text>
+      <text x="195" y="112" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13.5" fill="#475569">睡房 2 及睡房 3 享有東向</text>
+      <text x="195" y="132" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13.5" fill="#475569">早晨陽光；睡房 1 設獨立</text>
+      <text x="195" y="152" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13.5" fill="#475569">南向通風井採光窗。</text>
+      <text x="195" y="182" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="600" fill="#0369a1">玻璃房門及趟門可將自然</text>
+      <text x="195" y="200" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="600" fill="#0369a1">採光引入客廳位置。</text>
     </g>
   `);
 
@@ -1407,61 +1406,61 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
     <g transform="translate(${sx}, 312)" filter="url(#cardShadow)">
       <rect x="0" y="0" width="535" height="445" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-      <text x="26" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">${plan.shortLabel.toUpperCase()} — 3-BEDROOM SCHEDULE</text>
+      <text x="26" y="38" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">${plan.shortLabel} — 三房間隔面積一覽</text>
       <line x1="26" y1="54" x2="509" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
 
-      <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5">
-        <text x="26" y="84" font-weight="700" fill="#1e293b">Living / Dining + Foyer (客/飯廳 + 玄關)</text>
-        <text x="509" y="84" font-weight="700" fill="#0f172a" text-anchor="end">${areas.livingAndFoyerSqm.toFixed(2)} m² (${areas.livingAndFoyerSqft} ft²)</text>
+      <g font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5">
+        <text x="26" y="84" font-weight="700" fill="#1e293b">客／飯廳及玄關</text>
+        <text x="509" y="84" font-weight="700" fill="#0f172a" text-anchor="end">${areas.livingAndFoyerSqm.toFixed(2)} m²（${areas.livingAndFoyerSqft} 呎）</text>
         <text x="26" y="104" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? 'Living room (4,300mm wide), sofa (1900×770), TV wall &amp; open 3-door hub'
+            ? '客廳闊 4,300 mm · 梳化 1900×770 · 電視牆及三門中樞'
             : planId === 'planC'
-              ? 'Raised H66 TV+P-125, board-game cab, Zone W study tower (no air purifier)'
-              : 'TÖRNSBORG sofa-bed, ÅLHULT 120/170, LG CX 55&quot;+Q950T, Switch 2, Air Purifier'
+              ? '高身電視琴櫃（P-125）· 掛牆桌遊櫃 · 條子弧形鞋櫃'
+              : 'TÖRNSBORG 梳化床 · ÅLHULT 餐枱 · 55吋 LG CX · 空氣清新機'
         }</text>
 
-        <text x="26" y="138" font-weight="700" fill="#1e293b">Bedroom 3 — Master (睡房 3 · 沿上窗)</text>
-        <text x="509" y="138" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom3Sqm.toFixed(2)} m² (${areas.bedroom3Sqft} ft²)</text>
+        <text x="26" y="138" font-weight="700" fill="#1e293b">睡房 3（主人房 · 沿上窗）</text>
+        <text x="509" y="138" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom3Sqm.toFixed(2)} m²（${areas.bedroom3Sqft} 呎）</text>
         <text x="26" y="158" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? 'Double bed along windows (1220×1980) + 600mm wardrobe + alcove cabinet'
-            : 'Elevated +350mm floor, mattress (1220×1900) &amp; 52mm full-height 3-sec door'
+            ? '靠窗雙人床（1220×1980）· 600mm 衣櫃及凹位櫃'
+            : '+350mm 儲物地台 · 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
         }</text>
 
-        <text x="26" y="192" font-weight="700" fill="#1e293b">Bedroom 2 — L-Wing (睡房 2 · 靠右大窗)</text>
-        <text x="509" y="192" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom2Sqm.toFixed(2)} m² (${areas.bedroom2Sqft} ft²)</text>
+        <text x="26" y="192" font-weight="700" fill="#1e293b">睡房 2（靠右大窗）</text>
+        <text x="509" y="192" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom2Sqm.toFixed(2)} m²（${areas.bedroom2Sqft} 呎）</text>
         <text x="26" y="212" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? '3ft bed along lower window (910×1980), desk (450×760) &amp; 600mm hinged door'
-            : '3ft bed (910×1900), west-facing 50cm wardrobe (500×610) &amp; 650mm door'
+            ? '靠下窗單人床（910×1980）· 書桌 450×760 · 600mm 掩門'
+            : '單人床（910×1900）· 50cm 深西向衣櫃 · 650mm 房門'
         }</text>
 
-        <text x="26" y="246" font-weight="700" fill="#1e293b">Bedroom 1 — Bunk Loft (睡房 1 · 靠左牆)</text>
-        <text x="509" y="246" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom1Sqm.toFixed(2)} m² (${areas.bedroom1Sqft} ft²)</text>
+        <text x="26" y="246" font-weight="700" fill="#1e293b">睡房 1（高架床 · 靠左牆）</text>
+        <text x="509" y="246" font-weight="700" fill="#0f172a" text-anchor="end">${areas.bedroom1Sqm.toFixed(2)} m²（${areas.bedroom1Sqft} 呎）</text>
         <text x="26" y="266" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? 'Vertical loft bunk in left alcove (760×1980) &amp; 560mm hinged door'
-            : 'Loft bunk (1900×1060), 2×24&quot; H+V desk &amp; sliding wardrobe + 650mm door'
+            ? '左牆凹位高架床（760×1980）· 560mm 掩門'
+            : '高架床（1900×1060）· 雙 24吋 螢幕書桌 · 趟門衣櫃 · 650mm 房門'
         }</text>
 
-        <text x="26" y="300" font-weight="700" fill="#1e293b">Kitchen (廚房) &amp; Bathroom (浴室)</text>
-        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">${(areas.kitchenSqm + areas.bathroomSqm).toFixed(2)} m² (${(areas.kitchenSqft + areas.bathroomSqft).toFixed(1)} ft²)</text>
+        <text x="26" y="300" font-weight="700" fill="#1e293b">廚房及浴室</text>
+        <text x="509" y="300" font-weight="700" fill="#0f172a" text-anchor="end">${(areas.kitchenSqm + areas.bathroomSqm).toFixed(2)} m²（${(areas.kitchenSqft + areas.bathroomSqft).toFixed(1)} 呎）</text>
         <text x="26" y="320" font-size="12" fill="#64748b">${
           planId === 'planB'
-            ? `Washer, hob, sink (${areas.kitchenSqft.toFixed(1)} ft²) · Shower, WC, LED vanity (${areas.bathroomSqft.toFixed(1)} ft²)`
-            : 'L-kitchen (open shelves, DW, sink, induction+oven) · Bath: 60×45 washer'
+            ? `廚房（${areas.kitchenSqft.toFixed(1)} 呎）· 浴室淋浴間、坐廁及鏡櫃（${areas.bathroomSqft.toFixed(1)} 呎）`
+            : 'L形廚房（開放層架／洗碗機／雙頭電磁爐＋焗爐）· 浴室 60×45 洗衣機'
         }</text>
 
         <line x1="26" y1="344" x2="509" y2="344" stroke="#cbd5e1" stroke-width="1.5"/>
 
-        <text x="26" y="376" font-size="15.5" font-weight="800" fill="#0f172a">Net Usable Floor Area (excl. 75mm walls)</text>
-        <text x="509" y="376" font-size="15.5" font-weight="800" fill="#0369a1" text-anchor="end">${areas.internalTotalSqm.toFixed(2)} m² (~${Math.round(areas.internalTotalSqft)} ft²)</text>
+        <text x="26" y="376" font-size="15.5" font-weight="800" fill="#0f172a">室內淨可用面積</text>
+        <text x="509" y="376" font-size="15.5" font-weight="800" fill="#0369a1" text-anchor="end">${areas.internalTotalSqm.toFixed(2)} m²（約 ${Math.round(areas.internalTotalSqft)} 呎）</text>
 
-        <text x="26" y="408" font-size="14.5" font-weight="700" fill="#334155">Est. Saleable Area (HOS Official)</text>
-        <text x="509" y="408" font-size="14.5" font-weight="700" fill="#334155" text-anchor="end">~${areas.saleableEstSqm.toFixed(1)} m² (~${areas.saleableEstSqft} ft²)</text>
+        <text x="26" y="408" font-size="14.5" font-weight="700" fill="#334155">預算實用面積（居屋官方參考）</text>
+        <text x="509" y="408" font-size="14.5" font-weight="700" fill="#334155" text-anchor="end">約 ${areas.saleableEstSqm.toFixed(1)} m²（約 ${areas.saleableEstSqft} 呎）</text>
 
-        <text x="26" y="432" font-size="12.5" fill="#64748b">Clear Ceiling Height: 2,550 mm (2.55 m) · Slab: 160–250 mm</text>
+        <text x="26" y="432" font-size="12.5" fill="#64748b">淨樓底高度：2,550 mm（2.55 m）· 樓板：160–250 mm</text>
       </g>
     </g>
   `);
@@ -1470,50 +1469,50 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
     <g transform="translate(${sx}, 780)" filter="url(#cardShadow)">
       <rect x="0" y="0" width="535" height="${planId !== 'planB' ? 338 : 320}" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-      <text x="26" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">LEGEND &amp; PARTITION GUIDE</text>
+      <text x="26" y="38" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15.5" font-weight="800" fill="#0f172a" letter-spacing="1">圖例及間隔牆身指引</text>
       <line x1="26" y1="54" x2="509" y2="54" stroke="#e2e8f0" stroke-width="1.5"/>
 
       <rect x="26" y="76" width="44" height="22" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-      <text x="86" y="93" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">Structural RC Wall (Load-bearing · Do not alter)</text>
+      <text x="86" y="93" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">結構主力牆（承重牆 · 不可改動）</text>
       ${
         planId !== 'planB'
           ? `
       <rect x="26" y="110" width="44" height="22" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
-      <text x="86" y="127" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">Kitchen &amp; Bathroom Walls (85 mm · Non-alterable)</text>
+      <text x="86" y="127" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#991b1b">廚廁間隔牆（85 mm · 不可改動）</text>
 
       <rect x="26" y="144" width="44" height="22" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
-      <text x="86" y="161" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#334155">New 75 mm Bedroom Partitions</text>
+      <text x="86" y="161" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#334155">新增 75 mm 睡房間牆（可改動）</text>
 
       <rect x="26" y="178" width="44" height="22" fill="url(#partyHatch)" stroke="#0f172a" stroke-width="1"/>
-      <text x="86" y="195" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#334155">Shared Party Wall (100 mm with Flat 16)</text>
+      <text x="86" y="195" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#334155">16室共用分隔牆（100 mm）</text>
 
       <rect x="26" y="212" width="44" height="22" fill="#bae6fd" stroke="#3b2e26" stroke-width="2"/>
-      <text x="86" y="229" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369a1">Glass Sliding / Frosted Bedroom Doors</text>
+      <text x="86" y="229" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#0369a1">玻璃趟門／磨砂玻璃房門</text>
 
       <rect x="26" y="246" width="44" height="22" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
-      <text x="86" y="263" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#6d28d9">Bedroom 1 Elevated Loft Deck (+1,480 mm)</text>
+      <text x="86" y="263" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#6d28d9">睡房 1 高架床平台（+1,480 mm）</text>
 
       <rect x="26" y="282" width="24" height="24" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
       <line x1="26" y1="282" x2="50" y2="306" stroke="#0f172a" stroke-width="1.3"/>
       <line x1="50" y1="282" x2="26" y2="306" stroke="#0f172a" stroke-width="1.3"/>
-      <text x="86" y="300" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#475569">Pipe Duct [X] (Bathroom exterior wall)</text>`
+      <text x="86" y="300" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="600" fill="#475569">喉管槽 [X]（浴室外牆位置）</text>`
           : `
       <rect x="26" y="114" width="44" height="22" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
-      <text x="86" y="131" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#334155">New 75mm &amp; Existing 85mm Partitions</text>
+      <text x="86" y="131" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#334155">新增 75mm 及現有 85mm 間隔牆</text>
 
       <rect x="26" y="152" width="44" height="22" fill="url(#partyHatch)" stroke="#0f172a" stroke-width="1"/>
-      <text x="86" y="169" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#334155">Shared Party Wall (100 mm with Flat 16)</text>
+      <text x="86" y="169" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#334155">16室共用分隔牆（100 mm）</text>
 
       <rect x="26" y="190" width="44" height="22" fill="#bae6fd" stroke="#3b2e26" stroke-width="2"/>
-      <text x="86" y="207" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0369a1">Glass Sliding / Frosted Bedroom Doors</text>
+      <text x="86" y="207" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#0369a1">玻璃趟門／磨砂玻璃房門</text>
 
       <rect x="26" y="228" width="44" height="22" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
-      <text x="86" y="245" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#6d28d9">Bedroom 1 Elevated Loft Deck (+1,480 mm)</text>
+      <text x="86" y="245" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#6d28d9">睡房 1 高架床平台（+1,480 mm）</text>
 
       <rect x="26" y="266" width="24" height="24" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
       <line x1="26" y1="266" x2="50" y2="290" stroke="#0f172a" stroke-width="1.3"/>
       <line x1="50" y1="266" x2="26" y2="290" stroke="#0f172a" stroke-width="1.3"/>
-      <text x="86" y="284" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#475569">Pipe Duct [X] (Bathroom exterior wall)</text>`
+      <text x="86" y="284" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="600" fill="#475569">喉管槽 [X]（浴室外牆位置）</text>`
       }
     </g>
   `);
@@ -1523,15 +1522,15 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
     <g transform="translate(${sx}, 1125)" filter="url(#cardShadow)">
       <rect x="0" y="0" width="535" height="125" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-      <text x="26" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#0f172a" letter-spacing="1">GRAPHIC SCALE (1 : 50 @ PRINT)</text>
+      <text x="26" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="15" font-weight="800" fill="#0f172a" letter-spacing="1">比例尺（列印比例 1 : 50）</text>
       <g transform="translate(26, 56)">
         <rect x="0" y="0" width="${oneM * 0.5}" height="16" fill="#0f172a"/>
         <rect x="${oneM * 0.5}" y="0" width="${oneM * 0.5}" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
         <rect x="${oneM}" y="0" width="${oneM}" height="16" fill="#0f172a"/>
-        <text x="0" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">0</text>
-        <text x="${oneM * 0.5}" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">0.5m</text>
-        <text x="${oneM}" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">1m</text>
-        <text x="${oneM * 2}" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">2m</text>
+        <text x="0" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">0</text>
+        <text x="${oneM * 0.5}" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">0.5m</text>
+        <text x="${oneM}" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">1m</text>
+        <text x="${oneM * 2}" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" font-weight="700" fill="#334155" text-anchor="middle">2m</text>
       </g>
     </g>
   `);
@@ -1540,14 +1539,14 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(`
     <g transform="translate(${sx}, 1275)">
       <rect x="0" y="0" width="535" height="90" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
-      <text x="26" y="36" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="800" fill="#92400e">NOBLE DESIGN 3-BEDROOM ADAPTATION</text>
-      <text x="26" y="62" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#78350f">Includes custom-fitted wardrobes, storage bed platforms, loft &amp; TV feature wall.</text>
+      <text x="26" y="36" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14.5" font-weight="800" fill="#92400e">三房現代木系室內設計配置</text>
+      <text x="26" y="62" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" fill="#78350f">包含訂造衣櫃、儲物地台床、高架床書桌及條子電視特色牆。</text>
     </g>
   `);
 
   svgParts.push(`
-    <text x="80" y="${H - 58}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#64748b">
-      Wui Hei Court Block A 4/F Flat 15 · 3-Bedroom Plan adapted from Noble Design (youtu.be/shorts/rZtyYT4WBcA) · Dimensions in mm
+    <text x="80" y="${H - 58}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="14" fill="#64748b">
+      匯熙苑 A座 4樓 15室 · 三房間隔平面圖 · 尺寸單位：毫米 (mm)
     </text>
   `);
 

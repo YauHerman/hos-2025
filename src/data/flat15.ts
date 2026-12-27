@@ -118,14 +118,14 @@ export interface ExteriorFeatureSpec {
 }
 
 export const FLAT_METADATA = {
-  development: 'Wui Hei Court',
+  development: '匯熙苑',
   developmentZh: '匯熙苑',
-  block: 'Block A',
+  block: 'A座',
   blockZh: 'A座',
-  floor: '4/F',
-  flatNumber: 'Flat 15',
+  floor: '4樓',
+  flatNumber: '15室',
   flatNumberZh: '15室',
-  sourceRef: 'Sales Booklet Page 6 · 3-Bedroom Layout (Noble Design Style)',
+  sourceRef: '售樓簡介第 6 頁 · 三房間隔（現代木系風格）',
   floorToFloorMm: 2750,
   slabThicknessMm: 200,
   clearCeilingMm: 2550,
@@ -164,8 +164,8 @@ const H = FLAT_METADATA.clearCeilingMm; // 2550 mm
 export const ROOMS: RoomSpec[] = [
   {
     id: 'living',
-    name: 'Living / Dining',
-    nameZh: '客/飯廳',
+    name: '客／飯廳',
+    nameZh: '客／飯廳',
     floorType: 'oak',
     rects: [
       { x1: 250, y1: 250, x2: 5000, y2: 2165 },
@@ -179,7 +179,7 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'foyer',
-    name: 'Foyer',
+    name: '玄關',
     nameZh: '玄關',
     floorType: 'oak',
     rects: [{ x1: 250, y1: 2690, x2: 1900, y2: 4000 }],
@@ -189,8 +189,8 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'bedroom3',
-    name: 'Bedroom 3 (Master)',
-    nameZh: '睡房 3 (主人房)',
+    name: '睡房 3（主人房）',
+    nameZh: '睡房 3（主人房）',
     floorType: 'oak',
     rects: [
       { x1: 5000, y1: 250, x2: 6415, y2: 2165 },
@@ -203,7 +203,7 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'bedroom2',
-    name: 'Bedroom 2',
+    name: '睡房 2',
     nameZh: '睡房 2',
     floorType: 'oak',
     rects: [
@@ -218,8 +218,8 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'bedroom1',
-    name: 'Bedroom 1 (Loft)',
-    nameZh: '睡房 1 (高架床)',
+    name: '睡房 1（高架床）',
+    nameZh: '睡房 1（高架床）',
     floorType: 'oak',
     rects: [
       { x1: 3540, y1: 3025, x2: 4750, y2: 3695 },
@@ -231,7 +231,7 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'bathroom',
-    name: 'Bathroom',
+    name: '浴室',
     nameZh: '浴室',
     floorType: 'tile_bath',
     rects: [{ x1: 1985, y1: 2775, x2: 3455, y2: 4775 }],
@@ -241,7 +241,7 @@ export const ROOMS: RoomSpec[] = [
   },
   {
     id: 'kitchen',
-    name: 'Kitchen',
+    name: '廚房',
     nameZh: '廚房',
     floorType: 'tile_kitchen',
     rects: [
@@ -257,7 +257,7 @@ export const ROOMS: RoomSpec[] = [
 export const DOORS: DoorSpec[] = [
   {
     id: 'door-entrance',
-    name: 'Main Entrance',
+    name: '大門',
     nameZh: '大門',
     wallAxis: 'y',
     x1: 0,
@@ -276,7 +276,7 @@ export const DOORS: DoorSpec[] = [
   },
   {
     id: 'door-bath',
-    name: 'Bathroom Door',
+    name: '浴室門',
     nameZh: '浴室門',
     wallAxis: 'y',
     x1: 1900,
@@ -295,7 +295,7 @@ export const DOORS: DoorSpec[] = [
   },
   {
     id: 'door-kitchen',
-    name: 'Kitchen Glass Sliding Door',
+    name: '廚房玻璃趟門',
     nameZh: '廚房玻璃趟門',
     wallAxis: 'x',
     x1: 1035,
@@ -317,7 +317,7 @@ export const DOORS: DoorSpec[] = [
   },
   {
     id: 'door-br3',
-    name: 'Bedroom 3 3-Section Sliding Door',
+    name: '睡房 3 三扇玻璃趟門',
     nameZh: '睡房 3 三趟玻璃門',
     wallAxis: 'y',
     x1: 5005,
@@ -340,7 +340,7 @@ export const DOORS: DoorSpec[] = [
   },
   {
     id: 'door-br2',
-    name: 'Bedroom 2 Frosted Door',
+    name: '睡房 2 磨砂玻璃門',
     nameZh: '睡房 2 磨砂玻璃門',
     wallAxis: 'y',
     x1: 4750,
@@ -360,7 +360,7 @@ export const DOORS: DoorSpec[] = [
   },
   {
     id: 'door-br1',
-    name: 'Bedroom 1 Frosted Door',
+    name: '睡房 1 磨砂玻璃門',
     nameZh: '睡房 1 磨砂玻璃門',
     wallAxis: 'x',
     x1: 4030,

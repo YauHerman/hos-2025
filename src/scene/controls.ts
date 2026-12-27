@@ -104,10 +104,28 @@ function isValidCameraAngle(v: unknown): v is SavedCameraAngle {
   return true;
 }
 
+const LEGACY_EN_TO_ZH_LABEL: Record<string, string> = {
+  Dollhouse: '全景模型',
+  'Top-Down': '俯視平面',
+  'Living / Dining': '客／飯廳',
+  'Living / TV': '客／飯廳',
+  'Foyer / Entrance': '玄關／入口',
+  Entrance: '玄關／入口',
+  'Bedroom 3': '睡房 3',
+  'BR 3': '睡房 3',
+  'Bedroom 1 (Loft)': '睡房 1（高架床）',
+  'BR 1 (Loft)': '睡房 1（高架床）',
+  Kitchen: '廚房',
+  Bathroom: '浴室',
+  'Bedroom 2': '睡房 2',
+  'BR 2': '睡房 2',
+  'Living to Display': '客廳望飾櫃',
+};
+
 export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   dollhouse: {
     id: 'dollhouse',
-    label: 'Dollhouse',
+    label: '全景模型',
     position: new THREE.Vector3(3.8, 7.8, 7.6),
     target: new THREE.Vector3(0.0, 0.7, 0.2),
     walkPosMm: { x: 1100, y: 3345 },
@@ -115,7 +133,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   top: {
     id: 'top',
-    label: 'Top-Down',
+    label: '俯視平面',
     position: new THREE.Vector3(0.0, 9.6, 0.25),
     target: new THREE.Vector3(0.0, 0.0, 0.25),
     walkPosMm: { x: 3500, y: 1500 },
@@ -123,7 +141,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   entrance: {
     id: 'entrance',
-    label: 'Entrance',
+    label: '玄關／入口',
     position: planToWorld(700, 3150, 1650),
     target: planToWorld(2600, 1100, 1200),
     walkPosMm: { x: 850, y: 3150 },
@@ -131,7 +149,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   living: {
     id: 'living',
-    label: 'Living / TV',
+    label: '客／飯廳',
     position: planToWorld(3150, 950, 1650),
     target: planToWorld(3250, 2550, 1000),
     walkPosMm: { x: 3250, y: 1550 },
@@ -139,7 +157,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   bedroom3: {
     id: 'bedroom3',
-    label: 'BR 3',
+    label: '睡房 3',
     position: planToWorld(3800, 1750, 1750),
     target: planToWorld(5200, 1100, 1150),
     walkPosMm: { x: 5250, y: 1850 },
@@ -147,7 +165,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   bedroom1: {
     id: 'bedroom1',
-    label: 'BR 1 (Loft)',
+    label: '睡房 1（高架床）',
     position: planToWorld(4300, 2800, 1750),
     target: planToWorld(4550, 4250, 1100),
     walkPosMm: { x: 4250, y: 3350 },
@@ -155,7 +173,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   bedroom2: {
     id: 'bedroom2',
-    label: 'BR 2',
+    label: '睡房 2',
     position: planToWorld(4500, 2600, 1650),
     target: planToWorld(5950, 3450, 800),
     walkPosMm: { x: 5150, y: 3150 },
@@ -163,7 +181,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   kitchen: {
     id: 'kitchen',
-    label: 'Kitchen',
+    label: '廚房',
     position: planToWorld(1060, 4150, 1650),
     target: planToWorld(1200, 5850, 1000),
     walkPosMm: { x: 1060, y: 4450 },
@@ -171,7 +189,7 @@ export const CAMERA_PRESETS: Record<CameraPresetId, CameraPreset> = {
   },
   bathroom: {
     id: 'bathroom',
-    label: 'Bathroom',
+    label: '浴室',
     position: planToWorld(1700, 3260, 1650),
     target: planToWorld(3050, 4150, 1050),
     walkPosMm: { x: 2250, y: 3260 },
@@ -185,7 +203,7 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
     ...CAMERA_PRESETS,
     living: {
       id: 'living',
-      label: 'Living / TV',
+      label: '客／飯廳',
       position: planToWorld(3050, 950, 1650),
       target: planToWorld(3050, 2550, 1050),
       walkPosMm: { x: 2950, y: 1450 },
@@ -193,7 +211,7 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
     },
     bedroom3: {
       id: 'bedroom3',
-      label: 'BR 3',
+      label: '睡房 3',
       position: planToWorld(4250, 1550, 1650),
       target: planToWorld(5650, 1150, 800),
       walkPosMm: { x: 4900, y: 1480 },
@@ -201,7 +219,7 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
     },
     bedroom1: {
       id: 'bedroom1',
-      label: 'BR 1 (Loft)',
+      label: '睡房 1（高架床）',
       position: planToWorld(4650, 2850, 1750),
       target: planToWorld(4100, 4050, 1100),
       walkPosMm: { x: 4650, y: 3500 },
@@ -209,7 +227,7 @@ export function getCameraPresets(planId: PlanId): Record<CameraPresetId, CameraP
     },
     bedroom2: {
       id: 'bedroom2',
-      label: 'BR 2',
+      label: '睡房 2',
       position: planToWorld(4650, 2600, 1650),
       target: planToWorld(5850, 3550, 800),
       walkPosMm: { x: 5280, y: 2620 },
@@ -223,34 +241,34 @@ const SHOWCASE_DEFAULT_ANGLES: Record<
   Array<{ id: string; label: string; posMm: [number, number, number]; lookMm: [number, number, number]; fov: number }>
 > = {
   planC: [
-    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
-    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
-    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
-    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
-    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
-    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
-    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
-    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+    { id: 'living', label: '客／飯廳', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: '玄關／入口', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: '睡房 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
+    { id: 'bedroom1', label: '睡房 1（高架床）', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: '廚房', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: '浴室', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: '睡房 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: '客廳望飾櫃', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
   ],
   planA: [
-    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
-    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
-    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
-    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
-    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
-    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
-    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
-    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+    { id: 'living', label: '客／飯廳', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: '玄關／入口', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: '睡房 3', posMm: [5450, 2080, 1520], lookMm: [5950, 650, 1020], fov: 84 },
+    { id: 'bedroom1', label: '睡房 1（高架床）', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: '廚房', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: '浴室', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: '睡房 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: '客廳望飾櫃', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
   ],
   planB: [
-    { id: 'living', label: 'Living / Dining', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
-    { id: 'entrance', label: 'Foyer / Entrance', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
-    { id: 'bedroom3', label: 'Bedroom 3', posMm: [5120, 1920, 1520], lookMm: [5950, 650, 1020], fov: 82 },
-    { id: 'bedroom1', label: 'Bedroom 1 (Loft)', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
-    { id: 'kitchen', label: 'Kitchen', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
-    { id: 'bathroom', label: 'Bathroom', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
-    { id: 'bedroom2', label: 'Bedroom 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
-    { id: 'living-to-display', label: 'Living to Display', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
+    { id: 'living', label: '客／飯廳', posMm: [1120, 1260, 1480], lookMm: [3650, 1750, 1120], fov: 80 },
+    { id: 'entrance', label: '玄關／入口', posMm: [1100, 3480, 1480], lookMm: [1050, 1550, 1280], fov: 82 },
+    { id: 'bedroom3', label: '睡房 3', posMm: [5120, 1920, 1520], lookMm: [5950, 650, 1020], fov: 82 },
+    { id: 'bedroom1', label: '睡房 1（高架床）', posMm: [4420, 3280, 1300], lookMm: [4280, 4320, 1010], fov: 72 },
+    { id: 'kitchen', label: '廚房', posMm: [1060, 4180, 1540], lookMm: [1160, 5880, 1020], fov: 80 },
+    { id: 'bathroom', label: '浴室', posMm: [2140, 3680, 1480], lookMm: [2980, 4040, 1060], fov: 80 },
+    { id: 'bedroom2', label: '睡房 2', posMm: [5980, 4600, 1520], lookMm: [5820, 2650, 980], fov: 86 },
+    { id: 'living-to-display', label: '客廳望飾櫃', posMm: [4760, 1520, 1460], lookMm: [620, 1120, 1260], fov: 72 },
   ],
 };
 
@@ -318,7 +336,10 @@ export function loadCameraAngles(planId: PlanId): SavedCameraAngle[] {
     if (!Array.isArray(parsed) || !parsed.every(isValidCameraAngle)) {
       return getDefaultCameraAngles(planId);
     }
-    return parsed;
+    return parsed.map((angle) => ({
+      ...angle,
+      label: LEGACY_EN_TO_ZH_LABEL[angle.label] ?? angle.label,
+    }));
   } catch {
     return getDefaultCameraAngles(planId);
   }

@@ -70,7 +70,7 @@ export interface MonthlySolarReport {
   blockedBlockBMin: number;
   blockedBlockAMin: number;
   behindFacadeMin: number;
-  primaryBlocker: 'Block B' | 'Block A' | 'Self / Hood' | 'None';
+  primaryBlocker: 'B座遮擋' | 'A座遮擋' | '窗簷／自身遮擋' | '無遮擋';
   slots: MonthlySolarSlot[];
 }
 
@@ -94,18 +94,18 @@ const LAT_RAD = 22.43 * DEG2RAD;
 const LON_OFFSET_MIN = (114.07 - 120.0) * 4.0; // -23.72 min vs HKT UTC+8 meridian
 
 const MONTH_META: Array<{ short: string; name: string; dayOfYear: number; badge?: string }> = [
-  { short: 'JAN', name: 'January', dayOfYear: 21 },
-  { short: 'FEB', name: 'February', dayOfYear: 52 },
-  { short: 'MAR', name: 'March', dayOfYear: 80, badge: 'Vernal Eq.' },
-  { short: 'APR', name: 'April', dayOfYear: 111 },
-  { short: 'MAY', name: 'May', dayOfYear: 141 },
-  { short: 'JUN', name: 'June', dayOfYear: 172, badge: 'Summer Sol.' },
-  { short: 'JUL', name: 'July', dayOfYear: 202 },
-  { short: 'AUG', name: 'August', dayOfYear: 233 },
-  { short: 'SEP', name: 'September', dayOfYear: 264, badge: 'Autumn Eq.' },
-  { short: 'OCT', name: 'October', dayOfYear: 294 },
-  { short: 'NOV', name: 'November', dayOfYear: 325 },
-  { short: 'DEC', name: 'December', dayOfYear: 355, badge: 'Winter Sol.' },
+  { short: '1月', name: '一月', dayOfYear: 21 },
+  { short: '2月', name: '二月', dayOfYear: 52 },
+  { short: '3月', name: '三月', dayOfYear: 80, badge: '春分' },
+  { short: '4月', name: '四月', dayOfYear: 111 },
+  { short: '5月', name: '五月', dayOfYear: 141 },
+  { short: '6月', name: '六月', dayOfYear: 172, badge: '夏至' },
+  { short: '7月', name: '七月', dayOfYear: 202 },
+  { short: '8月', name: '八月', dayOfYear: 233 },
+  { short: '9月', name: '九月', dayOfYear: 264, badge: '秋分' },
+  { short: '10月', name: '十月', dayOfYear: 294 },
+  { short: '11月', name: '十一月', dayOfYear: 325 },
+  { short: '12月', name: '十二月', dayOfYear: 355, badge: '冬至' },
 ];
 
 export const SOLAR_WINDOW_START_HOUR = 5.5;
@@ -507,12 +507,12 @@ export function formatHourHHMM(hour: number): string {
 }
 
 export function formatDurationCompact(minutes: number): string {
-  if (minutes <= 0) return '0m';
+  if (minutes <= 0) return '0分';
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  if (h === 0) return `${m}m`;
-  if (m === 0) return `${h}h`;
-  return `${h}h ${String(m).padStart(2, '0')}m`;
+  if (h === 0) return `${m}分`;
+  if (m === 0) return `${h}小時`;
+  return `${h}小時${String(m).padStart(2, '0')}分`;
 }
 
 let cachedReport: AnnualFlat15SolarReport | null = null;
@@ -630,11 +630,11 @@ export function computeAnnualFlat15SolarReport(): AnnualFlat15SolarReport {
     const br2Min = br2Intervals.reduce((s, x) => s + x.durationMin, 0);
     const br1Min = br1Intervals.reduce((s, x) => s + x.durationMin, 0);
 
-    let primaryBlocker: MonthlySolarReport['primaryBlocker'] = 'None';
+    let primaryBlocker: MonthlySolarReport['primaryBlocker'] = '無遮擋';
     if (blockedBlockBMin >= blockedBlockAMin && blockedBlockBMin > 0) {
-      primaryBlocker = 'Block B';
+      primaryBlocker = 'B座遮擋';
     } else if (blockedBlockAMin > 0) {
-      primaryBlocker = 'Block A';
+      primaryBlocker = 'A座遮擋';
     }
 
     months.push({

@@ -31,8 +31,8 @@ export interface SolarPositionInfo {
 }
 
 const COMPASS_16 = [
-  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
-  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
+  '北', '北東北', '東北', '東東北', '東', '東東南', '東南', '南東南',
+  '南', '南西南', '西南', '西西南', '西', '西西北', '西北', '北西北',
 ] as const;
 
 const SEASON_PARAMS: Record<SunSeason, { declDeg: number; eqTimeMin: number }> = {
@@ -241,7 +241,7 @@ function createTextSprite(text: string, color = '#f8fafc', bg = 'rgba(15, 23, 42
   ctx.stroke();
 
   ctx.fillStyle = color;
-  ctx.font = '700 24px Inter, Segoe UI, sans-serif';
+  ctx.font = '700 22px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Inter, Segoe UI, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 128, 33);
@@ -1360,22 +1360,22 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const dimPairs: Array<{ x1: number; y1: number; x2: number; y2: number; label: string; z?: number }> =
     planId === 'planB'
       ? [
-          { x1: 250, y1: 1200, x2: 4550, y2: 1200, label: 'LIV 4,300 mm' },
-          { x1: 4625, y1: 1700, x2: 6415, y2: 1700, label: 'BR3 1,790 mm' },
-          { x1: 5505, y1: 2785, x2: 5505, y2: 4765, label: 'BR2 1,980 mm' },
-          { x1: 3540, y1: 3650, x2: 4965, y2: 3650, label: 'BR1 1,425 mm' },
-          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
-          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
-          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '1,675 mm' },
+          { x1: 250, y1: 1200, x2: 4550, y2: 1200, label: '客廳 4,300 mm' },
+          { x1: 4625, y1: 1700, x2: 6415, y2: 1700, label: '睡房3 1,790 mm' },
+          { x1: 5505, y1: 2785, x2: 5505, y2: 4765, label: '睡房2 1,980 mm' },
+          { x1: 3540, y1: 3650, x2: 4965, y2: 3650, label: '睡房1 1,425 mm' },
+          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '玄關 1,650 mm' },
+          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '浴室 1,470 mm' },
+          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '廚房 1,675 mm' },
         ]
       : [
-          { x1: 250, y1: 2040, x2: 5000, y2: 2040, label: 'LIV 4,750 mm' },
-          { x1: 5180, y1: 1850, x2: 6465, y2: 1850, z: 395, label: 'BR3 1,285 mm' },
-          { x1: 5545, y1: 2865, x2: 5545, y2: 4765, label: 'BR2 1,900 mm' },
-          { x1: 3540, y1: 3500, x2: 5500, y2: 3500, label: 'BR1 1,960 mm' },
-          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '1,650 mm' },
-          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '1,470 mm' },
-          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '1,675 mm' },
+          { x1: 250, y1: 2040, x2: 5000, y2: 2040, label: '客廳 4,750 mm' },
+          { x1: 5180, y1: 1850, x2: 6465, y2: 1850, z: 395, label: '睡房3 1,285 mm' },
+          { x1: 5545, y1: 2865, x2: 5545, y2: 4765, label: '睡房2 1,900 mm' },
+          { x1: 3540, y1: 3500, x2: 5500, y2: 3500, label: '睡房1 1,960 mm' },
+          { x1: 250, y1: 3500, x2: 1900, y2: 3500, label: '玄關 1,650 mm' },
+          { x1: 1985, y1: 3000, x2: 3455, y2: 3000, label: '浴室 1,470 mm' },
+          { x1: 225, y1: 5450, x2: 1900, y2: 5450, label: '廚房 1,675 mm' },
         ];
   for (const dp of dimPairs) {
     const dimZ = dp.z ?? 45;

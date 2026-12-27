@@ -636,7 +636,7 @@ export function buildNobleFurniture(
 
       interactiveFurniture.push({
         id,
-        name: 'Display Bottom Tall Doors',
+        name: '飾櫃底部對開高門',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -657,8 +657,8 @@ export function buildNobleFurniture(
 
     // 2 Independently Interactive Pull-Out Drawers (sliding outward East +X by 320 mm)
     for (const [id, name, dy1, dy2, boxY1, boxY2] of [
-      ['display-drawer-north', 'Display Top Drawer (Right)', 262, 777, 280, 765],
-      ['display-drawer-south', 'Display Top Drawer (Left)', 789, 1304, 800, 1285],
+      ['display-drawer-north', '飾櫃上層抽屜（右）', 262, 777, 280, 765],
+      ['display-drawer-south', '飾櫃上層抽屜（左）', 789, 1304, 800, 1285],
     ] as const) {
       const dGroup = new THREE.Group();
       const basePos = p2w(745, (dy1 + dy2) / 2, 832);
@@ -828,7 +828,7 @@ export function buildNobleFurniture(
       g.add(liftGroup);
       interactiveFurniture.push({
         id,
-        name: 'Display Walnut Lift Door',
+        name: '飾櫃胡桃木上翻門',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -871,7 +871,7 @@ export function buildNobleFurniture(
 
       interactiveFurniture.push({
         id,
-        name: 'Display Walnut Hinged Doors',
+        name: '飾櫃胡桃木對開門',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -980,7 +980,7 @@ export function buildNobleFurniture(
 
       interactiveFurniture.push({
         id,
-        name: 'Display Top Overhead Doors',
+        name: '飾櫃頂部儲物吊櫃門',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -1032,7 +1032,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id,
-      name: 'Connected Top Overhead Cabinet Doors',
+      name: '相連頂部儲物吊櫃門',
       hitMeshes,
       isOpen: false,
       currentT: 0,
@@ -1280,8 +1280,8 @@ export function buildNobleFurniture(
     };
 
     // Lower main double hinged wooden doors (Z: 38..2064) + Upper ceiling double hinged wooden doors (Z: 2074..2546)
-    buildShoeDoubleDoor('foyer-pax-shoe-door-lower', 'Shoe Cabinet Lower Double Doors', 38, 2064, 960, 1240);
-    buildShoeDoubleDoor('foyer-pax-shoe-door-upper', 'Shoe Cabinet Upper Double Doors', 2074, 2546, 2105, 2225);
+    buildShoeDoubleDoor('foyer-pax-shoe-door-lower', '鞋櫃下層雙開木門', 38, 2064, 960, 1240);
+    buildShoeDoubleDoor('foyer-pax-shoe-door-upper', '鞋櫃上層雙開木門', 2074, 2546, 2105, 2225);
   } else {
   g.add(box(1884, 2340, 1900, 2960, 0, 2550, bissaOak)); // East back panel
   g.add(box(1665, 2340, 1884, 2356, 0, 2550, bissaOak)); // North side panel stopping at R=45 arc
@@ -1326,7 +1326,7 @@ export function buildNobleFurniture(
     g.add(binGroup);
     interactiveFurniture.push({
       id,
-      name: `Shoe Cabinet Compartment ${idx + 1}`,
+      name: `鞋櫃翻斗門 ${idx + 1}`,
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -1369,7 +1369,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id,
-      name: 'Fridge Overhead Cabinet Doors',
+      name: '雪櫃頂部吊櫃門',
       hitMeshes,
       isOpen: false,
       currentT: 0,
@@ -1479,7 +1479,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id,
-      name: 'IKEA TÖRNSBORG Sofa-Bed (Extend)',
+      name: 'IKEA TÖRNSBORG 梳化床（展開／收合）',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -1581,7 +1581,7 @@ export function buildNobleFurniture(
       g.add(dGroup);
       interactiveFurniture.push({
         id,
-        name: 'Corner Cabinet Bottom Front Drawer',
+        name: '轉角櫃底部前抽屜',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1603,7 +1603,7 @@ export function buildNobleFurniture(
       g.add(doorGroup);
       interactiveFurniture.push({
         id,
-        name: 'Corner Cabinet Right Doors',
+        name: '轉角櫃右側門',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1649,7 +1649,7 @@ export function buildNobleFurniture(
       g.add(pGroup);
       interactiveFurniture.push({
         id,
-        name: 'Yamaha P-125 Piano Drawer',
+        name: 'Yamaha P-125 電鋼琴抽屜',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1698,7 +1698,7 @@ export function buildNobleFurniture(
       g.add(dGroup);
       interactiveFurniture.push({
         id,
-        name: `Study Tower Bottom Drawer ${idx + 1}`,
+        name: `書桌櫃底部抽屜 ${idx + 1}`,
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1728,7 +1728,7 @@ export function buildNobleFurniture(
       g.add(kGroup);
       interactiveFurniture.push({
         id,
-        name: 'Study Keyboard & Mouse Drawer',
+        name: '書桌鍵盤及滑鼠抽屜',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1838,7 +1838,7 @@ export function buildNobleFurniture(
 
       interactiveFurniture.push({
         id,
-        name: 'Board-Game Cabinet Wood Doors',
+        name: '掛牆桌遊木門櫃',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -1901,7 +1901,7 @@ export function buildNobleFurniture(
     g.add(dGroup);
     interactiveFurniture.push({
       id,
-      name: 'Corner Cabinet Bottom Front Drawer',
+      name: '轉角櫃底部前抽屜',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -1924,7 +1924,7 @@ export function buildNobleFurniture(
     g.add(doorGroup);
     interactiveFurniture.push({
       id,
-      name: 'Corner Cabinet Right Doors',
+      name: '轉角櫃右側門',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -2037,7 +2037,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id,
-      name: 'IKEA ÅLHULT Dining Table (Extend)',
+      name: 'IKEA ÅLHULT 餐枱（展開／收合）',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -2092,7 +2092,7 @@ export function buildNobleFurniture(
 
       interactiveFurniture.push({
         id,
-        name: 'Zone W Wardrobe Doors (60×50 cm)',
+        name: 'W 區衣櫃門（60×50 cm）',
         hitMeshes,
         isOpen: false,
         currentT: 0,
@@ -2184,7 +2184,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id: 'cab1-wardrobe-doors',
-      name: 'Cabinet 1 Wardrobe Doors',
+      name: '1號櫃衣櫃門',
       hitMeshes,
       isOpen: false,
       currentT: 0,
@@ -2215,7 +2215,7 @@ export function buildNobleFurniture(
     g.add(dGroup);
     interactiveFurniture.push({
       id,
-      name: `Cabinet 1 Bottom Drawer ${idx + 1}`,
+      name: `1號櫃底部抽屜 ${idx + 1}`,
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -2262,7 +2262,7 @@ export function buildNobleFurniture(
     g.add(pGroup);
     interactiveFurniture.push({
       id,
-      name: 'Yamaha P-125 Piano Drawer',
+      name: 'Yamaha P-125 電鋼琴抽屜',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -2291,7 +2291,7 @@ export function buildNobleFurniture(
     g.add(kGroup);
     interactiveFurniture.push({
       id,
-      name: 'Cabinet 2 Keyboard & Mouse Drawer',
+      name: '2號櫃鍵盤及滑鼠抽屜',
       hitMeshes: hits,
       isOpen: false,
       currentT: 0,
@@ -2412,13 +2412,13 @@ export function buildNobleFurniture(
     };
 
     // BR1 South Window Reveal Curtains (clears loft bed Y<=4765, matches Z: 950..2350)
-    addInteractableCurtain('br1-window-curtain', 'Hero_Curtain_BR1', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 962, 2348, 6, 0.24);
+    addInteractableCurtain('br1-window-curtain', 'Hero_Curtain_BR1', '睡房 1 窗簾', 'x', 4385, 4795, 4845, 4855, 962, 2348, 6, 0.24);
     // BR2 East Window Curtains (ceiling-to-bedtop)
-    addInteractableCurtain('br2-window-curtain', 'Hero_Curtain_BR2', 'Bedroom 2 Window Curtains', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
+    addInteractableCurtain('br2-window-curtain', 'Hero_Curtain_BR2', '睡房 2 窗簾', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
     // BR3 East Window Curtains (ceiling-to-mattress)
-    addInteractableCurtain('br3-window-curtain', 'Hero_Curtain_BR3_Win', 'Bedroom 3 Window Curtains', 'z', 6398, 455, 6456, 2605, 590, 2548, 14, 0.18);
+    addInteractableCurtain('br3-window-curtain', 'Hero_Curtain_BR3_Win', '睡房 3 窗簾', 'z', 6398, 455, 6456, 2605, 590, 2548, 14, 0.18);
     // BR3 Privacy Curtains between 3-Section Sliding Door (X=5180) and Bed (X=5245)
-    addInteractableCurtain('br3-door-curtain', 'Hero_Curtain_BR3_Door', 'Bedroom 3 Sliding-Door Curtains', 'z', 5188, 258, 5236, 2158, 360, 2548, 14, 0.16);
+    addInteractableCurtain('br3-door-curtain', 'Hero_Curtain_BR3_Door', '睡房 3 趟門私隱簾', 'z', 5188, 258, 5236, 2158, 360, 2548, 14, 0.16);
   }
 
   // 4. BEDROOM 2 (Bed vertical ADJACENT TO RIGHT WINDOWS -> vertical arm of "L" · Dusty Blush-Pink Accent)
@@ -2484,7 +2484,7 @@ export function buildNobleFurniture(
 
     interactiveFurniture.push({
       id,
-      name: 'Bedroom 2 Wardrobe Doors',
+      name: '睡房 2 衣櫃門',
       hitMeshes,
       isOpen: false,
       currentT: 0,
@@ -2673,7 +2673,7 @@ export function buildNobleFurniture(
     g.add(doorN);
     interactiveFurniture.push({
       id: idN,
-      name: 'Bedroom 1 Wardrobe Sliding Door (North)',
+      name: '睡房 1 衣櫃趟門（北）',
       hitMeshes: hitsN,
       isOpen: false,
       currentT: 0,
@@ -2692,7 +2692,7 @@ export function buildNobleFurniture(
     g.add(doorS);
     interactiveFurniture.push({
       id: idS,
-      name: 'Bedroom 1 Wardrobe Sliding Door (South)',
+      name: '睡房 1 衣櫃趟門（南）',
       hitMeshes: hitsS,
       isOpen: false,
       currentT: 0,

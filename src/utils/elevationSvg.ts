@@ -44,12 +44,12 @@ function drawHDim(
   parts.push(
     `<line x1="${rx - tick}" y1="${dimY + tick}" x2="${rx + tick}" y2="${dimY - tick}" stroke="${color}" stroke-width="1.25"/>`
   );
-  const estW = label.length * fontSize * 0.56 + 10;
+  const estW = [...label].reduce((s, ch) => s + (ch.charCodeAt(0) > 127 ? fontSize * 1.04 : fontSize * 0.58), 0) + 12;
   parts.push(
     `<rect x="${(cx - estW / 2).toFixed(1)}" y="${(dimY - fontSize - 5).toFixed(1)}" width="${estW.toFixed(1)}" height="${fontSize + 6}" rx="2" fill="#faf8f4" fill-opacity="0.92"/>`
   );
   parts.push(
-    `<text x="${cx.toFixed(1)}" y="${(dimY - 4).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="middle">${label}</text>`
+    `<text x="${cx.toFixed(1)}" y="${(dimY - 4).toFixed(1)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="middle">${label}</text>`
   );
 }
 
@@ -78,13 +78,13 @@ function drawVDim(
   );
   const tx = side === 'left' ? dimX - 9 : dimX + 9;
   const anchor = side === 'left' ? 'end' : 'start';
-  const estW = label.length * fontSize * 0.58 + 8;
+  const estW = [...label].reduce((s, ch) => s + (ch.charCodeAt(0) > 127 ? fontSize * 1.04 : fontSize * 0.58), 0) + 10;
   const rx = side === 'left' ? tx - estW + 4 : tx - 4;
   parts.push(
     `<rect x="${rx.toFixed(1)}" y="${(cy - fontSize / 2 - 2).toFixed(1)}" width="${estW.toFixed(1)}" height="${fontSize + 5}" rx="2" fill="#faf8f4" fill-opacity="0.92"/>`
   );
   parts.push(
-    `<text x="${tx}" y="${(cy + fontSize * 0.36).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="${anchor}">${label}</text>`
+    `<text x="${tx}" y="${(cy + fontSize * 0.36).toFixed(1)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="${fontSize}" font-weight="800" fill="${color}" text-anchor="${anchor}">${label}</text>`
   );
 }
 
@@ -102,7 +102,7 @@ function drawExtH(parts: string[], y: number, x1: number, x2: number, color = '#
 
 export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   const isPlanC = planId !== 'planA';
-  const planTitle = isPlanC ? 'PLAN C' : 'PLAN A';
+  const planTitle = isPlanC ? '方案 C' : '方案 A';
   const parts: string[] = [];
 
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
@@ -147,13 +147,13 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
 
   // Sheet Header
   parts.push(
-    `<text x="72" y="78" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">WUI HEI COURT 匯熙苑 · BLOCK A (A座) · 4/F FLAT 15 — DISPLAY &amp; BIKE ELEVATION (${planTitle})</text>`
+    `<text x="72" y="78" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="31" font-weight="900" fill="#0f172a" letter-spacing="0.4">匯熙苑 · A座 4樓 15室 — 飾櫃及單車區西向立面圖（${planTitle}）</text>`
   );
   parts.push(
-    `<text x="72" y="110" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#475569">${
+    `<text x="72" y="110" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="16" font-weight="500" fill="#475569">${
       isPlanC
-        ? 'West-Facing Elevation (facing −X) · H75 Bottom Doors + H20 Drawers + H55 Niche + D44 Walnut Bands (H25 Lift + H32 Hinged) + Bike Bay (R80 Slipper Cover)'
-        : 'West-Facing Interior Elevation (facing −X) · Vertical Space Utilization · Display Sideboard (1,055 mm) + Pinarello Dogma F12 Bike Bay (1,095 mm) · Depth 500 mm'
+        ? '西向立面（望向 −X）· 高75對開高門 ＋ 高20雙抽屜 ＋ 高55咖啡角開放區 ＋ 深44胡桃木櫃（高25上翻／高32對開）＋ 單車掛牆區（R80 拖鞋蓋板）'
+        : '西向立面（望向 −X）· 垂直空間配置 · 玄關飾櫃（闊 1,055 mm）＋ Pinarello Dogma F12 單車掛牆區（闊 1,095 mm）· 深度 500 mm'
     }</text>`
   );
   parts.push(`<line x1="72" y1="128" x2="2328" y2="128" stroke="#cbd5e1" stroke-width="1.5"/>`);
@@ -203,7 +203,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(255)}" y="${ez(2550) - 24}" width="${sc(255)}" height="${sc(2550) + 50}" fill="url(#rcHatch)"/>`
   );
   parts.push(
-    `<text x="${(ex(255) + ex(0)) / 2}" y="${ez(1275)}" transform="rotate(-90 ${(ex(255) + ex(0)) / 2} ${ez(1275)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="1.2">NORTH RC WALL (255 mm)</text>`
+    `<text x="${(ex(255) + ex(0)) / 2}" y="${ez(1275)}" transform="rotate(-90 ${(ex(255) + ex(0)) / 2} ${ez(1275)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11.5" font-weight="800" fill="#e2e8f0" text-anchor="middle" letter-spacing="1.2">北面結構牆（255 mm）</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -232,16 +232,16 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(2565)}" y="${ez(1012)}" width="${sc(125)}" height="${sc(16)}" rx="3" fill="#1e293b"/>`
   );
   parts.push(
-    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1220)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc" text-anchor="middle">ENTRANCE</text>`
+    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1220)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc" text-anchor="middle">大門</text>`
   );
   parts.push(
-    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1170)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">DOOR (900 W)</text>`
+    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1170)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0" text-anchor="middle">入口（闊 900）</text>`
   );
   parts.push(
-    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1122)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#cbd5e1" text-anchor="middle">H = 2,050 mm</text>`
+    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(1122)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="600" fill="#cbd5e1" text-anchor="middle">H = 2,050 mm</text>`
   );
   parts.push(
-    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(2305)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">WALL HEADER</text>`
+    `<text x="${(ex(2850) + ex(2420)) / 2}" y="${ez(2305)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">門頭假樑</text>`
   );
 
   // Subtle step callout between Entrance Door Head (2,050) and OH Cab Soffit (2,070)
@@ -249,7 +249,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<line x1="${ex(2455)}" y1="${ez(2050)}" x2="${ex(2390)}" y2="${ez(2050)}" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>`
   );
   parts.push(
-    `<text x="${ex(2445)}" y="${ez(2110)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#0369a1" text-anchor="end">+20 mm vs DOOR</text>`
+    `<text x="${ex(2445)}" y="${ez(2110)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#0369a1" text-anchor="end">比門高 +20 mm</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -260,7 +260,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(2420)}" y="${ez(2070)}" width="${sc(1095)}" height="${sc(2070)}" fill="url(#bikeBgGrad)" stroke="#64748b" stroke-width="1"/>`
   );
 
-  // Under-bay Open Slipper Cubby (Z: 0..160)
+  // Under-bay Open 拖鞋儲物位 (Z: 0..160)
   parts.push(
     `<rect x="${ex(2420)}" y="${ez(160)}" width="${sc(1095)}" height="${sc(160)}" fill="#d8cbb8" stroke="#78350f" stroke-width="1"/>`
   );
@@ -286,10 +286,10 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     }
   });
   parts.push(
-    `<text x="${ex(2265)}" y="${ez(96)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="800" fill="#5a3e2a" text-anchor="middle">SLIPPERS</text>`
+    `<text x="${ex(2265)}" y="${ez(96)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#5a3e2a" text-anchor="middle">拖鞋區</text>`
   );
   parts.push(
-    `<text x="${ex(2265)}" y="${ez(52)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#78350f" text-anchor="middle">OPEN BAY</text>`
+    `<text x="${ex(2265)}" y="${ez(52)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#78350f" text-anchor="middle">開放空間</text>`
   );
 
   // Floating Elevated Walnut Deck (Z: 160..178) + Dark Protective Mat (Z: 178..183)
@@ -301,7 +301,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
       `<rect x="${ex(2420)}" y="${ez(178)}" width="${sc(80)}" height="${sc(18)}" rx="3" fill="#422c1d" stroke="#2d1f16" stroke-width="1"/>`
     );
     parts.push(
-      `<text x="${ex(2380)}" y="${ez(196)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.5" font-weight="800" fill="#78350f" text-anchor="middle">R80</text>`
+      `<text x="${ex(2380)}" y="${ez(196)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.5" font-weight="800" fill="#78350f" text-anchor="middle">R80</text>`
     );
     parts.push(
       `<rect x="${ex(2402)}" y="${ez(183)}" width="${sc(1067)}" height="${sc(5)}" fill="#1e293b"/>`
@@ -332,7 +332,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   );
 
   // -------------------------------------------------------------------------
-  // 3b. Pinarello Dogma F12 Rim Brake (BoB) Side Profile (Elevated +160 mm)
+  // 3b. Pinarello Dogma F12 Rim Brake (BoB) Side Profile (墊高 +160 mm)
   // Helper builds both solid bike + dashed X-ray copy clipped behind the 40cm panel
   // -------------------------------------------------------------------------
   const drawWheel = (cyMm: number, czMm: number, dashed = false) => {
@@ -468,13 +468,13 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
 
   // Cover panel callouts
   parts.push(
-    `<text x="${ex(1525)}" y="${ez(1205)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#fef3c7" text-anchor="middle">400 mm WALNUT</text>`
+    `<text x="${ex(1525)}" y="${ez(1205)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#fef3c7" text-anchor="middle">400 mm 胡桃木</text>`
   );
   parts.push(
-    `<text x="${ex(1525)}" y="${ez(1152)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#fde68a" text-anchor="middle">WHEEL COVER</text>`
+    `<text x="${ex(1525)}" y="${ez(1152)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#fde68a" text-anchor="middle">車輪木飾蓋板</text>`
   );
   parts.push(
-    `<text x="${ex(1525)}" y="${ez(1098)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#f5e6d3" text-anchor="middle">(covers axles +45 mm)</text>`
+    `<text x="${ex(1525)}" y="${ez(1098)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#f5e6d3" text-anchor="middle">（遮蓋車軸 +45 mm）</text>`
   );
 
   // Bike Zone internal clearance callouts (+72 mm top, +169 mm bottom)
@@ -482,25 +482,25 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<line x1="${ex(1950)}" y1="${ez(1998)}" x2="${ex(1780)}" y2="${ez(1998)}" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>`
   );
   parts.push(
-    `<text x="${ex(2090)}" y="${ez(2022)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">+72 mm TOP GAP</text>`
+    `<text x="${ex(2090)}" y="${ez(2022)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">頂部淨空 +72 mm</text>`
   );
   parts.push(
     `<line x1="${ex(1950)}" y1="${ez(352)}" x2="${ex(1780)}" y2="${ez(352)}" stroke="#0369a1" stroke-width="0.9" stroke-dasharray="3 2"/>`
   );
   parts.push(
-    `<text x="${ex(2090)}" y="${ez(268)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">+169 mm BOTTOM GAP</text>`
+    `<text x="${ex(2090)}" y="${ez(268)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#0369a1" text-anchor="middle">底部淨空 +169 mm</text>`
   );
   parts.push(
-    `<text x="${ex(2125)}" y="${ez(1320)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#1e293b" text-anchor="middle">PINARELLO</text>`
+    `<text x="${ex(2125)}" y="${ez(1320)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#1e293b" text-anchor="middle">PINARELLO</text>`
   );
   parts.push(
-    `<text x="${ex(2125)}" y="${ez(1265)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">DOGMA F12</text>`
+    `<text x="${ex(2125)}" y="${ez(1265)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">DOGMA F12</text>`
   );
   parts.push(
-    `<text x="${ex(2125)}" y="${ez(1215)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">RIM BRAKE · BoB</text>`
+    `<text x="${ex(2125)}" y="${ez(1215)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">RIM BRAKE · BoB</text>`
   );
   parts.push(
-    `<text x="${ex(2125)}" y="${ez(1168)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="600" fill="#64748b" text-anchor="middle">Elevated +160 mm</text>`
+    `<text x="${ex(2125)}" y="${ez(1168)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.8" font-weight="600" fill="#64748b" text-anchor="middle">墊高 +160 mm</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -522,31 +522,31 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     parts.push(
       `<rect x="${ex(1310)}" y="${ez(922)}" width="${sc(1055)}" height="${sc(886)}" fill="#1e1e1e"/>`
     );
-    // 2 Equal Tall Handleless Bottom Doors (Z: 40..734, total zone Z: 0..750)
+    // 2 Equal Tall Handleless 底部對開高門 (Z: 40..734, total zone Z: 0..750)
     for (const [dy1, dy2, lbl] of [
-      [789, 1304, 'TALL DOOR L'],
-      [262, 777, 'TALL DOOR R'],
+      [789, 1304, '高身門（左）'],
+      [262, 777, '高身門（右）'],
     ] as const) {
       parts.push(
         `<rect x="${ex(dy2)}" y="${ez(734)}" width="${sc(dy2 - dy1)}" height="${sc(694)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
       );
       parts.push(
-        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(405)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">${lbl}</text>`
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(405)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">${lbl}</text>`
       );
       parts.push(
-        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(355)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#78716c" text-anchor="middle">515 × 694</text>`
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(355)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="600" fill="#78716c" text-anchor="middle">515 × 694</text>`
       );
     }
-    // Row of 2 Drawers on top of Bottom Doors (Z: 756..908, total row Z: 750..950 incl. 28mm counter)
+    // Row of 2 Drawers on top of 底部對開高門 (Z: 756..908, total row Z: 750..950 incl. 28mm counter)
     for (const [dy1, dy2, lbl] of [
-      [789, 1304, 'DRAWER L (200)'],
-      [262, 777, 'DRAWER R (200)'],
+      [789, 1304, '左抽屜（高200）'],
+      [262, 777, '右抽屜（高200）'],
     ] as const) {
       parts.push(
         `<rect x="${ex(dy2)}" y="${ez(908)}" width="${sc(dy2 - dy1)}" height="${sc(152)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
       );
       parts.push(
-        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(824)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">${lbl}</text>`
+        `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(824)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.4" font-weight="700" fill="#475569" text-anchor="middle">${lbl}</text>`
       );
     }
     // Walnut Countertop (Z: 922..950, top at exact Z=950 mm)
@@ -572,7 +572,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
       parts.push(`<circle cx="${ex(py)}" cy="${ez(1228)}" r="${sc(20)}" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>`);
     }
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1292)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">CENTERED TRACK POWER RAIL</text>`
+      `<text x="${ex(782)}" y="${ez(1292)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.8" font-weight="700" fill="#fde68a" text-anchor="middle">置中軌道式插座</text>`
     );
 
     // Left (Y=1145): Sculptural Japandi Akari Lantern Table Lamp
@@ -598,7 +598,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
       `<rect x="${ex(1174)}" y="${ez(1270)}" width="${sc(58)}" height="${sc(16)}" rx="2" fill="#3a281c"/>`
     );
     parts.push(
-      `<text x="${ex(1145)}" y="${ez(1312)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">LANTERN LAMP</text>`
+      `<text x="${ex(1145)}" y="${ez(1312)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">紙燈籠枱燈</text>`
     );
 
     // Center (Y: 635..930): Walnut Serving Tray + Pour-Over Coffee Set
@@ -630,7 +630,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
       `<rect x="${ex(696)}" y="${ez(1024)}" width="${sc(52)}" height="${sc(60)}" rx="3" fill="#f5f0e6" stroke="#64748b" stroke-width="0.8"/>`
     );
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1134)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#f5e6d3" text-anchor="middle">POUR-OVER SET</text>`
+      `<text x="${ex(782)}" y="${ez(1134)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#f5e6d3" text-anchor="middle">手沖咖啡套裝</text>`
     );
 
     // Right (Y: 325..565): Stacked Art Books + Ceramic Vase w/ Botanical Stems + Brass Catch-All Dish
@@ -648,10 +648,10 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     }
     parts.push(`<rect x="${ex(578)}" y="${ez(966)}" width="${sc(96)}" height="${sc(16)}" rx="4" fill="#3a281c" stroke="#eab308" stroke-width="1"/>`);
     parts.push(
-      `<text x="${ex(435)}" y="${ez(1390)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.4" font-weight="700" fill="#fde68a" text-anchor="middle">VASE &amp; BOOKS</text>`
+      `<text x="${ex(435)}" y="${ez(1390)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#fde68a" text-anchor="middle">花瓶及書籍</text>`
     );
 
-    // Lower Dark-Walnut Band Cabinet (Z: 1500..1750, H=250 mm, D=440 mm) — 1 Handleless Lift Door
+    // Lower Dark-胡桃木中層櫃 Cabinet (Z: 1500..1750, H=250 mm, D=440 mm) — 1 Handleless Lift Door
     parts.push(`<rect x="${ex(1310)}" y="${ez(1750)}" width="${sc(1055)}" height="${sc(250)}" fill="#1e1e1e"/>`);
     parts.push(
       `<rect x="${ex(1304)}" y="${ez(1744)}" width="${sc(1044)}" height="${sc(232)}" fill="url(#walnutGrad)" stroke="#2d1f16" stroke-width="1"/>`
@@ -662,13 +662,13 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     );
     parts.push(`<rect x="${ex(782) - 118}" y="${ez(1642) - 14}" width="236" height="42" rx="4" fill="#4c3222" fill-opacity="0.9"/>`);
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1642)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">1 × WALNUT LIFT DOOR</text>`
+      `<text x="${ex(782)}" y="${ez(1642)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">1 扇胡桃木上翻門</text>`
     );
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1596)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">H = 250 mm · Depth = 440 mm (−60 recess)</text>`
+      `<text x="${ex(782)}" y="${ez(1596)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">高 250 mm · 深 440 mm（內縮 60）</text>`
     );
 
-    // Upper Dark-Walnut Band Cabinets (Z: 1750..2070, H=320 mm, D=440 mm) — 2 Hinged Doors
+    // Upper Dark-胡桃木中層櫃 Cabinets (Z: 1750..2070, H=320 mm, D=440 mm) — 2 Hinged Doors
     parts.push(`<rect x="${ex(1310)}" y="${ez(2070)}" width="${sc(1055)}" height="${sc(320)}" fill="#1e1e1e"/>`);
     for (const [by1, by2, side] of [
       [789, 1304, 'left'],
@@ -689,10 +689,10 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     }
     parts.push(`<rect x="${ex(782) - 122}" y="${ez(1928) - 14}" width="244" height="42" rx="4" fill="#4c3222" fill-opacity="0.92"/>`);
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1928)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">2 × WALNUT HINGED DOORS</text>`
+      `<text x="${ex(782)}" y="${ez(1928)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.6" font-weight="800" fill="#fef3c7" text-anchor="middle">2 扇胡桃木對開門</text>`
     );
     parts.push(
-      `<text x="${ex(782)}" y="${ez(1882)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">H = 320 mm · Depth = 440 mm (−60 recess)</text>`
+      `<text x="${ex(782)}" y="${ez(1882)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#fde68a" text-anchor="middle">高 320 mm · 深 440 mm（內縮 60）</text>`
     );
   } else {
   // Plan A Lower Carcass Background (shadow gaps)
@@ -704,10 +704,10 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(1304)}" y="${ez(842)}" width="${sc(476)}" height="${sc(802)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
   );
   parts.push(
-    `<text x="${ex(1066)}" y="${ez(455)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">TALL DOOR</text>`
+    `<text x="${ex(1066)}" y="${ez(455)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">高身櫃門</text>`
   );
   parts.push(
-    `<text x="${ex(1066)}" y="${ez(405)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#78716c" text-anchor="middle">476 × 802</text>`
+    `<text x="${ex(1066)}" y="${ez(405)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#78716c" text-anchor="middle">476 × 802</text>`
   );
   // Right 3-Tier Handleless Cream Drawers (Y: 262..816)
   const drawers: Array<[number, number, string]> = [
@@ -720,7 +720,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
       `<rect x="${ex(816)}" y="${ez(z2)}" width="${sc(554)}" height="${sc(z2 - z1)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
     );
     parts.push(
-      `<text x="${ex(539)}" y="${ez((z1 + z2) / 2 - 8)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">${lbl}</text>`
+      `<text x="${ex(539)}" y="${ez((z1 + z2) / 2 - 8)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">${lbl}</text>`
     );
   }
   // Walnut Countertop (Z: 860..892, 32 mm thick)
@@ -757,7 +757,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     );
   }
   parts.push(
-    `<text x="${ex(830)}" y="${ez(1308)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="700" fill="#fde68a" text-anchor="middle">TRACK POWER RAIL</text>`
+    `<text x="${ex(830)}" y="${ez(1308)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="700" fill="#fde68a" text-anchor="middle">軌道插座</text>`
   );
 
   // Metallic Mushroom Table Lamp (Y: 1120, Z: 892..1070)
@@ -768,7 +768,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<path d="M ${ex(1208)} ${ez(1026)} A ${sc(88)} ${sc(88)} 0 0 1 ${ex(1032)} ${ez(1026)} Z" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>`
   );
   parts.push(
-    `<text x="${ex(1120)}" y="${ez(1148)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#f5e6d3" text-anchor="middle">LAMP</text>`
+    `<text x="${ex(1120)}" y="${ez(1148)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="600" fill="#f5e6d3" text-anchor="middle">枱燈</text>`
   );
 
   // Wall-Mounted Matte-Black Hot-Water Dispenser (Y: 360..490, Z: 1030..1285) + Drip Tray + Mug
@@ -785,10 +785,10 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(460)}" y="${ez(1125)}" width="${sc(70)}" height="${sc(95)}" rx="4" fill="#f5f0e6" stroke="#94a3b8" stroke-width="0.9"/>`
   );
   parts.push(
-    `<text x="${ex(425)}" y="${ez(1322)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">DISPENSER</text>`
+    `<text x="${ex(425)}" y="${ez(1322)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="700" fill="#fde68a" text-anchor="middle">飲水機</text>`
   );
 
-  // Continuous Horizontal Dark-Walnut Band Cabinet (Z: 1620..2070, 450 mm)
+  // Continuous Horizontal Dark-胡桃木中層櫃 Cabinet (Z: 1620..2070, 450 mm)
   parts.push(
     `<rect x="${ex(1310)}" y="${ez(2070)}" width="${sc(1055)}" height="${sc(450)}" fill="#1e1e1e"/>`
   );
@@ -806,15 +806,15 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${ex(782) - 118}" y="${ez(1868) - 16}" width="236" height="46" rx="5" fill="#4c3222" fill-opacity="0.92"/>`
   );
   parts.push(
-    `<text x="${ex(782)}" y="${ez(1868)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="800" fill="#fef3c7" text-anchor="middle">DARK-WALNUT BAND CABINET</text>`
+    `<text x="${ex(782)}" y="${ez(1868)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.2" font-weight="800" fill="#fef3c7" text-anchor="middle">深胡桃木中層條帶櫃</text>`
   );
   parts.push(
-    `<text x="${ex(782)}" y="${ez(1816)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#fde68a" text-anchor="middle">3 × Handleless Lift/Hinged Doors · H = 450 mm</text>`
+    `<text x="${ex(782)}" y="${ez(1816)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.6" font-weight="600" fill="#fde68a" text-anchor="middle">3 扇無手抽上翻／對開門 · 高 450 mm</text>`
   );
   } // end Plan C vs Plan A sideboard
 
   // -------------------------------------------------------------------------
-  // 6. Connected Full-Run Top Overhead Cabinet (Y: 255..2420, Z: 2070..2550)
+  // 6. Connected Full-Run 頂部儲物吊櫃 Cabinet (Y: 255..2420, Z: 2070..2550)
   // -------------------------------------------------------------------------
   // Carcass shadow gap backing
   parts.push(
@@ -826,17 +826,17 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   );
   // 4 Handleless Matte-Cream Overhead Doors
   const ohDoors: Array<[number, number, string]> = [
-    [1841, 2336, 'OH BIKE S'],
-    [1341, 1835, 'OH BIKE N'],
-    [801, 1335, 'OH DISP S'],
-    [259, 795, 'OH DISP N'],
+    [1841, 2336, '單車吊櫃（左）'],
+    [1341, 1835, '單車吊櫃（右）'],
+    [801, 1335, '飾櫃吊櫃（左）'],
+    [259, 795, '飾櫃吊櫃（右）'],
   ];
   for (const [dy1, dy2, lbl] of ohDoors) {
     parts.push(
       `<rect x="${ex(dy2)}" y="${ez(2544)}" width="${sc(dy2 - dy1)}" height="${sc(468)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
     );
     parts.push(
-      `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(2486)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">${lbl}</text>`
+      `<text x="${ex((dy1 + dy2) / 2)}" y="${ez(2486)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">${lbl}</text>`
     );
   }
 
@@ -851,30 +851,30 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<line x1="${ex(1830)}" y1="${ez(2314)}" x2="${ex(1336)}" y2="${ez(2314)}" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.75"/>`
   );
   parts.push(
-    `<text x="${ex(2088)}" y="${ez(2225)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">SPARE TIRES</text>`
+    `<text x="${ex(2088)}" y="${ez(2225)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">後備輪胎</text>`
   );
   parts.push(
-    `<text x="${ex(2088)}" y="${ez(2175)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.6" font-weight="600" fill="#0369a1" text-anchor="middle">&amp; TOOLS</text>`
+    `<text x="${ex(2088)}" y="${ez(2175)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="600" fill="#0369a1" text-anchor="middle">及工具</text>`
   );
   parts.push(
-    `<text x="${ex(1588)}" y="${ez(2385)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">HELMET / KIT</text>`
+    `<text x="${ex(1588)}" y="${ez(2385)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">頭盔及裝備</text>`
   );
   parts.push(
-    `<text x="${ex(1588)}" y="${ez(2225)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">SHOES / GEAR</text>`
+    `<text x="${ex(1588)}" y="${ez(2225)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="700" fill="#0369a1" text-anchor="middle">單車鞋及配件</text>`
   );
   parts.push(
     `<rect x="${ex(798) - 108}" y="${ez(2295) - 14}" width="216" height="42" rx="4" fill="#eae4d8" fill-opacity="0.94"/>`
   );
   parts.push(
-    `<text x="${ex(798)}" y="${ez(2295)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">CONNECTED OVERHEAD STORAGE</text>`
+    `<text x="${ex(798)}" y="${ez(2295)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">相連頂部儲物吊櫃</text>`
   );
   parts.push(
-    `<text x="${ex(798)}" y="${ez(2245)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="600" fill="#64748b" text-anchor="middle">Continuous Run · H = 480 mm</text>`
+    `<text x="${ex(798)}" y="${ez(2245)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="600" fill="#64748b" text-anchor="middle">貫通設計 · 高 480 mm</text>`
   );
 
   // R80 callout on Rounded SE End
   parts.push(
-    `<text x="${ex(2380)}" y="${ez(2305)}" transform="rotate(-90 ${ex(2380)} ${ez(2305)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#57534e" text-anchor="middle">R80 ROUNDED</text>`
+    `<text x="${ex(2380)}" y="${ez(2305)}" transform="rotate(-90 ${ex(2380)} ${ez(2305)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="800" fill="#57534e" text-anchor="middle">R80 圓角</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -882,11 +882,11 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   // -------------------------------------------------------------------------
   parts.push(`<polygon points="${ex(2850) - 22},${ez(0)} ${ex(2850) - 29},${ez(0) + 12} ${ex(2850) - 15},${ez(0) + 12}" fill="#0f172a"/>`);
   parts.push(
-    `<text x="${ex(2850) - 22}" y="${ez(0) + 42}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">FFL ±0</text>`
+    `<text x="${ex(2850) - 22}" y="${ez(0) + 42}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">地台面 ±0</text>`
   );
   parts.push(`<polygon points="${ex(2850) - 22},${ez(2550)} ${ex(2850) - 29},${ez(2550) - 12} ${ex(2850) - 15},${ez(2550) - 12}" fill="#0f172a"/>`);
   parts.push(
-    `<text x="${ex(2850) - 22}" y="${ez(2550) - 30}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">CL +2,550</text>`
+    `<text x="${ex(2850) - 22}" y="${ez(2550) - 30}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">CL +2,550</text>`
   );
 
   // -------------------------------------------------------------------------
@@ -905,7 +905,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
 
   // Small leader note explaining 1,910* = 18 deck + 1,892 clear bike bay (placed cleanly below floor datum)
   parts.push(
-    `<text x="148" y="${ez(0) + 42}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8.6" font-weight="600" fill="#64748b" text-anchor="middle">*18 deck + 1,892 clear</text>`
+    `<text x="148" y="${ez(0) + 42}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.6" font-weight="600" fill="#64748b" text-anchor="middle">*18mm 底板 ＋ 1,892 淨高</text>`
   );
 
   // RIGHT Vertical Chain — Display Sideboard Column
@@ -933,7 +933,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     drawVDim(parts, 0, 2550, dimRX2, '2,550', 'right', '#991b1b', 12);
     // Subtle breakdown note for lower sideboard 892 = 36 + 824 + 32
     parts.push(
-      `<text x="${dimRX1 + 8}" y="${ez(400) + 22}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="7.8" font-weight="600" fill="#64748b">(36+824+32)</text>`
+      `<text x="${dimRX1 + 8}" y="${ez(400) + 22}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.8" font-weight="600" fill="#64748b">(36+824+32)</text>`
     );
   }
 
@@ -948,7 +948,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   drawHDim(parts, 1841, 1341, dimTY1, '500', '#b91c1c', 10.5);
   drawHDim(parts, 1341, 801, dimTY1, '540', '#b91c1c', 10.5);
   drawHDim(parts, 801, 255, dimTY1, '546', '#b91c1c', 10.5);
-  drawHDim(parts, 2420, 255, dimTY2, '2,165 mm (TOTAL CONNECTED RUN)', '#991b1b', 11.5);
+  drawHDim(parts, 2420, 255, dimTY2, '2,165 mm（相連總闊度）', '#991b1b', 11.5);
 
   // BOTTOM Horizontal Chain — Bike Bay, Cover, Divider & Display Sideboard
   const dimBY1 = ez(0) + 60;
@@ -958,33 +958,33 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   for (const yv of [2420, 1725, 1325, 1310, dispSplitY, 255]) {
     drawExtV(parts, ex(yv), ez(0) + 26, dimBY3 + 8);
   }
-  drawHDim(parts, 2420, 1725, dimBY1, '695 (OPEN)', '#b91c1c', 10);
-  drawHDim(parts, 1725, 1325, dimBY1, '400 COVER', '#b91c1c', 10);
+  drawHDim(parts, 2420, 1725, dimBY1, '695（開放）', '#b91c1c', 10);
+  drawHDim(parts, 1725, 1325, dimBY1, '400 蓋板', '#b91c1c', 10);
   if (isPlanC) {
-    drawHDim(parts, 1310, 783, dimBY1, '527 (DOOR/DRW L)', '#b91c1c', 9.2);
-    drawHDim(parts, 783, 255, dimBY1, '528 (DOOR/DRW R)', '#b91c1c', 9.2);
+    drawHDim(parts, 1310, 783, dimBY1, '527（左門／抽屜）', '#b91c1c', 9.2);
+    drawHDim(parts, 783, 255, dimBY1, '528（右門／抽屜）', '#b91c1c', 9.2);
   } else {
-    drawHDim(parts, 1310, 822, dimBY1, '488 (DOOR)', '#b91c1c', 10);
-    drawHDim(parts, 822, 255, dimBY1, '567 (DRAWERS)', '#b91c1c', 10);
+    drawHDim(parts, 1310, 822, dimBY1, '488（高門）', '#b91c1c', 10);
+    drawHDim(parts, 822, 255, dimBY1, '567（抽屜）', '#b91c1c', 10);
   }
-  drawHDim(parts, 2420, 1325, dimBY2, '1,095 mm (BIKE BAY)', '#0369a1', 11);
-  drawHDim(parts, 1310, 255, dimBY2, '1,055 mm (DISPLAY SIDEBOARD)', '#5a3e2a', 11);
-  drawHDim(parts, 2420, 255, dimBY3, '2,165 mm (INCL. 15 mm DIVIDER)', '#991b1b', 11.5);
+  drawHDim(parts, 2420, 1325, dimBY2, '1,095 mm（單車掛牆區）', '#0369a1', 11);
+  drawHDim(parts, 1310, 255, dimBY2, '1,055 mm（玄關飾櫃區）', '#5a3e2a', 11);
+  drawHDim(parts, 2420, 255, dimBY3, '2,165 mm（含 15 mm 分隔板）', '#991b1b', 11.5);
 
   // Tiny divider indicator
   parts.push(
-    `<text x="${ex(1317.5)}" y="${ez(0) + 46}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="8" font-weight="800" fill="#475569" text-anchor="middle">15</text>`
+    `<text x="${ex(1317.5)}" y="${ez(0) + 46}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#475569" text-anchor="middle">15</text>`
   );
 
   // Section Subtitle at Bottom of Drawing Viewport
   parts.push(
-    `<text x="914" y="1768" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">ELEVATION A — WEST WALL (${planTitle} · DISPLAY CABINET &amp; ROAD BIKE BAY) · SCALE 1 : 20 @ PRINT</text>`
+    `<text x="914" y="1768" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="0.8">立面圖 A — 西牆（${planTitle} · 飾櫃及公路單車掛牆區）· 列印比例 1 : 20</text>`
   );
   parts.push(
-    `<text x="914" y="1792" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">${
+    `<text x="914" y="1792" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="middle">${
       isPlanC
-        ? 'Plan C Sideboard Depth: 500 mm base/drawers/OH · 440 mm walnut bands (−60 mm recess) · Dashed lines indicate concealed wheels, shelves &amp; door swings'
-        : 'Plan A Sideboard Depth: 500 mm (X: 255–755 mm) · Dashed blue/amber lines indicate concealed bike wheels &amp; interior shelves'
+        ? '方案 C 飾櫃深度：底座／抽屜／頂吊櫃 500 mm · 胡桃木中層櫃 440 mm（內縮 60 mm）· 虛線表示隱藏車輪、層板及門扇開向'
+        : '方案 A 飾櫃深度：500 mm（X: 255–755 mm）· 藍／琥珀虛線表示隱藏單車車輪及櫃內層板'
     }</text>`
   );
 
@@ -999,7 +999,7 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${panelX}" y="150" width="${panelW}" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadow)"/>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="182" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">KEY PLAN · ELEVATION DIRECTION</text>`
+    `<text x="${panelX + 22}" y="182" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">位置示意圖 · 視線方向</text>`
   );
   parts.push(`<line x1="${panelX + 22}" y1="194" x2="${panelX + panelW - 22}" y2="194" stroke="#e2e8f0" stroke-width="1"/>`);
   // Simplified Flat 15 schematic
@@ -1025,25 +1025,25 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<polygon points="${(kx + 840 * ks).toFixed(1)},${arrY.toFixed(1)} ${(kx + 1060 * ks).toFixed(1)},${(arrY - 6).toFixed(1)} ${(kx + 1060 * ks).toFixed(1)},${(arrY + 6).toFixed(1)}" fill="#b91c1c"/>`
   );
   parts.push(
-    `<text x="${(kx + 2050 * ks).toFixed(1)}" y="${(arrY + 4).toFixed(1)}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#b91c1c">VIEW</text>`
+    `<text x="${(kx + 2050 * ks).toFixed(1)}" y="${(arrY + 4).toFixed(1)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#b91c1c">視角</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="242" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">West Wall · Entrance / Dining</text>`
+    `<text x="${panelX + 230}" y="242" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">西牆 · 玄關及飯廳</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="266" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">Looking West (−X) toward the</text>`
+    `<text x="${panelX + 230}" y="266" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="500" fill="#475569">向西（−X）望向琥珀色標示之</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="284" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">highlighted amber cabinet run</text>`
+    `<text x="${panelX + 230}" y="284" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="500" fill="#475569">飾櫃及單車掛牆組合</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="302" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#475569">(X: 255–755 mm · Depth 500 mm).</text>`
+    `<text x="${panelX + 230}" y="302" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="500" fill="#475569">（X: 255–755 mm · 深 500 mm）。</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="332" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Left = South (Entrance Door)</text>`
+    `<text x="${panelX + 230}" y="332" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#92400e">左方 ＝ 南面（大門方向）</text>`
   );
   parts.push(
-    `<text x="${panelX + 230}" y="350" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400e">Right = North (RC Wall)</text>`
+    `<text x="${panelX + 230}" y="350" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#92400e">右方 ＝ 北面（結構牆）</text>`
   );
 
   // Card 2: Vertical Space Utilization Schedule
@@ -1051,59 +1051,59 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${panelX}" y="418" width="${panelW}" height="528" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadow)"/>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="452" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">VERTICAL SPACE UTILIZATION (Z: 0–2,550)</text>`
+    `<text x="${panelX + 22}" y="452" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">垂直空間分配（Z: 0–2,550 mm）</text>`
   );
   parts.push(`<line x1="${panelX + 22}" y1="464" x2="${panelX + panelW - 22}" y2="464" stroke="#e2e8f0" stroke-width="1"/>`);
 
   // Column A: Bike Bay
   parts.push(
-    `<text x="${panelX + 22}" y="492" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0369a1">BIKE BAY COLUMN · 1,095 W × 500 D mm</text>`
+    `<text x="${panelX + 22}" y="492" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11.5" font-weight="800" fill="#0369a1">單車掛牆區 · 闊 1,095 × 深 500 mm</text>`
   );
   const bikeRows: Array<[string, string, string, string]> = [
-    ['Top Overhead Cab', '2,070–2,550', '480 mm', '18.8%'],
-    ['Bike Clear Hanging', '183–2,070', '1,887 mm', '74.0%'],
-    ['Deck + Rubber Mat', '160–183', '23 mm', '0.9%'],
-    ['Open Slipper Cubby', '0–160', '160 mm', '6.3%'],
+    ['頂部儲物吊櫃', '2,070–2,550', '480 mm', '18.8%'],
+    ['單車掛牆淨空區', '183–2,070', '1,887 mm', '74.0%'],
+    ['底板及防滑膠墊', '160–183', '23 mm', '0.9%'],
+    ['開放式拖鞋儲物位', '0–160', '160 mm', '6.3%'],
   ];
   let ry = 516;
   for (const [name, span, hTxt, pct] of bikeRows) {
     parts.push(`<rect x="${panelX + 22}" y="${ry - 14}" width="${panelW - 44}" height="32" rx="4" fill="#f8fafc"/>`);
-    parts.push(`<text x="${panelX + 32}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b">${name}</text>`);
-    parts.push(`<text x="${panelX + 258}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#64748b">${span}</text>`);
-    parts.push(`<text x="${panelX + 412}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
-    parts.push(`<text x="${panelX + 496}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0369a1" text-anchor="end">${pct}</text>`);
+    parts.push(`<text x="${panelX + 32}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#1e293b">${name}</text>`);
+    parts.push(`<text x="${panelX + 258}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">${span}</text>`);
+    parts.push(`<text x="${panelX + 412}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
+    parts.push(`<text x="${panelX + 496}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="800" fill="#0369a1" text-anchor="end">${pct}</text>`);
     ry += 38;
   }
 
   parts.push(`<line x1="${panelX + 22}" y1="${ry + 4}" x2="${panelX + panelW - 22}" y2="${ry + 4}" stroke="#e2e8f0" stroke-width="1"/>`);
   ry += 30;
   parts.push(
-    `<text x="${panelX + 22}" y="${ry}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">DISPLAY SIDEBOARD · 1,055 W × ${isPlanC ? '500/440' : '500'} D mm</text>`
+    `<text x="${panelX + 22}" y="${ry}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11.5" font-weight="800" fill="#5a3e2a">玄關飾櫃區 · 闊 1,055 × 深 ${isPlanC ? '500/440' : '500'} mm</text>`
   );
   ry += 24;
   const dispRows: Array<[string, string, string, string]> = isPlanC
     ? [
-        ['Top Overhead (D500)', '2,070–2,550', '480 mm', '18.8%'],
-        ['Hinged Walnut (D440)', '1,750–2,070', '320 mm', '12.5%'],
-        ['Lift Walnut (D440)', '1,500–1,750', '250 mm', '9.8%'],
-        ['Open Coffee Niche', '950–1,500', '550 mm', '21.6%'],
-        ['2 Drawers + Top', '750–950', '200 mm', '7.8%'],
-        ['2 Tall Doors + Plinth', '0–750', '750 mm', '29.4%'],
+        ['頂部儲物吊櫃（深500）', '2,070–2,550', '480 mm', '18.8%'],
+        ['胡桃木對開門（深440）', '1,750–2,070', '320 mm', '12.5%'],
+        ['胡桃木上翻門（深440）', '1,500–1,750', '250 mm', '9.8%'],
+        ['咖啡角開放區', '950–1,500', '550 mm', '21.6%'],
+        ['雙抽屜層連檯面', '750–950', '200 mm', '7.8%'],
+        ['對開高身門連腳踢板', '0–750', '750 mm', '29.4%'],
       ]
     : [
-        ['Top Overhead Cab', '2,070–2,550', '480 mm', '18.8%'],
-        ['Dark-Walnut Band', '1,620–2,070', '450 mm', '17.6%'],
-        ['Coffee-Bar Niche', '892–1,620', '728 mm', '28.5%'],
-        ['Walnut Countertop', '860–892', '32 mm', '1.3%'],
-        ['Lower Doors/Drawers', '36–860', '824 mm', '32.3%'],
-        ['Espresso Base Plinth', '0–36', '36 mm', '1.4%'],
+        ['頂部儲物吊櫃', '2,070–2,550', '480 mm', '18.8%'],
+        ['深胡桃木中層條帶櫃', '1,620–2,070', '450 mm', '17.6%'],
+        ['咖啡角開放區', '892–1,620', '728 mm', '28.5%'],
+        ['胡桃木檯面', '860–892', '32 mm', '1.3%'],
+        ['下部掩門／抽屜', '36–860', '824 mm', '32.3%'],
+        ['深啡色腳踢板', '0–36', '36 mm', '1.4%'],
       ];
   for (const [name, span, hTxt, pct] of dispRows) {
     parts.push(`<rect x="${panelX + 22}" y="${ry - 14}" width="${panelW - 44}" height="32" rx="4" fill="#faf7f2"/>`);
-    parts.push(`<text x="${panelX + 32}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e293b">${name}</text>`);
-    parts.push(`<text x="${panelX + 258}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#64748b">${span}</text>`);
-    parts.push(`<text x="${panelX + 412}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
-    parts.push(`<text x="${panelX + 496}" y="${ry + 6}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#92400e" text-anchor="end">${pct}</text>`);
+    parts.push(`<text x="${panelX + 32}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#1e293b">${name}</text>`);
+    parts.push(`<text x="${panelX + 258}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.2" font-weight="600" fill="#64748b">${span}</text>`);
+    parts.push(`<text x="${panelX + 412}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="800" fill="#0f172a" text-anchor="end">${hTxt}</text>`);
+    parts.push(`<text x="${panelX + 496}" y="${ry + 6}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="800" fill="#92400e" text-anchor="end">${pct}</text>`);
     ry += 38;
   }
 
@@ -1112,21 +1112,21 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${panelX}" y="966" width="${panelW}" height="248" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadow)"/>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1000" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">FIT &amp; CLEARANCE VERIFICATION</text>`
+    `<text x="${panelX + 22}" y="1000" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">尺寸及淨空核對</text>`
   );
   parts.push(`<line x1="${panelX + 22}" y1="1012" x2="${panelX + panelW - 22}" y2="1012" stroke="#e2e8f0" stroke-width="1"/>`);
   const checks: Array<[string, string]> = [
-    ['Front tire top → OH soffit', '72 mm clear (Z 1,998 vs 2,070)'],
-    ['Rear tire bottom → deck mat', '169 mm clear (Z 352 vs 183)'],
-    ['40 cm cover vs wheel axles', '+45 mm past axle (Y 1,725 vs 1,680)'],
-    ['Open bike access width', '695 mm (Y 1,725–2,420)'],
-    ['Under-bay slipper cubby', isPlanC ? '160 mm clear · R80 rounded SE deck' : '160 mm clear height · LED lit'],
-    ['Exposed OH SE vertical edge', 'R = 80 mm rounded cream corner'],
+    ['前胎頂 → 吊櫃底板', '淨空 72 mm（1,998 vs 2,070）'],
+    ['後胎底 → 底板膠墊', '淨空 169 mm（352 vs 183）'],
+    ['40cm 蓋板遮擋車軸', '超出車軸 +45 mm（1,725 vs 1,680）'],
+    ['單車取放淨闊度', '695 mm（Y 1,725–2,420）'],
+    ['底部拖鞋儲物位', isPlanC ? '淨高 160 mm · 東南圓角 R80' : '淨高 160 mm · 連燈帶照明'],
+    ['頂部外露東南轉角', 'R = 80 mm 米白弧形圓角'],
   ];
   let cy = 1042;
   for (const [k, v] of checks) {
-    parts.push(`<text x="${panelX + 22}" y="${cy}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">${k}</text>`);
-    parts.push(`<text x="${panelX + panelW - 22}" y="${cy}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="800" fill="#059669" text-anchor="end">${v}</text>`);
+    parts.push(`<text x="${panelX + 22}" y="${cy}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#334155">${k}</text>`);
+    parts.push(`<text x="${panelX + panelW - 22}" y="${cy}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="800" fill="#059669" text-anchor="end">${v}</text>`);
     cy += 28;
   }
 
@@ -1135,21 +1135,21 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
     `<rect x="${panelX}" y="1234" width="${panelW}" height="316" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadow)"/>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1268" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">MATERIAL LEGEND &amp; SCALE</text>`
+    `<text x="${panelX + 22}" y="1268" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">飾面圖例及比例尺</text>`
   );
   parts.push(`<line x1="${panelX + 22}" y1="1280" x2="${panelX + panelW - 22}" y2="1280" stroke="#e2e8f0" stroke-width="1"/>`);
 
   const mats: Array<[string, string, string]> = [
-    ['#eae4d8', '#9a9184', 'Handleless Matte-Cream Laminate (Doors / OH Cab)'],
-    ['#5a3c28', '#2d1f16', 'Dark-Walnut Veneer (Niche, Band Cab, Cover, Deck)'],
-    ['#0f172a', '#0f172a', 'Structural RC Wall / Concealed Shadow Gaps'],
-    ['#fef08a', '#ca8a04', '3000K Concealed Linear LED Strips'],
-    ['#181a1f', '#334155', 'Pinarello Dogma F12 (BoB Carbon, Rim Brake)'],
+    ['#eae4d8', '#9a9184', '啞面米白色飾面板（掩門／吊櫃）'],
+    ['#5a3c28', '#2d1f16', '深胡桃木飾面（中層櫃／開放區／蓋板）'],
+    ['#0f172a', '#0f172a', '結構主力牆／暗槽陰影縫'],
+    ['#fef08a', '#ca8a04', '3000K 暗藏線性 LED 燈帶'],
+    ['#181a1f', '#334155', 'Pinarello Dogma F12 公路單車（全黑）'],
   ];
   let my = 1312;
   for (const [fill, stroke, label] of mats) {
     parts.push(`<rect x="${panelX + 22}" y="${my - 12}" width="26" height="16" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>`);
-    parts.push(`<text x="${panelX + 60}" y="${my}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">${label}</text>`);
+    parts.push(`<text x="${panelX + 60}" y="${my}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">${label}</text>`);
     my += 30;
   }
 
@@ -1157,39 +1157,39 @@ export function buildDisplayBikeElevationSvg(planId: PlanId = 'planC'): string {
   const scaleX = panelX + 22;
   const scaleY = 1482;
   parts.push(
-    `<text x="${scaleX}" y="${scaleY - 12}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#0f172a">GRAPHIC SCALE (1 : 20 @ PRINT)</text>`
+    `<text x="${scaleX}" y="${scaleY - 12}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="800" fill="#0f172a">比例尺（列印比例 1 : 20）</text>`
   );
   parts.push(`<rect x="${scaleX}" y="${scaleY}" width="${sc(250)}" height="12" fill="#0f172a"/>`);
   parts.push(`<rect x="${scaleX + sc(250)}" y="${scaleY}" width="${sc(250)}" height="12" fill="#f8fafc" stroke="#0f172a" stroke-width="1"/>`);
   parts.push(`<rect x="${scaleX + sc(500)}" y="${scaleY}" width="${sc(500)}" height="12" fill="#0f172a"/>`);
-  parts.push(`<text x="${scaleX}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0</text>`);
-  parts.push(`<text x="${scaleX + sc(500)}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0.5 m</text>`);
-  parts.push(`<text x="${scaleX + sc(1000)}" y="${scaleY + 28}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">1.0 m</text>`);
+  parts.push(`<text x="${scaleX}" y="${scaleY + 28}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0</text>`);
+  parts.push(`<text x="${scaleX + sc(500)}" y="${scaleY + 28}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">0.5 m</text>`);
+  parts.push(`<text x="${scaleX + sc(1000)}" y="${scaleY + 28}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">1.0 m</text>`);
 
   // Card 5: Design Notes Callout
   parts.push(
     `<rect x="${panelX}" y="1570" width="${panelW}" height="152" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1604" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#92400e">VERTICAL DESIGN HIGHLIGHTS</text>`
+    `<text x="${panelX + 22}" y="1604" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="800" fill="#92400e">垂直設計重點</text>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1632" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Raising the bike +160 mm unlocks daily indoor slipper storage</text>`
+    `<text x="${panelX + 22}" y="1632" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 單車墊高 160 mm，底部預留日常室內拖鞋擺放空間，</text>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1654" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">  while preserving 72 mm clearance under the overhead cabinet.</text>`
+    `<text x="${panelX + 22}" y="1654" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">  同時於頂部吊櫃下保留 72 mm 安全淨空。</text>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1678" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 400 mm walnut wheel-cover hides wheel edges from the living room.</text>`
+    `<text x="${panelX + 22}" y="1678" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 400 mm 胡桃木蓋板可於客廳視角遮擋單車輪緣。</text>`
   );
   parts.push(
-    `<text x="${panelX + 22}" y="1700" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• Continuous Z 2,070–2,550 overhead run visually unifies both zones.</text>`
+    `<text x="${panelX + 22}" y="1700" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 頂部 2,070–2,550 貫通吊櫃將兩個區域視覺統一。</text>`
   );
 
   // Footer
   parts.push(`<line x1="72" y1="1844" x2="2328" y2="1844" stroke="#e2e8f0" stroke-width="1.2"/>`);
   parts.push(
-    `<text x="72" y="1872" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748b">Wui Hei Court Block A 4/F Flat 15 · Display Cabinet &amp; Bike Bay West-Facing Elevation · Dimensions in mm</text>`
+    `<text x="72" y="1872" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="500" fill="#64748b">匯熙苑 A座 4樓 15室 · 飾櫃及單車區西向立面圖 · 尺寸單位：毫米 (mm)</text>`
   );
 
   parts.push(`</svg>`);

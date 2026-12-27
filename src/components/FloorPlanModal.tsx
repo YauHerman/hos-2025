@@ -24,43 +24,43 @@ interface FloorPlanModalProps {
 const NORMALIZED_BASE_URL = (import.meta.env.BASE_URL || './').replace(/\/?$/, '/');
 
 const ELEVATION_ZONES_PLANA = [
-  { id: 'slippers', name: 'Slipper Cubby', detail: 'Z 0–160 mm', value: '160 mm' },
-  { id: 'bike-clear', name: 'Bike Clear Zone', detail: 'Z 183–2,070 mm', value: '1,887 mm' },
-  { id: 'wheel-cover', name: 'Wheel Cover', detail: 'Y 1,325–1,725', value: '400×1,910' },
-  { id: 'lower-cab', name: 'Lower Sideboard', detail: 'Z 0–892 mm', value: '892 mm' },
-  { id: 'coffee-niche', name: 'Coffee Niche', detail: 'Z 892–1,620 mm', value: '728 mm' },
-  { id: 'walnut-band', name: 'Walnut Band', detail: 'Z 1,620–2,070 mm', value: '450 mm' },
-  { id: 'top-oh', name: 'Top Overhead', detail: 'Z 2,070–2,550 · R80', value: '480 mm' },
+  { id: 'slippers', name: '拖鞋儲物位', detail: '高度 0–160 mm', value: '160 mm' },
+  { id: 'bike-clear', name: '單車掛牆淨空', detail: '高度 183–2,070 mm', value: '1,887 mm' },
+  { id: 'wheel-cover', name: '車輪木飾蓋板', detail: 'Y 1,325–1,725', value: '400×1,910' },
+  { id: 'lower-cab', name: '下部地櫃', detail: '高度 0–892 mm', value: '892 mm' },
+  { id: 'coffee-niche', name: '咖啡角開放區', detail: '高度 892–1,620 mm', value: '728 mm' },
+  { id: 'walnut-band', name: '胡桃木中層櫃', detail: '高度 1,620–2,070 mm', value: '450 mm' },
+  { id: 'top-oh', name: '頂部儲物吊櫃', detail: '2,070–2,550 · R80', value: '480 mm' },
 ];
 
 const ELEVATION_ZONES_PLANC = [
-  { id: 'slippers', name: 'Slipper Cubby', detail: 'Z 0–160 · R80', value: '160 mm' },
-  { id: 'bottom-doors', name: 'Bottom Doors', detail: '2 tall · Z 0–750', value: '750 mm' },
-  { id: 'drawer-row', name: '2 Drawers', detail: 'Z 750–950 mm', value: '200 mm' },
-  { id: 'open-niche', name: 'Open Niche', detail: 'Z 950–1,500 mm', value: '550 mm' },
-  { id: 'lift-band', name: 'Lift Band', detail: 'Z 1,500–1,750 · D44', value: '250 mm' },
-  { id: 'hinged-band', name: 'Hinged Band', detail: 'Z 1,750–2,070 · D44', value: '320 mm' },
-  { id: 'top-oh', name: 'Top Overhead', detail: 'Z 2,070–2,550 · R80', value: '480 mm' },
+  { id: 'slippers', name: '拖鞋儲物位', detail: '0–160 · 圓角 R80', value: '160 mm' },
+  { id: 'bottom-doors', name: '底部對開高門', detail: '2 扇高門 · 0–750', value: '750 mm' },
+  { id: 'drawer-row', name: '雙抽屜層', detail: '高度 750–950 mm', value: '200 mm' },
+  { id: 'open-niche', name: '咖啡角開放區', detail: '高度 950–1,500 mm', value: '550 mm' },
+  { id: 'lift-band', name: '上翻門木櫃', detail: '1,500–1,750 · 深44', value: '250 mm' },
+  { id: 'hinged-band', name: '對開門木櫃', detail: '1,750–2,070 · 深44', value: '320 mm' },
+  { id: 'top-oh', name: '頂部儲物吊櫃', detail: '2,070–2,550 · R80', value: '480 mm' },
 ];
 
 const TV_ZONES_PLANA = [
-  { id: 'tv-low', name: 'Low TV Console', detail: 'Z 0–400 · D35', value: '400 mm' },
-  { id: 'switch2', name: 'Switch 2 Dock', detail: 'Left quartz top', value: 'Z 400–516' },
-  { id: 'q950t-shelf', name: 'Q950T Shelf', detail: 'Oak plank + bar', value: 'Z 680–778' },
-  { id: 'lg-cx', name: '55" LG CX OLED', detail: 'Wall-mounted', value: '706 mm' },
-  { id: 'tv-wall', name: 'Fluted Feature', detail: 'Honey-oak + cove', value: 'Z 400–2,550' },
-  { id: 'corner-cab', name: 'Corner Cab', detail: 'Front + E doors', value: '480×280' },
-  { id: 'bissa-shoe', name: 'BISSA Shoe', detail: 'R45 oak · 6 bins', value: '280×620' },
+  { id: 'tv-low', name: '低身電視櫃', detail: '0–400 · 深35', value: '400 mm' },
+  { id: 'switch2', name: 'Switch 2 底座', detail: '左側石英石面', value: '400–516' },
+  { id: 'q950t-shelf', name: 'Q950T 層板', detail: '橡木層板連音響', value: '680–778' },
+  { id: 'lg-cx', name: '55吋 LG CX OLED', detail: '掛牆安裝', value: '706 mm' },
+  { id: 'tv-wall', name: '條子特色牆', detail: '蜂蜜橡木連燈槽', value: '400–2,550' },
+  { id: 'corner-cab', name: '轉角高櫃', detail: '前開＋東側門', value: '480×280' },
+  { id: 'bissa-shoe', name: 'BISSA 鞋櫃', detail: 'R45 圓角 · 6格', value: '280×620' },
 ];
 
 const TV_ZONES_PLANC = [
-  { id: 'tv-lower', name: 'Lower TV Cab', detail: 'Oak/Glass/Corner', value: '448 mm' },
-  { id: 'p125', name: 'Yamaha P-125', detail: 'Pull-out tray', value: '212 mm' },
-  { id: 'q950t', name: 'Q950T Soundbar', detail: 'Direct on quartz', value: '70 mm' },
-  { id: 'lg-cx', name: '55" LG CX OLED', detail: 'Z 800–1,506', value: '706 mm' },
-  { id: 'open-shelves', name: '2 Open Shelves', detail: 'Switch 2 + decor', value: 'Z 660–1,600' },
-  { id: 'bg-cab', name: 'Board-Game Cab', detail: 'Wall-mounted', value: '950 mm' },
-  { id: 'shoe-r60', name: 'Shoe Cab R60', detail: 'Fluted tambour', value: '380×640' },
+  { id: 'tv-lower', name: '下部電視櫃', detail: '橡木／玻璃／轉角', value: '448 mm' },
+  { id: 'p125', name: 'Yamaha P-125', detail: '拉出式琴架抽屜', value: '212 mm' },
+  { id: 'q950t', name: 'Q950T Soundbar', detail: '直放石英石面', value: '70 mm' },
+  { id: 'lg-cx', name: '55吋 LG CX OLED', detail: '高度 800–1,506', value: '706 mm' },
+  { id: 'open-shelves', name: '兩層開放層架', detail: 'Switch 2 及擺設', value: '660–1,600' },
+  { id: 'bg-cab', name: '掛牆桌遊櫃', detail: '掛牆式木門櫃', value: '950 mm' },
+  { id: 'shoe-r60', name: '弧形條子鞋櫃', detail: '圓角 R60 條子門', value: '380×640' },
 ];
 
 export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
@@ -99,13 +99,13 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
     if (!isSolar) return null;
     const r = computeAnnualFlat15SolarReport();
     return [
-      { id: 'peak', name: 'Peak Month', detail: r.peakMonth.monthName, value: formatDurationCompact(r.peakMonth.totalDirectMin) },
-      { id: 'low', name: 'Shortest Month', detail: r.lowestMonth.monthName, value: formatDurationCompact(r.lowestMonth.totalDirectMin) },
-      { id: 'avg', name: 'Daily Average', detail: `~${Math.round(r.totalAnnualDirectHours)} h/yr`, value: formatDurationCompact(r.annualAvgDailyMin) },
-      { id: 'br3', name: 'Bedroom 3', detail: 'East + A/C low', value: `${formatDurationCompact(r.br3AvgDailyMin)}/d` },
-      { id: 'br2', name: 'Bedroom 2', detail: 'East main', value: `${formatDurationCompact(r.br2AvgDailyMin)}/d` },
-      { id: 'br1', name: 'Bedroom 1', detail: 'S lightwell', value: `${formatDurationCompact(r.br1AvgDailyMin)}/d` },
-      { id: 'aspect', name: 'Orientation', detail: '22.43°N HK', value: 'ESE 120°' },
+      { id: 'peak', name: '日照最長', detail: r.peakMonth.monthName, value: formatDurationCompact(r.peakMonth.totalDirectMin) },
+      { id: 'low', name: '日照最短', detail: r.lowestMonth.monthName, value: formatDurationCompact(r.lowestMonth.totalDirectMin) },
+      { id: 'avg', name: '全年日均', detail: `約 ${Math.round(r.totalAnnualDirectHours)} 小時/年`, value: formatDurationCompact(r.annualAvgDailyMin) },
+      { id: 'br3', name: '睡房 3', detail: '東窗＋冷氣低窗', value: `${formatDurationCompact(r.br3AvgDailyMin)}/日` },
+      { id: 'br2', name: '睡房 2', detail: '東向主窗', value: `${formatDurationCompact(r.br2AvgDailyMin)}/日` },
+      { id: 'br1', name: '睡房 1', detail: '南向通風井', value: `${formatDurationCompact(r.br1AvgDailyMin)}/日` },
+      { id: 'aspect', name: '單位坐向', detail: '香港北緯 22.43°', value: '東東南 120°' },
     ];
   }, [isSolar]);
 
@@ -159,29 +159,29 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-3.5">
           <div>
             <h2 className="text-base font-bold text-slate-100">
-              {FLAT_METADATA.development} {FLAT_METADATA.developmentZh} · {FLAT_METADATA.block} {FLAT_METADATA.floor} {FLAT_METADATA.flatNumber} ·{' '}
+              {FLAT_METADATA.development} · {FLAT_METADATA.block} {FLAT_METADATA.floor} {FLAT_METADATA.flatNumber} ·{' '}
               <span className="text-amber-400">
                 {isSolar
-                  ? 'Annual Sunlight Study'
+                  ? '全年直接日照研究'
                   : isDisplayElevation
-                    ? 'Display & Bike Elevation'
+                    ? '飾櫃及單車立面圖'
                     : isTvElevation
-                      ? 'TV Cabinet Elevation'
+                      ? '電視櫃立面圖'
                       : plan.shortLabel}
               </span>
             </h2>
             <p className="text-xs text-slate-400">
               {isSolar
-                ? 'Hong Kong Sun-Path (22.43° N, 114.07° E · HKT) · 3D Ray-Traced Monthly Direct Sunlight Windows · Valid for Plans A, B & C'
+                ? '香港太陽軌跡（北緯 22.43°，東經 114.07° · 香港時間）· 3D 光線追蹤每月直射時段 · 適用於方案 A／B／C'
                 : isDisplayElevation
-                  ? `West-Facing Elevation · Display Sideboard (1,055 mm) + Bike Bay (1,095 mm) · Clear Ceiling ${FLAT_METADATA.clearCeilingMm} mm${
-                      planId === 'planB' ? ' · Showing Plan C' : ''
+                  ? `西向立面 · 飾櫃（1,055 mm）＋單車位（1,095 mm）· 淨樓底 ${FLAT_METADATA.clearCeilingMm} mm${
+                      planId === 'planB' ? ' · 顯示方案 C' : ''
                     }`
                   : isTvElevation
-                    ? `South-Facing Elevation · TV Console + Open Study Niche + Fluted Shoe Cab · Clear Ceiling ${FLAT_METADATA.clearCeilingMm} mm${
-                        planId === 'planB' ? ' · Showing Plan C' : ''
+                    ? `南向立面 · 電視櫃＋開放式書桌＋弧形條子鞋櫃 · 淨樓底 ${FLAT_METADATA.clearCeilingMm} mm${
+                        planId === 'planB' ? ' · 顯示方案 C' : ''
                       }`
-                    : `${plan.subtitle} · Clear Ceiling ${FLAT_METADATA.clearCeilingMm} mm`}
+                    : `${plan.subtitle} · 淨樓底 ${FLAT_METADATA.clearCeilingMm} mm`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -193,10 +193,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                     ? 'bg-sky-500 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
-                title="Top-down floor plan"
+                title="俯視平面圖"
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
-                Floor Plan
+                平面圖
               </button>
               <button
                 onClick={() => setSheetView('elevation')}
@@ -205,10 +205,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                     ? 'bg-sky-500 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
-                title="West-facing elevation of Display Cabinet & Bike Bay"
+                title="飾櫃及單車區西向立面圖"
               >
                 <PanelLeft className="h-3.5 w-3.5" />
-                Display &amp; Bike
+                飾櫃及單車立面
               </button>
               <button
                 onClick={() => setSheetView('tv-elevation')}
@@ -217,10 +217,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                     ? 'bg-sky-500 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
-                title="South-facing elevation of TV Cabinet, Open Study Niche & Shoe Cabinet"
+                title="電視櫃、書桌及鞋櫃南向立面圖"
               >
                 <Tv className="h-3.5 w-3.5" />
-                TV Cabinet
+                電視櫃立面
               </button>
               <button
                 onClick={() => setSheetView('solar')}
@@ -229,10 +229,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                     ? 'bg-amber-500 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
-                title="Annual monthly direct sunlight infographic based on Hong Kong sun-path"
+                title="香港太陽軌跡全年每月直接日照資訊圖"
               >
                 <Sun className="h-3.5 w-3.5" />
-                Sun Study
+                全年日照研究
               </button>
             </div>
             {!isSolar && (
@@ -247,7 +247,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
-                    {pid === 'planA' ? 'Plan A' : pid === 'planB' ? 'Plan B' : 'Plan C'}
+                    {pid === 'planA' ? '方案 A' : pid === 'planB' ? '方案 B' : '方案 C'}
                   </button>
                 ))}
               </div>
@@ -261,10 +261,10 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                       ? 'bg-teal-500 text-slate-950 shadow'
                       : 'border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
                   }`}
-                  title="Overlay original HOS Sales Booklet Page 6 Flat 15 floor plan"
+                  title="疊加售樓說明書第 6 頁原始平面圖對照"
                 >
                   <Layers className="h-3.5 w-3.5" />
-                  Original Overlay
+                  原圖疊加對照
                 </button>
                 {showOriginalOverlay && (
                   <div className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-slate-950 px-2.5 py-1 text-[11px] text-teal-300">
@@ -276,7 +276,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                       value={overlayOpacity}
                       onChange={(e) => setOverlayOpacity(parseFloat(e.target.value))}
                       className="h-1.5 w-16 cursor-pointer accent-teal-400"
-                      aria-label="Original floor plan overlay opacity"
+                      aria-label="原圖疊加透明度"
                     />
                     <span className="w-8 text-right font-mono font-semibold">
                       {Math.round(overlayOpacity * 100)}%
@@ -291,7 +291,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400"
             >
               <Download className="h-3.5 w-3.5" />
-              {pngFailed ? 'Download SVG' : 'Download PNG'}
+              {pngFailed ? '下載 SVG' : '下載 PNG'}
             </a>
             <a
               href={activePlanSrc}
@@ -300,12 +300,12 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700"
             >
               <Maximize2 className="h-3.5 w-3.5" />
-              Full Size
+              放大檢視
             </a>
             <button
               onClick={onClose}
               className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-              aria-label="Close floor plan modal"
+              aria-label="關閉平面圖視窗"
             >
               <X className="h-5 w-5" />
             </button>
@@ -367,7 +367,7 @@ export const FloorPlanModal: React.FC<FloorPlanModalProps> = ({
                   <div key={r.id} className="rounded-lg bg-slate-800/70 px-2.5 py-1.5">
                     <div className="font-semibold text-slate-200 truncate">{r.name}</div>
                     <div className="text-[11px] text-slate-400">
-                      {r.nameZh} · <span className="text-amber-400 font-semibold">{r.areaSqft} ft²</span>
+                      {r.areaSqm} m² · <span className="text-amber-400 font-semibold">{r.areaSqft} 呎</span>
                     </div>
                   </div>
                 ))}
