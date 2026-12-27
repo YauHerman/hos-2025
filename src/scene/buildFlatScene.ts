@@ -366,6 +366,19 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     roughness: 0.35,
     metalness: 0.45,
   });
+  const windowGrilleMat = new THREE.MeshStandardMaterial({
+    name: 'mat_window_grille',
+    color: '#cfd5dc',
+    roughness: 0.38,
+    metalness: 0.42,
+  });
+  const windowHardwareMat = new THREE.MeshStandardMaterial({
+    name: 'mat_window_hardware',
+    color: '#8c939b',
+    roughness: 0.32,
+    metalness: 0.65,
+  });
+  disposables.push(windowGrilleMat, windowHardwareMat);
   const clearGlassMat = new THREE.MeshPhysicalMaterial({
     name: 'mat_clear_glass',
     color: '#eef6fc',
@@ -611,37 +624,227 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   root.add(makeBoxFromMm(6615, 1150, 6990, 3830, 2490, 2550, exteriorConcreteMat, true, true));
   root.add(makeBoxFromMm(6955, 2610, 6990, 2870, 60, 2490, exteriorConcreteMat, true, true));
 
-  // 5. WINDOWS (Aluminum frames, mullions, glass panes, sills — inset so never coplanar with wall faces)
+  // 5. WINDOWS (Authentic HK HOS casement + fixed A/C bays + aluminum security grilles)
+  const addWindowGrilleAndSash = (
+    orientation: 'east' | 'south',
+    innerCoord1: number,
+    innerCoord2: number,
+    wallInner: number,
+    wallOuter: number,
+    zBot: number,
+    zTop: number,
+    barCount: number,
+    addHandles: 'none' | 'casement_left' | 'casement_right' | 'transom_latch'
+  ) => {
+    const sashW = 22;
+    const barThick = 9;
+    const gIn = wallInner + 22;
+    const gOut = wallInner + 31;
+    const sIn = wallInner + 18;
+    const sOut = wallOuter - 18;
+    const span = innerCoord2 - innerCoord1;
+
+    // Inner sash perimeter frame (within opening column between transoms/rails)
+    if (orientation === 'east') {
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zBot, zBot + sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zTop - sashW, zTop, aluminumFrameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord1 + sashW, zBot + sashW, zTop - sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord2 - sashW, sOut, innerCoord2, zBot + sashW, zTop - sashW, aluminumFrameMat));
+    } else {
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zBot, zBot + sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zTop - sashW, zTop, aluminumFrameMat));
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord1 + sashW, sOut, zBot + sashW, zTop - sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(innerCoord2 - sashW, sIn, innerCoord2, sOut, zBot + sashW, zTop - sashW, aluminumFrameMat));
+    }
+
+    // Security grille frame (2 vertical stile rods + N evenly spaced horizontal bars on interior side)
+    const stOffset = Math.min(45, span * 0.14);
+    const v1 = innerCoord1 + stOffset;
+    const v2 = innerCoord2 - stOffset;
+    const pzBot = zBot + sashW;
+    const pzTop = zTop - sashW;
+    if (barCount > 0 && v2 - v1 > 40 && pzTop - pzBot > 40) {
+      if (orientation === 'east') {
+        root.add(makeBoxFromMm(gIn, v1, gOut, v1 + barThick, pzBot, pzTop, windowGrilleMat, false, false));
+        root.add(makeBoxFromMm(gIn, v2 - barThick, gOut, v2, pzBot, pzTop, windowGrilleMat, false, false));
+        for (let b = 1; b <= barCount; b++) {
+          const bz = pzBot + ((pzTop - pzBot) * b) / (barCount + 1);
+          root.add(makeBoxFromMm(gIn, v1 + barThick, gOut, v2 - barThick, bz - barThick / 2, bz + barThick / 2, windowGrilleMat, false, false));
+        }
+      } else {
+        root.add(makeBoxFromMm(v1, gIn, v1 + barThick, gOut, pzBot, pzTop, windowGrilleMat, false, false));
+        root.add(makeBoxFromMm(v2 - barThick, gIn, v2, gOut, pzBot, pzTop, windowGrilleMat, false, false));
+        for (let b = 1; b <= barCount; b++) {
+          const bz = pzBot + ((pzTop - pzBot) * b) / (barCount + 1);
+          root.add(makeBoxFromMm(v1 + barThick, gIn, v2 - barThick, gOut, bz - barThick / 2, bz + barThick / 2, windowGrilleMat, false, false));
+        }
+      }
+    }
+
+    // Minimal metallic casement handles & top hopper latch
+    if (addHandles === 'transom_latch') {
+      const mid = (innerCoord1 + innerCoord2) / 2;
+      if (orientation === 'east') {
+        root.add(makeBoxFromMm(wallInner + 2, mid - 21, sIn, mid + 21, zBot + 6, zBot + 16, windowHardwareMat, false, false));
+      } else {
+        root.add(makeBoxFromMm(mid - 21, wallInner + 2, mid + 21, sIn, zBot + 6, zBot + 16, windowHardwareMat, false, false));
+      }
+    } else if (addHandles === 'casement_left' || addHandles === 'casement_right') {
+      const hz = zBot + (zTop - zBot) * 0.24;
+      const hc = addHandles === 'casement_left' ? innerCoord1 + 11 : innerCoord2 - 11;
+      if (orientation === 'east') {
+        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz - 29, hz + 29, windowHardwareMat, false, false));
+      } else {
+        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz - 29, hz + 29, windowHardwareMat, false, false));
+      }
+    }
+  };
+
   for (const win of WINDOWS) {
     const x1 = win.x1, x2 = win.x2, y1 = win.y1, y2 = win.y2;
     const z1 = win.sillHeight, z2 = win.headHeight;
-    const frameThick = 45;
+    const layout = win.layout ?? 'standard';
     const glassMat = win.frosted ? frostedGlassMat : clearGlassMat;
 
+    if (layout === 'hos_casement') {
+      const frameThick = 42;
+      const zLow = win.lowerTransomZ ?? z1 + 280;
+      const zHigh = win.upperTransomZ ?? 1950;
+      const lowHalf = 20;
+      const highHalf = 21;
+
+      if (win.orientation === 'east') {
+        // Outer perimeter frame inset 3mm from wall faces and 1mm from opening jambs
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z1, z1 + frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z2 - frameThick, z2, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y1 + frameThick, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y2 - frameThick, x2 - 3, y2 - 1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+
+        // Build vertical mullions & 3-tier columns
+        const innerStart = y1 + frameThick;
+        const innerSpan = y2 - y1 - 2 * frameThick;
+        const mullionW = 42;
+        const colW = (innerSpan - (win.panels - 1) * mullionW) / win.panels;
+
+        for (let i = 1; i < win.panels; i++) {
+          const my = innerStart + i * colW + (i - 1) * mullionW;
+          root.add(makeBoxFromMm(x1 + 10, my, x2 - 10, my + mullionW, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        }
+
+        for (let i = 0; i < win.panels; i++) {
+          const cy1 = innerStart + i * (colW + mullionW);
+          const cy2 = cy1 + colW;
+          // Lower & upper horizontal transoms spanning strictly inside column
+          root.add(makeBoxFromMm(x1 + 14, cy1, x2 - 14, cy2, zLow - lowHalf, zLow + lowHalf, aluminumFrameMat));
+          root.add(makeBoxFromMm(x1 + 14, cy1, x2 - 14, cy2, zHigh - highHalf, zHigh + highHalf, aluminumFrameMat));
+
+          // Bottom fixed pane: slim 14mm glass bead ONLY (no grille bars)
+          const bBead = 14;
+          root.add(makeBoxFromMm(x1 + 26, cy1, x2 - 26, cy2, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
+          root.add(makeBoxFromMm(x1 + 26, cy1, x2 - 26, cy2, zLow - lowHalf - bBead, zLow - lowHalf, aluminumFrameMat));
+          root.add(makeBoxFromMm(x1 + 26, cy1, x2 - 26, cy1 + bBead, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+          root.add(makeBoxFromMm(x1 + 26, cy2 - bBead, x2 - 26, cy2, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+
+          // Middle casement sash + 6 horizontal security grille bars + meeting-stile handle
+          const handleSide = win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left';
+          addWindowGrilleAndSash('east', cy1, cy2, x1, x2, zLow + lowHalf, zHigh - highHalf, 6, handleSide);
+
+          // Top hopper/transom sash + 3 horizontal security grille bars + bottom latch
+          addWindowGrilleAndSash('east', cy1, cy2, x1, x2, zHigh + highHalf, z2 - frameThick, 3, 'transom_latch');
+        }
+
+        // Continuous clear glass pane
+        const gx = (x1 + x2) / 2;
+        root.add(makeBoxFromMm(gx - 6, y1 + frameThick, gx + 6, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+      } else {
+        // South HOS casement (Bedroom 1 narrow tall single-column window)
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+
+        const innerStart = x1 + frameThick;
+        const innerSpan = x2 - x1 - 2 * frameThick;
+        const mullionW = 42;
+        const colW = (innerSpan - (win.panels - 1) * mullionW) / win.panels;
+
+        for (let i = 1; i < win.panels; i++) {
+          const mx = innerStart + i * colW + (i - 1) * mullionW;
+          root.add(makeBoxFromMm(mx, y1 + 10, mx + mullionW, y2 - 10, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        }
+
+        for (let i = 0; i < win.panels; i++) {
+          const cx1 = innerStart + i * (colW + mullionW);
+          const cx2 = cx1 + colW;
+          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zLow - lowHalf, zLow + lowHalf, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zHigh - highHalf, zHigh + highHalf, aluminumFrameMat));
+
+          // Bottom fixed pane: slim 14mm glass bead ONLY (no grille bars)
+          const bBead = 14;
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, zLow - lowHalf - bBead, zLow - lowHalf, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx1 + bBead, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx2 - bBead, y1 + 26, cx2, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+
+          // Middle casement sash + 6 horizontal security grille bars + west/left handle (matches Image 2)
+          const handleSide = win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left';
+          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zLow + lowHalf, zHigh - highHalf, 6, handleSide);
+
+          // Top hopper/transom sash + 3 horizontal security grille bars + bottom latch
+          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zHigh + highHalf, z2 - frameThick, 3, 'transom_latch');
+        }
+
+        const gy = (y1 + y2) / 2;
+        root.add(makeBoxFromMm(x1 + frameThick, gy - 6, x2 - frameThick, gy + 6, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+      }
+      continue;
+    }
+
+    if (layout === 'hos_ac_fixed') {
+      const frameThick = 40;
+      const bBead = 14;
+      if (win.orientation === 'east') {
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z1, z1 + frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z2 - frameThick, z2, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y1 + frameThick, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 3, y2 - frameThick, x2 - 3, y2 - 1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        // Slim inner glass bead (no grille bars)
+        root.add(makeBoxFromMm(x1 + 26, y1 + frameThick, x2 - 26, y2 - frameThick, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 26, y1 + frameThick, x2 - 26, y2 - frameThick, z2 - frameThick - bBead, z2 - frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 26, y1 + frameThick, x2 - 26, y1 + frameThick + bBead, z1 + frameThick + bBead, z2 - frameThick - bBead, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 26, y2 - frameThick - bBead, x2 - 26, y2 - frameThick, z1 + frameThick + bBead, z2 - frameThick - bBead, aluminumFrameMat));
+        const gx = (x1 + x2) / 2;
+        root.add(makeBoxFromMm(gx - 6, y1 + frameThick, gx + 6, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+      } else {
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        const gy = (y1 + y2) / 2;
+        root.add(makeBoxFromMm(x1 + frameThick, gy - 6, x2 - frameThick, gy + 6, z1 + frameThick, z2 - frameThick, glassMat, false, false));
+      }
+      continue;
+    }
+
+    // Standard windows (Bathroom & Kitchen)
+    const frameThick = 45;
     if (win.orientation === 'east') {
-      // Outer top & bottom horizontal rails inset 3mm from facade piers and 1mm from Y jamb edges
       root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z1, z1 + frameThick, aluminumFrameMat));
       root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z2 - frameThick, z2, aluminumFrameMat));
-      // Top & bottom jambs strictly between horizontal rails
       root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y1 + frameThick, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
       root.add(makeBoxFromMm(x1 + 3, y2 - frameThick, x2 - 3, y2 - 1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
-      // Transom rail at 1880mm
       if (win.hasTransom) {
         root.add(makeBoxFromMm(x1 + 28, y1 + frameThick, x2 - 28, y2 - frameThick, 1850, 1895, aluminumFrameMat));
       }
-      // Vertical mullions between panels (between horizontal rails)
       for (let i = 1; i < win.panels; i++) {
         const ym = y1 + ((y2 - y1) * i) / win.panels;
         root.add(makeBoxFromMm(x1 + 20, ym - 22, x2 - 20, ym + 22, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
       }
-      // Glass pane
       const gx = (x1 + x2) / 2;
       root.add(makeBoxFromMm(gx - 8, y1 + frameThick, gx + 8, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
     } else {
-      // South windows: outer horizontal rails inset 3mm from wall faces and 1mm from X edges
       root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
       root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
-      // Left & right jambs strictly between horizontal rails
       root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
       root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
       const gy = (y1 + y2) / 2;

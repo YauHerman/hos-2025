@@ -163,7 +163,8 @@
 <rect x="1500.92" y="363.75" width="39" height="39" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1510.67" y="402.75" width="29.25" height="421.2" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1500.92" y="823.95" width="39" height="50.7" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-<rect x="1510.67" y="874.65" width="29.25" height="332.48" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+<rect x="1510.67" y="874.65" width="29.25" height="187.2" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
+<rect x="1510.67" y="1061.85" width="29.25" height="145.28" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1500.92" y="1207.13" width="39" height="39" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="293.88" y="1095" width="132.6" height="16.57" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
 <rect x="620.5" y="856.13" width="16.57" height="16.57" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
@@ -179,15 +180,19 @@
 <rect x="1372.23" y="839.55" width="138.45" height="14.63" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
 <rect x="940.3" y="839.55" width="168.68" height="14.63" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
 <rect x="1099.22" y="854.18" width="9.75" height="74.1" fill="url(#partitionHatch)" stroke="#0f172a" stroke-width="1"/>
-<rect x="1510.67" y="402.75" width="29.25" height="421.2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-<line x1="1520.9075" y1="402.75" x2="1520.9075" y2="823.95" stroke="#0284c7" stroke-width="1.8"/>
-<line x1="1529.6825000000001" y1="402.75" x2="1529.6825000000001" y2="823.95" stroke="#0284c7" stroke-width="1.8"/>
-<line x1="1510.67" y1="543.15" x2="1539.92" y2="543.15" stroke="#0f172a" stroke-width="2.5"/>
-<line x1="1510.67" y1="683.55" x2="1539.92" y2="683.55" stroke="#0f172a" stroke-width="2.5"/>
-<rect x="1510.67" y="874.65" width="29.25" height="332.48" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-<line x1="1520.9075" y1="874.65" x2="1520.9075" y2="1207.13" stroke="#0284c7" stroke-width="1.8"/>
-<line x1="1529.6825000000001" y1="874.65" x2="1529.6825000000001" y2="1207.13" stroke="#0284c7" stroke-width="1.8"/>
-<line x1="1510.67" y1="1040.8899999999999" x2="1539.92" y2="1040.8899999999999" stroke="#0f172a" stroke-width="2.5"/>
+<rect x="1510.67" y="402.75" width="29.25" height="136.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<line x1="1520.9075" y1="402.75" x2="1520.9075" y2="539.25" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1529.6825000000001" y1="402.75" x2="1529.6825000000001" y2="539.25" stroke="#0284c7" stroke-width="1.8"/>
+<rect x="1510.67" y="539.25" width="29.25" height="284.7" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<line x1="1520.9075" y1="539.25" x2="1520.9075" y2="823.95" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1529.6825000000001" y1="539.25" x2="1529.6825000000001" y2="823.95" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1510.67" y1="681.6" x2="1539.92" y2="681.6" stroke="#0f172a" stroke-width="2.5"/>
+<rect x="1510.67" y="874.65" width="29.25" height="187.2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+<line x1="1520.9075" y1="874.65" x2="1520.9075" y2="1061.85" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1529.6825000000001" y1="874.65" x2="1529.6825000000001" y2="1061.85" stroke="#0284c7" stroke-width="1.8"/>
+<line x1="1510.67" y1="968.25" x2="1539.92" y2="968.25" stroke="#0f172a" stroke-width="2.5"/>
+<rect x="1510.67" y="1061.85" width="29.25" height="145.28" fill="#bae6fd" fill-opacity="0.45" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="1525.3" y="1134.5" transform="rotate(-90 1525.3 1134.5)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#0c4a6e" text-anchor="middle" dominant-baseline="central">HI A/C</text>
 <rect x="1104.1" y="1246.13" width="91.65" height="48.75" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
 <line x1="1104.1" y1="1263.1925" x2="1195.75" y2="1263.1925" stroke="#0284c7" stroke-width="1.8"/>
 <line x1="1104.1" y1="1277.8175" x2="1195.75" y2="1277.8175" stroke="#0284c7" stroke-width="1.8"/>

@@ -529,11 +529,13 @@ export function buildNobleFurniture(
     g.add(box(5045, 4000, 5495, 4760, 710, 745, platformOak));
     g.add(box(5045, 4000, 5495, 4035, 0, 710, matteWhite));
     g.add(box(5045, 4000, 5305, 4760, 1250, 2400, matteWhite));
-    g.add(box(6440, 2920, 6680, 3440, 1880, 2230, whiteAppliance));
+    g.add(box(6440, 3910, 6680, 4490, 1880, 2260, whiteAppliance));
 
     // 5. BEDROOM 1 (Rotated 90° Vertical Bunk / Loft: 760 × 1980 mm Against Bath Wall — Warm Honey-Oak Panel)
     g.add(box(3542, 2770, 3552, 4770, 1580, 2550, lilacWall, false, true));
-    g.add(box(3553, 4760, 4960, 4770, 1580, 2550, lilacWall, false, true));
+    g.add(box(3553, 4760, 4380, 4770, 1580, 2550, lilacWall, false, true));
+    g.add(box(4850, 4760, 4960, 4770, 1580, 2550, lilacWall, false, true));
+    g.add(box(4380, 4760, 4850, 4770, 2350, 2550, lilacWall, false, true));
     // Vertical Loft Deck (760 × 1980 mm along left wall, Z: 1480..1580)
     g.add(box(3545, 2785, 4305, 4765, 1480, 1580, platformOak));
     g.add(box(3555, 2795, 4305, 4755, 1465, 1480, warmLed, false, false)); // Under-loft warm linear LED
@@ -2409,8 +2411,8 @@ export function buildNobleFurniture(
       });
     };
 
-    // BR1 South Window Reveal Curtains (clears loft bed Y<=4765)
-    addInteractableCurtain('br1-window-curtain', 'Hero_Curtain_BR1', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 1112, 2198, 6, 0.24);
+    // BR1 South Window Reveal Curtains (clears loft bed Y<=4765, matches Z: 950..2350)
+    addInteractableCurtain('br1-window-curtain', 'Hero_Curtain_BR1', 'Bedroom 1 Window Curtains', 'x', 4385, 4795, 4845, 4855, 962, 2348, 6, 0.24);
     // BR2 East Window Curtains (ceiling-to-bedtop)
     addInteractableCurtain('br2-window-curtain', 'Hero_Curtain_BR2', 'Bedroom 2 Window Curtains', 'z', 6398, 2872, 6456, 4572, 585, 2548, 12, 0.2);
     // BR3 East Window Curtains (ceiling-to-mattress)
@@ -2501,9 +2503,11 @@ export function buildNobleFurniture(
   // 5. BEDROOM 1 (Bunk / Loft Bed 1900 × 1060 mm against Bathroom wall + Left Desk & Right 50cm Wardrobe — Warm Honey-Oak Style)
   // Split-Type Indoor Air Conditioner #3 — Bedroom 1 (north wall/lintel, facing South +Y)
   addSplitAC(3680, 3027, 4480, 3232, 2150, 2440, 'south');
-  // Warm honey-oak upper wall cladding along left wall & south wall
+  // Warm honey-oak upper wall cladding along left wall & south wall (split cleanly around BR1 lightwell window X: 4380..4850)
   g.add(box(3542, 3705, 3552, 4770, 1580, 2550, lilacWall, false, true));
-  g.add(box(3553, 4760, 5495, 4770, 1580, 2550, lilacWall, false, true));
+  g.add(box(3553, 4760, 4380, 4770, 1580, 2550, lilacWall, false, true));
+  g.add(box(4850, 4760, 5495, 4770, 1580, 2550, lilacWall, false, true));
+  g.add(box(4380, 4760, 4850, 4770, 2350, 2550, lilacWall, false, true));
   // Upper Loft Sleeping Deck (1900 × 1060 mm horizontal along X, Z: 1480..1580)
   g.add(box(3545, 3705, 5495, 4765, 1480, 1580, platformOak));
   g.add(box(3555, 3715, 5485, 3732, 1465, 1480, warmLed, false, false)); // Under-loft warm linear LED

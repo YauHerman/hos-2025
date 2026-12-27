@@ -65,6 +65,8 @@ export interface DoorSpec {
   slideDeltaMm?: number;
 }
 
+export type WindowLayout = 'standard' | 'hos_casement' | 'hos_ac_fixed';
+
 export interface WindowSpec {
   id: string;
   name: string;
@@ -78,6 +80,11 @@ export interface WindowSpec {
   panels: number;
   frosted?: boolean;
   hasTransom?: boolean;
+  layout?: WindowLayout;
+  lowerTransomZ?: number;
+  upperTransomZ?: number;
+  /** True for upper A/C pane sitting above a solid wall or spandrel band */
+  highTransomOnly?: boolean;
 }
 
 export interface RoomSpec {
@@ -375,30 +382,77 @@ export const DOORS: DoorSpec[] = [
 
 export const WINDOWS: WindowSpec[] = [
   {
-    id: 'win-facade-upper',
-    name: 'Bedroom 3 Main Window (Upper)',
+    id: 'win-br3-ac-upper',
+    name: 'Bedroom 3 A/C Upper Fixed Window',
     orientation: 'east',
     x1: 6465,
     y1: 450,
     x2: 6615,
-    y2: 2610,
-    sillHeight: 900,
-    headHeight: 2250,
-    panels: 3,
-    hasTransom: true,
+    y2: 1150,
+    sillHeight: 1880,
+    headHeight: 2350,
+    panels: 1,
+    layout: 'hos_ac_fixed',
+    highTransomOnly: true,
   },
   {
-    id: 'win-facade-lower',
-    name: 'Bedroom 2 Main Window (Lower)',
+    id: 'win-br3-ac-lower',
+    name: 'Bedroom 3 A/C Lower Fixed Window',
+    orientation: 'east',
+    x1: 6465,
+    y1: 450,
+    x2: 6615,
+    y2: 1150,
+    sillHeight: 900,
+    headHeight: 1660,
+    panels: 1,
+    layout: 'hos_ac_fixed',
+  },
+  {
+    id: 'win-br3-main',
+    name: 'Bedroom 3 Main Casement Window',
+    orientation: 'east',
+    x1: 6465,
+    y1: 1150,
+    x2: 6615,
+    y2: 2610,
+    sillHeight: 900,
+    headHeight: 2350,
+    panels: 2,
+    hasTransom: true,
+    layout: 'hos_casement',
+    lowerTransomZ: 1180,
+    upperTransomZ: 1950,
+  },
+  {
+    id: 'win-br2-main',
+    name: 'Bedroom 2 Main Casement Window',
     orientation: 'east',
     x1: 6465,
     y1: 2870,
     x2: 6615,
-    y2: 4575,
+    y2: 3830,
     sillHeight: 900,
-    headHeight: 2250,
+    headHeight: 2350,
     panels: 2,
     hasTransom: true,
+    layout: 'hos_casement',
+    lowerTransomZ: 1180,
+    upperTransomZ: 1950,
+  },
+  {
+    id: 'win-br2-ac-upper',
+    name: 'Bedroom 2 A/C Upper Fixed Window',
+    orientation: 'east',
+    x1: 6465,
+    y1: 3830,
+    x2: 6615,
+    y2: 4575,
+    sillHeight: 1880,
+    headHeight: 2350,
+    panels: 1,
+    layout: 'hos_ac_fixed',
+    highTransomOnly: true,
   },
   {
     id: 'win-living-south',
@@ -408,9 +462,13 @@ export const WINDOWS: WindowSpec[] = [
     y1: 4775,
     x2: 4850,
     y2: 5025,
-    sillHeight: 1100,
-    headHeight: 2200,
+    sillHeight: 950,
+    headHeight: 2350,
     panels: 1,
+    hasTransom: true,
+    layout: 'hos_casement',
+    lowerTransomZ: 1210,
+    upperTransomZ: 1950,
   },
   {
     id: 'win-bath',
@@ -468,17 +526,19 @@ export const WALL_BOXES: WallBoxSpec[] = [
   { id: 'w-bot-bath-sill', label: 'Bath Window Sill', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 0, zTop: 1350, finish: 'bath_tile' },
   { id: 'w-bot-bath-head', label: 'Bath Window Lintel', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 2200, zTop: H, finish: 'bath_tile' },
   { id: 'w-bot-mid-pier', label: 'Bottom Ext Pier (250mm)', kind: 'structural', x1: 3440, y1: 4775, x2: 4380, y2: 5025, zBottom: 0, zTop: H },
-  { id: 'w-bot-liv-sill', label: 'BR1 Lightwell Window Sill', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 0, zTop: 1100 },
-  { id: 'w-bot-liv-head', label: 'BR1 Lightwell Window Lintel', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 2200, zTop: H },
+  { id: 'w-bot-liv-sill', label: 'BR1 Lightwell Window Sill', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 0, zTop: 950 },
+  { id: 'w-bot-liv-head', label: 'BR1 Lightwell Window Lintel', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 2350, zTop: H },
   { id: 'w-bot-right-pier', label: 'Bottom Right Pier (250mm)', kind: 'structural', x1: 4850, y1: 4775, x2: 6615, y2: 5025, zBottom: 0, zTop: H },
 
   // 8. RIGHT EXTERIOR FACADE (200mm structural piers + 150mm window walls)
   { id: 'w-right-top-pier', label: 'Facade Top Pier (200mm)', kind: 'structural', x1: 6415, y1: 250, x2: 6615, y2: 450, zBottom: 0, zTop: H },
   { id: 'w-right-win1-sill', label: 'Facade Upper Sill (150mm)', kind: 'structural', x1: 6465, y1: 450, x2: 6615, y2: 2610, zBottom: 0, zTop: 900 },
-  { id: 'w-right-win1-head', label: 'Facade Upper Lintel (150mm)', kind: 'structural', x1: 6465, y1: 450, x2: 6615, y2: 2610, zBottom: 2250, zTop: H },
+  { id: 'w-right-win1-ac-spandrel', label: 'BR3 A/C Concrete Spandrel (150mm)', kind: 'structural', x1: 6465, y1: 450, x2: 6615, y2: 1150, zBottom: 1660, zTop: 1880 },
+  { id: 'w-right-win1-head', label: 'Facade Upper Lintel (150mm)', kind: 'structural', x1: 6465, y1: 450, x2: 6615, y2: 2610, zBottom: 2350, zTop: H },
   { id: 'w-right-mid-pier', label: 'Facade Center Pier (200mm)', kind: 'structural', x1: 6415, y1: 2610, x2: 6615, y2: 2870, zBottom: 0, zTop: H },
-  { id: 'w-right-win2-sill', label: 'Facade Lower Sill (150mm)', kind: 'structural', x1: 6465, y1: 2870, x2: 6615, y2: 4575, zBottom: 0, zTop: 900 },
-  { id: 'w-right-win2-head', label: 'Facade Lower Lintel (150mm)', kind: 'structural', x1: 6465, y1: 2870, x2: 6615, y2: 4575, zBottom: 2250, zTop: H },
+  { id: 'w-right-win2-sill', label: 'Facade Lower Sill (150mm)', kind: 'structural', x1: 6465, y1: 2870, x2: 6615, y2: 3830, zBottom: 0, zTop: 900 },
+  { id: 'w-right-win2-ac-wall', label: 'BR2 Solid Wall Below A/C Window (150mm)', kind: 'structural', x1: 6465, y1: 3830, x2: 6615, y2: 4575, zBottom: 0, zTop: 1880 },
+  { id: 'w-right-win2-head', label: 'Facade Lower Lintel (150mm)', kind: 'structural', x1: 6465, y1: 2870, x2: 6615, y2: 4575, zBottom: 2350, zTop: H },
   { id: 'w-right-bot-pier', label: 'Facade Bottom Pier (200mm)', kind: 'structural', x1: 6415, y1: 4575, x2: 6615, y2: 4775, zBottom: 0, zTop: H },
 
   // 9. EXISTING 85mm KITCHEN & BATHROOM PARTITIONS (Non-alterable)

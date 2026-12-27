@@ -1091,10 +1091,22 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   }
 
   for (const win of WINDOWS) {
+    // BR3 upper A/C pane shares the exact footprint of BR3 lower A/C pane at the +1200mm cut plane
+    if (win.id === 'win-br3-ac-upper') continue;
     const x = px(win.x1);
     const y = py(win.y1);
     const w = sc(win.x2 - win.x1);
     const h = sc(win.y2 - win.y1);
+    // BR2 A/C window sits high above solid wall (Z: 1880..2350) — overlay dashed indicator over the wall
+    if (win.highTransomOnly && win.id === 'win-br2-ac-upper') {
+      svgParts.push(
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bae6fd" fill-opacity="0.45" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 3"/>`
+      );
+      svgParts.push(
+        `<text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2).toFixed(1)}" transform="rotate(-90 ${(x + w / 2).toFixed(1)} ${(y + h / 2).toFixed(1)})" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="6.2" font-weight="800" fill="#0c4a6e" text-anchor="middle" dominant-baseline="central">HI A/C</text>`
+      );
+      continue;
+    }
     svgParts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>`);
     if (win.orientation === 'east') {
       svgParts.push(`<line x1="${x + w * 0.35}" y1="${y}" x2="${x + w * 0.35}" y2="${y + h}" stroke="#0284c7" stroke-width="1.8"/>`);
