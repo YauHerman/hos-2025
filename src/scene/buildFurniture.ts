@@ -1618,19 +1618,18 @@ export function buildNobleFurniture(
     g.add(box(4002, 2395, 4020, 2682, 30, 482, creamPanel));
     g.add(box(3970, 2350, 3982, 2374, 30, 482, creamPanel));
 
-    // Corner Cabinet Carcass (X: 3540..4020, Y: 2665..2945, Z: 0..2550) aligned to H710 top slab w/ rounded corridor-facing NE/SE edges (R=35 mm)
+    // Corner Cabinet Carcass (X: 3540..4020, Y: 2665..2945, Z: 0..2550) aligned to H710 top slab — NE R35 rounded, SE flush square against BR1 wall
     g.add(box(3540, 2665, 3556, 2945, 0, 2550, matteWhite)); // West interior wall
-    g.add(box(3540, 2929, 3985, 2945, 0, 2550, matteWhite)); // South wall stopping flush at R=35 SE arc
-    g.add(box(4002, 2682, 4020, 2910, 0, 710, matteWhite)); // Lower east wall closing lower side between NE/SE curves
+    g.add(box(3540, 2929, 4020, 2945, 0, 2550, matteWhite)); // South wall flush square against Bedroom 1 wall (Y=2945)
+    g.add(box(4002, 2682, 4020, 2945, 0, 710, matteWhite)); // Lower east wall closing lower side flush to SE corner
     g.add(curvedArcStrip(3985, 2700, 17, 35, 0, Math.PI / 2, 710, 2550, matteWhite, 24)); // Upper NE curved pillar
-    g.add(curvedArcStrip(3985, 2910, 17, 35, -Math.PI / 2, 0, 0, 2550, matteWhite, 24)); // Full-height SE curved pillar
     g.add(box(3540, 2682, 4002, 2929, 30, 46, matteWhite)); // Lower cabinet bottom slab
-    g.add(roundedBox(3556, 2682, 4002, 2929, 246, 262, matteWhite, { ne: 24, se: 24 })); // Lower internal mid-shelf
-    g.add(roundedBox(3540, 2665, 4020, 2945, 482, 498, matteWhite, { ne: 24, se: 24 })); // Piano-tier divider
-    g.add(roundedBox(3540, 2665, 4020, 2945, 692, 710, matteWhite, { ne: 24, se: 24 })); // Countertop cap
-    g.add(roundedBox(3540, 2665, 4020, 2945, 2530, 2550, matteWhite, { ne: 35, se: 35 })); // Rounded top ceiling cap
+    g.add(roundedBox(3556, 2682, 4002, 2929, 246, 262, matteWhite, { ne: 24 })); // Lower internal mid-shelf
+    g.add(roundedBox(3540, 2665, 4020, 2945, 482, 498, matteWhite, { ne: 24 })); // Piano-tier divider
+    g.add(roundedBox(3540, 2665, 4020, 2945, 692, 710, matteWhite, { ne: 24 })); // Countertop cap
+    g.add(roundedBox(3540, 2665, 4020, 2945, 2530, 2550, matteWhite, { ne: 35 })); // Top ceiling cap (NE rounded, SE square)
     for (const sz of [1220, 1670, 2110]) {
-      g.add(roundedBox(3556, 2680, 3995, 2929, sz, sz + 18, matteWhite, { ne: 24, se: 24 }));
+      g.add(roundedBox(3556, 2680, 3995, 2929, sz, sz + 18, matteWhite, { ne: 24 }));
     }
     // Lower corner cabinet hollow bay floor & interior storage boxes
     g.add(box(3556, 2368, 4002, 2682, 30, 46, matteWhite));
@@ -1658,17 +1657,17 @@ export function buildNobleFurniture(
         parts: [{ group: dGroup, kind: 'hinge', basePos, closedRotY: 0, openRotY: -Math.PI * 0.52 }],
       });
     }
-    // Interactive Corner Cabinet Right-Opening Upper Doors (Z: 715..2545, Y: 2700..2910 between curved pillars, opens East +X)
+    // Interactive Corner Cabinet Right-Opening Upper Doors (Z: 715..2545, Y: 2700..2942 flush to square SE corner, opens East +X)
     {
       const id = 'living-corner-cab-right';
       const doorGroup = new THREE.Group();
-      const basePos = p2w(4010, 2908, 715);
+      const basePos = p2w(4010, 2940, 715);
       doorGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(doorGroup, 4010, 2908, 715, 4000, 2700, 4020, 2910, 715, 1625, matteWhite, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2908, 715, 4020, 2716, 4028, 2734, 1110, 1290, darkBronzeFrame, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2908, 715, 4000, 2700, 4020, 2910, 1635, 2545, matteWhite, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2908, 715, 4020, 2716, 4028, 2734, 1720, 1860, darkBronzeFrame, id));
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4000, 2700, 4020, 2942, 715, 1625, matteWhite, id));
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4020, 2716, 4028, 2734, 1110, 1290, darkBronzeFrame, id));
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4000, 2700, 4020, 2942, 1635, 2545, matteWhite, id));
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4020, 2716, 4028, 2734, 1720, 1860, darkBronzeFrame, id));
       g.add(doorGroup);
       interactiveFurniture.push({
         id,

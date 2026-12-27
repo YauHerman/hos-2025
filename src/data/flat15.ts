@@ -65,7 +65,7 @@ export interface DoorSpec {
   slideDeltaMm?: number;
 }
 
-export type WindowLayout = 'standard' | 'hos_casement' | 'hos_ac_fixed';
+export type WindowLayout = 'standard' | 'hos_casement' | 'hos_ac_fixed' | 'hos_kitchen';
 
 export interface WindowSpec {
   id: string;
@@ -83,6 +83,7 @@ export interface WindowSpec {
   layout?: WindowLayout;
   lowerTransomZ?: number;
   upperTransomZ?: number;
+  handleSide?: 'casement_left' | 'casement_right';
   /** True for upper A/C pane sitting above a solid wall or spandrel band */
   highTransomOnly?: boolean;
 }
@@ -478,10 +479,15 @@ export const WINDOWS: WindowSpec[] = [
     y1: 4775,
     x2: 3440,
     y2: 5025,
-    sillHeight: 1350,
-    headHeight: 2200,
+    sillHeight: 1050,
+    headHeight: 2350,
     panels: 1,
     frosted: true,
+    hasTransom: true,
+    layout: 'hos_casement',
+    lowerTransomZ: 1330,
+    upperTransomZ: 2060,
+    handleSide: 'casement_right',
   },
   {
     id: 'win-kitchen',
@@ -491,9 +497,14 @@ export const WINDOWS: WindowSpec[] = [
     y1: 5320,
     x2: 2050,
     y2: 6115,
-    sillHeight: 1100,
-    headHeight: 2150,
+    sillHeight: 1000,
+    headHeight: 2350,
     panels: 2,
+    frosted: false,
+    hasTransom: true,
+    layout: 'hos_kitchen',
+    lowerTransomZ: 1280,
+    upperTransomZ: 2060,
   },
 ];
 
@@ -514,8 +525,8 @@ export const WALL_BOXES: WallBoxSpec[] = [
 
   // 5. KITCHEN RIGHT EXTERIOR WALL (295mm structural pier above window + 150mm window wall)
   { id: 'w-kit-ext-top', label: 'Kitchen/Bath Structural Pier (295mm)', kind: 'structural', x1: 1755, y1: 4775, x2: 2050, y2: 5320, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
-  { id: 'w-kit-ext-sill', label: 'Kitchen Window Sill', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 0, zTop: 1100, finish: 'kitchen_tile' },
-  { id: 'w-kit-ext-head', label: 'Kitchen Window Lintel', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 2150, zTop: H, finish: 'kitchen_tile' },
+  { id: 'w-kit-ext-sill', label: 'Kitchen Window Sill', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 0, zTop: 1000, finish: 'kitchen_tile' },
+  { id: 'w-kit-ext-head', label: 'Kitchen Window Lintel', kind: 'structural', x1: 1900, y1: 5320, x2: 2050, y2: 6115, zBottom: 2350, zTop: H, finish: 'kitchen_tile' },
   { id: 'w-kit-ext-bot', label: 'Kitchen Ext Pier Lower (150mm)', kind: 'structural', x1: 1900, y1: 6115, x2: 2050, y2: 6150, zBottom: 0, zTop: H, finish: 'kitchen_tile' },
 
   // 6. STRUCTURAL WALL BETWEEN KITCHEN & BATHROOM (230mm thick)
@@ -523,8 +534,8 @@ export const WALL_BOXES: WallBoxSpec[] = [
 
   // 7. BOTTOM EXTERIOR RE-ENTRANT WALL (250mm thick)
   { id: 'w-bot-duct-left', label: 'Bath South Wall & Pipe Duct', kind: 'structural', x1: 2050, y1: 4775, x2: 2955, y2: 5025, zBottom: 0, zTop: H, finish: 'bath_tile' },
-  { id: 'w-bot-bath-sill', label: 'Bath Window Sill', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 0, zTop: 1350, finish: 'bath_tile' },
-  { id: 'w-bot-bath-head', label: 'Bath Window Lintel', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 2200, zTop: H, finish: 'bath_tile' },
+  { id: 'w-bot-bath-sill', label: 'Bath Window Sill', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 0, zTop: 1050, finish: 'bath_tile' },
+  { id: 'w-bot-bath-head', label: 'Bath Window Lintel', kind: 'structural', x1: 2955, y1: 4775, x2: 3440, y2: 5025, zBottom: 2350, zTop: H, finish: 'bath_tile' },
   { id: 'w-bot-mid-pier', label: 'Bottom Ext Pier (250mm)', kind: 'structural', x1: 3440, y1: 4775, x2: 4380, y2: 5025, zBottom: 0, zTop: H },
   { id: 'w-bot-liv-sill', label: 'BR1 Lightwell Window Sill', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 0, zTop: 950 },
   { id: 'w-bot-liv-head', label: 'BR1 Lightwell Window Lintel', kind: 'structural', x1: 4380, y1: 4775, x2: 4850, y2: 5025, zBottom: 2350, zTop: H },

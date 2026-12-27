@@ -739,11 +739,14 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
       }
     } else if (addHandles === 'casement_left' || addHandles === 'casement_right') {
       const hz = zBot + (zTop - zBot) * 0.24;
+      const hz2 = zBot + (zTop - zBot) * 0.72;
       const hc = addHandles === 'casement_left' ? innerCoord1 + 11 : innerCoord2 - 11;
       if (orientation === 'east') {
         root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz - 29, hz + 29, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz2 - 21, hz2 + 21, windowHardwareMat, false, false));
       } else {
         root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz - 29, hz + 29, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz2 - 21, hz2 + 21, windowHardwareMat, false, false));
       }
     }
   };
@@ -794,7 +797,8 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
           root.add(makeBoxFromMm(x1 + 26, cy2 - bBead, x2 - 26, cy2, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
 
           // Middle casement sash + 6 horizontal security grille bars + meeting-stile handle
-          const handleSide = win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left';
+          const handleSide =
+            win.handleSide ?? (win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left');
           addWindowGrilleAndSash('east', cy1, cy2, x1, x2, zLow + lowHalf, zHigh - highHalf, 6, handleSide);
 
           // Top hopper/transom sash + 3 horizontal security grille bars + bottom latch
@@ -805,7 +809,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
         const gx = (x1 + x2) / 2;
         root.add(makeBoxFromMm(gx - 6, y1 + frameThick, gx + 6, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
       } else {
-        // South HOS casement (Bedroom 1 narrow tall single-column window)
+        // South HOS casement (Bedroom 1 & Bathroom narrow tall single-column window)
         root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
         root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
         root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
@@ -834,8 +838,9 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
           root.add(makeBoxFromMm(cx1, y1 + 26, cx1 + bBead, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
           root.add(makeBoxFromMm(cx2 - bBead, y1 + 26, cx2, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
 
-          // Middle casement sash + 6 horizontal security grille bars + west/left handle (matches Image 2)
-          const handleSide = win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left';
+          // Middle casement sash + 6 horizontal security grille bars + dual handles
+          const handleSide =
+            win.handleSide ?? (win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left');
           addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zLow + lowHalf, zHigh - highHalf, 6, handleSide);
 
           // Top hopper/transom sash + 3 horizontal security grille bars + bottom latch
@@ -845,6 +850,62 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
         const gy = (y1 + y2) / 2;
         root.add(makeBoxFromMm(x1 + frameThick, gy - 6, x2 - frameThick, gy + 6, z1 + frameThick, z2 - frameThick, glassMat, false, false));
       }
+      continue;
+    }
+
+    if (layout === 'hos_kitchen') {
+      const frameThick = 42;
+      const mullionW = 42;
+      const lowHalf = 20;
+      const highHalf = 21;
+      const bBead = 14;
+      const zLow = win.lowerTransomZ ?? 1280;
+      const zHigh = win.upperTransomZ ?? 2060;
+
+      // Outer perimeter frame
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z1, z1 + frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y2 - 1, z2 - frameThick, z2, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 3, y1 + 1, x2 - 3, y1 + frameThick, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 3, y2 - frameThick, x2 - 3, y2 - 1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+
+      const innerStart = y1 + frameThick;
+      const innerEnd = y2 - frameThick;
+      const innerSpan = innerEnd - innerStart;
+      // Asymmetric 2-column split: wider left operable column (North -Y) + narrower right fixed side light (South +Y)
+      const mainW = Math.round((innerSpan - mullionW) * 0.68);
+      const mainY1 = innerStart;
+      const mainY2 = mainY1 + mainW;
+      const sideY1 = mainY2 + mullionW;
+      const sideY2 = innerEnd;
+
+      // Full-height vertical mullion between operable column and fixed side light
+      root.add(makeBoxFromMm(x1 + 10, mainY2, x2 - 10, sideY1, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+
+      // Wider operable column (left/North): 3-tier with bottom fixed pane, 6-bar casement, and 3-bar top awning
+      root.add(makeBoxFromMm(x1 + 14, mainY1, x2 - 14, mainY2, zLow - lowHalf, zLow + lowHalf, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 14, mainY1, x2 - 14, mainY2, zHigh - highHalf, zHigh + highHalf, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, mainY1, x2 - 26, mainY2, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, mainY1, x2 - 26, mainY2, zLow - lowHalf - bBead, zLow - lowHalf, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, mainY1, x2 - 26, mainY1 + bBead, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, mainY2 - bBead, x2 - 26, mainY2, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+      addWindowGrilleAndSash('east', mainY1, mainY2, x1, x2, zLow + lowHalf, zHigh - highHalf, 6, 'casement_right');
+      addWindowGrilleAndSash('east', mainY1, mainY2, x1, x2, zHigh + highHalf, z2 - frameThick, 3, 'transom_latch');
+
+      // Narrower fixed side-light column (right/South): 2-tier fixed clear glass, NO lower transom, NO grille
+      root.add(makeBoxFromMm(x1 + 14, sideY1, x2 - 14, sideY2, zHigh - highHalf, zHigh + highHalf, aluminumFrameMat));
+      // Tall lower fixed pane bead
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY2, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY2, zHigh - highHalf - bBead, zHigh - highHalf, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY1 + bBead, z1 + frameThick + bBead, zHigh - highHalf - bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY2 - bBead, x2 - 26, sideY2, z1 + frameThick + bBead, zHigh - highHalf - bBead, aluminumFrameMat));
+      // Top fixed transom pane bead
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY2, zHigh + highHalf, zHigh + highHalf + bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY2, z2 - frameThick - bBead, z2 - frameThick, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY1, x2 - 26, sideY1 + bBead, zHigh + highHalf + bBead, z2 - frameThick - bBead, aluminumFrameMat));
+      root.add(makeBoxFromMm(x1 + 26, sideY2 - bBead, x2 - 26, sideY2, zHigh + highHalf + bBead, z2 - frameThick - bBead, aluminumFrameMat));
+
+      const gx = (x1 + x2) / 2;
+      root.add(makeBoxFromMm(gx - 6, y1 + frameThick, gx + 6, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
       continue;
     }
 

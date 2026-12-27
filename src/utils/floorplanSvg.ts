@@ -495,24 +495,24 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<text x="${px(3350)}" y="${py(2415)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·掩門·R45）</text>`
     );
 
-    // Full-height corner cabinet pocket (connected to elevated TV cab, rounded corridor-facing NE/SE R35)
+    // Full-height corner cabinet pocket (connected to elevated TV cab, NE R35 rounded, SE flush square against BR1 wall)
     svgParts.push(
-      `<path d="M ${px(3540)} ${py(2690)} H ${px(4020)} V ${py(2910)} Q ${px(4020)} ${py(2945)} ${px(3985)} ${py(2945)} H ${px(3540)} Z" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>`
+      `<rect x="${px(3540)}" y="${py(2690)}" width="${sc(480)}" height="${sc(255)}" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>`
     );
     svgParts.push(
-      `<line x1="${px(3540)}" y1="${py(2690)}" x2="${px(4005)}" y2="${py(2935)}" stroke="#cbd5e1" stroke-width="1"/>`
+      `<line x1="${px(3540)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#cbd5e1" stroke-width="1"/>`
     );
     svgParts.push(
       `<line x1="${px(4020)}" y1="${py(2690)}" x2="${px(3540)}" y2="${py(2945)}" stroke="#cbd5e1" stroke-width="1"/>`
     );
     svgParts.push(
-      `<line x1="${px(4020)}" y1="${py(2700)}" x2="${px(4020)}" y2="${py(2910)}" stroke="#b45309" stroke-width="2.6"/>`
+      `<line x1="${px(4020)}" y1="${py(2700)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#b45309" stroke-width="2.6"/>`
     );
     svgParts.push(
       `<text x="${px(3770)}" y="${py(2790)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#3b2e26" text-anchor="middle">轉角櫃</text>`
     );
     svgParts.push(
-      `<text x="${px(3770)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.1" font-weight="700" fill="#92400e" text-anchor="middle">右側開 · R35</text>`
+      `<text x="${px(3770)}" y="${py(2875)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.1" font-weight="700" fill="#92400e" text-anchor="middle">右側開 · NE R35</text>`
     );
   } else {
   // Extended TV Cabinet (X: 1900..4020, Y: 2340..2690, H400 × D350) + Full-Height Corner Cabinet (X: 3540..4020, Y: 2690..2945)
