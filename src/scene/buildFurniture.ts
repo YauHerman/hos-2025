@@ -1561,25 +1561,40 @@ export function buildNobleFurniture(
     g.add(box(3290, 2435, 3495, 2630, 262, 385, accentBlue)); // Organizer bin 2
     g.add(box(3035, 2425, 3465, 2635, 46, 195, taupeFabric)); // Lower woven basket
 
-    // Interactive Lower TV Cabinet Hinged Door 1 — West Fluted Dark Glass AV Bay (X: 2406..2966, Z: 36..476, hinged West)
+    // Helper: align 32 mm vertical honey-oak slats to exact TV feature wall grid (sx = 1965 + k * 95)
+    const addAlignedSlats = (
+      parent: THREE.Group,
+      gx: number,
+      gy: number,
+      gz: number,
+      xMin: number,
+      xMax: number,
+      z1: number,
+      z2: number,
+      id: string
+    ) => {
+      for (let sx = 1965; sx < 3955; sx += 95) {
+        const cx1 = Math.max(sx, xMin);
+        const cx2 = Math.min(sx + 32, xMax);
+        if (cx2 - cx1 >= 6) {
+          addLocalBox(parent, gx, gy, gz, cx1, 2350, cx2, 2356, z1, z2, platformTrim, id);
+        }
+      }
+    };
+
+    // Interactive Lower TV Cabinet Hinged Door 1 — West Handleless Fluted Honey-Oak AV Bay (X: 2406..2966, Z: 36..476, hinged West)
     {
       const id = 'tvcab-door-glass';
       const dGroup = new THREE.Group();
       const basePos = p2w(2414, 2359, 36);
       dGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(dGroup, 2414, 2359, 36, 2406, 2350, 2966, 2368, 36, 476, flutedDarkGlass, id));
-      // Matte-black slim aluminum door frame around glass
-      addLocalBox(dGroup, 2414, 2359, 36, 2406, 2348, 2966, 2352, 458, 476, matteBlack, id);
-      addLocalBox(dGroup, 2414, 2359, 36, 2406, 2348, 2966, 2352, 36, 54, matteBlack, id);
-      addLocalBox(dGroup, 2414, 2359, 36, 2406, 2348, 2424, 2352, 54, 458, matteBlack, id);
-      addLocalBox(dGroup, 2414, 2359, 36, 2948, 2348, 2966, 2352, 54, 458, matteBlack, id);
-      // Vertical matte-black handle near center meeting stile
-      hits.push(addLocalBox(dGroup, 2414, 2359, 36, 2928, 2338, 2940, 2348, 280, 430, matteBlack, id));
+      hits.push(addLocalBox(dGroup, 2414, 2359, 36, 2406, 2356, 2966, 2368, 36, 476, oakSlatMat, id));
+      addAlignedSlats(dGroup, 2414, 2359, 36, 2412, 2960, 40, 472, id);
       g.add(dGroup);
       interactiveFurniture.push({
         id,
-        name: '電視櫃長虹玻璃掩門',
+        name: '電視櫃左方條子掩門',
         hitMeshes: hits,
         isOpen: false,
         currentT: 0,
@@ -1588,19 +1603,15 @@ export function buildNobleFurniture(
       });
     }
 
-    // Interactive Lower TV Cabinet Hinged Door 2 — East Fluted Honey-Oak Bay (X: 2974..3534, Z: 36..476, hinged East)
+    // Interactive Lower TV Cabinet Hinged Door 2 — Center Handleless Fluted Honey-Oak Bay (X: 2974..3534, Z: 36..476, hinged East)
     {
       const id = 'tvcab-door-oak';
       const dGroup = new THREE.Group();
       const basePos = p2w(3526, 2359, 36);
       dGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(dGroup, 3526, 2359, 36, 2974, 2350, 3534, 2368, 36, 476, oakSlatMat, id));
-      for (let fx = 3000; fx < 3516; fx += 44) {
-        addLocalBox(dGroup, 3526, 2359, 36, fx, 2347, fx + 14, 2350, 46, 466, platformTrim, id);
-      }
-      // Vertical matte-black handle near center meeting stile
-      hits.push(addLocalBox(dGroup, 3526, 2359, 36, 3000, 2338, 3012, 2348, 280, 430, matteBlack, id));
+      hits.push(addLocalBox(dGroup, 3526, 2359, 36, 2974, 2356, 3534, 2368, 36, 476, oakSlatMat, id));
+      addAlignedSlats(dGroup, 3526, 2359, 36, 2980, 3528, 40, 472, id);
       g.add(dGroup);
       interactiveFurniture.push({
         id,
@@ -1613,39 +1624,49 @@ export function buildNobleFurniture(
       });
     }
 
-    // TV Cabinet Lower NE Rounded Corner Pillar (R=45 mm, Z: 30..482) + straight East side panel
-    g.add(curvedArcStrip(3975, 2395, 27, 45, 0, Math.PI / 2, 30, 482, creamPanel, 24));
-    g.add(box(4002, 2395, 4020, 2682, 30, 482, creamPanel));
-    g.add(box(3970, 2350, 3982, 2374, 30, 482, creamPanel));
+    // TV Cabinet Lower NE Rounded Corner Pillar (R=45 mm, Z: 30..482) + fluted straight East side panel
+    g.add(curvedArcStrip(3975, 2395, 27, 39, 0, Math.PI / 2, 30, 482, oakSlatMat, 24));
+    g.add(curvedArcStrip(3975, 2395, 39, 45, Math.PI * 0.08, Math.PI * 0.24, 34, 478, platformTrim, 10));
+    g.add(curvedArcStrip(3975, 2395, 39, 45, Math.PI * 0.30, Math.PI * 0.46, 34, 478, platformTrim, 10));
+    g.add(box(4002, 2395, 4014, 2682, 30, 482, oakSlatMat));
+    for (const sy of [2420, 2515, 2610]) {
+      g.add(box(4014, sy, 4020, sy + 32, 34, 478, platformTrim));
+    }
+    g.add(box(3970, 2356, 3982, 2374, 30, 482, oakSlatMat));
 
-    // Corner Cabinet Carcass (X: 3540..4020, Y: 2665..2945, Z: 0..2550) aligned to H710 top slab — NE R35 rounded, SE flush square against BR1 wall
-    g.add(box(3540, 2665, 3556, 2945, 0, 2550, matteWhite)); // West interior wall
-    g.add(box(3540, 2929, 4020, 2945, 0, 2550, matteWhite)); // South wall flush square against Bedroom 1 wall (Y=2945)
-    g.add(box(4002, 2682, 4020, 2945, 0, 710, matteWhite)); // Lower east wall closing lower side flush to SE corner
-    g.add(curvedArcStrip(3985, 2700, 17, 35, 0, Math.PI / 2, 710, 2550, matteWhite, 24)); // Upper NE curved pillar
-    g.add(box(3540, 2682, 4002, 2929, 30, 46, matteWhite)); // Lower cabinet bottom slab
-    g.add(roundedBox(3556, 2682, 4002, 2929, 246, 262, matteWhite, { ne: 24 })); // Lower internal mid-shelf
-    g.add(roundedBox(3540, 2665, 4020, 2945, 482, 498, matteWhite, { ne: 24 })); // Piano-tier divider
-    g.add(roundedBox(3540, 2665, 4020, 2945, 692, 710, matteWhite, { ne: 24 })); // Countertop cap
-    g.add(roundedBox(3540, 2665, 4020, 2945, 2530, 2550, matteWhite, { ne: 35 })); // Top ceiling cap (NE rounded, SE square)
+    // Corner Cabinet Carcass (X: 3540..4020, Y: 2665..2945, Z: 0..2550) — Fluted honey-oak matching TV wall, NE R35 rounded, SE flush square against BR1 wall
+    g.add(box(3540, 2665, 3556, 2945, 0, 2550, oakSlatMat)); // West interior wall
+    g.add(box(3540, 2929, 4020, 2945, 0, 2550, oakSlatMat)); // South wall flush square against Bedroom 1 wall (Y=2945)
+    g.add(box(4002, 2682, 4014, 2945, 0, 710, oakSlatMat)); // Lower east wall closing lower side flush to SE corner
+    for (const sy of [2715, 2810, 2905]) {
+      g.add(box(4014, sy, 4020, Math.min(sy + 32, 2942), 34, 692, platformTrim));
+    }
+    g.add(curvedArcStrip(3985, 2700, 17, 29, 0, Math.PI / 2, 710, 2550, oakSlatMat, 24)); // Upper NE curved pillar
+    g.add(curvedArcStrip(3985, 2700, 29, 35, Math.PI * 0.08, Math.PI * 0.24, 710, 2550, platformTrim, 10)); // Curved flute 1
+    g.add(curvedArcStrip(3985, 2700, 29, 35, Math.PI * 0.30, Math.PI * 0.46, 710, 2550, platformTrim, 10)); // Curved flute 2
+    g.add(box(3540, 2682, 4002, 2929, 30, 46, platformOak)); // Lower cabinet bottom slab
+    g.add(roundedBox(3556, 2682, 4002, 2929, 246, 262, platformOak, { ne: 24 })); // Lower internal mid-shelf
+    g.add(roundedBox(3540, 2665, 4020, 2945, 482, 498, oakSlatMat, { ne: 24 })); // Piano-tier divider
+    g.add(roundedBox(3540, 2665, 4020, 2945, 692, 710, oakSlatMat, { ne: 24 })); // Countertop cap
+    g.add(roundedBox(3540, 2665, 4020, 2945, 2530, 2550, oakSlatMat, { ne: 35 })); // Top ceiling cap (NE rounded, SE square)
     for (const sz of [1220, 1670, 2110]) {
-      g.add(roundedBox(3556, 2680, 3995, 2929, sz, sz + 18, matteWhite, { ne: 24 }));
+      g.add(roundedBox(3556, 2680, 3995, 2929, sz, sz + 18, platformOak, { ne: 24 }));
     }
     // Lower corner cabinet hollow bay floor & interior storage boxes
-    g.add(box(3556, 2368, 4002, 2682, 30, 46, matteWhite));
-    g.add(box(3556, 2380, 4002, 2682, 246, 262, matteWhite));
+    g.add(box(3556, 2368, 4002, 2682, 30, 46, platformOak));
+    g.add(box(3556, 2380, 4002, 2682, 246, 262, platformOak));
     g.add(box(3605, 2445, 3895, 2665, 46, 188, accentGold));
     g.add(box(3620, 2450, 3870, 2655, 262, 402, matteWhite));
 
-    // Interactive Corner Cabinet Bottom Front Hinged Door (X: 3542..3970, Z: 36..476, hinged East)
+    // Interactive Corner Cabinet Bottom Front Handleless Hinged Door (X: 3542..3970, Z: 36..476, hinged East)
     {
       const id = 'living-corner-cab-front';
       const dGroup = new THREE.Group();
       const basePos = p2w(3962, 2359, 36);
       dGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(dGroup, 3962, 2359, 36, 3542, 2350, 3970, 2368, 36, 476, creamPanel, id));
-      hits.push(addLocalBox(dGroup, 3962, 2359, 36, 3566, 2338, 3578, 2348, 280, 430, darkBronzeFrame, id));
+      hits.push(addLocalBox(dGroup, 3962, 2359, 36, 3542, 2356, 3970, 2368, 36, 476, oakSlatMat, id));
+      addAlignedSlats(dGroup, 3962, 2359, 36, 3548, 3964, 40, 472, id);
       g.add(dGroup);
       interactiveFurniture.push({
         id,
@@ -1657,17 +1678,21 @@ export function buildNobleFurniture(
         parts: [{ group: dGroup, kind: 'hinge', basePos, closedRotY: 0, openRotY: -Math.PI * 0.52 }],
       });
     }
-    // Interactive Corner Cabinet Right-Opening Upper Doors (Z: 715..2545, Y: 2700..2942 flush to square SE corner, opens East +X)
+    // Interactive Corner Cabinet Right-Opening Upper Handleless Fluted Doors (Z: 715..2545, Y: 2700..2942 flush to square SE corner, opens East +X)
     {
       const id = 'living-corner-cab-right';
       const doorGroup = new THREE.Group();
       const basePos = p2w(4010, 2940, 715);
       doorGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4000, 2700, 4020, 2942, 715, 1625, matteWhite, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4020, 2716, 4028, 2734, 1110, 1290, darkBronzeFrame, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4000, 2700, 4020, 2942, 1635, 2545, matteWhite, id));
-      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 4020, 2716, 4028, 2734, 1720, 1860, darkBronzeFrame, id));
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 3998, 2700, 4014, 2942, 715, 1625, oakSlatMat, id));
+      for (const sy of [2715, 2810, 2905]) {
+        addLocalBox(doorGroup, 4010, 2940, 715, 4014, sy, 4020, Math.min(sy + 32, 2940), 720, 1620, platformTrim, id);
+      }
+      hits.push(addLocalBox(doorGroup, 4010, 2940, 715, 3998, 2700, 4014, 2942, 1635, 2545, oakSlatMat, id));
+      for (const sy of [2715, 2810, 2905]) {
+        addLocalBox(doorGroup, 4010, 2940, 715, 4014, sy, 4020, Math.min(sy + 32, 2940), 1640, 2540, platformTrim, id);
+      }
       g.add(doorGroup);
       interactiveFurniture.push({
         id,
@@ -1689,11 +1714,16 @@ export function buildNobleFurniture(
     g.add(box(2436, 2440, 2456, 2660, 498, 662, accentBlue));
     g.add(box(2462, 2445, 2484, 2660, 498, 650, creamPanel));
     g.add(box(2490, 2440, 2510, 2660, 498, 658, accentRust));
-    // East enclosing cheek wall of piano bay + NE rounded outer corner pillar (R=45 mm, Z: 498..692)
+    // East enclosing cheek wall of piano bay + fluted NE rounded outer corner pillar (R=45 mm, Z: 498..692)
     g.add(box(3970, 2368, 3988, 2682, 498, 692, oakSlatMat)); // Piano bay east enclosing cheek
-    g.add(box(3970, 2350, 3976, 2376, 498, 692, oakSlatMat)); // Flush return jamb
-    g.add(curvedArcStrip(3975, 2395, 27, 45, 0, Math.PI / 2, 498, 692, oakSlatMat, 24));
-    g.add(box(4002, 2395, 4020, 2682, 498, 692, oakSlatMat)); // Straight outer east panel
+    g.add(box(3970, 2356, 3976, 2376, 498, 692, oakSlatMat)); // Flush return jamb
+    g.add(curvedArcStrip(3975, 2395, 27, 39, 0, Math.PI / 2, 498, 692, oakSlatMat, 24));
+    g.add(curvedArcStrip(3975, 2395, 39, 45, Math.PI * 0.08, Math.PI * 0.24, 502, 688, platformTrim, 10));
+    g.add(curvedArcStrip(3975, 2395, 39, 45, Math.PI * 0.30, Math.PI * 0.46, 502, 688, platformTrim, 10));
+    g.add(box(4002, 2395, 4014, 2682, 498, 692, oakSlatMat)); // Straight outer east panel
+    for (const sy of [2420, 2515, 2610]) {
+      g.add(box(4014, sy, 4020, sy + 32, 502, 688, platformTrim));
+    }
 
     // Interactive Top-Section Enclosed Pull-Out Yamaha P-125 Piano Drawer (X: 2600..3966, Y: 2350..2674, Z: 500..684, opens North -Y)
     {
@@ -1762,7 +1792,7 @@ export function buildNobleFurniture(
     g.add(box(2382, 2350, 2400, 2682, 30, 692, oakSlatMat)); // Lower east cheek
     g.add(box(1918, 2350, 2382, 2682, 586, 595, platformOak)); // Divider above bottom drawers
 
-    // Bottom Section (Z: 34..584) — 3 Interactive Pull-Out Drawers (+48 mm taller each tier, opening North -Y)
+    // Bottom Section (Z: 34..584) — 3 Interactive Handleless Fluted Honey-Oak Pull-Out Drawers (+48 mm taller each tier, opening North -Y)
     for (const [idx, [dz1, dz2]] of (
       [
         [34, 212],
@@ -1775,11 +1805,8 @@ export function buildNobleFurniture(
       const basePos = p2w(2150, 2350, (dz1 + dz2) / 2);
       dGroup.position.copy(basePos);
       const hits: THREE.Object3D[] = [];
-      hits.push(addLocalBox(dGroup, 2150, 2350, (dz1 + dz2) / 2, 1906, 2347, 2394, 2366, dz1, dz2, oakSlatMat, id));
-      for (let fx = 1930; fx < 2376; fx += 44) {
-        addLocalBox(dGroup, 2150, 2350, (dz1 + dz2) / 2, fx, 2344, fx + 14, 2347, dz1 + 8, dz2 - 8, platformTrim, id);
-      }
-      hits.push(addLocalBox(dGroup, 2150, 2350, (dz1 + dz2) / 2, 2080, 2338, 2220, 2344, dz2 - 36, dz2 - 22, matteBlack, id));
+      hits.push(addLocalBox(dGroup, 2150, 2350, (dz1 + dz2) / 2, 1906, 2356, 2394, 2366, dz1, dz2, oakSlatMat, id));
+      addAlignedSlats(dGroup, 2150, 2350, (dz1 + dz2) / 2, 1912, 2388, dz1 + 4, dz2 - 4, id);
       hits.push(addLocalBox(dGroup, 2150, 2350, (dz1 + dz2) / 2, 1922, 2366, 2378, 2676, dz1 + 4, dz2 - 24, matteWhite, id));
       g.add(dGroup);
       interactiveFurniture.push({

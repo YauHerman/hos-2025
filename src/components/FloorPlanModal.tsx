@@ -54,7 +54,7 @@ const TV_ZONES_PLANA = [
 ];
 
 const TV_ZONES_PLANC = [
-  { id: 'tv-lower', name: '下部電視櫃', detail: '掩門 · R45／R35', value: '498 mm' },
+  { id: 'tv-lower', name: '下部電視櫃', detail: '條子橡木無手柄掩門', value: '498 mm' },
   { id: 'p125', name: 'Yamaha P-125', detail: '圍邊拉出琴架抽屜', value: '212 mm' },
   { id: 'q950t', name: 'Q950T Soundbar', detail: '直放石英石面 (710)', value: '70 mm' },
   { id: 'lg-cx', name: '55吋 LG CX OLED', detail: '高度 850–1,556', value: '706 mm' },

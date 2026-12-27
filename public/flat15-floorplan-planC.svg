@@ -123,8 +123,8 @@
 <line x1="1024.15" y1="773.25" x2="1024.15" y2="778.32" stroke="#334155" stroke-width="1"/>
 <rect x="783.13" y="793.73" width="240.24" height="26.91" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="783.52" y="823.95" width="239.46" height="9.36" fill="#05070b"/>
-<text x="903.25" y="785.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·掩門·R45）</text>
-<rect x="940.3" y="839.55" width="93.6" height="49.73" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>
+<text x="903.25" y="785.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·無手柄）</text>
+<rect x="940.3" y="839.55" width="93.6" height="49.73" fill="#e6cfb2" stroke="#5c3d22" stroke-width="1.8"/>
 <line x1="940.3" y1="839.55" x2="1033.9" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
 <line x1="1033.9" y1="839.55" x2="940.3" y2="889.27" stroke="#cbd5e1" stroke-width="1"/>
 <line x1="1033.9" y1="841.5" x2="1033.9" y2="889.27" stroke="#b45309" stroke-width="2.6"/>

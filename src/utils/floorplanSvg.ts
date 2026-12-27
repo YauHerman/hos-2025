@@ -492,12 +492,12 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<rect x="${px(2736)}" y="${py(2610)}" width="${sc(1228)}" height="${sc(48)}" fill="#05070b"/>`
     );
     svgParts.push(
-      `<text x="${px(3350)}" y="${py(2415)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·掩門·R45）</text>`
+      `<text x="${px(3350)}" y="${py(2415)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="800" fill="#1e293b" text-anchor="middle">LG CX 55吋 + Q950T + P-125 圍邊琴架（高710·深340·無手柄）</text>`
     );
 
-    // Full-height corner cabinet pocket (connected to elevated TV cab, NE R35 rounded, SE flush square against BR1 wall)
+    // Full-height corner cabinet pocket (connected to elevated TV cab, fluted honey-oak handleless, NE R35 rounded, SE flush square against BR1 wall)
     svgParts.push(
-      `<rect x="${px(3540)}" y="${py(2690)}" width="${sc(480)}" height="${sc(255)}" fill="#f8fafc" stroke="#3b2e26" stroke-width="1.8"/>`
+      `<rect x="${px(3540)}" y="${py(2690)}" width="${sc(480)}" height="${sc(255)}" fill="#e6cfb2" stroke="#5c3d22" stroke-width="1.8"/>`
     );
     svgParts.push(
       `<line x1="${px(3540)}" y1="${py(2690)}" x2="${px(4020)}" y2="${py(2945)}" stroke="#cbd5e1" stroke-width="1"/>`

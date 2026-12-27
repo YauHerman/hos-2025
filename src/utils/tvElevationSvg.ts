@@ -276,12 +276,12 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
     // -----------------------------------------------------------------------
     // 3. Plan C Elevated TV Cabinet (X: 2400..4020, Z: 0..710, D = 340 mm, Hinged Doors, R45 NE)
     // -----------------------------------------------------------------------
-    // Corner cabinet upper R35 NE curved pillar visible at corridor edge (X: 3985..4020, Z: 710..2550)
+    // Corner cabinet upper R35 NE curved pillar visible at corridor edge (X: 3985..4020, Z: 710..2550) — fluted honey-oak
     parts.push(
-      `<rect x="${tx(4020)}" y="${tz(2550)}" width="${sc(35)}" height="${sc(1840)}" fill="#f1ede5" stroke="#94a3b8" stroke-width="1"/>`
+      `<rect x="${tx(4020)}" y="${tz(2550)}" width="${sc(35)}" height="${sc(1840)}" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="1"/>`
     );
     parts.push(
-      `<text x="${tx(4002)}" y="${tz(2100)}" transform="rotate(-90 ${tx(4002)} ${tz(2100)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="800" fill="#64748b" text-anchor="middle">R35 圓角</text>`
+      `<text x="${tx(4002)}" y="${tz(2100)}" transform="rotate(-90 ${tx(4002)} ${tz(2100)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="800" fill="#fef3c7" text-anchor="middle">R35 圓角</text>`
     );
 
     // Base plinth (Z: 2..30)
@@ -292,81 +292,77 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
     parts.push(
       `<rect x="${tx(4020)}" y="${tz(482)}" width="${sc(1620)}" height="${sc(452)}" fill="#1e1e1e"/>`
     );
-    // Rounded NE corner pillar of lower TV cabinet (X: 3975..4020, R45, Z: 30..482)
+    // Helper: draw 32 mm vertical slats aligned to TV feature wall grid (sx = 1965 + k * 95)
+    const drawAlignedSlats = (xMin: number, xMax: number, z1: number, z2: number) => {
+      for (let sx = 1965; sx < 3955; sx += 95) {
+        const cx1 = Math.max(sx, xMin);
+        const cx2 = Math.min(sx + 32, xMax);
+        if (cx2 - cx1 >= 6) {
+          parts.push(
+            `<rect x="${tx(cx2)}" y="${tz(z2)}" width="${sc(cx2 - cx1)}" height="${sc(z2 - z1)}" fill="#9b6e46" fill-opacity="0.72"/>`
+          );
+        }
+      }
+    };
+    // Rounded NE corner pillar of lower TV cabinet (X: 3975..4020, R45, Z: 30..482) — fluted honey-oak
     parts.push(
-      `<rect x="${tx(4020)}" y="${tz(482)}" width="${sc(45)}" height="${sc(452)}" fill="#dfd7c8" stroke="#9a9184" stroke-width="0.9"/>`
+      `<rect x="${tx(4020)}" y="${tz(482)}" width="${sc(45)}" height="${sc(452)}" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="0.9"/>`
     );
-    // Corner Cabinet Bottom Front Hinged Door (X: 3542..3970, Z: 36..476, hinged East)
+    // Corner Cabinet Bottom Front Handleless Fluted Honey-Oak Hinged Door (X: 3542..3970, Z: 36..476, hinged East)
     parts.push(
-      `<rect x="${tx(3970)}" y="${tz(476)}" width="${sc(428)}" height="${sc(440)}" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>`
+      `<rect x="${tx(3970)}" y="${tz(476)}" width="${sc(428)}" height="${sc(440)}" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>`
     );
-    // Dashed elevation hinge-swing lines (hinged at X=3970, opens at handle side X=3542)
+    drawAlignedSlats(3548, 3964, 40, 472);
+    // Dashed elevation hinge-swing lines (hinged at X=3970)
     parts.push(
-      `<polyline points="${tx(3970)},${tz(476)} ${tx(3542)},${tz(256)} ${tx(3970)},${tz(36)}" fill="none" stroke="#9a9184" stroke-width="0.9" stroke-dasharray="4 3"/>`
-    );
-    // Vertical dark-bronze handle (left/west side of door)
-    parts.push(
-      `<rect x="${tx(3578)}" y="${tz(430)}" width="${sc(12)}" height="${sc(150)}" rx="2" fill="#1e1e1e"/>`
+      `<polyline points="${tx(3970)},${tz(476)} ${tx(3542)},${tz(256)} ${tx(3970)},${tz(36)}" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.75"/>`
     );
     parts.push(
-      `<text x="${tx(3756)}" y="${tz(268)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#475569" text-anchor="middle">轉角櫃</text>`
+      `<rect x="${tx(3756) - 66}" y="${tz(256) - 14}" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>`
     );
     parts.push(
-      `<text x="${tx(3756)}" y="${tz(222)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#64748b" text-anchor="middle">前開掩門</text>`
+      `<text x="${tx(3756)}" y="${tz(256)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">轉角櫃前掩門</text>`
     );
     parts.push(
-      `<text x="${tx(3756)}" y="${tz(178)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="600" fill="#94a3b8" text-anchor="middle">(428×440 · R45)</text>`
+      `<text x="${tx(3756)}" y="${tz(211)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · R45</text>`
     );
 
-    // Lower TV East Bay — Hinged Fluted Honey-Oak Door (X: 2974..3534, Z: 36..476, hinged East)
+    // Lower TV Center Bay — Handleless Hinged Fluted Honey-Oak Door (X: 2974..3534, Z: 36..476, hinged East)
     parts.push(
       `<rect x="${tx(3534)}" y="${tz(476)}" width="${sc(560)}" height="${sc(440)}" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>`
     );
-    for (let fx = 3000; fx < 3516; fx += 44) {
-      parts.push(
-        `<rect x="${tx(fx + 14)}" y="${tz(466)}" width="${sc(14)}" height="${sc(420)}" fill="#8f633e" fill-opacity="0.72"/>`
-      );
-    }
+    drawAlignedSlats(2980, 3528, 40, 472);
     // Dashed elevation hinge-swing lines (hinged at East X=3534)
     parts.push(
       `<polyline points="${tx(3534)},${tz(476)} ${tx(2974)},${tz(256)} ${tx(3534)},${tz(36)}" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.72"/>`
-    );
-    // Vertical matte-black handle near center meeting stile
-    parts.push(
-      `<rect x="${tx(3012)}" y="${tz(430)}" width="${sc(12)}" height="${sc(150)}" rx="2" fill="#0f172a"/>`
     );
     parts.push(
       `<rect x="${tx(3254) - 66}" y="${tz(256) - 14}" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>`
     );
     parts.push(
-      `<text x="${tx(3254)}" y="${tz(256)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>`
+      `<text x="${tx(3254)}" y="${tz(256)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>`
     );
     parts.push(
-      `<text x="${tx(3254)}" y="${tz(211)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#fde68a" text-anchor="middle">560 × 440</text>`
+      `<text x="${tx(3254)}" y="${tz(211)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · 560×440</text>`
     );
 
-    // Lower TV West Bay — Hinged Dark Fluted Glass AV Media Door (X: 2406..2966, Z: 36..476, hinged West)
+    // Lower TV West Bay — Handleless Hinged Fluted Honey-Oak AV Media Door (X: 2406..2966, Z: 36..476, hinged West)
     parts.push(
-      `<rect x="${tx(2966)}" y="${tz(476)}" width="${sc(560)}" height="${sc(440)}" fill="url(#flutedGlassGrad)" stroke="#0f172a" stroke-width="1.4"/>`
+      `<rect x="${tx(2966)}" y="${tz(476)}" width="${sc(560)}" height="${sc(440)}" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>`
     );
-    for (let gx = 2426; gx < 2960; gx += 22) {
-      parts.push(
-        `<line x1="${tx(gx)}" y1="${tz(474)}" x2="${tx(gx)}" y2="${tz(38)}" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>`
-      );
-    }
+    drawAlignedSlats(2412, 2960, 40, 472);
     // Dashed elevation hinge-swing lines (hinged at West X=2406)
     parts.push(
-      `<polyline points="${tx(2406)},${tz(476)} ${tx(2966)},${tz(256)} ${tx(2406)},${tz(36)}" fill="none" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.65"/>`
-    );
-    // Vertical matte-black handle near center meeting stile
-    parts.push(
-      `<rect x="${tx(2940)}" y="${tz(430)}" width="${sc(12)}" height="${sc(150)}" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="0.6"/>`
+      `<polyline points="${tx(2406)},${tz(476)} ${tx(2966)},${tz(256)} ${tx(2406)},${tz(36)}" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.72"/>`
     );
     parts.push(
-      `<text x="${tx(2686)}" y="${tz(256)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">長虹玻璃掩門</text>`
+      `<rect x="${tx(2686) - 66}" y="${tz(256) - 14}" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>`
     );
     parts.push(
-      `<text x="${tx(2686)}" y="${tz(211)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">影音設備格</text>`
+      `<text x="${tx(2686)}" y="${tz(256)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>`
+    );
+    parts.push(
+      `<text x="${tx(2686)}" y="${tz(211)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · 影音格</text>`
     );
 
     // Horizontal oak divider under piano drawer (Z: 482..498)
@@ -497,7 +493,7 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
     parts.push(
       `<rect x="${tx(2400)}" y="${tz(692)}" width="${sc(500)}" height="${sc(662)}" fill="#1e1e1e"/>`
     );
-    // 3 Interactive Pull-Out Fluted Oak Drawers (Z: 34..212, 220..398, 406..584)
+    // 3 Interactive Handleless Pull-Out Fluted Oak Drawers (Z: 34..212, 220..398, 406..584)
     for (const [idx, [dz1, dz2]] of (
       [
         [34, 212],
@@ -508,14 +504,7 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
       parts.push(
         `<rect x="${tx(2394)}" y="${tz(dz2)}" width="${sc(488)}" height="${sc(dz2 - dz1)}" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>`
       );
-      for (let fx = 1930; fx < 2376; fx += 44) {
-        parts.push(
-          `<rect x="${tx(fx + 14)}" y="${tz(dz2 - 8)}" width="${sc(14)}" height="${sc(dz2 - dz1 - 16)}" fill="#8f633e" fill-opacity="0.72"/>`
-        );
-      }
-      parts.push(
-        `<rect x="${tx(2220)}" y="${tz(dz2 - 22)}" width="${sc(140)}" height="${sc(14)}" rx="2" fill="#0f172a"/>`
-      );
+      drawAlignedSlats(1912, 2388, dz1 + 4, dz2 - 4);
       parts.push(
         `<text x="${tx(2150)}" y="${tz((dz1 + dz2) / 2 - 14)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#fef3c7" text-anchor="middle">抽屜 ${idx + 1}</text>`
       );
@@ -850,7 +839,7 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
     }
     drawHDim(parts, 4020, 3540, dimBY1, '480（轉角）', '#b91c1c', 9.2);
     drawHDim(parts, 3540, 2970, dimBY1, '570（橡木）', '#b91c1c', 9.2);
-    drawHDim(parts, 2970, 2400, dimBY1, '570（玻璃）', '#b91c1c', 9.2);
+    drawHDim(parts, 2970, 2400, dimBY1, '570（橡木）', '#b91c1c', 9.2);
     drawHDim(parts, 2400, 1900, dimBY1, '500（書桌）', '#b91c1c', 9.2);
     drawHDim(parts, 1900, 1520, dimBY1, '380（R60）', '#b91c1c', 9.2);
     drawHDim(parts, 4020, 2400, dimBY2, '1,620 mm（高身電視琴櫃）', '#5a3e2a', 10.6);
@@ -1021,7 +1010,7 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
         ['電視底 → 音響頂間距', '70 mm（850 vs 780）'],
         ['掛牆櫃 → 電視頂間距', '+94 mm（1,650 vs 1,556）'],
         ['P-125 圍邊琴架深度', '深 340（295＋20 餘量）'],
-        ['下部電視櫃門片設計', '全數改用對開互動掩門'],
+        ['下部電視櫃門片設計', '條子橡木無手柄掩門'],
         ['轉角圓角半徑', `電視/掛牆 R45 · 轉角 R35 · 鞋櫃 R${shoeCurveR}`],
       ]
     : [
@@ -1047,13 +1036,21 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
     `<text x="${panelX + 22}" y="1268" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">飾面圖例及比例尺</text>`
   );
   parts.push(`<line x1="${panelX + 22}" y1="1280" x2="${panelX + panelW - 22}" y2="1280" stroke="#e2e8f0" stroke-width="1"/>`);
-  const mats: Array<[string, string, string]> = [
-    ['#c49268', '#5c3d22', '條子蜂蜜橡木（電視牆／櫃門／弧形鞋櫃）'],
-    ['#eae4d8', '#9a9184', '啞面米白色面板（轉角高櫃前抽屜）'],
-    ['#f8fafc', '#64748b', '純白石英石檯面／書桌面板'],
-    ['#18181b', '#475569', '55吋 LG CX OLED／Q950T／長虹黑玻璃'],
-    ['#fef08a', '#ca8a04', '3000K 暗藏燈槽及工作照明燈帶'],
-  ];
+  const mats: Array<[string, string, string]> = isPlanC
+    ? [
+        ['#c49268', '#5c3d22', '條子蜂蜜橡木（電視牆／地櫃／轉角櫃／鞋櫃）'],
+        ['#8f633e', '#442d1a', '無手柄按壓式對開門及底部抽屜'],
+        ['#f8fafc', '#64748b', '純白石英石檯面／書桌面板'],
+        ['#18181b', '#475569', '55吋 LG CX OLED／Q950T 音響'],
+        ['#fef08a', '#ca8a04', '3000K 暗藏燈槽及工作照明燈帶'],
+      ]
+    : [
+        ['#c49268', '#5c3d22', '條子蜂蜜橡木（電視牆／櫃門／弧形鞋櫃）'],
+        ['#eae4d8', '#9a9184', '啞面米白色面板（轉角高櫃前抽屜）'],
+        ['#f8fafc', '#64748b', '純白石英石檯面／書桌面板'],
+        ['#18181b', '#475569', '55吋 LG CX OLED／Q950T／長虹黑玻璃'],
+        ['#fef08a', '#ca8a04', '3000K 暗藏燈槽及工作照明燈帶'],
+      ];
   let my = 1312;
   for (const [fill, stroke, label] of mats) {
     parts.push(`<rect x="${panelX + 22}" y="${my - 12}" width="26" height="16" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.1"/>`);
@@ -1098,7 +1095,7 @@ export function buildTvCabinetElevationSvg(planId: PlanId = 'planC'): string {
   parts.push(
     `<text x="${panelX + 22}" y="1678" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">${
       isPlanC
-        ? '• P-125 抽屜兩側及後方加設圍板，全數櫃門改為掩門。'
+        ? '• 下部電視櫃、書桌抽屜及轉角櫃統一條子橡木無手柄。'
         : '• 轉角高櫃充分善用電視牆後方空間，增加儲物量。'
     }</text>`
   );

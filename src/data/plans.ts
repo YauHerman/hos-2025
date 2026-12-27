@@ -643,7 +643,7 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     zBottom: 0,
     zTop: 710,
     color: '#f8fafc',
-    notes: '2,120 × 340 × 710 mm TV cabinet with R45 rounded NE corner, interactive hinged lower doors (fluted glass, fluted oak, corner cab front), direct Q950T soundbar, and elevated +5 cm 55" LG CX OLED (Z:850–1,556, X_center=3,350)',
+    notes: '2,120 × 340 × 710 mm TV cabinet with R45 rounded NE corner, unified handleless fluted honey-oak lower hinged doors & matching handleless fluted honey-oak corner cabinet (NE R35 rounded, SE flush square), direct Q950T soundbar, and elevated +5 cm 55" LG CX OLED (Z:850–1,556, X_center=3,350)',
   },
   {
     id: 'living-yamaha-p125',

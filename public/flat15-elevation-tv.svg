@@ -108,65 +108,42 @@
 <rect x="424.15" y="379.36" width="670.8" height="9.89" fill="#fef08a" stroke="#eab308" stroke-width="0.7"/>
 <rect x="424.15" y="1456.94" width="885.8" height="18.06" fill="url(#ledGlowUpTv)"/>
 <rect x="424.15" y="1466.4" width="885.8" height="6.02" fill="#fef08a"/>
-<rect x="404.8" y="378.5" width="15.05" height="791.2" fill="#f1ede5" stroke="#94a3b8" stroke-width="1"/>
-<text x="412.54" y="572" transform="rotate(-90 412.54 572)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="800" fill="#64748b" text-anchor="middle">R35 圓角</text>
+<rect x="404.8" y="378.5" width="15.05" height="791.2" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="1"/>
+<text x="412.54" y="572" transform="rotate(-90 412.54 572)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="800" fill="#fef3c7" text-anchor="middle">R35 圓角</text>
 <rect x="409.96" y="1462.1" width="906.44" height="12.04" fill="#5a3c28" stroke="#2d1f16" stroke-width="0.9"/>
 <rect x="404.8" y="1267.74" width="696.6" height="194.36" fill="#1e1e1e"/>
-<rect x="404.8" y="1267.74" width="19.35" height="194.36" fill="#dfd7c8" stroke="#9a9184" stroke-width="0.9"/>
-<rect x="426.3" y="1270.32" width="184.04" height="189.2" fill="#eae4d8" stroke="#9a9184" stroke-width="1"/>
-<polyline points="426.3,1270.32 610.34,1364.92 426.3,1459.52" fill="none" stroke="#9a9184" stroke-width="0.9" stroke-dasharray="4 3"/>
-<rect x="594.86" y="1290.1" width="5.16" height="64.5" rx="2" fill="#1e1e1e"/>
-<text x="518.32" y="1359.76" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#475569" text-anchor="middle">轉角櫃</text>
-<text x="518.32" y="1379.54" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#64748b" text-anchor="middle">前開掩門</text>
-<text x="518.32" y="1398.46" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="600" fill="#94a3b8" text-anchor="middle">(428×440 · R45)</text>
+<rect x="404.8" y="1267.74" width="19.35" height="194.36" fill="url(#curvedShoeGrad)" stroke="#5c3d22" stroke-width="0.9"/>
+<rect x="426.3" y="1270.32" width="184.04" height="189.2" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
+<rect x="580.24" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="539.39" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="498.54" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="457.69" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<polyline points="426.3,1270.32 610.34,1364.92 426.3,1459.52" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+<rect x="452.32000000000005" y="1350.92" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>
+<text x="518.32" y="1364.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">轉角櫃前掩門</text>
+<text x="518.32" y="1384.27" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · R45</text>
 <rect x="613.78" y="1270.32" width="240.8" height="189.2" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
-<rect x="837.38" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="818.46" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="799.54" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="780.62" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="761.7" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="742.78" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="723.86" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="704.94" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="686.02" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="667.1" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="648.18" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="629.26" y="1274.62" width="6.02" height="180.6" fill="#8f633e" fill-opacity="0.72"/>
+<rect x="825.34" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="784.49" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="743.64" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="702.79" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="661.94" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="621.09" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
 <polyline points="613.78,1270.32 854.58,1364.92 613.78,1459.52" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.72"/>
-<rect x="838.24" y="1290.1" width="5.16" height="64.5" rx="2" fill="#0f172a"/>
 <rect x="668.18" y="1350.92" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>
-<text x="734.18" y="1364.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>
-<text x="734.18" y="1384.27" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#fde68a" text-anchor="middle">560 × 440</text>
-<rect x="858.02" y="1270.32" width="240.8" height="189.2" fill="url(#flutedGlassGrad)" stroke="#0f172a" stroke-width="1.4"/>
-<line x1="1090.22" y1="1271.18" x2="1090.22" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1080.76" y1="1271.18" x2="1080.76" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1071.3" y1="1271.18" x2="1071.3" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1061.84" y1="1271.18" x2="1061.84" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1052.38" y1="1271.18" x2="1052.38" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1042.92" y1="1271.18" x2="1042.92" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1033.46" y1="1271.18" x2="1033.46" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1024" y1="1271.18" x2="1024" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1014.54" y1="1271.18" x2="1014.54" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="1005.08" y1="1271.18" x2="1005.08" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="995.62" y1="1271.18" x2="995.62" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="986.16" y1="1271.18" x2="986.16" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="976.7" y1="1271.18" x2="976.7" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="967.24" y1="1271.18" x2="967.24" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="957.78" y1="1271.18" x2="957.78" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="948.32" y1="1271.18" x2="948.32" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="938.86" y1="1271.18" x2="938.86" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="929.4" y1="1271.18" x2="929.4" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="919.94" y1="1271.18" x2="919.94" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="910.48" y1="1271.18" x2="910.48" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="901.02" y1="1271.18" x2="901.02" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="891.56" y1="1271.18" x2="891.56" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="882.1" y1="1271.18" x2="882.1" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="872.64" y1="1271.18" x2="872.64" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<line x1="863.18" y1="1271.18" x2="863.18" y2="1458.66" stroke="#52525b" stroke-width="0.9" stroke-opacity="0.45"/>
-<polyline points="1098.82,1270.32 858.02,1364.92 1098.82,1459.52" fill="none" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.65"/>
-<rect x="869.2" y="1290.1" width="5.16" height="64.5" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="0.6"/>
-<text x="978.42" y="1364.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">長虹玻璃掩門</text>
-<text x="978.42" y="1384.27" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="600" fill="#94a3b8" text-anchor="middle">影音設備格</text>
+<text x="734.18" y="1364.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>
+<text x="734.18" y="1384.27" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · 560×440</text>
+<rect x="858.02" y="1270.32" width="240.8" height="189.2" fill="#c49268" stroke="#5c3d22" stroke-width="1"/>
+<rect x="1070.44" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1029.59" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="988.74" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="947.89" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="907.04" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="866.19" y="1272.04" width="13.76" height="185.76" fill="#9b6e46" fill-opacity="0.72"/>
+<polyline points="1098.82,1270.32 858.02,1364.92 1098.82,1459.52" fill="none" stroke="#fef3c7" stroke-width="0.9" stroke-dasharray="4 3" stroke-opacity="0.72"/>
+<rect x="912.42" y="1350.92" width="132" height="36" rx="4" fill="#6e4b30" fill-opacity="0.9"/>
+<text x="978.42" y="1364.92" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8.0" font-weight="800" fill="#fef3c7" text-anchor="middle">條子橡木掩門</text>
+<text x="978.42" y="1384.27" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.9" font-weight="600" fill="#fde68a" text-anchor="middle">無手柄 · 影音格</text>
 <rect x="404.8" y="1260.86" width="696.6" height="6.88" fill="#b08056" stroke="#5c3d22" stroke-width="0.8"/>
 <rect x="404.8" y="1177.44" width="696.6" height="83.42" fill="#261c15"/>
 <rect x="1017.12" y="1177.44" width="84.28" height="83.42" fill="#4c3525" stroke="#2d1f16" stroke-width="0.9"/>
@@ -284,46 +261,25 @@
 <text x="692.9" y="780.55" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.6" font-weight="800" fill="#7dd3fc" text-anchor="middle">梳化置中軸線 X=3,350</text>
 <rect x="1101.4" y="1177.44" width="215" height="284.66" fill="#1e1e1e"/>
 <rect x="1103.98" y="1383.84" width="209.84" height="76.54" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
-<rect x="1297.48" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1278.56" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1259.64" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1240.72" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1221.8" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1202.88" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1183.96" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1165.04" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1146.12" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1127.2" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1108.28" y="1387.28" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1178.8" y="1393.3" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<rect x="1274.69" y="1385.56" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1233.84" y="1385.56" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1192.99" y="1385.56" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1152.14" y="1385.56" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1111.29" y="1385.56" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
 <text x="1208.9" y="1428.13" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#fef3c7" text-anchor="middle">抽屜 1</text>
 <rect x="1103.98" y="1303.86" width="209.84" height="76.54" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
-<rect x="1297.48" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1278.56" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1259.64" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1240.72" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1221.8" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1202.88" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1183.96" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1165.04" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1146.12" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1127.2" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1108.28" y="1307.3" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1178.8" y="1313.32" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<rect x="1274.69" y="1305.58" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1233.84" y="1305.58" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1192.99" y="1305.58" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1152.14" y="1305.58" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1111.29" y="1305.58" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
 <text x="1208.9" y="1348.15" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#fef3c7" text-anchor="middle">抽屜 2</text>
 <rect x="1103.98" y="1223.88" width="209.84" height="76.54" fill="#c49268" stroke="#5c3d22" stroke-width="0.9"/>
-<rect x="1297.48" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1278.56" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1259.64" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1240.72" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1221.8" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1202.88" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1183.96" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1165.04" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1146.12" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1127.2" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1108.28" y="1227.32" width="6.02" height="69.66" fill="#8f633e" fill-opacity="0.72"/>
-<rect x="1178.8" y="1233.34" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
+<rect x="1274.69" y="1225.6" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1233.84" y="1225.6" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1192.99" y="1225.6" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1152.14" y="1225.6" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
+<rect x="1111.29" y="1225.6" width="13.76" height="73.1" fill="#9b6e46" fill-opacity="0.72"/>
 <text x="1208.9" y="1268.17" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="8" font-weight="800" fill="#fef3c7" text-anchor="middle">抽屜 3</text>
 <rect x="1110" y="1196.36" width="197.8" height="22.79" fill="#d4b282" stroke="#5c3d22" stroke-width="0.9"/>
 <rect x="1178.8" y="1199.8" width="60.2" height="6.02" rx="2" fill="#0f172a"/>
@@ -518,7 +474,7 @@
 <line x1="851.3" y1="1540" x2="861.3" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
 <line x1="1096.4" y1="1540" x2="1106.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
 <rect x="945.7" y="1520.8" width="66.3" height="15.2" rx="2" fill="#faf8f4" fill-opacity="0.93"/>
-<text x="978.9" y="1531.0" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">570（玻璃）</text>
+<text x="978.9" y="1531.0" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9.2" font-weight="800" fill="#b91c1c" text-anchor="middle">570（橡木）</text>
 <line x1="1101.4" y1="1535" x2="1316.4" y2="1535" stroke="#b91c1c" stroke-width="1.15"/>
 <line x1="1096.4" y1="1540" x2="1106.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
 <line x1="1311.4" y1="1540" x2="1321.4" y2="1530" stroke="#b91c1c" stroke-width="1.25"/>
@@ -634,20 +590,20 @@
 <text x="1818" y="1126" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#334155">P-125 圍邊琴架深度</text>
 <text x="2306" y="1126" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">深 340（295＋20 餘量）</text>
 <text x="1818" y="1154" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#334155">下部電視櫃門片設計</text>
-<text x="2306" y="1154" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">全數改用對開互動掩門</text>
+<text x="2306" y="1154" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">條子橡木無手柄掩門</text>
 <text x="1818" y="1182" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="700" fill="#334155">轉角圓角半徑</text>
 <text x="2306" y="1182" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.6" font-weight="800" fill="#059669" text-anchor="end">電視/掛牆 R45 · 轉角 R35 · 鞋櫃 R60</text>
 <rect x="1796" y="1234" width="532" height="316" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3" filter="url(#cardShadowTv)"/>
 <text x="1818" y="1268" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="13" font-weight="800" fill="#0f172a" letter-spacing="0.5">飾面圖例及比例尺</text>
 <line x1="1818" y1="1280" x2="2306" y2="1280" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="1818" y="1300" width="26" height="16" rx="3" fill="#c49268" stroke="#5c3d22" stroke-width="1.1"/>
-<text x="1856" y="1312" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">條子蜂蜜橡木（電視牆／櫃門／弧形鞋櫃）</text>
-<rect x="1818" y="1330" width="26" height="16" rx="3" fill="#eae4d8" stroke="#9a9184" stroke-width="1.1"/>
-<text x="1856" y="1342" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">啞面米白色面板（轉角高櫃前抽屜）</text>
+<text x="1856" y="1312" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">條子蜂蜜橡木（電視牆／地櫃／轉角櫃／鞋櫃）</text>
+<rect x="1818" y="1330" width="26" height="16" rx="3" fill="#8f633e" stroke="#442d1a" stroke-width="1.1"/>
+<text x="1856" y="1342" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">無手柄按壓式對開門及底部抽屜</text>
 <rect x="1818" y="1360" width="26" height="16" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>
 <text x="1856" y="1372" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">純白石英石檯面／書桌面板</text>
 <rect x="1818" y="1390" width="26" height="16" rx="3" fill="#18181b" stroke="#475569" stroke-width="1.1"/>
-<text x="1856" y="1402" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">55吋 LG CX OLED／Q950T／長虹黑玻璃</text>
+<text x="1856" y="1402" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">55吋 LG CX OLED／Q950T 音響</text>
 <rect x="1818" y="1420" width="26" height="16" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.1"/>
 <text x="1856" y="1432" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="600" fill="#334155">3000K 暗藏燈槽及工作照明燈帶</text>
 <text x="1818" y="1470" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="11" font-weight="800" fill="#0f172a">比例尺（列印比例 1 : 21）</text>
@@ -661,7 +617,7 @@
 <text x="1818" y="1604" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="800" fill="#92400e">電視牆設計重點</text>
 <text x="1818" y="1632" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 電視升高 5 cm 至 850–1,556，連帶加高地櫃與琴架。</text>
 <text x="1818" y="1654" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 電視櫃縮減至 340 mm 深，配合 295 mm 琴身剛剛好。</text>
-<text x="1818" y="1678" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• P-125 抽屜兩側及後方加設圍板，全數櫃門改為掩門。</text>
+<text x="1818" y="1678" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 下部電視櫃、書桌抽屜及轉角櫃統一條子橡木無手柄。</text>
 <text x="1818" y="1700" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.8" font-weight="500" fill="#78350f">• 電視/掛牆櫃 R45、轉角櫃 R35、鞋櫃 R60 圓角防撞收口。</text>
 <line x1="72" y1="1844" x2="2328" y2="1844" stroke="#e2e8f0" stroke-width="1.2"/>
 <text x="72" y="1872" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="12" font-weight="500" fill="#64748b">匯熙苑 A座 4樓 15室 · 電視櫃區南向立面圖（方案 C）· 尺寸單位：毫米 (mm)</text>
