@@ -11,12 +11,11 @@ import {
   BLOCK_B_RES_POLY,
   BLOCK_B_ROOF_PLANTS,
   COURTYARD_RETAIL_POLY,
+  CRASH_GATE_SPEC,
   HO_PUI_CHANNEL_POLY,
   KAM_YEE_ROAD_POLY,
-  PODIUM_CARPARK_VOID_POLY,
   PODIUM_DECK_OUTER_POLY,
   PODIUM_EAST_PLAY_AREA_POLY,
-  PODIUM_EVA_VOID_POLY,
   PODIUM_JOGGING_TRACK_PATHS,
   PODIUM_LAWN_BEDS,
   PODIUM_PERGOLAS,
@@ -24,10 +23,12 @@ import {
   PODIUM_PLAY_INNER_POLY,
   PODIUM_TREES,
   PODIUM_VEHICULAR_ARCH_M,
+  PODIUM_VOID_POLYS,
   RETAIL_GREEN_ROOF_BEDS,
   RETAIL_STAIR_HOOD_POLY,
   SITE_ELEVATIONS_M,
   SITE_LOT_POLY,
+  SUNKEN_EVA_CENTERLINE_M,
   SUNKEN_EVA_ROAD_POLYS,
   type Pt2M,
   type RoofPlantBox,
@@ -1308,10 +1309,10 @@ export function buildWuiHeiSiteContext(
   // =========================================================================
   // 6. RAISED 1/F LEISURE PODIUM, VOIDS, RETAIL GREEN ROOF & LANDSCAPED GARDENS
   // =========================================================================
-  // 6a. Sculpted Raised Podium Deck Top (Z = -11.8 m) with 2 open-air cutout voids
+  // 6a. Sculpted Raised Podium Deck Top (Z = -11.8 m) with 3 open-air cutout voids (Booklet p.5)
   const podiumDeckTop = buildHoledCapMesh(
     PODIUM_DECK_OUTER_POLY,
-    [PODIUM_EVA_VOID_POLY, PODIUM_CARPARK_VOID_POLY],
+    PODIUM_VOID_POLYS,
     E.podiumDeck,
     courtyardMat,
     0.045,
@@ -1347,8 +1348,8 @@ export function buildWuiHeiSiteContext(
     shadowCasterMeshes
   );
 
-  // Inner shaft walls + sleek curved safety parapets around BOTH open-air voids
-  for (const voidPoly of [PODIUM_EVA_VOID_POLY, PODIUM_CARPARK_VOID_POLY]) {
+  // Inner shaft walls + slim curved safety parapets (0.24 m) around ALL 3 open-air voids
+  for (const voidPoly of PODIUM_VOID_POLYS) {
     const shaftWall = buildPerimeterWallMesh(
       voidPoly,
       E.street,
@@ -1366,8 +1367,8 @@ export function buildWuiHeiSiteContext(
     buildParapetRing(
       voidPoly,
       E.podiumDeck,
-      E.podiumDeck + 1.18,
-      0.34,
+      E.podiumDeck + 1.12,
+      0.24,
       parapetCreamMat,
       facadeDarkMat,
       group,
@@ -1375,28 +1376,54 @@ export function buildWuiHeiSiteContext(
     );
   }
 
-  // Sunken G/F EVA / Carpark road apron visible inside both voids
+  // Sunken G/F EVA / Carpark road apron visible inside all 3 voids
   for (const rPoly of SUNKEN_EVA_ROAD_POLYS) {
     group.add(buildFlatCapMesh(rPoly, E.street + 0.08, roadMat));
   }
-  // Subtle dashed white EVA road markings along both sunken corridors
-  const evaDashMat = new THREE.MeshBasicMaterial({ color: '#d8dde2' });
+  // Curved white dashed lane markings along the continuous horseshoe EVA roadway
+  const evaDashMat = new THREE.MeshBasicMaterial({ color: '#dde2e7' });
   disposables.push(evaDashMat);
-  for (const [x1, y1, x2, y2, dashes] of [
-    [12.0, 6.0, 42.0, -2.0, 6],   // Diagonal EVA corridor beside Block A NE wing
-    [54.0, 32.0, 56.0, 4.0, 6],   // N-S Carpark / EVA driveway beside Block B
-  ] as const) {
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const rot = -Math.atan2(dy, dx);
-    for (let i = 0; i < dashes; i++) {
-      const t = (i + 0.5) / dashes;
-      const dash = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.03, 0.22), evaDashMat);
-      dash.position.copy(p2w(x1 + dx * t, y1 + dy * t, E.street + 0.11));
+  let dashDistAcc = 0;
+  for (let i = 0; i < SUNKEN_EVA_CENTERLINE_M.length - 1; i++) {
+    const [x1, y1] = SUNKEN_EVA_CENTERLINE_M[i];
+    const [x2, y2] = SUNKEN_EVA_CENTERLINE_M[i + 1];
+    const segLen = Math.hypot(x2 - x1, y2 - y1);
+    if (segLen < 0.2) continue;
+    const rot = -Math.atan2(y2 - y1, x2 - x1);
+    const steps = Math.max(1, Math.round(segLen / 4.2));
+    for (let s = 0; s < steps; s++) {
+      dashDistAcc += segLen / steps;
+      if (Math.floor(dashDistAcc / 4.2) % 2 !== 0) continue;
+      const t = (s + 0.5) / steps;
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.04, 0.22), evaDashMat);
+      dash.position.copy(p2w(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, E.street + 0.12));
       dash.rotation.y = rot;
       group.add(dash);
     }
   }
+  // Stylized yellow-and-black striped Crash Gate (預撞閘) across the northern EVA curve
+  const cgGroup = new THREE.Group();
+  cgGroup.position.copy(p2w(CRASH_GATE_SPEC.centerX, CRASH_GATE_SPEC.centerY, E.street + 0.1));
+  cgGroup.rotation.y = -CRASH_GATE_SPEC.rotRad;
+  const cgBlackMat = new THREE.MeshStandardMaterial({ color: '#1f2329', roughness: 0.7 });
+  const cgYellowMat = new THREE.MeshStandardMaterial({ color: '#f5b82e', roughness: 0.6 });
+  disposables.push(cgBlackMat, cgYellowMat);
+  const cgSegs = 8;
+  const cgSegW = CRASH_GATE_SPEC.width / cgSegs;
+  for (let i = 0; i < cgSegs; i++) {
+    const bar = new THREE.Mesh(
+      new THREE.BoxGeometry(cgSegW, 0.28, 0.28),
+      i % 2 === 0 ? cgYellowMat : cgBlackMat
+    );
+    bar.position.set(-CRASH_GATE_SPEC.width * 0.5 + (i + 0.5) * cgSegW, 1.05, 0);
+    cgGroup.add(bar);
+  }
+  for (const sx of [-1, 1]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.26, 1.35, 0.26), cgBlackMat);
+    post.position.set(sx * (CRASH_GATE_SPEC.width * 0.5 - 0.13), 0.675, 0);
+    cgGroup.add(post);
+  }
+  group.add(cgGroup);
   // Vehicular Run In/Out dark arched underpass recess on Kam Yee Road beneath podium bridge
   const [archX, archY] = PODIUM_VEHICULAR_ARCH_M;
   const archW = 10.6;
@@ -1487,9 +1514,9 @@ export function buildWuiHeiSiteContext(
     shadowCasterMeshes
   );
 
-  // 6c. Vivid Sky-Blue Curved Jogging Track (緩跑徑) across raised podium deck
+  // 6c. Vivid Sky-Blue Curved Jogging Track (緩跑徑) across raised podium deck & narrow diagonal bridge
   for (const trackPath of PODIUM_JOGGING_TRACK_PATHS) {
-    group.add(buildTrackRibbonMesh(trackPath, 2.05, E.podiumDeck + 0.07, joggingTrackMat, 8.5));
+    group.add(buildTrackRibbonMesh(trackPath, 1.65, E.podiumDeck + 0.07, joggingTrackMat, 8.5));
   }
 
   // 6d. Central Children's / Common Play Area + Block B East Garden Play Plaza
