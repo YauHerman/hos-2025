@@ -46,6 +46,7 @@ export async function exportBuiltFlatToGlb(built: BuiltFlatScene): Promise<Array
     hideTemporarily(built.fallbackGround);
   }
   hideTemporarily(built.dimensionsGroup);
+  hideTemporarily(built.sunVisualGroup);
 
   built.root.traverse((obj) => {
     if (obj instanceof THREE.Light || obj instanceof THREE.Sprite || obj instanceof THREE.Line) {

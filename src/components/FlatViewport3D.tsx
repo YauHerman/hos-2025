@@ -435,7 +435,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         52,
         container.clientWidth / container.clientHeight,
         0.08,
-        500
+        800
       );
       camera.position.copy(CAMERA_PRESETS.dollhouse.position);
 

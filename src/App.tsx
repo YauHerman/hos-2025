@@ -92,7 +92,7 @@ export default function App() {
         exterior: true,
         dims: true,
         doorsOpen: false,
-        plan: 'planA' as PlanId,
+        plan: 'planC' as PlanId,
         time: 9.5,
         season: 'equinox' as SunSeason,
         buildingShadows: true,
@@ -117,7 +117,7 @@ export default function App() {
       shadowsParam === 'flat' ? 'flat' : shadowsParam === 'site' ? 'site' : 'auto';
     const planParam = qs.get('plan');
     const plan: PlanId =
-      planParam === 'planB' ? 'planB' : planParam === 'planC' ? 'planC' : 'planA';
+      planParam === 'planA' ? 'planA' : planParam === 'planB' ? 'planB' : 'planC';
     return {
       hideHud: qs.get('hud') === '0',
       ceiling: qs.get('ceiling') === '1',

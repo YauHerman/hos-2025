@@ -140,6 +140,7 @@ export interface BuiltFlatScene {
   exteriorGroup: THREE.Group;
   exteriorUpperSwGroup: THREE.Group;
   exteriorShadowCasters: THREE.Mesh[];
+  sunVisualGroup: THREE.Group;
   fallbackGround: THREE.Mesh;
   interactiveDoors: InteractiveDoorHandle[];
   interactiveFurniture: InteractiveFurnitureHandle[];
@@ -170,6 +171,16 @@ export interface BuiltFlatScene {
     downlightEmissiveMats: THREE.MeshStandardMaterial[];
     interiorPointLights: THREE.PointLight[];
     skyBgColor: THREE.Color;
+    sunVisual: {
+      group: THREE.Group;
+      orbMesh: THREE.Mesh;
+      orbMat: THREE.MeshBasicMaterial;
+      haloSprite: THREE.Sprite;
+      haloMat: THREE.SpriteMaterial;
+      arcLine: THREE.Line;
+      arcMat: THREE.LineBasicMaterial;
+      arcSeason: SunSeason | null;
+    };
   };
   /** Convert plan (X mm, Y mm, height mm) to Three.js world Vector3 (meters) */
   planToWorld: (xMm: number, yMm: number, zMm?: number) => THREE.Vector3;
@@ -244,7 +255,44 @@ function createTextSprite(text: string, color = '#f8fafc', bg = 'rgba(15, 23, 42
   return sprite;
 }
 
-export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
+const SUN_VISUAL_RADIUS_M = 240;
+
+function createSunHaloTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const half = size / 2;
+  const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0.0, 'rgba(255, 253, 240, 1.0)');
+  grad.addColorStop(0.18, 'rgba(254, 243, 199, 0.92)');
+  grad.addColorStop(0.42, 'rgba(251, 191, 36, 0.42)');
+  grad.addColorStop(0.7, 'rgba(245, 158, 11, 0.12)');
+  grad.addColorStop(1.0, 'rgba(245, 158, 11, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildSeasonSunArcPositions(season: SunSeason, radiusM = SUN_VISUAL_RADIUS_M): Float32Array {
+  const pts: number[] = [];
+  for (let h = 5.0; h <= 20.001; h += 0.15) {
+    const solar = computeHongKongSun(h, season);
+    if (solar.altitudeDeg >= -0.5) {
+      pts.push(
+        solar.dirToSun.x * radiusM,
+        1.2 + solar.dirToSun.y * radiusM,
+        solar.dirToSun.z * radiusM
+      );
+    }
+  }
+  return new Float32Array(pts);
+}
+
+export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const plan = getPlanConfig(planId);
   const root = new THREE.Group();
   root.name = 'Flat15Root';
@@ -1370,6 +1418,47 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
   fillLight.position.set(-4, 5, 3);
   root.add(fillLight);
 
+  // Visible 3D sun orb, soft corona halo & seasonal sky-path arc (centered on Flat 15 at 240 m)
+  const sunVisualGroup = new THREE.Group();
+  sunVisualGroup.name = 'SunVisualGroup';
+
+  const sunHaloTex = createSunHaloTexture();
+  const orbMat = new THREE.MeshBasicMaterial({
+    color: '#fffbeb',
+    fog: false,
+    toneMapped: false,
+  });
+  const orbMesh = new THREE.Mesh(new THREE.SphereGeometry(6.5, 24, 18), orbMat);
+  orbMesh.castShadow = false;
+  orbMesh.receiveShadow = false;
+
+  const haloMat = new THREE.SpriteMaterial({
+    map: sunHaloTex,
+    color: '#fde68a',
+    transparent: true,
+    opacity: 0.9,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    fog: false,
+    toneMapped: false,
+  });
+  const haloSprite = new THREE.Sprite(haloMat);
+  haloSprite.scale.set(54, 54, 1);
+
+  const arcGeom = new THREE.BufferGeometry();
+  arcGeom.setAttribute('position', new THREE.BufferAttribute(buildSeasonSunArcPositions('equinox'), 3));
+  const arcMat = new THREE.LineBasicMaterial({
+    color: '#fbbf24',
+    transparent: true,
+    opacity: 0.42,
+    fog: false,
+  });
+  const arcLine = new THREE.Line(arcGeom, arcMat);
+
+  sunVisualGroup.add(arcLine, haloSprite, orbMesh);
+  root.add(sunVisualGroup);
+  disposables.push(sunHaloTex, orbMat, haloMat, arcMat);
+
   return {
     root,
     ceilingGroup,
@@ -1378,6 +1467,7 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
     exteriorGroup,
     exteriorUpperSwGroup,
     exteriorShadowCasters,
+    sunVisualGroup,
     fallbackGround: groundPlane,
     interactiveDoors,
     interactiveFurniture,
@@ -1402,6 +1492,16 @@ export function buildFlatScene(planId: PlanId = 'planA'): BuiltFlatScene {
       downlightEmissiveMats,
       interiorPointLights,
       skyBgColor: new THREE.Color('#0f172a'),
+      sunVisual: {
+        group: sunVisualGroup,
+        orbMesh,
+        orbMat,
+        haloSprite,
+        haloMat,
+        arcLine,
+        arcMat,
+        arcSeason: 'equinox',
+      },
     },
     planToWorld,
     worldToPlan,
@@ -1465,6 +1565,19 @@ export function updateTimeOfDayLighting(
   lighting.sunLight.target.position.set(targetX, targetY, targetZ);
   lighting.sunLight.target.updateMatrixWorld();
 
+  // Keep the visible 3D sun orb, halo & seasonal sky-path arc synced to Hong Kong astronomical sun
+  const sv = lighting.sunVisual;
+  if (sv.arcSeason !== season) {
+    sv.arcLine.geometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(buildSeasonSunArcPositions(season), 3)
+    );
+    sv.arcSeason = season;
+  }
+  const sunOrbX = solar.dirToSun.x * SUN_VISUAL_RADIUS_M;
+  const sunOrbY = 1.2 + solar.dirToSun.y * SUN_VISUAL_RADIUS_M;
+  const sunOrbZ = solar.dirToSun.z * SUN_VISUAL_RADIUS_M;
+
   if (solar.isDaylight) {
     const elev = Math.sin((solar.altitudeDeg * Math.PI) / 180);
     lighting.sunLight.castShadow = true;
@@ -1477,6 +1590,14 @@ export function updateTimeOfDayLighting(
     const warmth = Math.max(0, 1 - solar.altitudeDeg / 35);
     lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.18, 0.92 - warmth * 0.34);
     lighting.hemiLight.intensity = 0.45 + 0.48 * Math.pow(elev, 0.75);
+
+    sv.orbMesh.visible = true;
+    sv.haloSprite.visible = true;
+    sv.orbMesh.position.set(sunOrbX, sunOrbY, sunOrbZ);
+    sv.haloSprite.position.set(sunOrbX, sunOrbY, sunOrbZ);
+    sv.orbMat.color.setRGB(1.0, 0.98 - warmth * 0.14, 0.92 - warmth * 0.38);
+    sv.haloMat.color.setRGB(1.0, 0.88 - warmth * 0.24, 0.56 - warmth * 0.34);
+    sv.arcMat.opacity = 0.42;
 
     sceneBg.setHSL(0.57, 0.44, 0.22 + 0.5 * Math.pow(elev, 0.65));
 
@@ -1494,6 +1615,9 @@ export function updateTimeOfDayLighting(
     lighting.sunLight.intensity = 0.12;
     lighting.sunLight.color.set('#64748b');
     lighting.hemiLight.intensity = 0.24;
+    sv.orbMesh.visible = false;
+    sv.haloSprite.visible = false;
+    sv.arcMat.opacity = 0.14;
     sceneBg.set('#0b1324');
 
     lighting.interiorPointLights.forEach((pl, idx) => {
