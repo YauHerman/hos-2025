@@ -285,7 +285,7 @@
 <rect x="1510.67" y="874.65" width="29.25" height="187.2" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1510.67" y="1061.85" width="29.25" height="145.28" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
 <rect x="1500.92" y="1207.13" width="39" height="39" fill="#1e293b" stroke="#0f172a" stroke-width="1"/>
-<rect x="293.88" y="1095" width="157.95" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
+<rect x="293.88" y="1095" width="132.6" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="856.13" width="16.57" height="45.83" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="1028.7" width="16.57" height="66.3" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="620.5" y="839.55" width="319.8" height="16.57" fill="url(#nonAlterableHatch)" stroke="#7f1d1d" stroke-width="1"/>
@@ -341,12 +341,12 @@
         <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">650 mm</text>
       </g>
     
-<rect x="451.83" y="1099.88" width="140.4" height="6.83" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>
-<line x1="473.27" y1="1103.19" x2="570.78" y2="1103.19" stroke="#3b2e26" stroke-width="1.4"/>
+<rect x="584.04" y="1111.58" width="8.19" height="165.75" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+<path d="M 426.48 1111.58 A 165.75 165.75 0 0 0 592.23 1277.33" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>
 
-      <g transform="translate(522.03, 1078.43)">
-        <rect x="-42.2" y="-9.5" width="84.4" height="19" rx="4" fill="#f0f9ff" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.2"/>
-        <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">玻璃趟門 720 mm</text>
+      <g transform="translate(509.35, 1077.45)">
+        <rect x="-39" y="-9.5" width="78" height="19" rx="4" fill="#fffbeb" fill-opacity="0.95" stroke="#d97706" stroke-width="1.2"/>
+        <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">廚房門 850 mm</text>
       </g>
     
 <rect x="1225.97" y="363.75" width="34.13" height="373.43" fill="#f5e8d8" fill-opacity="0.78" stroke="#8c5a32" stroke-width="1.6"/>

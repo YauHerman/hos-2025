@@ -886,7 +886,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
           makeBoxFromMm(266, 251, 4550, 266, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(251, 251, 266, 2440, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(251, 3340, 266, 3984, 2, 92, baseboardMat, false, true),
-          makeBoxFromMm(251, 3984, 1030, 3999, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(251, 3984, 905, 3999, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(1884, 2690, 1899, 2860, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(1884, 3660, 1899, 4000, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(1901, 2674, 4389, 2689, 2, 92, baseboardMat, false, true),
@@ -898,7 +898,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
       : [
           makeBoxFromMm(266, 251, 4999, 266, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(251, 251, 266, 2440, 2, 92, baseboardMat, false, true),
-          makeBoxFromMm(885, 3984, 1030, 3999, 2, 92, baseboardMat, false, true),
+          makeBoxFromMm(885, 3984, 905, 3999, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(4750, 2149, 4999, 2164, 2, 92, baseboardMat, false, true),
           makeBoxFromMm(4734, 2165, 4749, 2270, 2, 92, baseboardMat, false, true),
         ];

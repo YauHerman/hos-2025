@@ -2512,13 +2512,90 @@ export function buildNobleFurniture(
   } // end Plan A Cab 1 & Cab 2 vs Plan C Zone W Tower
 
   // 3. BEDROOM 3 (Full-room +350mm elevated storage cabinet platform + 122×190 mattress directly on top)
-  g.add(box(5000, 250, 6415, 2165, 2, 350, platformOak)); // Main elevated storage deck
+  if (!isPlanC) {
+    g.add(box(5000, 250, 6415, 2165, 2, 350, platformOak)); // Main elevated storage deck
+    // West riser drawer face & warm toe-kick cove LED in visible Section 3 doorway
+    g.add(box(4996, 1620, 5000, 2145, 32, 335, platformTrim));
+    g.add(box(4995, 1640, 4998, 2125, 315, 330, darkBronzeFrame));
+    g.add(box(4995, 1620, 5000, 2145, 10, 22, warmLed, false, false));
+  } else {
+    // Plan C hollow +350mm platform carcass housing 2 interactive west-facing pull-out drawers (Y: 768..1452 & 1458..2142)
+    g.add(box(5000, 250, 6415, 2165, 332, 350, platformOak)); // Continuous top deck slab
+    g.add(box(5000, 250, 6415, 765, 2, 332, platformOak)); // Solid north core behind Zone W wardrobe
+    g.add(box(5620, 765, 6415, 2165, 2, 332, platformOak)); // Solid east core behind drawer cavity
+    g.add(box(5025, 765, 5620, 2165, 2, 32, platformTrim)); // Recessed toe-kick plinth
+    g.add(box(5012, 768, 5022, 2142, 10, 22, warmLed, false, false)); // Toe-kick cove LED
+
+    // Hollow drawer cavity carcass walls (Z: 32..332)
+    g.add(box(5020, 765, 5620, 783, 32, 332, platformOak)); // North cheek
+    g.add(box(5020, 1446, 5620, 1464, 32, 332, platformOak)); // Center divider
+    g.add(box(5020, 2145, 5620, 2165, 32, 332, platformOak)); // South cheek (clears south baseboard Y: 2149..2164)
+    g.add(box(5604, 783, 5620, 2145, 32, 332, matteWhite)); // Rear back panel
+    g.add(box(5020, 783, 5604, 2145, 32, 46, matteWhite)); // Cavity floor
+    g.add(box(5004, 1452, 5020, 1458, 34, 328, matteBlack)); // Center vertical shadow reveal strip
+
+    // 2 Independently Interactive Pull-Out Under-Bed Storage Drawers (sliding West -X by 480 mm)
+    const br3Drawers = [
+      {
+        id: 'br3-platform-drawer-north',
+        name: '睡房 3 地台抽屜（左）',
+        fy1: 768,
+        fy2: 1452,
+        by1: 788,
+        by2: 1440,
+        divY: 1114,
+        linenA: beddingLight,
+        linenB: taupeFabric,
+      },
+      {
+        id: 'br3-platform-drawer-south',
+        name: '睡房 3 地台抽屜（右）',
+        fy1: 1458,
+        fy2: 2142,
+        by1: 1470,
+        by2: 2138,
+        divY: 1804,
+        linenA: beddingAccent,
+        linenB: stoneWhite,
+      },
+    ] as const;
+
+    for (const d of br3Drawers) {
+      const dGroup = new THREE.Group();
+      const midY = (d.fy1 + d.fy2) / 2;
+      const basePos = p2w(5000, midY, 181);
+      dGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      const addD = (x1: number, y1: number, x2: number, y2: number, z1: number, z2: number, mat: THREE.Material) => {
+        hits.push(addLocalBox(dGroup, 5000, midY, 181, x1, y1, x2, y2, z1, z2, mat, d.id));
+      };
+      addD(5000, d.fy1, 5020, d.fy2, 34, 328, platformTrim); // Front fascia
+      addD(4997, d.fy1 + 20, 5000, d.fy2 - 20, 306, 322, darkBronzeFrame); // Top recessed pull bar
+      addD(5020, d.by1, 5595, d.by2, 48, 62, matteWhite); // Drawer bottom
+      addD(5020, d.by1, 5595, d.by1 + 14, 62, 282, matteWhite); // North side wall
+      addD(5020, d.by2 - 14, 5595, d.by2, 62, 282, matteWhite); // South side wall
+      addD(5581, d.by1, 5595, d.by2, 62, 282, matteWhite); // Back wall
+      addD(5020, d.divY - 6, 5581, d.divY + 6, 62, 240, platformOak); // Center organizer divider
+      // Neatly folded linens inside drawer
+      addD(5070, d.by1 + 38, 5330, d.divY - 34, 62, 134, d.linenA);
+      addD(5082, d.by1 + 48, 5318, d.divY - 44, 134, 198, d.linenB);
+      addD(5355, d.by1 + 46, 5545, d.divY - 42, 62, 126, d.linenB);
+      addD(5075, d.divY + 34, 5365, d.by2 - 38, 62, 140, d.linenB);
+      addD(5090, d.divY + 46, 5350, d.by2 - 50, 140, 206, d.linenA);
+      g.add(dGroup);
+      interactiveFurniture.push({
+        id: d.id,
+        name: d.name,
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: dGroup, kind: 'slide', basePos, slideOffsetWorld: new THREE.Vector3(-0.48, 0, 0) }],
+      });
+    }
+  }
   g.add(box(6415, 450, 6465, 2610, 2, 350, platformOak)); // Window recess platform
   g.add(box(6110, 2165, 6415, 2780, 2, 350, platformOak)); // SE alcove platform
-  // West riser drawer face & warm toe-kick cove LED in visible Section 3 doorway
-  g.add(box(4996, 1620, 5000, 2145, 32, 335, platformTrim));
-  g.add(box(4995, 1640, 4998, 2125, 315, 330, darkBronzeFrame));
-  g.add(box(4995, 1620, 5000, 2145, 10, 22, warmLed, false, false));
   // Double mattress (1220 × 1900 mm) & vertical-channel taupe headboard placed directly on the +350 mm elevated floor
   // Plan C shifts west edge +50 mm to X=5245 to reserve a 65 mm pocket between BR3 sliding door (X=5180) and bed for privacy curtains
   const br3BedX1 = isPlanC ? 5245 : 5195;
@@ -3029,34 +3106,103 @@ export function buildNobleFurniture(
   g.add(box(690, 5910, 732, 6100, 1948, 2195, accentGold));
   g.add(box(738, 5905, 780, 6100, 1948, 2210, accentBlue));
 
-  // Wall-Mounted L-Shaped Corner Open Shelf (between sink Y<=5440 and cooktop X>=925, Z: 1135..1160 — zero countertop legs)
-  g.add(box(235, 5465, 455, 6135, 1135, 1160, ashWood)); // West arm oak shelf
-  g.add(box(455, 5915, 900, 6135, 1135, 1160, ashWood)); // South arm oak shelf
-  // Matte-black wall-mounted L-brackets anchored to west & south kitchen walls (matching upper shelves)
-  for (const by of [5555, 5935]) {
-    g.add(box(235, by, 247, by + 20, 1060, 1135, matteBlack)); // West wall flange
-    g.add(box(235, by, 425, by + 20, 1117, 1135, matteBlack)); // Horizontal support arm
+  if (!isPlanC) {
+    // Wall-Mounted L-Shaped Corner Open Shelf (between sink Y<=5440 and cooktop X>=925, Z: 1135..1160 — zero countertop legs)
+    g.add(box(235, 5465, 455, 6135, 1135, 1160, ashWood)); // West arm oak shelf
+    g.add(box(455, 5915, 900, 6135, 1135, 1160, ashWood)); // South arm oak shelf
+    // Matte-black wall-mounted L-brackets anchored to west & south kitchen walls (matching upper shelves)
+    for (const by of [5555, 5935]) {
+      g.add(box(235, by, 247, by + 20, 1060, 1135, matteBlack)); // West wall flange
+      g.add(box(235, by, 425, by + 20, 1117, 1135, matteBlack)); // Horizontal support arm
+    }
+    for (const bx of [515, 815]) {
+      g.add(box(bx, 6123, bx + 20, 6135, 1060, 1135, matteBlack)); // South wall flange
+      g.add(box(bx, 5945, bx + 20, 6135, 1117, 1135, matteBlack)); // Horizontal support arm
+    }
+    // Subtle concealed warm under-shelf LED strip along back corner
+    g.add(box(245, 5480, 265, 6120, 1125, 1135, warmLed, false, false));
+    g.add(box(265, 6105, 885, 6125, 1125, 1135, warmLed, false, false));
+    // Small countertop canisters & oil bottles on L-shelf (Z: 1160+)
+    const oilBottle1 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.165, 14), accentGold);
+    oilBottle1.position.copy(p2w(345, 5630, 1242));
+    g.add(oilBottle1);
+    const oilBottle2 = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.03, 0.145, 14), accentGreen);
+    oilBottle2.position.copy(p2w(345, 5740, 1232));
+    g.add(oilBottle2);
+    const saltJar = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.04, 0.095, 14), ceramicCream);
+    saltJar.position.copy(p2w(600, 6025, 1208));
+    g.add(saltJar);
+    const spiceTin = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.085, 14), accentRust);
+    spiceTin.position.copy(p2w(735, 6025, 1202));
+    g.add(spiceTin);
+  } else {
+    // Plan C: Electric Rice Cooker & Electric Water Kettle on SW countertop (replaces lower L-shelf)
+    // Electric Rice Cooker (X: 555..815, Y: 5765..6065, Z: 850..1075, facing North -Y)
+    for (const [fx, fy] of [
+      [598, 5810],
+      [772, 5810],
+      [598, 6020],
+      [772, 6020],
+    ] as const) {
+      g.add(box(fx - 12, fy - 12, fx + 12, fy + 12, 850, 858, matteBlack));
+    }
+    g.add(roundedBox(562, 5772, 808, 6058, 858, 882, darkGreyMetal, { nw: 36, ne: 36, se: 36, sw: 36 })); // Base skirt
+    g.add(roundedBox(557, 5767, 813, 6063, 882, 1014, whiteAppliance, { nw: 38, ne: 38, se: 38, sw: 38 })); // Main IH body
+    g.add(roundedBox(555, 5765, 815, 6065, 1012, 1022, chrome, { nw: 39, ne: 39, se: 39, sw: 39 })); // Waist trim ring
+    g.add(roundedBox(561, 5771, 809, 6059, 1022, 1060, whiteAppliance, { nw: 36, ne: 36, se: 36, sw: 36 })); // Hinged lid
+    g.add(roundedBox(585, 5860, 785, 6035, 1058, 1063, pianoBlack, { nw: 20, ne: 20, se: 20, sw: 20 })); // Top glossy inlay
+    // Front digital control panel & LED readout
+    g.add(box(600, 5774, 770, 5852, 1056, 1064, blackGlass));
+    g.add(box(648, 5792, 722, 5816, 1063, 1066, acCoolDot, false, false));
+    for (const bx of [618, 646, 724, 752]) {
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12), chrome);
+      btn.position.copy(p2w(bx, 5832, 1065));
+      g.add(btn);
+    }
+    // Front lid-release push button
+    g.add(box(662, 5761, 708, 5776, 1016, 1034, chrome));
+    // Rear top circular steam vent cap
+    const ventCap = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.034, 0.014, 20), darkGreyMetal);
+    ventCap.position.copy(p2w(685, 5985, 1067));
+    g.add(ventCap);
+    const ventRecess = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.016, 16), matteBlack);
+    ventRecess.position.copy(p2w(685, 5985, 1067));
+    g.add(ventRecess);
+    // Rear hinge block
+    g.add(box(635, 6058, 735, 6074, 995, 1052, darkGreyMetal));
+
+    // Electric Water Kettle (centered at 400, 5635, Z: 850..1105, spout facing East +X, handle on West -X)
+    const kettleBase = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.092, 0.024, 24), matteBlack);
+    kettleBase.position.copy(p2w(400, 5635, 862));
+    kettleBase.castShadow = true;
+    kettleBase.receiveShadow = true;
+    g.add(kettleBase);
+    g.add(box(484, 5628, 490, 5642, 858, 866, warmLed, false, false)); // Power indicator LED
+    const kettleRing = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.085, 0.012, 24), chrome);
+    kettleRing.position.copy(p2w(400, 5635, 880));
+    g.add(kettleRing);
+    const kettleBody = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.083, 0.196, 28), lgSilver);
+    kettleBody.position.copy(p2w(400, 5635, 978));
+    kettleBody.castShadow = true;
+    kettleBody.receiveShadow = true;
+    g.add(kettleBody);
+    g.add(box(392, 5556, 408, 5564, 910, 1045, smokedGlass)); // North water-level gauge window
+    const kettleLid = new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.069, 0.018, 24), matteBlack);
+    kettleLid.position.copy(p2w(400, 5635, 1085));
+    kettleLid.castShadow = true;
+    g.add(kettleLid);
+    const kettleBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.01, 16), chrome);
+    kettleBtn.position.copy(p2w(400, 5635, 1098));
+    g.add(kettleBtn);
+    // Angled pouring spout pointing East (+X)
+    g.add(tube(458, 5635, 1018, 496, 5635, 1068, 12, lgSilver));
+    g.add(box(486, 5623, 502, 5647, 1060, 1076, chrome));
+    // Ergonomic D-handle on West (-X) + boil switch tab
+    g.add(tube(334, 5635, 1058, 294, 5635, 1058, 8, matteBlack));
+    g.add(tube(294, 5635, 1058, 298, 5635, 912, 9, matteBlack));
+    g.add(tube(298, 5635, 912, 326, 5635, 912, 8, matteBlack));
+    g.add(box(286, 5626, 304, 5644, 892, 908, chrome));
   }
-  for (const bx of [515, 815]) {
-    g.add(box(bx, 6123, bx + 20, 6135, 1060, 1135, matteBlack)); // South wall flange
-    g.add(box(bx, 5945, bx + 20, 6135, 1117, 1135, matteBlack)); // Horizontal support arm
-  }
-  // Subtle concealed warm under-shelf LED strip along back corner
-  g.add(box(245, 5480, 265, 6120, 1125, 1135, warmLed, false, false));
-  g.add(box(265, 6105, 885, 6125, 1125, 1135, warmLed, false, false));
-  // Small countertop canisters & oil bottles on L-shelf (Z: 1160+)
-  const oilBottle1 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.165, 14), accentGold);
-  oilBottle1.position.copy(p2w(345, 5630, 1242));
-  g.add(oilBottle1);
-  const oilBottle2 = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.03, 0.145, 14), accentGreen);
-  oilBottle2.position.copy(p2w(345, 5740, 1232));
-  g.add(oilBottle2);
-  const saltJar = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.04, 0.095, 14), ceramicCream);
-  saltJar.position.copy(p2w(600, 6025, 1208));
-  g.add(saltJar);
-  const spiceTin = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.085, 14), accentRust);
-  spiceTin.position.copy(p2w(735, 6025, 1202));
-  g.add(spiceTin);
 
   // 7. BATHROOM REMODEL (Plan A: Marked tall cabinet removed; 60×45 Washer + Water Pipes + Platform Behind Door + Top Sink + Under-Platform Cab)
 

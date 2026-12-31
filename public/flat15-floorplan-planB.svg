@@ -225,9 +225,9 @@
 <rect x="584.04" y="1111.58" width="8.19" height="165.75" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
 <path d="M 426.48 1111.58 A 165.75 165.75 0 0 0 592.23 1277.33" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>
 
-      <g transform="translate(509.35, 1076.47)">
-        <rect x="-26.200000000000003" y="-9.5" width="52.400000000000006" height="19" rx="4" fill="#fffbeb" fill-opacity="0.95" stroke="#d97706" stroke-width="1.2"/>
-        <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">850 mm</text>
+      <g transform="translate(509.35, 1077.45)">
+        <rect x="-39" y="-9.5" width="78" height="19" rx="4" fill="#fffbeb" fill-opacity="0.95" stroke="#d97706" stroke-width="1.2"/>
+        <text x="0" y="3.5" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">廚房門 850 mm</text>
       </g>
     
 <rect x="1141.93" y="525.6" width="5.46" height="156" fill="#bae6fd" stroke="#3b2e26" stroke-width="2"/>

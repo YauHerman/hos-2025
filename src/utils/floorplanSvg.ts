@@ -706,6 +706,23 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<line x1="${px(br3mx)}" y1="${py(820)}" x2="${px(6465)}" y2="${py(820)}" stroke="#94a3b8" stroke-width="1.2"/>`
   );
   if (isPlanC) {
+    // Two west-facing pull-out under-bed storage drawers (dashed overlay above mattress: Y: 768..1452 & 1458..2142)
+    for (const [dy1, dy2, lbl] of [
+      [768, 1452, '← 抽屜 1'],
+      [1458, 2142, '← 抽屜 2'],
+    ] as const) {
+      svgParts.push(
+        `<rect x="${px(5000)}" y="${py(dy1)}" width="${sc(600)}" height="${sc(dy2 - dy1)}" fill="#fef3c7" fill-opacity="0.26" stroke="#92400e" stroke-width="1.3" stroke-dasharray="5 3"/>`
+      );
+      svgParts.push(
+        `<line x1="${px(5000)}" y1="${py(dy1)}" x2="${px(5000)}" y2="${py(dy2)}" stroke="#78350f" stroke-width="2.6"/>`
+      );
+      svgParts.push(
+        `<text x="${px(5435)}" y="${py((dy1 + dy2) / 2)}" transform="rotate(-90 ${px(5435)} ${py((dy1 + dy2) / 2)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#78350f" text-anchor="middle">${lbl}</text>`
+      );
+    }
+  }
+  if (isPlanC) {
     const drawCurtainWave = (x1: number, y1: number, x2: number, y2: number, waves: number, ampMm = 26) => {
       const pts: string[] = [];
       for (let i = 0; i <= waves * 2; i++) {
@@ -1033,21 +1050,53 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
       `<text x="${px(1290)}" y="${py(6015)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#e2e8f0" text-anchor="middle">雙頭電磁爐＋焗爐</text>`
     );
 
-    // Wall-Mounted L-Shaped Corner Open Shelf (between sink and induction cooktop)
-    const shelfPoly = [
-      `${px(235)},${py(5465)}`,
-      `${px(455)},${py(5465)}`,
-      `${px(455)},${py(5915)}`,
-      `${px(900)},${py(5915)}`,
-      `${px(900)},${py(6135)}`,
-      `${px(235)},${py(6135)}`,
-    ].join(' ');
-    svgParts.push(
-      `<polygon points="${shelfPoly}" fill="#e8d5bc" fill-opacity="0.72" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 2"/>`
-    );
-    svgParts.push(
-      `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">掛牆 L 形層架</text>`
-    );
+    if (planId !== 'planC') {
+      // Wall-Mounted L-Shaped Corner Open Shelf (between sink and induction cooktop)
+      const shelfPoly = [
+        `${px(235)},${py(5465)}`,
+        `${px(455)},${py(5465)}`,
+        `${px(455)},${py(5915)}`,
+        `${px(900)},${py(5915)}`,
+        `${px(900)},${py(6135)}`,
+        `${px(235)},${py(6135)}`,
+      ].join(' ');
+      svgParts.push(
+        `<polygon points="${shelfPoly}" fill="#e8d5bc" fill-opacity="0.72" stroke="#92400e" stroke-width="1.3" stroke-dasharray="4 2"/>`
+      );
+      svgParts.push(
+        `<text x="${px(345)}" y="${py(5795)}" transform="rotate(-90 ${px(345)} ${py(5795)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.0" font-weight="800" fill="#78350f" text-anchor="middle">掛牆 L 形層架</text>`
+      );
+    } else {
+      // Plan C: Electric Water Kettle (beside sink) + Electric Rice Cooker (SW corner)
+      svgParts.push(
+        `<rect x="${px(290)}" y="${py(5618)}" width="${sc(34)}" height="${sc(34)}" rx="2" fill="#1e293b"/>`
+      );
+      svgParts.push(
+        `<line x1="${px(472)}" y1="${py(5635)}" x2="${px(502)}" y2="${py(5635)}" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>`
+      );
+      svgParts.push(
+        `<circle cx="${px(400)}" cy="${py(5635)}" r="${sc(88)}" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>`
+      );
+      svgParts.push(
+        `<circle cx="${px(400)}" cy="${py(5635)}" r="${sc(64)}" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>`
+      );
+      svgParts.push(
+        `<text x="${px(400)}" y="${py(5639)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.6" font-weight="800" fill="#0f172a" text-anchor="middle">電熱水壺</text>`
+      );
+
+      svgParts.push(
+        `<rect x="${px(555)}" y="${py(5765)}" width="${sc(260)}" height="${sc(300)}" rx="${sc(36)}" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>`
+      );
+      svgParts.push(
+        `<rect x="${px(590)}" y="${py(5855)}" width="${sc(190)}" height="${sc(175)}" rx="${sc(20)}" fill="#1e293b" stroke="#475569" stroke-width="1"/>`
+      );
+      svgParts.push(
+        `<rect x="${px(615)}" y="${py(5782)}" width="${sc(140)}" height="${sc(52)}" rx="2" fill="#0f172a"/>`
+      );
+      svgParts.push(
+        `<text x="${px(685)}" y="${py(5952)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.4" font-weight="800" fill="#f8fafc" text-anchor="middle">電飯煲</text>`
+      );
+    }
   }
 
   // =========================================================================
@@ -1180,22 +1229,14 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     svgParts.push(`<path d="M ${hx + r} ${hy} A ${r} ${r} 0 0 1 ${hx} ${hy + r}" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>`);
     drawDoorTag(2310, 3230, '650 mm', 'wood');
   }
-  // 5c. Kitchen Door (Plan B: 850mm wood hinged; Plan A/C: 720mm glass sliding)
-  if (planId === 'planB') {
+  // 5c. Kitchen Door (Restored original 850mm wood hinged fire door in all plans)
+  {
     const hx = px(1755);
     const hy = py(4085);
     const r = sc(850);
     svgParts.push(`<rect x="${hx - sc(42)}" y="${hy}" width="${sc(42)}" height="${r}" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>`);
     svgParts.push(`<path d="M ${hx - r} ${hy} A ${r} ${r} 0 0 0 ${hx} ${hy + r}" fill="none" stroke="#92400e" stroke-width="1.6" stroke-dasharray="6 4"/>`);
-    drawDoorTag(1330, 3905, '850 mm', 'wood');
-  } else {
-    svgParts.push(
-      `<rect x="${px(1035)}" y="${py(4025)}" width="${sc(720)}" height="${sc(35)}" fill="#bae6fd" stroke="#3b2e26" stroke-width="1.8"/>`
-    );
-    svgParts.push(
-      `<line x1="${px(1145)}" y1="${py(4042)}" x2="${px(1645)}" y2="${py(4042)}" stroke="#3b2e26" stroke-width="1.4"/>`
-    );
-    drawDoorTag(1395, 3915, '玻璃趟門 720 mm', 'glass');
+    drawDoorTag(1330, 3910, '廚房門 850 mm', 'wood');
   }
   if (planId === 'planB') {
     // 5d. Bedroom 3 Clear-Glass Sliding Door (X: 4550..4625, Y: 1080..1880)
@@ -1435,7 +1476,9 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
         <text x="26" y="158" font-size="12" fill="#64748b">${
           planId === 'planB'
             ? '靠窗雙人床（1220×1980）· 600mm 衣櫃及凹位櫃'
-            : '+350mm 儲物地台 · 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
+            : planId === 'planC'
+              ? '+350mm 儲物地台（雙抽屜）· 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
+              : '+350mm 儲物地台 · 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
         }</text>
 
         <text x="26" y="192" font-weight="700" fill="#1e293b">睡房 2（靠右大窗）</text>

@@ -115,7 +115,7 @@ export const FURNITURE_ITEMS: FurnitureItem[] = [
     zBottom: 2070,
     zTop: 2550,
     color: '#f1ede5',
-    notes: '1,020 × 350 × 480 mm handleless overhead cabinet above kitchen sliding door connecting fridge cab to bath cab',
+    notes: '1,020 × 350 × 480 mm handleless overhead cabinet above kitchen hinged fire door connecting fridge cab to bath cab',
   },
   {
     id: 'foyer-bath-door-overhead',

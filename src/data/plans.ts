@@ -47,39 +47,18 @@ export interface FlatPlanConfig {
 const H = FLAT_METADATA.clearCeilingMm; // 2550 mm
 const BASE_URL = import.meta.env?.BASE_URL ?? './';
 
-// Shared structural envelope + kitchen/bath partitions (Plan B keeps them as 'partition', bath door 800mm & kitchen door 850mm)
+// Shared structural envelope + kitchen/bath partitions (Plan B keeps them as 'partition', bath door 800mm; all plans share original 850mm hinged wood kitchen door)
 const BASE_ENVELOPE_WALLS: WallBoxSpec[] = PLAN_A_WALL_BOXES.filter((w) => !w.id.startsWith('p-br')).map((w) => {
   if (w.id === 'p-bath-left-top') return { ...w, kind: 'partition', label: 'Bath Left Partition Nib (85mm)', y2: 2860 };
   if (w.id === 'p-bath-door-head') return { ...w, kind: 'partition', label: 'Bath Door Lintel (85mm)', y1: 2860 };
-  if (w.id === 'p-kit-top-l') return { ...w, kind: 'partition', label: 'Kitchen Partition Left (85mm)', x2: 905 };
-  if (w.id === 'p-kit-door-head') return { ...w, kind: 'partition', label: 'Kitchen Door Lintel (85mm)', x1: 905, x2: 1755 };
+  if (w.id === 'p-kit-top-l') return { ...w, kind: 'partition', label: 'Kitchen Partition Left (85mm)' };
+  if (w.id === 'p-kit-door-head') return { ...w, kind: 'partition', label: 'Kitchen Door Lintel (85mm)' };
   if (w.kind === 'non_alterable') return { ...w, kind: 'partition', label: w.label.replace(' · Non-alterable', '') };
   return w;
 });
-// Shared non-bedroom doors (Entrance, Bathroom 800mm & Kitchen 850mm hinged wood for Plan B)
+// Shared non-bedroom doors (Entrance, Bathroom 800mm for Plan B, and original Kitchen 850mm hinged wood fire door)
 const BASE_DOORS: DoorSpec[] = PLAN_A_DOORS.slice(0, 3).map((d) => {
   if (d.id === 'door-bath') return { ...d, y1: 2860, y2: 3660, hingeY: 2860, widthMm: 800 };
-  if (d.id === 'door-kitchen') {
-    return {
-      id: 'door-kitchen',
-      name: '廚房防火門',
-      nameZh: '廚房門',
-      wallAxis: 'x',
-      x1: 905,
-      y1: 4000,
-      x2: 1755,
-      y2: 4085,
-      height: 2050,
-      hingeX: 1755,
-      hingeY: 4085,
-      closedAngle: Math.PI,
-      openDelta: -Math.PI * 0.48,
-      widthMm: 850,
-      thicknessMm: 42,
-      defaultOpen: true,
-      style: 'wood',
-    };
-  }
   return d;
 });
 // Shared Kitchen, Bathroom, and Foyer base rooms
@@ -532,6 +511,7 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
       f.id !== 'living-sofa' &&
       f.id !== 'living-split-ac' &&
       f.id !== 'living-q950t-subwoofer' &&
+      f.id !== 'br3-elevated-floor' &&
       f.id !== 'bath-platform-sink' &&
       f.id !== 'bath-under-platform-cabinet'
   ),
@@ -758,6 +738,48 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     zTop: 2548,
     color: '#ede6da',
     notes: 'Full-height pleated linen privacy curtains in 65 mm pocket between 3-section sliding door and bed',
+  },
+  {
+    id: 'br3-elevated-floor',
+    name: 'Full-Room Elevated Storage Floor (+350mm Cabinets)',
+    room: 'bedroom3',
+    category: 'storage',
+    x1: 5000,
+    y1: 250,
+    x2: 6415,
+    y2: 2165,
+    zBottom: 0,
+    zTop: 350,
+    color: '#e5d3b8',
+    notes: 'Full-room +350 mm elevated platform with two west-facing pull-out under-bed storage drawers (Y: 768–1,452 & 1,458–2,142)',
+  },
+  {
+    id: 'kit-rice-cooker',
+    name: 'Electric Rice Cooker (SW Kitchen Counter)',
+    room: 'kitchen',
+    category: 'appliance',
+    x1: 555,
+    y1: 5765,
+    x2: 815,
+    y2: 6065,
+    zBottom: 850,
+    zTop: 1075,
+    color: '#f2f2f0',
+    notes: '260 × 300 × 225 mm IH electric rice cooker in SW kitchen corner (replaces lower L-shelf)',
+  },
+  {
+    id: 'kit-water-kettle',
+    name: 'Electric Water Kettle (Next to Kitchen Sink)',
+    room: 'kitchen',
+    category: 'appliance',
+    x1: 295,
+    y1: 5545,
+    x2: 500,
+    y2: 5725,
+    zBottom: 850,
+    zTop: 1105,
+    color: '#64748b',
+    notes: '1.7 L stainless electric water kettle with 360° swivel base beside kitchen sink',
   },
   {
     id: 'bath-platform-sink',
