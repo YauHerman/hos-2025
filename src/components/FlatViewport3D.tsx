@@ -9,6 +9,12 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {
+  configureSafeSky,
+  createAdrenoLrzDisableQuad,
+  detectAdrenoD3D11,
+  installSafeThreeShaderPatches,
+} from '../scene/patchThreeShaders';
+import {
   buildFlatScene,
   planToWorld,
   updateTimeOfDayLighting,
@@ -131,7 +137,8 @@ function makeMeasureLabel(distMm: number): THREE.Sprite {
   return sprite;
 }
 
-export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DProps>(
+export const FlatViewport3D = React.memo(
+  React.forwardRef<Viewport3DHandle, FlatViewport3DProps>(
   function FlatViewport3D(props, ref) {
     const {
       planId,
@@ -223,13 +230,19 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       );
     };
 
+    interface PostProcessStack {
+      composer: EffectComposer;
+      gtaoPass: GTAOPass;
+      bloomPass: UnrealBloomPass;
+      outputPass: OutputPass;
+    }
+
     const sceneRef = useRef<{
       scene: THREE.Scene;
       camera: THREE.PerspectiveCamera;
       renderer: THREE.WebGLRenderer;
-      composer: EffectComposer;
-      gtaoPass: GTAOPass;
-      bloomPass: UnrealBloomPass;
+      isAdrenoD3D11: boolean;
+      postProcess: PostProcessStack | null;
       orbit: OrbitControls;
       built: BuiltFlatScene;
       sky: Sky;
@@ -249,12 +262,120 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       } | null;
     } | null>(null);
 
+    const ensurePostProcess = (s: {
+      scene: THREE.Scene;
+      camera: THREE.PerspectiveCamera;
+      renderer: THREE.WebGLRenderer;
+      isAdrenoD3D11: boolean;
+      postProcess: PostProcessStack | null;
+    }): PostProcessStack => {
+      if (s.postProcess) return s.postProcess;
+
+      const container = containerRef.current;
+      const w = Math.max(1, container?.clientWidth ?? 1);
+      const h = Math.max(1, container?.clientHeight ?? 1);
+      const msaaSamples = s.isAdrenoD3D11
+        ? 0
+        : s.renderer.capabilities.isWebGL2
+          ? Math.min(4, s.renderer.capabilities.maxSamples)
+          : 0;
+      const composerRT = new THREE.WebGLRenderTarget(w, h, {
+        type: THREE.HalfFloatType,
+        samples: msaaSamples,
+      });
+      const composer = new EffectComposer(s.renderer, composerRT);
+      composer.setPixelRatio(s.renderer.getPixelRatio());
+      composer.setSize(w, h);
+
+      const renderPass = new RenderPass(s.scene, s.camera);
+      composer.addPass(renderPass);
+
+      const gtaoPass = new GTAOPass(s.scene, s.camera, w, h);
+      gtaoPass.output = GTAOPass.OUTPUT.Default;
+      // Hide lines, points, sprites, sky dome, and transparent glass during GTAO normal/depth pass
+      const gtaoAny = gtaoPass as unknown as {
+        _visibilityCache: Map<THREE.Object3D, boolean>;
+      };
+      gtaoPass.overrideVisibility = () => {
+        const cache = gtaoAny._visibilityCache;
+        s.scene.traverse((object) => {
+          cache.set(object, object.visible);
+          if (
+            object instanceof THREE.Points ||
+            object instanceof THREE.Line ||
+            object instanceof THREE.Sprite ||
+            object.userData?.skipGtao === true
+          ) {
+            object.visible = false;
+            return;
+          }
+          if (
+            object instanceof THREE.Mesh &&
+            !Array.isArray(object.material) &&
+            object.material.transparent &&
+            object.material.opacity < 0.85
+          ) {
+            object.visible = false;
+          }
+        });
+      };
+      gtaoPass.updateGtaoMaterial({
+        radius: 0.42,
+        distanceExponent: 1.5,
+        thickness: 0.85,
+        distanceFallOff: 1.0,
+        scale: 1.0,
+        samples: 12,
+        screenSpaceRadius: false,
+      });
+      gtaoPass.updatePdMaterial({
+        lumaPhi: 10,
+        depthPhi: 2,
+        normalPhi: 3,
+        radius: 6,
+        radiusExponent: 2,
+        rings: 2,
+        samples: 12,
+      });
+      gtaoPass.blendIntensity = 0.62;
+      composer.addPass(gtaoPass);
+
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(w, h),
+        0.06,
+        0.2,
+        1.38
+      );
+      composer.addPass(bloomPass);
+
+      const outputPass = new OutputPass();
+      composer.addPass(outputPass);
+
+      const stack: PostProcessStack = { composer, gtaoPass, bloomPass, outputPass };
+      s.postProcess = stack;
+      return stack;
+    };
+
+    const disposePostProcess = (s: {
+      renderer: THREE.WebGLRenderer;
+      postProcess: PostProcessStack | null;
+    }) => {
+      if (!s.postProcess) return;
+      s.postProcess.gtaoPass.dispose();
+      s.postProcess.bloomPass.dispose();
+      s.postProcess.outputPass.dispose();
+      s.postProcess.composer.dispose();
+      s.postProcess = null;
+      s.renderer.setRenderTarget(null);
+    };
+
     const applyGraphicsQuality = (
       s: {
+        scene: THREE.Scene;
+        camera: THREE.PerspectiveCamera;
         renderer: THREE.WebGLRenderer;
-        composer: EffectComposer;
-        gtaoPass: GTAOPass;
-        bloomPass: UnrealBloomPass;
+        isAdrenoD3D11: boolean;
+        postProcess: PostProcessStack | null;
         built: BuiltFlatScene;
       },
       quality: GraphicsQuality
@@ -263,37 +384,46 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       const w = Math.max(1, container?.clientWidth ?? 1);
       const h = Math.max(1, container?.clientHeight ?? 1);
 
-      const dprCap = quality === 'ultra' ? 2.0 : quality === 'high' ? 1.75 : 1.5;
+      const dprCap = s.isAdrenoD3D11
+        ? quality === 'standard'
+          ? 1.75
+          : 2.0
+        : quality === 'ultra'
+          ? 2.0
+          : quality === 'high'
+            ? 1.75
+            : 1.5;
       const nextDpr = Math.min(window.devicePixelRatio || 1, dprCap);
       s.renderer.setPixelRatio(nextDpr);
       s.renderer.setSize(w, h);
-      s.composer.setPixelRatio(nextDpr);
-      s.composer.setSize(w, h);
 
       if (quality === 'standard') {
-        s.gtaoPass.enabled = false;
-        s.bloomPass.enabled = false;
+        disposePostProcess(s);
         for (const mirror of s.built.planarMirrors) {
           mirror.visible = false;
         }
         return;
       }
 
+      const pp = ensurePostProcess(s);
+      pp.composer.setPixelRatio(nextDpr);
+      pp.composer.setSize(w, h);
+
       const isUltra = quality === 'ultra';
-      s.gtaoPass.enabled = true;
-      s.gtaoPass.blendIntensity = isUltra ? 0.72 : 0.62;
-      s.gtaoPass.updateGtaoMaterial({
+      pp.gtaoPass.enabled = true;
+      pp.gtaoPass.blendIntensity = isUltra ? 0.72 : 0.62;
+      pp.gtaoPass.updateGtaoMaterial({
         samples: isUltra ? 16 : 12,
       });
-      s.gtaoPass.updatePdMaterial({
+      pp.gtaoPass.updatePdMaterial({
         samples: isUltra ? 16 : 12,
         radius: isUltra ? 8 : 6,
       });
 
-      s.bloomPass.enabled = true;
-      s.bloomPass.strength = isUltra ? 0.08 : 0.06;
-      s.bloomPass.radius = isUltra ? 0.24 : 0.2;
-      s.bloomPass.threshold = isUltra ? 1.32 : 1.38;
+      pp.bloomPass.enabled = true;
+      pp.bloomPass.strength = isUltra ? 0.08 : 0.06;
+      pp.bloomPass.radius = isUltra ? 0.24 : 0.2;
+      pp.bloomPass.threshold = isUltra ? 1.32 : 1.38;
 
       const mirrorSize = isUltra ? 1024 : 512;
       for (const mirror of s.built.planarMirrors) {
@@ -501,6 +631,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       const container = containerRef.current;
       if (!container) return;
 
+      // Guard Three.js r170 shader chunks against NaN/Inf singularities on ANGLE D3D11
+      installSafeThreeShaderPatches();
+
       const scene = new THREE.Scene();
       const bg = new THREE.Color('#8ec5eb');
       scene.background = bg;
@@ -509,20 +642,34 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       const camera = new THREE.PerspectiveCamera(
         52,
         container.clientWidth / container.clientHeight,
-        0.08,
-        1000
+        0.1,
+        650
       );
       camera.position.copy(CAMERA_PRESETS.dollhouse.position);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      const isAdrenoD3D11 = detectAdrenoD3D11();
+      const renderer = new THREE.WebGLRenderer({
+        antialias: !isAdrenoD3D11,
+        powerPreference: isAdrenoD3D11 ? 'default' : 'high-performance',
+      });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.AgXToneMapping;
       renderer.toneMappingExposure = 1.0;
+      renderer.domElement.style.display = 'block';
       renderer.domElement.style.touchAction = 'none';
       container.appendChild(renderer.domElement);
+
+      let lrzDisableQuad: THREE.Mesh | null = null;
+      if (isAdrenoD3D11) {
+        console.info(
+          '[FlatViewport3D] Qualcomm Adreno D3D11 detected: applying LRZ & MSAA depth workaround'
+        );
+        lrzDisableQuad = createAdrenoLrzDisableQuad(renderer);
+        scene.add(lrzDisableQuad);
+      }
 
       // Image-Based Lighting (IBL) via RoomEnvironment for realistic metals, glass & indirect bounce
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -536,85 +683,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
 
       // Physical Preetham/Rayleigh-Mie sky dome (kept outside built.root so GLTFExporter skips it)
       const sky = new Sky();
-      sky.scale.setScalar(700);
-      sky.userData.skipGtao = true;
+      configureSafeSky(sky);
       scene.add(sky);
-
-      // Post-processing stack (MSAA HDR render target + GTAO + Selective Bloom + AgX OutputPass)
-      const initW = Math.max(1, container.clientWidth);
-      const initH = Math.max(1, container.clientHeight);
-      const msaaSamples = renderer.capabilities.isWebGL2 ? 4 : 0;
-      const composerRT = new THREE.WebGLRenderTarget(initW, initH, {
-        type: THREE.HalfFloatType,
-        samples: msaaSamples,
-      });
-      const composer = new EffectComposer(renderer, composerRT);
-      composer.setPixelRatio(renderer.getPixelRatio());
-      composer.setSize(initW, initH);
-
-      const renderPass = new RenderPass(scene, camera);
-      composer.addPass(renderPass);
-
-      const gtaoPass = new GTAOPass(scene, camera, initW, initH);
-      gtaoPass.output = GTAOPass.OUTPUT.Default;
-      // Hide lines, points, sprites, sky dome, and transparent glass during GTAO normal/depth pass
-      const gtaoAny = gtaoPass as unknown as {
-        _visibilityCache: Map<THREE.Object3D, boolean>;
-      };
-      gtaoPass.overrideVisibility = () => {
-        const cache = gtaoAny._visibilityCache;
-        scene.traverse((object) => {
-          cache.set(object, object.visible);
-          if (
-            object instanceof THREE.Points ||
-            object instanceof THREE.Line ||
-            object instanceof THREE.Sprite ||
-            object.userData?.skipGtao === true
-          ) {
-            object.visible = false;
-            return;
-          }
-          if (
-            object instanceof THREE.Mesh &&
-            !Array.isArray(object.material) &&
-            object.material.transparent &&
-            object.material.opacity < 0.85
-          ) {
-            object.visible = false;
-          }
-        });
-      };
-      gtaoPass.updateGtaoMaterial({
-        radius: 0.42,
-        distanceExponent: 1.5,
-        thickness: 0.85,
-        distanceFallOff: 1.0,
-        scale: 1.0,
-        samples: 12,
-        screenSpaceRadius: false,
-      });
-      gtaoPass.updatePdMaterial({
-        lumaPhi: 10,
-        depthPhi: 2,
-        normalPhi: 3,
-        radius: 6,
-        radiusExponent: 2,
-        rings: 2,
-        samples: 12,
-      });
-      gtaoPass.blendIntensity = 0.62;
-      composer.addPass(gtaoPass);
-
-      const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(initW, initH),
-        0.06,
-        0.2,
-        1.38
-      );
-      composer.addPass(bloomPass);
-
-      const outputPass = new OutputPass();
-      composer.addPass(outputPass);
 
       const orbit = new OrbitControls(camera, renderer.domElement);
       orbit.enableDamping = true;
@@ -676,9 +746,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         scene,
         camera,
         renderer,
-        composer,
-        gtaoPass,
-        bloomPass,
+        isAdrenoD3D11,
+        postProcess: null as PostProcessStack | null,
         orbit,
         built,
         sky,
@@ -887,7 +956,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        composer.setSize(w, h);
+        state.postProcess?.composer.setSize(w, h);
       });
       ro.observe(container);
 
@@ -895,6 +964,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       let rafId = 0;
       let prevTime = performance.now();
       let poseReportTimer = 0;
+      const lastReportedPose = { xMm: NaN, yMm: NaN, yawDeg: NaN };
 
       const animate = (now: number) => {
         rafId = requestAnimationFrame(animate);
@@ -1027,17 +1097,29 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           const dir = new THREE.Vector3();
           camera.getWorldDirection(dir);
           const yawDeg = (Math.atan2(dir.x, -dir.z) * 180) / Math.PI;
-          onCameraMoveRef.current?.({
-            xMm: planPos.xMm,
-            yMm: planPos.yMm,
-            yawDeg,
-          });
+          if (
+            !Number.isFinite(lastReportedPose.xMm) ||
+            Math.abs(planPos.xMm - lastReportedPose.xMm) >= 1 ||
+            Math.abs(planPos.yMm - lastReportedPose.yMm) >= 1 ||
+            Math.abs(yawDeg - lastReportedPose.yawDeg) >= 0.3
+          ) {
+            lastReportedPose.xMm = planPos.xMm;
+            lastReportedPose.yMm = planPos.yMm;
+            lastReportedPose.yawDeg = yawDeg;
+            onCameraMoveRef.current?.({
+              xMm: planPos.xMm,
+              yMm: planPos.yMm,
+              yawDeg,
+            });
+          }
         }
 
-        if (graphicsQualityRef.current === 'standard') {
+        sky.position.copy(camera.position);
+        if (graphicsQualityRef.current === 'standard' || !state.postProcess) {
+          renderer.setRenderTarget(null);
           renderer.render(scene, camera);
         } else {
-          composer.render();
+          state.postProcess.composer.render();
         }
       };
 
@@ -1054,14 +1136,16 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         window.removeEventListener('pointercancel', onPointerCancel);
         orbit.dispose();
         state.built.dispose();
-        gtaoPass.dispose();
-        bloomPass.dispose();
-        outputPass.dispose();
-        composer.dispose();
+        disposePostProcess(state);
         scene.environment = null;
         envRT.dispose();
         sky.geometry.dispose();
         (sky.material as THREE.Material).dispose();
+        if (lrzDisableQuad) {
+          scene.remove(lrzDisableQuad);
+          lrzDisableQuad.geometry.dispose();
+          (lrzDisableQuad.material as THREE.Material).dispose();
+        }
         renderer.dispose();
         if (dom.parentNode === container) {
           container.removeChild(dom);
@@ -1206,7 +1290,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
     }, [timeOfDay, sunSeason, buildingShadows, shadowScope]);
 
     return (
-      <div className="relative w-full h-full touch-none select-none">
+      <div className="relative isolate w-full h-full touch-none select-none">
         <div
           ref={containerRef}
           className={`w-full h-full touch-none select-none ${
@@ -1232,4 +1316,5 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       </div>
     );
   }
+)
 );

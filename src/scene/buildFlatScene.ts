@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { initSafeRectAreaLights } from './patchThreeShaders';
 import type { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import type { Sky } from 'three/examples/jsm/objects/Sky.js';
 import {
@@ -24,8 +24,6 @@ import {
   createTravertineWallTexture,
   createWallPlasterTexture,
 } from './textures';
-
-let rectAreaLightInitialized = false;
 
 export type FinishMode = 'oak' | 'bare';
 export type SunSeason = 'summer' | 'equinox' | 'winter';
@@ -306,10 +304,7 @@ function buildSeasonSunArcPositions(season: SunSeason, radiusM = SUN_VISUAL_RADI
 }
 
 export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
-  if (!rectAreaLightInitialized) {
-    RectAreaLightUniformsLib.init();
-    rectAreaLightInitialized = true;
-  }
+  initSafeRectAreaLights();
   const plan = getPlanConfig(planId);
   const isPlanC = planId === 'planC';
   const root = new THREE.Group();
