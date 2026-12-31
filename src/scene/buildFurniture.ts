@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import type { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { FLAT_METADATA } from '../data/flat15';
 import type { PlanId } from '../data/plans';
 import type { InteractiveFurnitureHandle } from './buildFlatScene';
+import { createPlanarMirror } from './planarMirror';
 import { applyMeterBoxUVs, applyPbrMaps, createTravertineSlabTexture } from './textures';
 
 const CX = FLAT_METADATA.boundsMm.centerX;
@@ -127,7 +129,8 @@ export function buildNobleFurniture(
   disposables: Array<{ dispose: () => void }>,
   planId: PlanId = 'planA',
   interactiveFurniture: InteractiveFurnitureHandle[] = [],
-  isDisposed?: () => boolean
+  isDisposed?: () => boolean,
+  planarMirrors: Reflector[] = []
 ): THREE.Group {
   const g = new THREE.Group();
 
@@ -3170,6 +3173,14 @@ export function buildNobleFurniture(
     // Right: Main 600mm Mirror Leaf (X: 2845..3445, center X=3145 — dead-center aligned with basin, faucet & washer)
     g.add(box(2845, 2782, 3445, 2895, 1220, 1980, bathLightOak)); // Mirror cabinet carcass
     g.add(box(2850, 2895, 3440, 2902, 1225, 1975, bathMirrorMat)); // Mirror pane
+    const planCMirror = createPlanarMirror({
+      widthM: 0.55,
+      heightM: 0.744,
+      position: p2w(3145, 2903.5, 1600),
+      rotationY: 0,
+    });
+    g.add(planCMirror);
+    planarMirrors.push(planCMirror);
     g.add(box(2852, 2902, 2868, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip (-285mm from center)
     g.add(box(3422, 2902, 3438, 2908, 1235, 1965, warmLed, false, false)); // Right 3000K LED strip (+285mm from center)
 
@@ -3233,6 +3244,14 @@ export function buildNobleFurniture(
     // North-Wall LED Mirror Cabinet with Integrated Warm Oak Open Shelf Niche
     g.add(box(2630, 2782, 3450, 2895, 1220, 1980, platformTrim));
     g.add(box(2635, 2895, 3255, 2902, 1225, 1975, chrome)); // Main mirror leaf
+    const planAMirror = createPlanarMirror({
+      widthM: 0.597,
+      heightM: 0.744,
+      position: p2w(2954.5, 2903.5, 1600),
+      rotationY: 0,
+    });
+    g.add(planAMirror);
+    planarMirrors.push(planAMirror);
     g.add(box(3258, 2790, 3442, 2895, 1228, 1972, oakSlatMat)); // Open warm oak shelf niche
     g.add(box(3264, 2795, 3438, 2890, 1590, 1608, platformTrim)); // Niche mid shelf
     g.add(box(2636, 2902, 2654, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip

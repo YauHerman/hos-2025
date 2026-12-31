@@ -3,6 +3,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import {
   buildFlatScene,
   planToWorld,
@@ -28,6 +33,7 @@ import type { PlanId } from '../data/plans';
 import { TouchWalkControls } from './TouchWalkControls';
 
 export type ViewMode = 'orbit' | 'walk';
+export type GraphicsQuality = 'standard' | 'high' | 'ultra';
 
 export interface MeasurementReadout {
   id: string;
@@ -69,6 +75,7 @@ interface FlatViewport3DProps {
   showDimensions: boolean;
   showFurniture: boolean;
   measureMode: boolean;
+  graphicsQuality: GraphicsQuality;
   timeOfDay: number;
   sunSeason: SunSeason;
   buildingShadows: boolean;
@@ -136,6 +143,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       showDimensions,
       showFurniture,
       measureMode,
+      graphicsQuality,
       timeOfDay,
       sunSeason,
       buildingShadows,
@@ -159,6 +167,8 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
     viewModeRef.current = viewMode;
     const measureModeRef = useRef(measureMode);
     measureModeRef.current = measureMode;
+    const graphicsQualityRef = useRef<GraphicsQuality>(graphicsQuality);
+    graphicsQualityRef.current = graphicsQuality;
     const finishModeRef = useRef(finishMode);
     finishModeRef.current = finishMode;
     const showStructuralColorsRef = useRef(showStructuralColors);
@@ -217,6 +227,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       scene: THREE.Scene;
       camera: THREE.PerspectiveCamera;
       renderer: THREE.WebGLRenderer;
+      composer: EffectComposer;
+      gtaoPass: GTAOPass;
+      bloomPass: UnrealBloomPass;
       orbit: OrbitControls;
       built: BuiltFlatScene;
       sky: Sky;
@@ -235,6 +248,62 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         endTarget: THREE.Vector3;
       } | null;
     } | null>(null);
+
+    const applyGraphicsQuality = (
+      s: {
+        renderer: THREE.WebGLRenderer;
+        composer: EffectComposer;
+        gtaoPass: GTAOPass;
+        bloomPass: UnrealBloomPass;
+        built: BuiltFlatScene;
+      },
+      quality: GraphicsQuality
+    ) => {
+      const container = containerRef.current;
+      const w = Math.max(1, container?.clientWidth ?? 1);
+      const h = Math.max(1, container?.clientHeight ?? 1);
+
+      const dprCap = quality === 'ultra' ? 2.0 : quality === 'high' ? 1.75 : 1.5;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, dprCap);
+      s.renderer.setPixelRatio(nextDpr);
+      s.renderer.setSize(w, h);
+      s.composer.setPixelRatio(nextDpr);
+      s.composer.setSize(w, h);
+
+      if (quality === 'standard') {
+        s.gtaoPass.enabled = false;
+        s.bloomPass.enabled = false;
+        for (const mirror of s.built.planarMirrors) {
+          mirror.visible = false;
+        }
+        return;
+      }
+
+      const isUltra = quality === 'ultra';
+      s.gtaoPass.enabled = true;
+      s.gtaoPass.blendIntensity = isUltra ? 0.72 : 0.62;
+      s.gtaoPass.updateGtaoMaterial({
+        samples: isUltra ? 16 : 12,
+      });
+      s.gtaoPass.updatePdMaterial({
+        samples: isUltra ? 16 : 12,
+        radius: isUltra ? 8 : 6,
+      });
+
+      s.bloomPass.enabled = true;
+      s.bloomPass.strength = isUltra ? 0.28 : 0.22;
+      s.bloomPass.radius = isUltra ? 0.48 : 0.4;
+      s.bloomPass.threshold = isUltra ? 1.04 : 1.06;
+
+      const mirrorSize = isUltra ? 1024 : 512;
+      for (const mirror of s.built.planarMirrors) {
+        mirror.visible = true;
+        const rt = mirror.getRenderTarget();
+        if (rt.width !== mirrorSize || rt.height !== mirrorSize) {
+          rt.setSize(mirrorSize, mirrorSize);
+        }
+      }
+    };
 
     const onMeasurementsChangeRef = useRef(onMeasurementsChange);
     onMeasurementsChangeRef.current = onMeasurementsChange;
@@ -468,7 +537,84 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       // Physical Preetham/Rayleigh-Mie sky dome (kept outside built.root so GLTFExporter skips it)
       const sky = new Sky();
       sky.scale.setScalar(700);
+      sky.userData.skipGtao = true;
       scene.add(sky);
+
+      // Post-processing stack (MSAA HDR render target + GTAO + Selective Bloom + AgX OutputPass)
+      const initW = Math.max(1, container.clientWidth);
+      const initH = Math.max(1, container.clientHeight);
+      const msaaSamples = renderer.capabilities.isWebGL2 ? 4 : 0;
+      const composerRT = new THREE.WebGLRenderTarget(initW, initH, {
+        type: THREE.HalfFloatType,
+        samples: msaaSamples,
+      });
+      const composer = new EffectComposer(renderer, composerRT);
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(initW, initH);
+
+      const renderPass = new RenderPass(scene, camera);
+      composer.addPass(renderPass);
+
+      const gtaoPass = new GTAOPass(scene, camera, initW, initH);
+      gtaoPass.output = GTAOPass.OUTPUT.Default;
+      // Hide lines, points, sprites, sky dome, and transparent glass during GTAO normal/depth pass
+      const gtaoAny = gtaoPass as unknown as {
+        _visibilityCache: Map<THREE.Object3D, boolean>;
+      };
+      gtaoPass.overrideVisibility = () => {
+        const cache = gtaoAny._visibilityCache;
+        scene.traverse((object) => {
+          cache.set(object, object.visible);
+          if (
+            object instanceof THREE.Points ||
+            object instanceof THREE.Line ||
+            object instanceof THREE.Sprite ||
+            object.userData?.skipGtao === true
+          ) {
+            object.visible = false;
+            return;
+          }
+          if (
+            object instanceof THREE.Mesh &&
+            !Array.isArray(object.material) &&
+            object.material.transparent &&
+            object.material.opacity < 0.85
+          ) {
+            object.visible = false;
+          }
+        });
+      };
+      gtaoPass.updateGtaoMaterial({
+        radius: 0.42,
+        distanceExponent: 1.5,
+        thickness: 0.85,
+        distanceFallOff: 1.0,
+        scale: 1.0,
+        samples: 12,
+        screenSpaceRadius: false,
+      });
+      gtaoPass.updatePdMaterial({
+        lumaPhi: 10,
+        depthPhi: 2,
+        normalPhi: 3,
+        radius: 6,
+        radiusExponent: 2,
+        rings: 2,
+        samples: 12,
+      });
+      gtaoPass.blendIntensity = 0.62;
+      composer.addPass(gtaoPass);
+
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(initW, initH),
+        0.22,
+        0.4,
+        1.06
+      );
+      composer.addPass(bloomPass);
+
+      const outputPass = new OutputPass();
+      composer.addPass(outputPass);
 
       const orbit = new OrbitControls(camera, renderer.domElement);
       orbit.enableDamping = true;
@@ -530,6 +676,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         scene,
         camera,
         renderer,
+        composer,
+        gtaoPass,
+        bloomPass,
         orbit,
         built,
         sky,
@@ -549,6 +698,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         } | null,
       };
       sceneRef.current = state;
+      applyGraphicsQuality(state, graphicsQualityRef.current);
 
       // Keyboard state for walkthrough mode
       const keys = new Set<string>();
@@ -737,6 +887,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        composer.setSize(w, h);
       });
       ro.observe(container);
 
@@ -883,7 +1034,11 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
           });
         }
 
-        renderer.render(scene, camera);
+        if (graphicsQualityRef.current === 'standard') {
+          renderer.render(scene, camera);
+        } else {
+          composer.render();
+        }
       };
 
       rafId = requestAnimationFrame(animate);
@@ -899,6 +1054,10 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         window.removeEventListener('pointercancel', onPointerCancel);
         orbit.dispose();
         state.built.dispose();
+        gtaoPass.dispose();
+        bloomPass.dispose();
+        outputPass.dispose();
+        composer.dispose();
         scene.environment = null;
         envRT.dispose();
         sky.geometry.dispose();
@@ -945,7 +1104,15 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         wm.mesh.material = showStructuralColors ? wm.structuralMat : isBare ? fs.wallBareMat : wm.normalMat;
       }
       applyShadowsAndLighting(s);
+      applyGraphicsQuality(s, graphicsQualityRef.current);
     }, [planId, showCeiling, showExterior, showDimensions, showFurniture, finishMode, showStructuralColors, timeOfDay, sunSeason, buildingShadows, shadowScope]);
+
+    // Sync graphics quality preset (standard / high / ultra)
+    useEffect(() => {
+      const s = sceneRef.current;
+      if (!s) return;
+      applyGraphicsQuality(s, graphicsQuality);
+    }, [graphicsQuality]);
 
     // Sync viewMode transitions (skip overriding initial camera preset on first mount / StrictMode remount)
     const prevViewModeRef = useRef<ViewMode>(viewMode);

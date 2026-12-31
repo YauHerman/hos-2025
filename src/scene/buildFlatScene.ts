@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import type { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import type { Sky } from 'three/examples/jsm/objects/Sky.js';
 import {
   EXTERIOR_FEATURES,
@@ -11,6 +12,7 @@ import {
 import { getPlanConfig, type PlanId } from '../data/plans';
 import { buildNobleFurniture } from './buildFurniture';
 import { buildWuiHeiSiteContext } from './buildSiteContext';
+import { createPlanarMirror } from './planarMirror';
 import {
   applyMeterBoxUVs,
   applyPbrMaps,
@@ -152,6 +154,7 @@ export interface BuiltFlatScene {
   fallbackGround: THREE.Mesh;
   interactiveDoors: InteractiveDoorHandle[];
   interactiveFurniture: InteractiveFurnitureHandle[];
+  planarMirrors: Reflector[];
   wallMeshes: Array<{
     mesh: THREE.Mesh;
     kind: 'structural' | 'non_alterable' | 'partition' | 'party';
@@ -318,6 +321,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const furnitureGroup = new THREE.Group();
   furnitureGroup.name = 'FurnitureGroup';
   const disposables: Array<{ dispose: () => void }> = [];
+  const planarMirrors: Reflector[] = [];
   let sceneDisposed = false;
   const isDisposed = () => sceneDisposed;
 
@@ -1523,6 +1527,14 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     // Mirror cabinet with warm oak open shelf trim
     root.add(makeBoxFromMm(van.rightX - 130, van.centerY - van.widthMm / 2, van.rightX, van.centerY + van.widthMm / 2, 1150, 1950, warmOakTrimMat));
     root.add(makeBoxFromMm(van.rightX - 138, van.centerY - van.widthMm / 2 + 16, van.rightX - 130, van.centerY + van.widthMm / 2 - 16, 1170, 1930, chromeMat));
+    const planBMirror = createPlanarMirror({
+      widthM: (van.widthMm - 36) / 1000,
+      heightM: 0.754,
+      position: planToWorld(van.rightX - 140, van.centerY, 1550),
+      rotationY: -Math.PI / 2,
+    });
+    root.add(planBMirror);
+    planarMirrors.push(planBMirror);
   }
 
   // 7d. Kitchen Built-in Counter + Sink + Faucet (Plan B only; Plan A uses U-shaped kitchen remodel)
@@ -1746,7 +1758,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 
   // 10. NOBLE DESIGN VIDEO FURNITURE LAYER
   const interactiveFurniture: InteractiveFurnitureHandle[] = [];
-  furnitureGroup.add(buildNobleFurniture(disposables, planId, interactiveFurniture, isDisposed));
+  furnitureGroup.add(buildNobleFurniture(disposables, planId, interactiveFurniture, isDisposed, planarMirrors));
   root.add(furnitureGroup);
 
   // 11. DIRECTIONAL SUNLIGHT (True ESE Hong Kong Sun), RECT AREA LIGHTS & AMBIENT LIGHTING
@@ -1894,6 +1906,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     fallbackGround: groundPlane,
     interactiveDoors,
     interactiveFurniture,
+    planarMirrors,
     wallMeshes,
     finishSwappables: {
       livingFloorMeshes,
@@ -1932,6 +1945,9 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     worldToPlan,
     dispose: () => {
       sceneDisposed = true;
+      for (const mirror of planarMirrors) {
+        mirror.dispose();
+      }
       root.traverse((obj) => {
         if (obj instanceof THREE.Mesh || obj instanceof THREE.Line) {
           obj.geometry.dispose();

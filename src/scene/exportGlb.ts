@@ -47,6 +47,9 @@ export async function exportBuiltFlatToGlb(built: BuiltFlatScene): Promise<Array
   }
   hideTemporarily(built.dimensionsGroup);
   hideTemporarily(built.sunVisualGroup);
+  for (const mirror of built.planarMirrors) {
+    hideTemporarily(mirror);
+  }
 
   built.root.traverse((obj) => {
     if (obj instanceof THREE.Light || obj instanceof THREE.Sprite || obj instanceof THREE.Line) {
