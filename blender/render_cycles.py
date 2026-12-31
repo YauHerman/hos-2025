@@ -1022,7 +1022,45 @@ def upgrade_materials(use_pbr_textures: bool = True, manifest_path: Optional[Pat
             set_input(bsdf, ["Coat Weight", "Clearcoat"], 0.08)
             set_input(bsdf, ["Coat Roughness", "Clearcoat Roughness"], 0.36)
 
-        # 7. Glazed tiles, quartz countertops & porcelain (4K PBR first)
+        # 7. Glazed tiles, travertine spa stone, quartz countertops & porcelain (4K PBR first)
+        elif key == "mat_bath_travertine_wall":
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "ceramic_tile", tile_sizes["ceramic_tile"], tint_rgba=(0.84, 0.78, 0.69, 1.0), tint_strength=0.58,
+                rough_range=(0.38, 0.58), normal_strength=0.26, coat=0.06, coat_rough=0.35, stretch=(1.0, 1.0, 0.5)
+            ):
+                pbr_loaded += 1
+            else:
+                build_tile_shader(mat, glazed_rough=(0.40, 0.62), brick_scale=1.2, coat=0.06)
+        elif key == "mat_bath_travertine_floor":
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "ceramic_tile", 0.6, tint_rgba=(0.80, 0.74, 0.64, 1.0), tint_strength=0.58,
+                rough_range=(0.48, 0.68), normal_strength=0.32, coat=0.04, coat_rough=0.40
+            ):
+                pbr_loaded += 1
+            else:
+                build_tile_shader(mat, glazed_rough=(0.50, 0.70), brick_scale=1.67, coat=0.04)
+        elif key == "mat_bath_travertine_counter":
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "marble_tile", tile_sizes["marble_tile"], tint_rgba=(0.87, 0.82, 0.73, 1.0), tint_strength=0.62,
+                rough_range=(0.26, 0.40), normal_strength=0.12, coat=0.14, coat_rough=0.28
+            ):
+                pbr_loaded += 1
+            else:
+                nt, bsdf, _ = ensure_principled(mat)
+                set_input(bsdf, "Roughness", 0.34)
+                set_input(bsdf, ["Coat Weight", "Clearcoat"], 0.14)
+        elif key in {"mat_bath_warm_oak", "mat_bath_oak_flute"}:
+            tint = (0.79, 0.63, 0.45, 1.0) if key == "mat_bath_warm_oak" else (0.72, 0.56, 0.39, 1.0)
+            if use_pbr_textures and load_pbr_texture_set(
+                mat, tex_root / "honey_oak", tile_sizes["honey_oak"], tint_rgba=tint, tint_strength=0.45,
+                rough_range=(0.34, 0.50), normal_strength=0.34, coat=0.10, coat_rough=0.36
+            ):
+                pbr_loaded += 1
+            else:
+                build_wood_shader(
+                    mat, rough_range=(0.34, 0.50), coat=0.10, coat_rough=0.36, bump_strength=0.040,
+                    color_var=0.08, stretch=(1.2, 1.2, 9.0), wave_scale=6.0, preserve_albedo_tex=False, bands_dir="X", distortion=2.0
+                )
         elif key in {"mat_bath_tile", "mat_kit_tile"}:
             tint = (0.82, 0.78, 0.71, 1.0) if key == "mat_bath_tile" else (0.74, 0.69, 0.61, 1.0)
             if use_pbr_textures and load_pbr_texture_set(
@@ -1065,6 +1103,36 @@ def upgrade_materials(use_pbr_textures: bool = True, manifest_path: Optional[Pat
             _, bsdf, _ = ensure_principled(mat)
             set_input(bsdf, "Metallic", 1.0)
             set_input(bsdf, "Roughness", 0.12)
+        elif key == "mat_mirror_glass":
+            _, bsdf, _ = ensure_principled(mat)
+            set_input(bsdf, "Base Color", (0.94, 0.95, 0.95, 1.0))
+            set_input(bsdf, "Metallic", 1.0)
+            set_input(bsdf, "Roughness", 0.012)
+        elif key == "mat_champagne_gold":
+            nt, bsdf, _ = ensure_principled(mat)
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            tc.location = (-860, -100)
+            noise = nt.nodes.new("ShaderNodeTexNoise")
+            noise.location = (-600, -100)
+            noise.inputs["Scale"].default_value = 140.0
+            noise.inputs["Detail"].default_value = 4.0
+            nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+            set_input(bsdf, "Base Color", (0.77, 0.65, 0.46, 1.0))
+            set_input(bsdf, "Metallic", 0.94)
+            map_roughness(nt, bsdf, noise.outputs["Fac"], 0.22, 0.34)
+            attach_bump(nt, bsdf, noise.outputs["Fac"], strength=0.018, distance=0.002)
+        elif key == "mat_bath_window_champagne":
+            nt, bsdf, _ = ensure_principled(mat)
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            tc.location = (-860, -100)
+            noise = nt.nodes.new("ShaderNodeTexNoise")
+            noise.location = (-600, -100)
+            noise.inputs["Scale"].default_value = 95.0
+            noise.inputs["Detail"].default_value = 3.0
+            nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+            set_input(bsdf, "Base Color", (0.72, 0.67, 0.59, 1.0))
+            set_input(bsdf, "Metallic", 0.65)
+            map_roughness(nt, bsdf, noise.outputs["Fac"], 0.28, 0.40)
         elif key in {"mat_brushed_metal", "mat_aluminum_frame"}:
             nt, bsdf, _ = ensure_principled(mat)
             tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -1737,7 +1805,8 @@ def setup_lighting(plan_id: str, time_of_day: float) -> None:
     add_practical_area("Light_BR2", (5800, 3200, 2495), 12.0 * boost, warm_3000k, 0.35, 0.35)
     add_practical_area("Light_BR1", (4420, 3950, 2495), 12.0 * boost, warm_3000k, 0.35, 0.35)
     add_practical_area("Light_Kitchen", (1060, 5000, 2500), 22.0 * boost, neutral_4000k, 0.5, 0.5)
-    add_practical_area("Light_Bathroom", (2720, 3450, 2500), 20.0 * boost, neutral_4000k, 0.5, 0.5)
+    bath_color = warm_3000k if plan_id == "planC" else neutral_4000k
+    add_practical_area("Light_Bathroom", (2720, 3450, 2500), 20.0 * boost, bath_color, 0.5, 0.5)
 
 
 # ---------------------------------------------------------------------------

@@ -531,7 +531,9 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
       f.id !== 'living-switch2' &&
       f.id !== 'living-sofa' &&
       f.id !== 'living-split-ac' &&
-      f.id !== 'living-q950t-subwoofer'
+      f.id !== 'living-q950t-subwoofer' &&
+      f.id !== 'bath-platform-sink' &&
+      f.id !== 'bath-under-platform-cabinet'
   ),
   {
     id: 'foyer-shoe-cabinet',
@@ -756,6 +758,34 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     zTop: 2548,
     color: '#ede6da',
     notes: 'Full-height pleated linen privacy curtains in 65 mm pocket between 3-section sliding door and bed',
+  },
+  {
+    id: 'bath-platform-sink',
+    name: 'Travertine Counter Over Washer + Vessel Basin & Basin-Aligned LED Mirror',
+    room: 'bathroom',
+    category: 'storage',
+    x1: 1993,
+    y1: 2782,
+    x2: 3448,
+    y2: 3315,
+    zBottom: 855,
+    zTop: 1980,
+    color: '#e2d7c3',
+    notes: 'Style 1 Japandi Travertine & Warm Oak Spa: honed cream-beige travertine sintered-stone counter & upstand, white vessel basin w/ brushed champagne-gold mixer (center X=3,145), basin-aligned 600 mm LED mirror cabinet (X: 2,845–3,445) & left warm-oak open shelf niche (X: 2,650–2,845)',
+  },
+  {
+    id: 'bath-under-platform-cabinet',
+    name: 'Under-Platform Fluted Warm-Oak Bathroom Storage Cabinet',
+    room: 'bathroom',
+    category: 'storage',
+    x1: 1993,
+    y1: 2782,
+    x2: 2840,
+    y2: 3300,
+    zBottom: 0,
+    zTop: 855,
+    color: '#caa074',
+    notes: 'Fluted light warm-oak waterproof cabinet beside washer (X: 2,650–2,840) + slim cabinet behind 65 cm oak door (X: 1,993–2,650) with brushed champagne-gold pulls',
   },
 ];
 

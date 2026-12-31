@@ -14,6 +14,8 @@ import {
   createMarbleTileTexture,
   createOakFloorTexture,
   createTileTexture,
+  createTravertineFloorTexture,
+  createTravertineWallTexture,
   createWallPlasterTexture,
 } from './textures';
 
@@ -294,6 +296,7 @@ function buildSeasonSunArcPositions(season: SunSeason, radiusM = SUN_VISUAL_RADI
 
 export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const plan = getPlanConfig(planId);
+  const isPlanC = planId === 'planC';
   const root = new THREE.Group();
   root.name = 'Flat15Root';
   const ceilingGroup = new THREE.Group();
@@ -306,12 +309,16 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 
   // Textures & Materials (HouseKing HK Modern Wood Style / 現代木系風格)
   const oakTex = createOakFloorTexture();
-  const bathTileTex = createTileTexture('#d7cebc', '#beb4a1', 4, 2.2);
+  const bathTileTex = isPlanC
+    ? createTravertineFloorTexture(1.3, 1.8)
+    : createTileTexture('#d7cebc', '#beb4a1', 4, 2.2);
+  const bathWallTravTex = isPlanC ? createTravertineWallTexture(1.3, 1.05) : null;
   const kitTileTex = createTileTexture('#c2b59f', '#a89b86', 4, 2.4);
   const kitWallMarbleTex = createMarbleTileTexture(2.6, 2.2);
   const concreteTex = createConcreteScreedTexture();
   const plasterTex = createWallPlasterTexture();
   disposables.push(oakTex, bathTileTex, kitTileTex, kitWallMarbleTex, concreteTex, plasterTex);
+  if (bathWallTravTex) disposables.push(bathWallTravTex);
 
   const livingOakMat = new THREE.MeshStandardMaterial({
     name: 'mat_oak_floor',
@@ -326,14 +333,26 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     metalness: 0.02,
   });
   const bathTileMat = new THREE.MeshStandardMaterial({
-    name: 'mat_bath_tile',
+    name: isPlanC ? 'mat_bath_travertine_floor' : 'mat_bath_tile',
     map: bathTileTex,
-    roughness: 0.56,
-    metalness: 0.03,
+    roughness: isPlanC ? 0.62 : 0.56,
+    metalness: isPlanC ? 0.02 : 0.03,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
+  const bathWallTileMat = bathWallTravTex
+    ? new THREE.MeshStandardMaterial({
+        name: 'mat_bath_travertine_wall',
+        map: bathWallTravTex,
+        roughness: 0.58,
+        metalness: 0.02,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      })
+    : bathTileMat;
+  if (bathWallTileMat !== bathTileMat) disposables.push(bathWallTileMat);
   const kitTileMat = new THREE.MeshStandardMaterial({
     name: 'mat_kit_tile',
     map: kitTileTex,
@@ -524,6 +543,26 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     roughness: 0.5,
     metalness: 0.03,
   });
+  // Plan C Style 1 — Japandi Travertine & Warm Oak Spa materials
+  // Tuned for clean appearance in WebGL without envMap; Blender Cycles overrides to full physical metalness
+  const champagneGoldMat = new THREE.MeshStandardMaterial({
+    name: 'mat_champagne_gold',
+    color: '#d4b882',
+    roughness: 0.34,
+    metalness: 0.32,
+  });
+  const bathOakDoorMat = new THREE.MeshStandardMaterial({
+    name: 'mat_bath_warm_oak',
+    color: '#caa074',
+    roughness: 0.5,
+    metalness: 0.02,
+  });
+  const bathWindowFrameMat = new THREE.MeshStandardMaterial({
+    name: 'mat_bath_window_champagne',
+    color: '#c7baa5',
+    roughness: 0.38,
+    metalness: 0.22,
+  });
 
   disposables.push(
     livingOakMat,
@@ -555,7 +594,10 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     warmOakTrimMat,
     tripleDoorWoodMat,
     tripleTrackMat,
-    tripleKickOakMat
+    tripleKickOakMat,
+    champagneGoldMat,
+    bathOakDoorMat,
+    bathWindowFrameMat
   );
 
   // 1. STRUCTURAL BASE SLAB & EXTERIOR GROUND CONTEXT
@@ -625,16 +667,25 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     });
   }
 
-  // Interior ceramic wall cladding overlays in Bathroom (inset 2..7mm proud of wall faces, non-overlapping corners)
+  // Interior ceramic/travertine wall cladding overlays in Bathroom (inset 2..7mm proud of wall faces, non-overlapping corners)
   const bathDoorY1 = planId === 'planB' ? 2860 : 3010;
+  const bathTileTopZ = isPlanC ? FLAT_METADATA.clearCeilingMm : 2400;
   const bathTilePanels = [
-    makeBoxFromMm(1987, 2783, 1992, bathDoorY1, 2, 2400, bathTileMat, false, true), // West wall nib
-    makeBoxFromMm(1987, bathDoorY1, 1992, 3660, 2050, 2400, bathTileMat, false, true), // West wall door lintel
-    makeBoxFromMm(1987, 3660, 1992, 4767, 2, 2400, bathTileMat, false, true), // West wall lower
-    makeBoxFromMm(3448, 2783, 3453, 4767, 2, 2400, bathTileMat, false, true), // East wall
-    makeBoxFromMm(1987, 2777, 3453, 2782, 2, 2400, bathTileMat, false, true), // North wall full width
-    makeBoxFromMm(1987, 4768, 2955, 4773, 2, 2400, bathTileMat, false, true), // South wall left of window
+    makeBoxFromMm(1987, 2783, 1992, bathDoorY1, 2, bathTileTopZ, bathWallTileMat, false, true), // West wall nib
+    makeBoxFromMm(1987, bathDoorY1, 1992, 3660, 2050, bathTileTopZ, bathWallTileMat, false, true), // West wall door lintel
+    makeBoxFromMm(1987, 3660, 1992, 4767, 2, bathTileTopZ, bathWallTileMat, false, true), // West wall lower
+    makeBoxFromMm(3448, 2783, 3453, 4767, 2, bathTileTopZ, bathWallTileMat, false, true), // East wall
+    makeBoxFromMm(1987, 2777, 3453, 2782, 2, bathTileTopZ, bathWallTileMat, false, true), // North wall full width
+    makeBoxFromMm(1987, 4768, 2955, 4773, 2, bathTileTopZ, bathWallTileMat, false, true), // South wall left of window
   ];
+  if (isPlanC) {
+    // Full-height south-wall travertine cladding around the frosted bathroom window (X: 2955..3440, Z: 1050..2350)
+    bathTilePanels.push(
+      makeBoxFromMm(2955, 4768, 3448, 4773, 2, 1050, bathWallTileMat, false, true), // Below window
+      makeBoxFromMm(2955, 4768, 3448, 4773, 2350, bathTileTopZ, bathWallTileMat, false, true), // Above window
+      makeBoxFromMm(3440, 4768, 3448, 4773, 1050, 2350, bathWallTileMat, false, true) // East jamb nib
+    );
+  }
   bathTilePanels.forEach((p) => root.add(p));
 
   // Subtle baseboards in Living/Dining & Foyer (1mm proud of walls, zBottom: 2 above floor, non-overlapping corners)
@@ -682,7 +733,9 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     zBot: number,
     zTop: number,
     barCount: number,
-    addHandles: 'none' | 'casement_left' | 'casement_right' | 'transom_latch'
+    addHandles: 'none' | 'casement_left' | 'casement_right' | 'transom_latch',
+    frameMat: THREE.Material = aluminumFrameMat,
+    hwMat: THREE.Material = windowHardwareMat
   ) => {
     const sashW = 22;
     const barThick = 9;
@@ -694,15 +747,15 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 
     // Inner sash perimeter frame (within opening column between transoms/rails)
     if (orientation === 'east') {
-      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zBot, zBot + sashW, aluminumFrameMat));
-      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zTop - sashW, zTop, aluminumFrameMat));
-      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord1 + sashW, zBot + sashW, zTop - sashW, aluminumFrameMat));
-      root.add(makeBoxFromMm(sIn, innerCoord2 - sashW, sOut, innerCoord2, zBot + sashW, zTop - sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zBot, zBot + sashW, frameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord2, zTop - sashW, zTop, frameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord1, sOut, innerCoord1 + sashW, zBot + sashW, zTop - sashW, frameMat));
+      root.add(makeBoxFromMm(sIn, innerCoord2 - sashW, sOut, innerCoord2, zBot + sashW, zTop - sashW, frameMat));
     } else {
-      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zBot, zBot + sashW, aluminumFrameMat));
-      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zTop - sashW, zTop, aluminumFrameMat));
-      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord1 + sashW, sOut, zBot + sashW, zTop - sashW, aluminumFrameMat));
-      root.add(makeBoxFromMm(innerCoord2 - sashW, sIn, innerCoord2, sOut, zBot + sashW, zTop - sashW, aluminumFrameMat));
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zBot, zBot + sashW, frameMat));
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord2, sOut, zTop - sashW, zTop, frameMat));
+      root.add(makeBoxFromMm(innerCoord1, sIn, innerCoord1 + sashW, sOut, zBot + sashW, zTop - sashW, frameMat));
+      root.add(makeBoxFromMm(innerCoord2 - sashW, sIn, innerCoord2, sOut, zBot + sashW, zTop - sashW, frameMat));
     }
 
     // Security grille frame (2 vertical stile rods + N evenly spaced horizontal bars on interior side)
@@ -733,20 +786,20 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     if (addHandles === 'transom_latch') {
       const mid = (innerCoord1 + innerCoord2) / 2;
       if (orientation === 'east') {
-        root.add(makeBoxFromMm(wallInner + 2, mid - 21, sIn, mid + 21, zBot + 6, zBot + 16, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(wallInner + 2, mid - 21, sIn, mid + 21, zBot + 6, zBot + 16, hwMat, false, false));
       } else {
-        root.add(makeBoxFromMm(mid - 21, wallInner + 2, mid + 21, sIn, zBot + 6, zBot + 16, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(mid - 21, wallInner + 2, mid + 21, sIn, zBot + 6, zBot + 16, hwMat, false, false));
       }
     } else if (addHandles === 'casement_left' || addHandles === 'casement_right') {
       const hz = zBot + (zTop - zBot) * 0.24;
       const hz2 = zBot + (zTop - zBot) * 0.72;
       const hc = addHandles === 'casement_left' ? innerCoord1 + 11 : innerCoord2 - 11;
       if (orientation === 'east') {
-        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz - 29, hz + 29, windowHardwareMat, false, false));
-        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz2 - 21, hz2 + 21, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz - 29, hz + 29, hwMat, false, false));
+        root.add(makeBoxFromMm(wallInner + 2, hc - 5, sIn, hc + 5, hz2 - 21, hz2 + 21, hwMat, false, false));
       } else {
-        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz - 29, hz + 29, windowHardwareMat, false, false));
-        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz2 - 21, hz2 + 21, windowHardwareMat, false, false));
+        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz - 29, hz + 29, hwMat, false, false));
+        root.add(makeBoxFromMm(hc - 5, wallInner + 2, hc + 5, sIn, hz2 - 21, hz2 + 21, hwMat, false, false));
       }
     }
   };
@@ -810,10 +863,12 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
         root.add(makeBoxFromMm(gx - 6, y1 + frameThick, gx + 6, y2 - frameThick, z1 + frameThick, z2 - frameThick, glassMat, false, false));
       } else {
         // South HOS casement (Bedroom 1 & Bathroom narrow tall single-column window)
-        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, aluminumFrameMat));
-        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, aluminumFrameMat));
-        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
-        root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+        const sFrameMat = isPlanC && win.id === 'win-bath' ? bathWindowFrameMat : aluminumFrameMat;
+        const sHwMat = isPlanC && win.id === 'win-bath' ? champagneGoldMat : windowHardwareMat;
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z1, z1 + frameThick, sFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x2 - 1, y2 - 3, z2 - frameThick, z2, sFrameMat));
+        root.add(makeBoxFromMm(x1 + 1, y1 + 3, x1 + frameThick, y2 - 3, z1 + frameThick, z2 - frameThick, sFrameMat));
+        root.add(makeBoxFromMm(x2 - frameThick, y1 + 3, x2 - 1, y2 - 3, z1 + frameThick, z2 - frameThick, sFrameMat));
 
         const innerStart = x1 + frameThick;
         const innerSpan = x2 - x1 - 2 * frameThick;
@@ -822,29 +877,29 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 
         for (let i = 1; i < win.panels; i++) {
           const mx = innerStart + i * colW + (i - 1) * mullionW;
-          root.add(makeBoxFromMm(mx, y1 + 10, mx + mullionW, y2 - 10, z1 + frameThick, z2 - frameThick, aluminumFrameMat));
+          root.add(makeBoxFromMm(mx, y1 + 10, mx + mullionW, y2 - 10, z1 + frameThick, z2 - frameThick, sFrameMat));
         }
 
         for (let i = 0; i < win.panels; i++) {
           const cx1 = innerStart + i * (colW + mullionW);
           const cx2 = cx1 + colW;
-          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zLow - lowHalf, zLow + lowHalf, aluminumFrameMat));
-          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zHigh - highHalf, zHigh + highHalf, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zLow - lowHalf, zLow + lowHalf, sFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 14, cx2, y2 - 14, zHigh - highHalf, zHigh + highHalf, sFrameMat));
 
           // Bottom fixed pane: slim 14mm glass bead ONLY (no grille bars)
           const bBead = 14;
-          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, z1 + frameThick, z1 + frameThick + bBead, aluminumFrameMat));
-          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, zLow - lowHalf - bBead, zLow - lowHalf, aluminumFrameMat));
-          root.add(makeBoxFromMm(cx1, y1 + 26, cx1 + bBead, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
-          root.add(makeBoxFromMm(cx2 - bBead, y1 + 26, cx2, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, aluminumFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, z1 + frameThick, z1 + frameThick + bBead, sFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx2, y2 - 26, zLow - lowHalf - bBead, zLow - lowHalf, sFrameMat));
+          root.add(makeBoxFromMm(cx1, y1 + 26, cx1 + bBead, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, sFrameMat));
+          root.add(makeBoxFromMm(cx2 - bBead, y1 + 26, cx2, y2 - 26, z1 + frameThick + bBead, zLow - lowHalf - bBead, sFrameMat));
 
           // Middle casement sash + 6 horizontal security grille bars + dual handles
           const handleSide =
             win.handleSide ?? (win.panels === 2 ? (i === 0 ? 'casement_right' : 'casement_left') : 'casement_left');
-          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zLow + lowHalf, zHigh - highHalf, 6, handleSide);
+          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zLow + lowHalf, zHigh - highHalf, 6, handleSide, sFrameMat, sHwMat);
 
           // Top hopper/transom sash + 3 horizontal security grille bars + bottom latch
-          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zHigh + highHalf, z2 - frameThick, 3, 'transom_latch');
+          addWindowGrilleAndSash('south', cx1, cx2, y1, y2, zHigh + highHalf, z2 - frameThick, 3, 'transom_latch', sFrameMat, sHwMat);
         }
 
         const gy = (y1 + y2) / 2;
@@ -1080,13 +1135,15 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     }
 
     const frameMat =
-      style === 'frosted_hinged' || style === 'clear_sliding' || style === 'frosted_sliding'
-        ? darkMetalFrameMat
-        : style === 'kitchen_sliding'
-          ? beigeDoorFrameMat
-          : style === 'entrance'
-            ? entranceDoorMat
-            : doorWoodMat;
+      isPlanC && d.id === 'door-bath'
+        ? bathOakDoorMat
+        : style === 'frosted_hinged' || style === 'clear_sliding' || style === 'frosted_sliding'
+          ? darkMetalFrameMat
+          : style === 'kitchen_sliding'
+            ? beigeDoorFrameMat
+            : style === 'entrance'
+              ? entranceDoorMat
+              : doorWoodMat;
 
     // Door frame jambs & head (proud 4mm of wall face and inset 1mm from wall opening edges)
     const frameThick = 35;
@@ -1146,9 +1203,10 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
       hitMeshes.push(leaf);
     }
 
-    // Matte black lever handle / pull
+    // Lever handle / pull (brushed champagne-gold on Plan C bathroom oak door)
+    const handleMat = isPlanC && d.id === 'door-bath' ? champagneGoldMat : darkMetalFrameMat;
     const handleGeom = new THREE.BoxGeometry(isSliding ? 0.03 : 0.12, isSliding ? 0.16 : 0.025, tM + 0.06);
-    const handle = new THREE.Mesh(handleGeom, darkMetalFrameMat);
+    const handle = new THREE.Mesh(handleGeom, handleMat);
     handle.position.set(isSliding ? 0.09 : wM - 0.09, 1.02, 0);
     pivotGroup.add(handle);
     hitMeshes.push(handle);
@@ -1200,37 +1258,62 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   showerBase.receiveShadow = true;
   root.add(showerBase);
 
-  // Shower glass screen panels (north face + chamfered diagonal + east face) with matte black aluminum framing
+  // Shower glass screen panels (north face + chamfered diagonal + east face)
+  // Plan C Style 1 uses ultra-slim brushed champagne-gold aluminum framing & hardware
+  const showerFrameMat = isPlanC ? champagneGoldMat : darkMetalFrameMat;
+  const showerHardwareMat = isPlanC ? champagneGoldMat : chromeMat;
   const glassH = 1950;
   root.add(makeBoxFromMm(sh.x1, sh.y1, sh.x2 - ch, sh.y1 + 14, 60, glassH, clearGlassMat, false, false));
   root.add(makeBoxFromMm(sh.x2 - 14, sh.y1 + ch, sh.x2, sh.y2, 60, glassH, clearGlassMat, false, false));
-  // Matte black top, bottom & corner frame rails
-  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, glassH - 22, glassH + 6, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, 58, 78, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, glassH - 22, glassH + 6, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, 58, 78, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x1 + 22, sh.y1 + 18, 60, glassH, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x2 - ch - 12, sh.y1 - 4, sh.x2 - ch + 10, sh.y1 + 18, 60, glassH, darkMetalFrameMat));
-  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch - 10, sh.x2 + 4, sh.y1 + ch + 12, 60, glassH, darkMetalFrameMat));
-  // Chamfered glass door + slim black top/bottom rails
+  // Top, bottom & corner frame rails
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, glassH - 22, glassH + 6, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x2 - ch, sh.y1 + 18, 58, 78, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, glassH - 22, glassH + 6, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch, sh.x2 + 4, sh.y2, 58, 78, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x1, sh.y1 - 4, sh.x1 + 22, sh.y1 + 18, 60, glassH, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - ch - 12, sh.y1 - 4, sh.x2 - ch + 10, sh.y1 + 18, 60, glassH, showerFrameMat));
+  root.add(makeBoxFromMm(sh.x2 - 18, sh.y1 + ch - 10, sh.x2 + 4, sh.y1 + ch + 12, 60, glassH, showerFrameMat));
+  // Chamfered glass door + slim top/bottom rails
   const diagLen = Math.hypot(ch, ch) / 1000;
   const diagMesh = new THREE.Mesh(new THREE.BoxGeometry(diagLen, (glassH - 60) / 1000, 0.012), clearGlassMat);
   const diagMid = planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, (60 + glassH) / 2);
   diagMesh.position.copy(diagMid);
   diagMesh.rotation.y = -Math.PI / 4;
   root.add(diagMesh);
-  const diagTop = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.028, 0.024), darkMetalFrameMat);
+  const diagTop = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.028, 0.024), showerFrameMat);
   diagTop.position.copy(planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, glassH - 8));
   diagTop.rotation.y = -Math.PI / 4;
   root.add(diagTop);
-  // Chrome shower riser & showerhead on west wall
-  root.add(makeBoxFromMm(sh.x1 + 20, sh.y1 + 380, sh.x1 + 45, sh.y1 + 405, 950, 2050, chromeMat));
-  root.add(makeBoxFromMm(sh.x1 + 45, sh.y1 + 320, sh.x1 + 240, sh.y1 + 465, 2020, 2050, chromeMat));
+  if (isPlanC) {
+    const diagBot = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.02, 0.024), showerFrameMat);
+    diagBot.position.copy(planToWorld(sh.x2 - ch / 2, sh.y1 + ch / 2, 68));
+    diagBot.rotation.y = -Math.PI / 4;
+    root.add(diagBot);
+    // Slim brushed champagne-gold door knob/pull centered on the diagonal glass plane (t=0.22 from NW stile)
+    const knobGrp = new THREE.Group();
+    knobGrp.position.copy(planToWorld(sh.x2 - ch * 0.78, sh.y1 + ch * 0.22, 1020));
+    knobGrp.rotation.y = -Math.PI / 4;
+    const showerKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.046, 16), showerHardwareMat);
+    showerKnob.rotation.x = Math.PI / 2;
+    knobGrp.add(showerKnob);
+    root.add(knobGrp);
+    // Shower mixer bar & towel/grab rail on west wall
+    root.add(makeBoxFromMm(sh.x1 + 14, sh.y1 + 290, sh.x1 + 48, sh.y1 + 495, 1020, 1052, showerHardwareMat));
+    root.add(makeBoxFromMm(sh.x1 + 18, sh.y1 + 120, sh.x1 + 52, sh.y1 + 138, 980, 1340, showerHardwareMat));
+  }
+  // Shower riser & showerhead on west wall
+  root.add(makeBoxFromMm(sh.x1 + 20, sh.y1 + 380, sh.x1 + 45, sh.y1 + 405, 950, 2050, showerHardwareMat));
+  root.add(makeBoxFromMm(sh.x1 + 45, sh.y1 + 320, sh.x1 + 240, sh.y1 + 465, 2020, 2050, showerHardwareMat));
 
   // 7b. Bathroom Toilet (WC)
   const wc = FIXTURES.toilet;
   root.add(makeBoxFromMm(wc.centerX - 185, wc.backY - 190, wc.centerX + 185, wc.backY - 10, 410, 770, porcelainMat));
   root.add(makeBoxFromMm(wc.centerX - 140, wc.backY - 220, wc.centerX + 140, wc.backY - 20, 0, 410, porcelainMat));
+  if (isPlanC) {
+    const flushBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 20), champagneGoldMat);
+    flushBtn.position.copy(planToWorld(wc.centerX, wc.backY - 100, 774));
+    root.add(flushBtn);
+  }
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.14, 0.4, 24), porcelainMat);
   bowl.position.copy(planToWorld(wc.centerX, wc.backY - 380, 200));
   bowl.scale.set(1, 1, 1.25);
@@ -1365,17 +1448,17 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     ceilingGroup.add(diffuser);
   }
 
-  // Kitchen & Bathroom Recessed Round White Downlights (~4000K)
+  // Kitchen & Bathroom Recessed Round White Downlights (Plan C Bathroom uses warm 3000K spa lighting)
   const utilDownlights = [
-    { x: 2720, y: 3450 },
-    { x: 1060, y: 5000 },
+    { x: 2720, y: 3450, isWarm: isPlanC },
+    { x: 1060, y: 5000, isWarm: false },
   ];
   for (const dp of utilDownlights) {
     const emMat = new THREE.MeshStandardMaterial({
-      name: 'mat_downlight_neutral',
-      color: '#ffffff',
-      emissive: '#f5f1e6',
-      emissiveIntensity: 0.4,
+      name: dp.isWarm ? 'mat_downlight_warm' : 'mat_downlight_neutral',
+      color: dp.isWarm ? '#fffdf8' : '#ffffff',
+      emissive: dp.isWarm ? '#ffe9c7' : '#f5f1e6',
+      emissiveIntensity: dp.isWarm ? 0.45 : 0.4,
       roughness: 0.3,
     });
     downlightEmissiveMats.push(emMat);
@@ -1386,7 +1469,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     ceilingGroup.add(disc);
   }
 
-  // Interior point lights (3000K warm '#ffe8cc' in Living/Foyer/BRs, neutral '#fff6ea' in Kitchen/Bath)
+  // Interior point lights (3000K warm '#ffe8cc' in Living/Foyer/BRs & Plan C Bathroom, neutral '#fff6ea' in Kitchen)
   const ptCenters =
     planId === 'planB'
       ? [
@@ -1404,7 +1487,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
           { x: 5800, y: 3200, intensity: 0.48, color: '#ffe8cc' },
           { x: 4420, y: 3950, intensity: 0.48, color: '#ffe8cc' },
           { x: 1100, y: 3350, intensity: 0.36, color: '#ffe8cc' },
-          { x: 2720, y: 3500, intensity: 0.38, color: '#fff6ea' },
+          { x: 2720, y: 3500, intensity: isPlanC ? 0.44 : 0.38, color: isPlanC ? '#ffe8cc' : '#fff6ea' },
           { x: 1060, y: 5100, intensity: 0.38, color: '#fff6ea' },
         ];
   for (const pt of ptCenters) {

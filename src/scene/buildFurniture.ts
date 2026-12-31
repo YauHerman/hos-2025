@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { FLAT_METADATA } from '../data/flat15';
 import type { PlanId } from '../data/plans';
 import type { InteractiveFurnitureHandle } from './buildFlatScene';
+import { createTravertineSlabTexture } from './textures';
 
 const CX = FLAT_METADATA.boundsMm.centerX;
 const CY = FLAT_METADATA.boundsMm.centerY;
@@ -2989,39 +2990,160 @@ export function buildNobleFurniture(
   drumGlass.position.copy(p2w(3145, 3307, 415));
   g.add(drumGlass);
 
-  // Continuous Espresso Wood Platform on top of washer extending all the way behind 65 cm door (Z: 855..895)
-  g.add(box(2650, 2777, 3452, 3315, 855, 895, espressoCap)); // Deep right span over washer & deep cab
-  g.add(box(1993, 2777, 2650, 3002, 855, 895, espressoCap)); // Slim left span behind open 65 cm door
-  g.add(box(1993, 2777, 3452, 2795, 895, 945, espressoCap)); // North backsplash curb
+  if (isPlanC) {
+    // Style 1 — Japandi Travertine & Warm Oak Spa vanity, fluted oak cabinet & basin-aligned mirror
+    const bathTravertineTex = createTravertineSlabTexture();
+    const bathTravertineCounter = new THREE.MeshStandardMaterial({
+      name: 'mat_bath_travertine_counter',
+      map: bathTravertineTex,
+      color: '#ffffff',
+      roughness: 0.36,
+      metalness: 0.03,
+    });
+    const bathLightOak = new THREE.MeshStandardMaterial({
+      name: 'mat_bath_warm_oak',
+      color: '#caa074',
+      roughness: 0.5,
+      metalness: 0.02,
+    });
+    const bathLightOakFlute = new THREE.MeshStandardMaterial({
+      name: 'mat_bath_oak_flute',
+      color: '#b58a5e',
+      roughness: 0.54,
+      metalness: 0.02,
+    });
+    const champagneGold = new THREE.MeshStandardMaterial({
+      name: 'mat_champagne_gold',
+      color: '#d4b882',
+      roughness: 0.34,
+      metalness: 0.32,
+    });
+    const bathMirrorMat = new THREE.MeshStandardMaterial({
+      name: 'mat_mirror_glass',
+      color: '#e0e6eb',
+      roughness: 0.16,
+      metalness: 0.22,
+    });
+    const amberBottleMat = new THREE.MeshStandardMaterial({
+      name: 'mat_amber_bottle',
+      color: '#6b3e1f',
+      roughness: 0.22,
+      metalness: 0.08,
+    });
+    disposables.push(
+      bathTravertineTex,
+      bathTravertineCounter,
+      bathLightOak,
+      bathLightOakFlute,
+      champagneGold,
+      bathMirrorMat,
+      amberBottleMat
+    );
 
-  // Crisp White Rectangular Countertop Vessel Sink Basin + Matte Black Mixer Faucet above washer
-  g.add(box(2895, 2875, 3395, 3245, 895, 920, ceramicCream)); // Basin floor
-  g.add(box(2895, 2875, 3395, 2905, 920, 1020, ceramicCream)); // North rim
-  g.add(box(2895, 3215, 3395, 3245, 920, 1020, ceramicCream)); // South rim
-  g.add(box(2895, 2905, 2925, 3215, 920, 1020, ceramicCream)); // West rim
-  g.add(box(3365, 2905, 3395, 3215, 920, 1020, ceramicCream)); // East rim
-  g.add(box(3130, 2815, 3160, 2845, 895, 1115, matteBlack)); // Matte black faucet stem
-  g.add(box(3134, 2835, 3156, 2945, 1085, 1105, matteBlack)); // Matte black faucet spout
+    // Continuous honed cream-beige travertine sintered-stone countertop & rear upstand (Z: 855..895)
+    g.add(box(2650, 2782, 3448, 3315, 855, 895, bathTravertineCounter)); // Deep right span over washer & deep cab
+    g.add(box(1993, 2782, 2650, 3002, 855, 895, bathTravertineCounter)); // Slim left span behind open 65 cm door
+    g.add(box(1993, 2782, 3448, 2800, 895, 955, bathTravertineCounter)); // North backsplash curb
 
-  // North-Wall LED Mirror Cabinet with Integrated Warm Oak Open Shelf Niche
-  g.add(box(2630, 2782, 3450, 2895, 1220, 1980, platformTrim));
-  g.add(box(2635, 2895, 3255, 2902, 1225, 1975, chrome)); // Main mirror leaf
-  g.add(box(3258, 2790, 3442, 2895, 1228, 1972, oakSlatMat)); // Open warm oak shelf niche
-  g.add(box(3264, 2795, 3438, 2890, 1590, 1608, platformTrim)); // Niche mid shelf
-  g.add(box(2636, 2902, 2654, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip
-  g.add(box(3426, 2902, 3444, 2908, 1235, 1965, warmLed, false, false)); // Right 3000K LED strip
+    // Crisp White Rectangular Countertop Vessel Sink Basin (X: 2895..3395, center X=3145) + Brushed Champagne-Gold Faucet
+    g.add(box(2895, 2875, 3395, 3245, 895, 920, ceramicCream)); // Basin floor
+    g.add(box(2895, 2875, 3395, 2905, 920, 1020, ceramicCream)); // North rim
+    g.add(box(2895, 3215, 3395, 3245, 920, 1020, ceramicCream)); // South rim
+    g.add(box(2895, 2905, 2925, 3215, 920, 1020, ceramicCream)); // West rim
+    g.add(box(3365, 2905, 3395, 3215, 920, 1020, ceramicCream)); // East rim
+    const drainCap = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.006, 20), champagneGold);
+    drainCap.position.copy(p2w(3145, 3060, 922));
+    g.add(drainCap);
+    const faucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.02, 0.22, 20), champagneGold);
+    faucetStem.position.copy(p2w(3145, 2830, 1005));
+    g.add(faucetStem);
+    g.add(box(3135, 2830, 3155, 2955, 1085, 1103, champagneGold)); // Spout
+    g.add(box(3158, 2826, 3192, 2836, 1066, 1078, champagneGold)); // Side lever
 
-  // Under-Platform Walnut Storage Cabinet (using all empty space under platform)
-  g.add(box(1993, 2782, 2840, 2990, 2, 30, espressoCap)); // Base plinth (rear slim)
-  g.add(box(2650, 2990, 2840, 3295, 2, 30, espressoCap)); // Base plinth (deep side)
-  g.add(box(2650, 2782, 2840, 3300, 30, 855, walnutWood)); // Deep cabinet beside washer
-  g.add(box(2654, 3300, 2836, 3306, 36, 850, walnutWood)); // Deep cab south fascia
-  g.add(box(2670, 3306, 2686, 3312, 620, 770, matteBlack)); // Handle
-  g.add(box(1993, 2782, 2650, 2992, 30, 855, walnutWood)); // Slim cabinet behind 65 cm door
-  g.add(box(1998, 2992, 2318, 2998, 36, 850, walnutWood)); // Slim door L
-  g.add(box(2324, 2992, 2646, 2998, 36, 850, walnutWood)); // Slim door R
-  g.add(box(2290, 2998, 2304, 3004, 620, 760, matteBlack)); // Pull L
-  g.add(box(2338, 2998, 2352, 3004, 620, 760, matteBlack)); // Pull R
+    // Basin-Aligned Japandi LED Mirror Cabinet (X: 2650..3445, Z: 1220..1980)
+    // Right: Main 600mm Mirror Leaf (X: 2845..3445, center X=3145 — dead-center aligned with basin, faucet & washer)
+    g.add(box(2845, 2782, 3445, 2895, 1220, 1980, bathLightOak)); // Mirror cabinet carcass
+    g.add(box(2850, 2895, 3440, 2902, 1225, 1975, bathMirrorMat)); // Mirror pane
+    g.add(box(2852, 2902, 2868, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip (-285mm from center)
+    g.add(box(3422, 2902, 3438, 2908, 1235, 1965, warmLed, false, false)); // Right 3000K LED strip (+285mm from center)
+
+    // Left: Integrated Warm-Oak Open Shelf Niche (X: 2650..2845, aligned above fluted side cabinet, clears open 65cm door)
+    g.add(box(2650, 2782, 2845, 2796, 1220, 1980, bathLightOak)); // Back panel
+    g.add(box(2650, 2796, 2666, 2895, 1220, 1980, bathLightOak)); // Left side wall
+    g.add(box(2666, 2796, 2845, 2895, 1964, 1980, bathLightOak)); // Top panel
+    g.add(box(2666, 2796, 2845, 2895, 1220, 1236, bathLightOak)); // Bottom panel
+    g.add(box(2666, 2796, 2845, 2892, 1590, 1606, bathLightOak)); // Mid shelf
+    // Subtle spa styling inside niche: folded ivory linen towels & amber/ceramic soap bottles
+    g.add(box(2690, 2816, 2820, 2882, 1606, 1636, beddingLight));
+    g.add(box(2696, 2820, 2814, 2880, 1636, 1666, beddingAccent));
+    const amberPump = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.028, 0.125, 16), amberBottleMat);
+    amberPump.position.copy(p2w(2722, 2848, 1299));
+    g.add(amberPump);
+    const amberCap = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.026, 12), champagneGold);
+    amberCap.position.copy(p2w(2722, 2848, 1374));
+    g.add(amberCap);
+    const ceramicBottle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.092, 16), ceramicCream);
+    ceramicBottle.position.copy(p2w(2790, 2852, 1282));
+    g.add(ceramicBottle);
+
+    // Under-Platform Fluted Warm-Oak Storage Cabinet (using all empty space under platform)
+    g.add(box(1993, 2782, 2840, 2990, 2, 30, bathLightOakFlute)); // Base plinth (rear slim)
+    g.add(box(2650, 2990, 2840, 3295, 2, 30, bathLightOakFlute)); // Base plinth (deep side)
+    g.add(box(2650, 2782, 2840, 3300, 30, 855, bathLightOak)); // Deep cabinet beside washer
+    g.add(box(2654, 3300, 2836, 3306, 36, 850, bathLightOak)); // Deep cab south door
+    for (let i = 0; i < 9; i++) {
+      const fx = 2660 + i * 20;
+      const fy2 = i % 2 === 0 ? 3312 : 3310;
+      g.add(box(fx, 3306, fx + 10, fy2, 42, 844, bathLightOakFlute, false, true)); // Vertical oak flutes
+    }
+    g.add(box(2662, 3312, 2672, 3322, 620, 770, champagneGold)); // Brushed champagne-gold vertical pull
+
+    g.add(box(1993, 2782, 2650, 2992, 30, 855, bathLightOak)); // Slim cabinet behind 65 cm door
+    g.add(box(1998, 2992, 2318, 2998, 36, 850, bathLightOak)); // Slim door L
+    g.add(box(2324, 2992, 2646, 2998, 36, 850, bathLightOak)); // Slim door R
+    for (let x = 2006; x <= 2304; x += 22) {
+      g.add(box(x, 2998, x + 10, 3003, 42, 844, bathLightOakFlute, false, true)); // Slim door L flutes
+    }
+    for (let x = 2334; x <= 2632; x += 22) {
+      g.add(box(x, 2998, x + 10, 3003, 42, 844, bathLightOakFlute, false, true)); // Slim door R flutes
+    }
+    g.add(box(2290, 3003, 2304, 3011, 620, 760, champagneGold)); // Pull L
+    g.add(box(2338, 3003, 2352, 3011, 620, 760, champagneGold)); // Pull R
+  } else {
+    // Continuous Espresso Wood Platform on top of washer extending all the way behind 65 cm door (Z: 855..895)
+    g.add(box(2650, 2777, 3452, 3315, 855, 895, espressoCap)); // Deep right span over washer & deep cab
+    g.add(box(1993, 2777, 2650, 3002, 855, 895, espressoCap)); // Slim left span behind open 65 cm door
+    g.add(box(1993, 2777, 3452, 2795, 895, 945, espressoCap)); // North backsplash curb
+
+    // Crisp White Rectangular Countertop Vessel Sink Basin + Matte Black Mixer Faucet above washer
+    g.add(box(2895, 2875, 3395, 3245, 895, 920, ceramicCream)); // Basin floor
+    g.add(box(2895, 2875, 3395, 2905, 920, 1020, ceramicCream)); // North rim
+    g.add(box(2895, 3215, 3395, 3245, 920, 1020, ceramicCream)); // South rim
+    g.add(box(2895, 2905, 2925, 3215, 920, 1020, ceramicCream)); // West rim
+    g.add(box(3365, 2905, 3395, 3215, 920, 1020, ceramicCream)); // East rim
+    g.add(box(3130, 2815, 3160, 2845, 895, 1115, matteBlack)); // Matte black faucet stem
+    g.add(box(3134, 2835, 3156, 2945, 1085, 1105, matteBlack)); // Matte black faucet spout
+
+    // North-Wall LED Mirror Cabinet with Integrated Warm Oak Open Shelf Niche
+    g.add(box(2630, 2782, 3450, 2895, 1220, 1980, platformTrim));
+    g.add(box(2635, 2895, 3255, 2902, 1225, 1975, chrome)); // Main mirror leaf
+    g.add(box(3258, 2790, 3442, 2895, 1228, 1972, oakSlatMat)); // Open warm oak shelf niche
+    g.add(box(3264, 2795, 3438, 2890, 1590, 1608, platformTrim)); // Niche mid shelf
+    g.add(box(2636, 2902, 2654, 2908, 1235, 1965, warmLed, false, false)); // Left 3000K LED strip
+    g.add(box(3426, 2902, 3444, 2908, 1235, 1965, warmLed, false, false)); // Right 3000K LED strip
+
+    // Under-Platform Walnut Storage Cabinet (using all empty space under platform)
+    g.add(box(1993, 2782, 2840, 2990, 2, 30, espressoCap)); // Base plinth (rear slim)
+    g.add(box(2650, 2990, 2840, 3295, 2, 30, espressoCap)); // Base plinth (deep side)
+    g.add(box(2650, 2782, 2840, 3300, 30, 855, walnutWood)); // Deep cabinet beside washer
+    g.add(box(2654, 3300, 2836, 3306, 36, 850, walnutWood)); // Deep cab south fascia
+    g.add(box(2670, 3306, 2686, 3312, 620, 770, matteBlack)); // Handle
+    g.add(box(1993, 2782, 2650, 2992, 30, 855, walnutWood)); // Slim cabinet behind 65 cm door
+    g.add(box(1998, 2992, 2318, 2998, 36, 850, walnutWood)); // Slim door L
+    g.add(box(2324, 2992, 2646, 2998, 36, 850, walnutWood)); // Slim door R
+    g.add(box(2290, 2998, 2304, 3004, 620, 760, matteBlack)); // Pull L
+    g.add(box(2338, 2998, 2352, 3004, 620, 760, matteBlack)); // Pull R
+  }
 
   return g;
 }

@@ -184,3 +184,130 @@ export function createWallPlasterTexture(): THREE.CanvasTexture {
   }
   return finalizeTexture(canvas, 2, 2, true);
 }
+
+function drawTravertineGrain(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  seed: number
+): void {
+  // Subtle organic sedimentary streaks characteristic of honed warm sand-beige travertine
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+
+  for (let i = 0; i < 24; i++) {
+    const sy = y + ((i * 37 + seed * 19) % h);
+    const bandH = 2 + ((i * 13 + seed) % 9);
+    const isLight = (i + seed) % 2 === 0;
+    ctx.fillStyle = isLight ? 'rgba(250, 245, 236, 0.16)' : 'rgba(155, 136, 108, 0.09)';
+    ctx.fillRect(x, sy, w, bandH);
+  }
+
+  for (let i = 0; i < 14; i++) {
+    const sy = y + ((i * 53 + seed * 29) % h);
+    const cx1 = x + w * (0.25 + ((i * 7 + seed) % 20) / 100);
+    const cx2 = x + w * (0.65 + ((i * 11 + seed) % 20) / 100);
+    ctx.strokeStyle = i % 3 === 0 ? 'rgba(250, 245, 236, 0.22)' : 'rgba(145, 126, 98, 0.12)';
+    ctx.lineWidth = 0.8 + (i % 3) * 0.6;
+    ctx.beginPath();
+    ctx.moveTo(x, sy);
+    ctx.bezierCurveTo(cx1, sy + ((i % 3) - 1) * 6, cx2, sy - ((i % 2) - 0.5) * 6, x + w, sy + ((i % 5) - 2) * 2);
+    ctx.stroke();
+  }
+
+  // Fine mineral pores
+  for (let i = 0; i < 360; i++) {
+    const px = x + ((i * 173 + seed * 41) % Math.max(1, Math.floor(w)));
+    const py = y + ((i * 257 + seed * 67) % Math.max(1, Math.floor(h)));
+    const pw = 1 + (i % 5);
+    ctx.fillStyle = i % 3 === 0 ? 'rgba(255, 250, 240, 0.12)' : 'rgba(130, 112, 86, 0.08)';
+    ctx.fillRect(px, py, pw, 1.5);
+  }
+  ctx.restore();
+}
+
+/** Large-format 600×1200 mm vertical matte warm sand-beige travertine wall slabs (Japandi Spa) */
+export function createTravertineWallTexture(repeatX = 1.3, repeatY = 1.05): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(512, 512);
+  const tones = ['#dfd3c0', '#d7cab5'];
+  const colW = 256;
+
+  for (let c = 0; c < 2; c++) {
+    const x = c * colW;
+    ctx.fillStyle = tones[c];
+    ctx.fillRect(x, 0, colW, 512);
+    drawTravertineGrain(ctx, x, 0, colW, 512, c + 1);
+  }
+
+  // Minimal hairline grout seams (2 tall vertical slabs per repeat)
+  ctx.strokeStyle = '#c5b8a3';
+  ctx.lineWidth = 1.6;
+  for (const gx of [0, 256, 512]) {
+    ctx.beginPath();
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, 512);
+    ctx.stroke();
+  }
+  for (const gy of [0, 512]) {
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(512, gy);
+    ctx.stroke();
+  }
+
+  return finalizeTexture(canvas, repeatX, repeatY, true);
+}
+
+/** Slip-resistant 600×600 mm matte warm travertine porcelain floor tiles (Japandi Spa) */
+export function createTravertineFloorTexture(repeatX = 1.3, repeatY = 1.8): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(512, 512);
+  const tones = ['#d6c8b2', '#cfc1aa', '#ddd1bd', '#d4c5ae'];
+  const step = 256;
+
+  for (let gx = 0; gx < 2; gx++) {
+    for (let gy = 0; gy < 2; gy++) {
+      const idx = gx * 2 + gy;
+      ctx.fillStyle = tones[idx];
+      ctx.fillRect(gx * step, gy * step, step, step);
+      drawTravertineGrain(ctx, gx * step, gy * step, step, step, idx + 10);
+    }
+  }
+
+  // Fine matte stone grain for slip-resistant feel
+  for (let i = 0; i < 2400; i++) {
+    const px = (i * 193) % 512;
+    const py = (i * 307) % 512;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(255, 252, 244, 0.05)' : 'rgba(110, 94, 72, 0.05)';
+    ctx.fillRect(px, py, 2, 2);
+  }
+
+  // Thin warm-beige grout lines
+  ctx.strokeStyle = '#bfb19b';
+  ctx.lineWidth = 2.0;
+  for (let i = 0; i <= 2; i++) {
+    const pos = i * step;
+    ctx.beginPath();
+    ctx.moveTo(pos, 0);
+    ctx.lineTo(pos, 512);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, pos);
+    ctx.lineTo(512, pos);
+    ctx.stroke();
+  }
+
+  return finalizeTexture(canvas, repeatX, repeatY, true);
+}
+
+/** Grout-free honed cream-beige travertine sintered-stone slab for vanity countertop & upstand */
+export function createTravertineSlabTexture(): THREE.CanvasTexture {
+  const [canvas, ctx] = createCanvas(512, 512);
+  ctx.fillStyle = '#e3d8c4';
+  ctx.fillRect(0, 0, 512, 512);
+  drawTravertineGrain(ctx, 0, 0, 512, 512, 23);
+  return finalizeTexture(canvas, 1, 1, true);
+}
