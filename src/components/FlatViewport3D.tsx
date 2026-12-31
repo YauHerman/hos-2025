@@ -291,9 +291,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       });
 
       s.bloomPass.enabled = true;
-      s.bloomPass.strength = isUltra ? 0.28 : 0.22;
-      s.bloomPass.radius = isUltra ? 0.48 : 0.4;
-      s.bloomPass.threshold = isUltra ? 1.04 : 1.06;
+      s.bloomPass.strength = isUltra ? 0.08 : 0.06;
+      s.bloomPass.radius = isUltra ? 0.24 : 0.2;
+      s.bloomPass.threshold = isUltra ? 1.32 : 1.38;
 
       const mirrorSize = isUltra ? 1024 : 512;
       for (const mirror of s.built.planarMirrors) {
@@ -607,9 +607,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
 
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(initW, initH),
-        0.22,
-        0.4,
-        1.06
+        0.06,
+        0.2,
+        1.38
       );
       composer.addPass(bloomPass);
 
