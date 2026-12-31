@@ -71,14 +71,14 @@ import { BlenderRendersModal } from './components/BlenderRendersModal';
 const GRAPHICS_QUALITY_KEY = 'wuihei-flat15-graphics-quality';
 
 function isGraphicsQuality(raw: string | null | undefined): raw is GraphicsQuality {
-  return raw === 'standard' || raw === 'high' || raw === 'ultra';
+  return raw === 'lite' || raw === 'standard' || raw === 'high' || raw === 'ultra';
 }
 
 function resolveInitialQuality(
   urlQuality: GraphicsQuality | null,
   autoExportGlb: boolean
 ): GraphicsQuality {
-  if (autoExportGlb) return 'standard';
+  if (autoExportGlb) return 'lite';
   if (urlQuality) return urlQuality;
   if (typeof window === 'undefined') return 'high';
   try {
@@ -87,7 +87,9 @@ function resolveInitialQuality(
   } catch {
     // Ignore storage access errors
   }
-  return window.innerWidth < 768 ? 'standard' : 'high';
+  if (window.innerWidth < 768) return 'lite';
+  if (window.devicePixelRatio >= 2) return 'standard';
+  return 'high';
 }
 
 function formatSunReadout(h: number, season: SunSeason): { timeStr: string; detail: string } {
@@ -272,6 +274,7 @@ export default function App() {
     yMm: 3350,
     yawDeg: -45,
   });
+  const [fps, setFps] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -482,6 +485,7 @@ export default function App() {
         onMeasurementsChange={setMeasurements}
         onCameraMove={setCameraPose}
         onDoorToggled={(name, open) => showToast(`${name}${open ? '已開啟' : '已關閉'}`)}
+        onFpsChange={panelOpen ? setFps : undefined}
       />
 
       {!urlOpts.hideHud && (
@@ -844,12 +848,28 @@ export default function App() {
 
           {/* Graphics Quality Preset */}
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-            <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              畫質設定
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
+                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                畫質設定
+              </div>
+              {fps !== null && (
+                <span
+                  className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                    fps >= 55
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : fps >= 35
+                        ? 'bg-amber-500/20 text-amber-300'
+                        : 'bg-rose-500/20 text-rose-300'
+                  }`}
+                >
+                  {fps} FPS
+                </span>
+              )}
             </div>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-4 gap-1">
               {([
+                ['lite', '極速'],
                 ['standard', '流暢'],
                 ['high', '高畫質'],
                 ['ultra', '極致'],
@@ -860,7 +880,7 @@ export default function App() {
                     setGraphicsQuality(key);
                     showToast(`已切換畫質：${label}`);
                   }}
-                  className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition ${
                     graphicsQuality === key
                       ? 'bg-amber-500 text-slate-950 shadow'
                       : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
@@ -871,11 +891,13 @@ export default function App() {
               ))}
             </div>
             <p className="mt-1.5 text-[10px] leading-snug text-slate-400">
-              {graphicsQuality === 'standard'
-                ? '60 FPS 省電模式 · PBR 材質 + IBL + 物理天空'
-                : graphicsQuality === 'high'
-                  ? 'GTAO 環境光遮蔽 + 泛光 + 浴室實時鏡面'
-                  : '高採樣 GTAO + 1K 鏡面反射 + 全解析度'}
+              {graphicsQuality === 'lite'
+                ? '極速 60 FPS · 省電無陰影 · PBR + IBL + 物理天空'
+                : graphicsQuality === 'standard'
+                  ? '流暢 60 FPS · 即時日照陰影 + PBR + IBL + 天空'
+                  : graphicsQuality === 'high'
+                    ? '半解析度 GTAO 遮蔽 + 輕微泛光 + 浴室實時鏡面'
+                    : '全解析度 GTAO + 9組面光 + 1K 鏡面反射'}
             </p>
           </div>
 

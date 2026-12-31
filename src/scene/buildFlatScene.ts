@@ -12,6 +12,7 @@ import {
 import { getPlanConfig, type PlanId } from '../data/plans';
 import { buildNobleFurniture } from './buildFurniture';
 import { buildWuiHeiSiteContext } from './buildSiteContext';
+import { mergeStaticGroupByMaterial } from './mergeStaticMeshes';
 import { createPlanarMirror } from './planarMirror';
 import {
   applyMeterBoxUVs,
@@ -26,6 +27,7 @@ import {
 } from './textures';
 
 export type FinishMode = 'oak' | 'bare';
+export type GraphicsQuality = 'lite' | 'standard' | 'high' | 'ultra';
 export type SunSeason = 'summer' | 'equinox' | 'winter';
 export type ShadowScope = 'auto' | 'flat' | 'site';
 export type EffectiveShadowScope = 'flat' | 'site';
@@ -1889,6 +1891,62 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   root.add(sunVisualGroup);
   disposables.push(sunHaloTex, orbMat, haloMat, arcMat);
 
+  // Batch static meshes by material + shadow state to dramatically cut draw calls
+  // while keeping Hero_* groups, interactive doors/cabinets, walls, floors, and mirrors intact.
+  const skipObjects = new Set<THREE.Object3D>([
+    ceilingGroup,
+    dimensionsGroup,
+    furnitureGroup,
+    exteriorGroup,
+    exteriorUpperSwGroup,
+    sunVisualGroup,
+    groundPlane,
+  ]);
+  for (const wm of wallMeshes) skipObjects.add(wm.mesh);
+  for (const m of livingFloorMeshes) skipObjects.add(m);
+  for (const m of bathFloorMeshes) skipObjects.add(m);
+  for (const m of kitFloorMeshes) skipObjects.add(m);
+  for (const m of baseboardMeshes) skipObjects.add(m);
+  for (const d of interactiveDoors) {
+    skipObjects.add(d.pivotGroup);
+    for (const hm of d.hitMeshes) skipObjects.add(hm);
+    d.extraSlides?.forEach((es) => skipObjects.add(es.group));
+  }
+  for (const f of interactiveFurniture) {
+    for (const hm of f.hitMeshes) skipObjects.add(hm);
+    for (const p of f.parts) skipObjects.add(p.group);
+  }
+  for (const mirror of planarMirrors) skipObjects.add(mirror);
+
+  const shadowCasterSet = new Set<THREE.Mesh>(exteriorShadowCasters);
+  const mergedExteriorCasters: THREE.Mesh[] = [];
+  const onMergedShadowCaster = (mesh: THREE.Mesh) => {
+    mergedExteriorCasters.push(mesh);
+  };
+
+  mergeStaticGroupByMaterial(furnitureGroup, { skipObjects });
+  mergeStaticGroupByMaterial(exteriorGroup, {
+    shadowCasterSet,
+    onMergedShadowCaster,
+  });
+  mergeStaticGroupByMaterial(exteriorUpperSwGroup, {
+    shadowCasterSet,
+    onMergedShadowCaster,
+  });
+  mergeStaticGroupByMaterial(ceilingGroup);
+  mergeStaticGroupByMaterial(root, { skipObjects });
+
+  // Rebuild exteriorShadowCasters so toggling buildingShadows still updates all remaining/merged casters
+  const activeExteriorShadowCasters: THREE.Mesh[] = [];
+  for (const orig of exteriorShadowCasters) {
+    if (orig.parent !== null) {
+      activeExteriorShadowCasters.push(orig);
+    }
+  }
+  for (const m of mergedExteriorCasters) {
+    activeExteriorShadowCasters.push(m);
+  }
+
   return {
     root,
     ceilingGroup,
@@ -1896,7 +1954,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     furnitureGroup,
     exteriorGroup,
     exteriorUpperSwGroup,
-    exteriorShadowCasters,
+    exteriorShadowCasters: activeExteriorShadowCasters,
     sunVisualGroup,
     fallbackGround: groundPlane,
     interactiveDoors,
@@ -1966,7 +2024,8 @@ export function updateTimeOfDayLighting(
   season: SunSeason = 'equinox',
   effectiveScope: EffectiveShadowScope = 'flat',
   sky?: Sky | null,
-  scene?: THREE.Scene | null
+  scene?: THREE.Scene | null,
+  quality: GraphicsQuality = 'high'
 ): SolarPositionInfo {
   const h = Math.max(5.5, Math.min(22, hour));
   const solar = computeHongKongSun(h, season);
@@ -2018,9 +2077,13 @@ export function updateTimeOfDayLighting(
   const sunOrbY = 1.2 + solar.dirToSun.y * SUN_VISUAL_RADIUS_M;
   const sunOrbZ = solar.dirToSun.z * SUN_VISUAL_RADIUS_M;
 
+  const isLiteOrStd = quality === 'lite' || quality === 'standard';
+  const isHigh = quality === 'high';
+  const isUltra = quality === 'ultra';
+
   if (solar.isDaylight) {
     const elev = Math.sin((solar.altitudeDeg * Math.PI) / 180);
-    lighting.sunLight.castShadow = true;
+    lighting.sunLight.castShadow = quality !== 'lite';
     lighting.sunLight.position
       .copy(lighting.sunLight.target.position)
       .addScaledVector(solar.dirToSun, sunDist);
@@ -2030,7 +2093,8 @@ export function updateTimeOfDayLighting(
     const warmth = Math.max(0, 1 - solar.altitudeDeg / 35);
     const skyWarmth = Math.max(0, 1 - solar.altitudeDeg / 30);
     lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.18, 0.92 - warmth * 0.34);
-    lighting.hemiLight.intensity = 0.38 + 0.4 * Math.pow(elev, 0.75);
+    lighting.hemiLight.intensity =
+      0.38 + 0.4 * Math.pow(elev, 0.75) + (isLiteOrStd ? 0.18 : 0);
 
     if (sky) {
       sky.visible = true;
@@ -2043,7 +2107,8 @@ export function updateTimeOfDayLighting(
     }
 
     if (scene) {
-      scene.environmentIntensity = 0.5 + 0.32 * Math.pow(elev, 0.65);
+      scene.environmentIntensity =
+        0.5 + 0.32 * Math.pow(elev, 0.65) + (isLiteOrStd ? 0.1 : 0);
     }
 
     sv.orbMesh.visible = true;
@@ -2063,18 +2128,22 @@ export function updateTimeOfDayLighting(
     const winR = 0.92 + skyWarmth * 0.08;
     const winG = 0.95 - skyWarmth * 0.08;
     const winB = 1.0 - skyWarmth * 0.28;
-    for (const wl of lighting.windowAreaLights) {
-      wl.intensity = winIntensity;
+    lighting.windowAreaLights.forEach((wl, idx) => {
+      wl.visible = isUltra || (isHigh && idx < 2);
+      wl.intensity = wl.visible ? winIntensity : 0;
       wl.color.setRGB(winR, winG, winB);
-    }
+    });
 
     const artBoost = Math.max(0.18, 1 - elev * 0.8);
-    for (const al of lighting.interiorAreaLights) {
-      al.light.intensity = al.baseIntensity * (0.25 + 0.75 * artBoost);
-    }
+    lighting.interiorAreaLights.forEach((al, idx) => {
+      al.light.visible = isUltra || (isHigh && (idx === 0 || idx === 3));
+      al.light.intensity = al.light.visible ? al.baseIntensity * (0.25 + 0.75 * artBoost) : 0;
+    });
+    lighting.fillLight.visible = isUltra;
     lighting.interiorPointLights.forEach((pl, idx) => {
+      pl.visible = isUltra || (isHigh && idx < 3);
       const base = idx === 0 ? 0.42 : 0.25;
-      pl.intensity = base * artBoost;
+      pl.intensity = pl.visible ? base * artBoost : 0;
     });
     lighting.downlightEmissiveMats.forEach((m) => {
       m.emissiveIntensity = 0.25 + 0.5 * artBoost;
@@ -2084,12 +2153,12 @@ export function updateTimeOfDayLighting(
     lighting.sunLight.castShadow = false;
     lighting.sunLight.intensity = 0.12;
     lighting.sunLight.color.set('#64748b');
-    lighting.hemiLight.intensity = 0.2;
+    lighting.hemiLight.intensity = 0.2 + (isLiteOrStd ? 0.14 : 0);
     if (sky) {
       sky.visible = false;
     }
     if (scene) {
-      scene.environmentIntensity = 0.3;
+      scene.environmentIntensity = 0.3 + (isLiteOrStd ? 0.1 : 0);
     }
     sv.orbMesh.visible = false;
     sv.haloSprite.visible = false;
@@ -2097,14 +2166,35 @@ export function updateTimeOfDayLighting(
     sceneBg.set('#0b1324');
 
     for (const wl of lighting.windowAreaLights) {
+      wl.visible = false;
       wl.intensity = 0;
     }
-    for (const al of lighting.interiorAreaLights) {
-      al.light.intensity = al.baseIntensity * 1.35;
-    }
-    lighting.interiorPointLights.forEach((pl, idx) => {
-      pl.intensity = idx === 0 ? 0.8 : 0.52;
+    lighting.interiorAreaLights.forEach((al, idx) => {
+      al.light.visible = isUltra || (isHigh && (idx === 0 || idx === 3));
+      al.light.intensity = al.light.visible ? al.baseIntensity * 1.35 : 0;
     });
+    if (quality === 'lite') {
+      lighting.fillLight.visible = true;
+      lighting.fillLight.intensity = 0.45;
+      lighting.interiorPointLights.forEach((pl, idx) => {
+        pl.visible = idx === 0;
+        pl.intensity = idx === 0 ? 1.1 : 0;
+      });
+    } else if (quality === 'standard') {
+      lighting.fillLight.visible = false;
+      lighting.interiorPointLights.forEach((pl, idx) => {
+        const keep = idx === 0 || idx === 1 || idx === 2 || idx === 4;
+        pl.visible = keep;
+        pl.intensity = keep ? (idx === 0 ? 0.95 : 0.62) : 0;
+      });
+    } else {
+      lighting.fillLight.visible = true;
+      lighting.fillLight.intensity = 0.3;
+      lighting.interiorPointLights.forEach((pl, idx) => {
+        pl.visible = true;
+        pl.intensity = idx === 0 ? 0.8 : 0.52;
+      });
+    }
     lighting.downlightEmissiveMats.forEach((m) => {
       m.emissiveIntensity = 1.4;
     });

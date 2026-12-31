@@ -22,6 +22,7 @@ import {
   type BuiltFlatScene,
   type EffectiveShadowScope,
   type FinishMode,
+  type GraphicsQuality,
   type ShadowScope,
   type SunSeason,
 } from '../scene/buildFlatScene';
@@ -39,7 +40,7 @@ import type { PlanId } from '../data/plans';
 import { TouchWalkControls } from './TouchWalkControls';
 
 export type ViewMode = 'orbit' | 'walk';
-export type GraphicsQuality = 'standard' | 'high' | 'ultra';
+export type { GraphicsQuality };
 
 export interface MeasurementReadout {
   id: string;
@@ -92,6 +93,7 @@ interface FlatViewport3DProps {
   onMeasurementsChange: (items: MeasurementReadout[]) => void;
   onCameraMove?: (pose: CameraPoseInfo) => void;
   onDoorToggled?: (doorName: string, isOpen: boolean) => void;
+  onFpsChange?: (fps: number) => void;
 }
 
 interface ActiveMeasureVisual {
@@ -161,6 +163,7 @@ export const FlatViewport3D = React.memo(
       onMeasurementsChange,
       onCameraMove,
       onDoorToggled,
+      onFpsChange,
     } = props;
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -193,10 +196,19 @@ export const FlatViewport3D = React.memo(
     );
     const onEffectiveShadowScopeChangeRef = useRef(onEffectiveShadowScopeChange);
     onEffectiveShadowScopeChangeRef.current = onEffectiveShadowScopeChange;
+    const onFpsChangeRef = useRef(onFpsChange);
+    onFpsChangeRef.current = onFpsChange;
     const flatCenterWorldRef = useRef(new THREE.Vector3(0, 1.2, 0));
+
+    const markShadowDirty = (renderer: THREE.WebGLRenderer) => {
+      if (renderer.shadowMap.enabled) {
+        renderer.shadowMap.needsUpdate = true;
+      }
+    };
 
     const applyShadowsAndLighting = (s: {
       scene: THREE.Scene;
+      renderer?: THREE.WebGLRenderer;
       built: BuiltFlatScene;
       sky: Sky;
     }) => {
@@ -226,8 +238,12 @@ export const FlatViewport3D = React.memo(
         sunSeasonRef.current,
         nextScope,
         s.sky,
-        s.scene
+        s.scene,
+        graphicsQualityRef.current
       );
+      if (s.renderer) {
+        markShadowDirty(s.renderer);
+      }
     };
 
     interface PostProcessStack {
@@ -377,6 +393,7 @@ export const FlatViewport3D = React.memo(
         isAdrenoD3D11: boolean;
         postProcess: PostProcessStack | null;
         built: BuiltFlatScene;
+        sky: Sky;
       },
       quality: GraphicsQuality
     ) => {
@@ -384,24 +401,48 @@ export const FlatViewport3D = React.memo(
       const w = Math.max(1, container?.clientWidth ?? 1);
       const h = Math.max(1, container?.clientHeight ?? 1);
 
-      const dprCap = s.isAdrenoD3D11
-        ? quality === 'standard'
-          ? 1.75
-          : 2.0
-        : quality === 'ultra'
+      const dprCap =
+        quality === 'ultra'
           ? 2.0
           : quality === 'high'
-            ? 1.75
-            : 1.5;
+            ? 1.5
+            : quality === 'standard'
+              ? 1.0
+              : 0.85;
       const nextDpr = Math.min(window.devicePixelRatio || 1, dprCap);
       s.renderer.setPixelRatio(nextDpr);
       s.renderer.setSize(w, h);
 
-      if (quality === 'standard') {
+      // Toggle shadow map cleanly (recompiling mesh materials only when the flag flips)
+      const enableShadows = quality !== 'lite';
+      if (s.renderer.shadowMap.enabled !== enableShadows) {
+        s.renderer.shadowMap.enabled = enableShadows;
+        s.scene.traverse((obj) => {
+          if (obj instanceof THREE.Mesh) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const m of mats) {
+              if (m) m.needsUpdate = true;
+            }
+          }
+        });
+      }
+
+      if (enableShadows) {
+        const targetMapSize = quality === 'standard' ? 1024 : 2048;
+        const sunShadow = s.built.lighting.sunLight.shadow;
+        if (sunShadow.mapSize.x !== targetMapSize || sunShadow.mapSize.y !== targetMapSize) {
+          sunShadow.mapSize.set(targetMapSize, targetMapSize);
+          sunShadow.map?.dispose();
+          sunShadow.map = null;
+        }
+      }
+
+      if (quality === 'lite' || quality === 'standard') {
         disposePostProcess(s);
         for (const mirror of s.built.planarMirrors) {
           mirror.visible = false;
         }
+        applyShadowsAndLighting(s);
         return;
       }
 
@@ -410,6 +451,11 @@ export const FlatViewport3D = React.memo(
       pp.composer.setSize(w, h);
 
       const isUltra = quality === 'ultra';
+      const gtaoScale = isUltra ? 1.0 : 0.5;
+      pp.gtaoPass.setSize(
+        Math.max(1, Math.round(w * nextDpr * gtaoScale)),
+        Math.max(1, Math.round(h * nextDpr * gtaoScale))
+      );
       pp.gtaoPass.enabled = true;
       pp.gtaoPass.blendIntensity = isUltra ? 0.72 : 0.62;
       pp.gtaoPass.updateGtaoMaterial({
@@ -433,6 +479,8 @@ export const FlatViewport3D = React.memo(
           rt.setSize(mirrorSize, mirrorSize);
         }
       }
+
+      applyShadowsAndLighting(s);
     };
 
     const onMeasurementsChangeRef = useRef(onMeasurementsChange);
@@ -654,7 +702,8 @@ export const FlatViewport3D = React.memo(
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
-      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.enabled = graphicsQualityRef.current !== 'lite';
+      renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.AgXToneMapping;
       renderer.toneMappingExposure = 1.0;
@@ -737,7 +786,7 @@ export const FlatViewport3D = React.memo(
         }
       }
       scene.add(built.root);
-      applyShadowsAndLighting({ scene, built, sky });
+      applyShadowsAndLighting({ scene, renderer, built, sky });
 
       const measureGroup = new THREE.Group();
       scene.add(measureGroup);
@@ -956,7 +1005,16 @@ export const FlatViewport3D = React.memo(
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        state.postProcess?.composer.setSize(w, h);
+        if (state.postProcess) {
+          state.postProcess.composer.setSize(w, h);
+          if (graphicsQualityRef.current === 'high') {
+            const dpr = renderer.getPixelRatio();
+            state.postProcess.gtaoPass.setSize(
+              Math.max(1, Math.round(w * dpr * 0.5)),
+              Math.max(1, Math.round(h * dpr * 0.5))
+            );
+          }
+        }
       });
       ro.observe(container);
 
@@ -964,12 +1022,31 @@ export const FlatViewport3D = React.memo(
       let rafId = 0;
       let prevTime = performance.now();
       let poseReportTimer = 0;
+      let fpsFrameCount = 0;
+      let fpsAccumMs = 0;
       const lastReportedPose = { xMm: NaN, yMm: NaN, yawDeg: NaN };
 
       const animate = (now: number) => {
         rafId = requestAnimationFrame(animate);
-        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        const rawDtMs = now - prevTime;
+        const dt = Math.min(0.05, rawDtMs / 1000);
         prevTime = now;
+
+        if (onFpsChangeRef.current) {
+          fpsFrameCount += 1;
+          fpsAccumMs += rawDtMs;
+          if (fpsAccumMs >= 500) {
+            const fps = Math.round((fpsFrameCount * 1000) / Math.max(1, fpsAccumMs));
+            fpsFrameCount = 0;
+            fpsAccumMs = 0;
+            onFpsChangeRef.current(fps);
+          }
+        } else {
+          fpsFrameCount = 0;
+          fpsAccumMs = 0;
+        }
+
+        let anySceneMoved = false;
 
         // Animate interactive doors (hinged + sliding) smoothly
         for (const d of state.built.interactiveDoors) {
@@ -977,6 +1054,7 @@ export const FlatViewport3D = React.memo(
           if (isSliding) {
             const sDiff = d.targetSlideM - d.currentSlideM;
             if (Math.abs(sDiff) > 0.001) {
+              anySceneMoved = true;
               d.currentSlideM += sDiff * Math.min(1, dt * 10);
               if (d.spec.slideAxis === 'x') {
                 d.pivotGroup.position.x = d.baseWorldPos.x + d.currentSlideM;
@@ -993,6 +1071,7 @@ export const FlatViewport3D = React.memo(
           } else {
             const diff = d.targetAngle - d.currentAngle;
             if (Math.abs(diff) > 0.002) {
+              anySceneMoved = true;
               d.currentAngle += diff * Math.min(1, dt * 10);
               d.pivotGroup.rotation.y = -d.currentAngle;
             }
@@ -1003,6 +1082,7 @@ export const FlatViewport3D = React.memo(
         for (const f of state.built.interactiveFurniture) {
           const diff = f.targetT - f.currentT;
           if (Math.abs(diff) > 0.002) {
+            anySceneMoved = true;
             f.currentT += diff * Math.min(1, dt * 10);
             for (const p of f.parts) {
               if (p.kind === 'slide' && p.slideOffsetWorld) {
@@ -1089,9 +1169,13 @@ export const FlatViewport3D = React.memo(
           }
         }
 
-        // Report live camera pose to mini-map ~15 Hz
+        if (anySceneMoved) {
+          markShadowDirty(renderer);
+        }
+
+        // Report live camera pose to mini-map ~10 Hz (only when actually moved)
         poseReportTimer += dt;
-        if (poseReportTimer > 0.065) {
+        if (poseReportTimer > 0.1) {
           poseReportTimer = 0;
           const planPos = worldToPlan(camera.position);
           const dir = new THREE.Vector3();
@@ -1099,9 +1183,9 @@ export const FlatViewport3D = React.memo(
           const yawDeg = (Math.atan2(dir.x, -dir.z) * 180) / Math.PI;
           if (
             !Number.isFinite(lastReportedPose.xMm) ||
-            Math.abs(planPos.xMm - lastReportedPose.xMm) >= 1 ||
-            Math.abs(planPos.yMm - lastReportedPose.yMm) >= 1 ||
-            Math.abs(yawDeg - lastReportedPose.yawDeg) >= 0.3
+            Math.abs(planPos.xMm - lastReportedPose.xMm) > 2 ||
+            Math.abs(planPos.yMm - lastReportedPose.yMm) > 2 ||
+            Math.abs(yawDeg - lastReportedPose.yawDeg) > 0.3
           ) {
             lastReportedPose.xMm = planPos.xMm;
             lastReportedPose.yMm = planPos.yMm;
@@ -1115,7 +1199,11 @@ export const FlatViewport3D = React.memo(
         }
 
         sky.position.copy(camera.position);
-        if (graphicsQualityRef.current === 'standard' || !state.postProcess) {
+        if (
+          graphicsQualityRef.current === 'lite' ||
+          graphicsQualityRef.current === 'standard' ||
+          !state.postProcess
+        ) {
           renderer.setRenderTarget(null);
           renderer.render(scene, camera);
         } else {
@@ -1247,6 +1335,7 @@ export const FlatViewport3D = React.memo(
       s.built.exteriorGroup.visible = showExterior;
       s.built.exteriorUpperSwGroup.visible = showExterior && showCeiling;
       s.built.fallbackGround.visible = !showExterior;
+      markShadowDirty(s.renderer);
     }, [showCeiling, showExterior]);
 
     // Sync 3D dimensions
@@ -1261,6 +1350,7 @@ export const FlatViewport3D = React.memo(
       const s = sceneRef.current;
       if (!s) return;
       s.built.furnitureGroup.visible = showFurniture;
+      markShadowDirty(s.renderer);
     }, [showFurniture]);
 
     // Sync finish mode (Modern Oak vs HOS Bare Handover) & structural wall highlighting
@@ -1280,6 +1370,7 @@ export const FlatViewport3D = React.memo(
           wm.mesh.material = isBare ? fs.wallBareMat : wm.normalMat;
         }
       }
+      markShadowDirty(s.renderer);
     }, [finishMode, showStructuralColors]);
 
     // Sync Hong Kong sunlight, season, building obstruction casters & shadow scope
