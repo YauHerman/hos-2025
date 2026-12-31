@@ -24,6 +24,197 @@ function finalizeTexture(
   return tex;
 }
 
+/**
+ * Rescales a BoxGeometry's UV attribute on all 6 faces so 1 UV unit = 1 meter.
+ * Eliminates texture stretching across floors, walls, and varied furniture dimensions.
+ */
+export function applyMeterBoxUVs(
+  geom: THREE.BoxGeometry,
+  w: number,
+  h: number,
+  d: number
+): THREE.BoxGeometry {
+  const uv = geom.getAttribute('uv');
+  if (!uv) return geom;
+  const scales: Array<[number, number]> = [
+    [d, h], // +X
+    [d, h], // -X
+    [w, d], // +Y
+    [w, d], // -Y
+    [w, h], // +Z
+    [w, h], // -Z
+  ];
+  for (let face = 0; face < 6; face++) {
+    const [su, sv] = scales[face];
+    const base = face * 4;
+    for (let i = 0; i < 4; i++) {
+      uv.setXY(base + i, uv.getX(base + i) * su, uv.getY(base + i) * sv);
+    }
+  }
+  uv.needsUpdate = true;
+  return geom;
+}
+
+export type PbrSlot =
+  | 'oak_floor'
+  | 'honey_oak'
+  | 'walnut_wood'
+  | 'plaster_wall'
+  | 'sofa_fabric'
+  | 'linen_cloth'
+  | 'marble_tile'
+  | 'ceramic_tile';
+
+const PBR_TILE_SIZE_M: Record<PbrSlot, number> = {
+  oak_floor: 1.6,
+  honey_oak: 0.9,
+  walnut_wood: 0.9,
+  plaster_wall: 1.8,
+  sofa_fabric: 0.35,
+  linen_cloth: 0.4,
+  marble_tile: 1.2,
+  ceramic_tile: 0.9,
+};
+
+type PbrMapKind = 'albedo' | 'normal' | 'roughness';
+
+const pbrLoader = new THREE.TextureLoader();
+const pbrTextureCache = new Map<string, THREE.Texture>();
+const pbrPendingCallbacks = new Map<string, Array<(tex: THREE.Texture) => void>>();
+
+function configurePbrTexture(
+  tex: THREE.Texture,
+  slot: PbrSlot,
+  kind: PbrMapKind
+): THREE.Texture {
+  const inv = 1 / PBR_TILE_SIZE_M[slot];
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(inv, inv);
+  tex.anisotropy = 8;
+  tex.colorSpace = kind === 'albedo' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function loadSharedPbrTexture(
+  slot: PbrSlot,
+  kind: PbrMapKind,
+  onReady: (tex: THREE.Texture) => void
+): void {
+  const key = `${slot}/${kind}`;
+  const cached = pbrTextureCache.get(key);
+  if (cached) {
+    const img = cached.image as HTMLImageElement | undefined;
+    if (img && img.complete && img.naturalWidth > 0) {
+      onReady(cached);
+      return;
+    }
+  }
+
+  const pending = pbrPendingCallbacks.get(key);
+  if (pending) {
+    pending.push(onReady);
+    return;
+  }
+
+  pbrPendingCallbacks.set(key, [onReady]);
+  const baseUrl = import.meta.env.BASE_URL ?? './';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const url = `${normalizedBase}textures/${slot}/${kind}.webp`;
+
+  pbrLoader.load(
+    url,
+    (loaded) => {
+      configurePbrTexture(loaded, slot, kind);
+      pbrTextureCache.set(key, loaded);
+      const callbacks = pbrPendingCallbacks.get(key) ?? [];
+      pbrPendingCallbacks.delete(key);
+      for (const cb of callbacks) cb(loaded);
+    },
+    undefined,
+    () => {
+      // Keep procedural canvas / solid color fallback cleanly on load failure.
+      pbrPendingCallbacks.delete(key);
+    }
+  );
+}
+
+export interface ApplyPbrMapsOptions {
+  albedo?: boolean;
+  normal?: boolean;
+  roughness?: boolean;
+  normalScale?: number;
+  roughnessValue?: number;
+  colorOnLoad?: string;
+  envMapIntensity?: number;
+  isDisposed?: () => boolean;
+}
+
+/**
+ * Progressively binds cached WebP PBR maps (albedo / normal / roughness) onto a
+ * MeshStandardMaterial or MeshPhysicalMaterial. Maps are only assigned after
+ * image decoding completes to avoid black flashes or incomplete GLTFExporter textures.
+ */
+export function applyPbrMaps(
+  mat: THREE.MeshStandardMaterial,
+  slot: PbrSlot,
+  opts: ApplyPbrMapsOptions = {}
+): void {
+  const {
+    albedo = true,
+    normal = true,
+    roughness = true,
+    normalScale = 0.35,
+    roughnessValue,
+    colorOnLoad,
+    envMapIntensity,
+    isDisposed,
+  } = opts;
+
+  if (envMapIntensity !== undefined) {
+    mat.envMapIntensity = envMapIntensity;
+  }
+
+  const applyCommonOnLoad = () => {
+    if (envMapIntensity !== undefined) {
+      mat.envMapIntensity = envMapIntensity;
+    }
+    mat.needsUpdate = true;
+  };
+
+  if (albedo) {
+    loadSharedPbrTexture(slot, 'albedo', (tex) => {
+      if (isDisposed?.()) return;
+      mat.map = tex;
+      if (colorOnLoad !== undefined) {
+        mat.color.set(colorOnLoad);
+      }
+      applyCommonOnLoad();
+    });
+  }
+
+  if (normal) {
+    loadSharedPbrTexture(slot, 'normal', (tex) => {
+      if (isDisposed?.()) return;
+      mat.normalMap = tex;
+      mat.normalScale.set(normalScale, normalScale);
+      applyCommonOnLoad();
+    });
+  }
+
+  if (roughness) {
+    loadSharedPbrTexture(slot, 'roughness', (tex) => {
+      if (isDisposed?.()) return;
+      mat.roughnessMap = tex;
+      if (roughnessValue !== undefined) {
+        mat.roughness = roughnessValue;
+      }
+      applyCommonOnLoad();
+    });
+  }
+}
+
 /** Light warm natural oak / pale sandy beige straight planks (Modern Wood Style) */
 export function createOakFloorTexture(): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
@@ -61,11 +252,14 @@ export function createOakFloorTexture(): THREE.CanvasTexture {
     }
   }
 
-  return finalizeTexture(canvas, 3.2, 2.8, true);
+  return finalizeTexture(canvas, 1 / 1.6, 1 / 1.6, true);
 }
 
 /** Large-format satin white ceramic wall tiles with subtle warm-grey marble veining */
-export function createMarbleTileTexture(repeatX = 2.6, repeatY = 2.2): THREE.CanvasTexture {
+export function createMarbleTileTexture(
+  repeatX = 1 / 1.2,
+  repeatY = 1 / 1.2
+): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
   ctx.fillStyle = '#f0efea';
   ctx.fillRect(0, 0, 512, 512);
@@ -121,7 +315,7 @@ export function createTileTexture(
   baseHex: string,
   groutHex: string,
   gridCount = 4,
-  repeat = 3
+  repeat = 1 / 1.2
 ): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
   ctx.fillStyle = baseHex;
@@ -168,7 +362,7 @@ export function createConcreteScreedTexture(): THREE.CanvasTexture {
     ctx.fillRect(x, y, 3, 3);
   }
 
-  return finalizeTexture(canvas, 4, 4, true);
+  return finalizeTexture(canvas, 1 / 1.5, 1 / 1.5, true);
 }
 
 /** Fine warm off-white / soft cream matte wall plaster grain */
@@ -182,7 +376,7 @@ export function createWallPlasterTexture(): THREE.CanvasTexture {
     ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.015)' : 'rgba(255,255,255,0.025)';
     ctx.fillRect(x, y, 2, 2);
   }
-  return finalizeTexture(canvas, 2, 2, true);
+  return finalizeTexture(canvas, 1 / 1.8, 1 / 1.8, true);
 }
 
 function drawTravertineGrain(
@@ -231,7 +425,10 @@ function drawTravertineGrain(
 }
 
 /** Large-format 600×1200 mm vertical matte warm sand-beige travertine wall slabs (Japandi Spa) */
-export function createTravertineWallTexture(repeatX = 1.3, repeatY = 1.05): THREE.CanvasTexture {
+export function createTravertineWallTexture(
+  repeatX = 1 / 1.2,
+  repeatY = 1 / 1.2
+): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
   const tones = ['#dfd3c0', '#d7cab5'];
   const colW = 256;
@@ -263,7 +460,10 @@ export function createTravertineWallTexture(repeatX = 1.3, repeatY = 1.05): THRE
 }
 
 /** Slip-resistant 600×600 mm matte warm travertine porcelain floor tiles (Japandi Spa) */
-export function createTravertineFloorTexture(repeatX = 1.3, repeatY = 1.8): THREE.CanvasTexture {
+export function createTravertineFloorTexture(
+  repeatX = 1 / 1.2,
+  repeatY = 1 / 1.2
+): THREE.CanvasTexture {
   const [canvas, ctx] = createCanvas(512, 512);
   const tones = ['#d6c8b2', '#cfc1aa', '#ddd1bd', '#d4c5ae'];
   const step = 256;
@@ -309,5 +509,5 @@ export function createTravertineSlabTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#e3d8c4';
   ctx.fillRect(0, 0, 512, 512);
   drawTravertineGrain(ctx, 0, 0, 512, 512, 23);
-  return finalizeTexture(canvas, 1, 1, true);
+  return finalizeTexture(canvas, 1 / 1.0, 1 / 1.0, true);
 }

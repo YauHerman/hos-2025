@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import type { Sky } from 'three/examples/jsm/objects/Sky.js';
 import {
   EXTERIOR_FEATURES,
   FIXTURES,
@@ -10,6 +12,8 @@ import { getPlanConfig, type PlanId } from '../data/plans';
 import { buildNobleFurniture } from './buildFurniture';
 import { buildWuiHeiSiteContext } from './buildSiteContext';
 import {
+  applyMeterBoxUVs,
+  applyPbrMaps,
   createConcreteScreedTexture,
   createMarbleTileTexture,
   createOakFloorTexture,
@@ -18,6 +22,8 @@ import {
   createTravertineWallTexture,
   createWallPlasterTexture,
 } from './textures';
+
+let rectAreaLightInitialized = false;
 
 export type FinishMode = 'oak' | 'bare';
 export type SunSeason = 'summer' | 'equinox' | 'winter';
@@ -172,6 +178,8 @@ export interface BuiltFlatScene {
     fillLight: THREE.PointLight;
     downlightEmissiveMats: THREE.MeshStandardMaterial[];
     interiorPointLights: THREE.PointLight[];
+    windowAreaLights: THREE.RectAreaLight[];
+    interiorAreaLights: Array<{ light: THREE.RectAreaLight; baseIntensity: number }>;
     skyBgColor: THREE.Color;
     sunVisual: {
       group: THREE.Group;
@@ -220,7 +228,7 @@ function makeBoxFromMm(
   const w = Math.abs(x2 - x1) / 1000;
   const d = Math.abs(y2 - y1) / 1000;
   const h = Math.abs(zTop - zBottom) / 1000;
-  const geom = new THREE.BoxGeometry(w, h, d);
+  const geom = applyMeterBoxUVs(new THREE.BoxGeometry(w, h, d), w, h, d);
   const mesh = new THREE.Mesh(geom, material);
   const pos = planToWorld((x1 + x2) / 2, (y1 + y2) / 2, (zBottom + zTop) / 2);
   mesh.position.copy(pos);
@@ -295,6 +303,10 @@ function buildSeasonSunArcPositions(season: SunSeason, radiusM = SUN_VISUAL_RADI
 }
 
 export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
+  if (!rectAreaLightInitialized) {
+    RectAreaLightUniformsLib.init();
+    rectAreaLightInitialized = true;
+  }
   const plan = getPlanConfig(planId);
   const isPlanC = planId === 'planC';
   const root = new THREE.Group();
@@ -306,15 +318,17 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const furnitureGroup = new THREE.Group();
   furnitureGroup.name = 'FurnitureGroup';
   const disposables: Array<{ dispose: () => void }> = [];
+  let sceneDisposed = false;
+  const isDisposed = () => sceneDisposed;
 
   // Textures & Materials (HouseKing HK Modern Wood Style / 現代木系風格)
   const oakTex = createOakFloorTexture();
   const bathTileTex = isPlanC
-    ? createTravertineFloorTexture(1.3, 1.8)
-    : createTileTexture('#d7cebc', '#beb4a1', 4, 2.2);
-  const bathWallTravTex = isPlanC ? createTravertineWallTexture(1.3, 1.05) : null;
-  const kitTileTex = createTileTexture('#c2b59f', '#a89b86', 4, 2.4);
-  const kitWallMarbleTex = createMarbleTileTexture(2.6, 2.2);
+    ? createTravertineFloorTexture(1 / 1.2, 1 / 1.2)
+    : createTileTexture('#d7cebc', '#beb4a1', 4, 1 / 1.2);
+  const bathWallTravTex = isPlanC ? createTravertineWallTexture(1 / 1.2, 1 / 1.2) : null;
+  const kitTileTex = createTileTexture('#c2b59f', '#a89b86', 4, 1 / 1.2);
+  const kitWallMarbleTex = createMarbleTileTexture(1 / 1.2, 1 / 1.2);
   const concreteTex = createConcreteScreedTexture();
   const plasterTex = createWallPlasterTexture();
   disposables.push(oakTex, bathTileTex, kitTileTex, kitWallMarbleTex, concreteTex, plasterTex);
@@ -325,51 +339,116 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     map: oakTex,
     roughness: 0.62,
     metalness: 0.02,
+    envMapIntensity: 0.75,
+  });
+  applyPbrMaps(livingOakMat, 'oak_floor', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.42,
+    roughnessValue: 0.95,
+    envMapIntensity: 0.75,
+    isDisposed,
   });
   const livingBareMat = new THREE.MeshStandardMaterial({
     name: 'mat_bare_screed',
     map: concreteTex,
     roughness: 0.92,
     metalness: 0.02,
+    envMapIntensity: 0.45,
   });
   const bathTileMat = new THREE.MeshStandardMaterial({
     name: isPlanC ? 'mat_bath_travertine_floor' : 'mat_bath_tile',
     map: bathTileTex,
     roughness: isPlanC ? 0.62 : 0.56,
     metalness: isPlanC ? 0.02 : 0.03,
+    envMapIntensity: 0.7,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   });
+  if (isPlanC) {
+    applyPbrMaps(bathTileMat, 'marble_tile', {
+      albedo: false,
+      normal: true,
+      roughness: true,
+      normalScale: 0.22,
+      roughnessValue: 0.92,
+      envMapIntensity: 0.7,
+      isDisposed,
+    });
+  } else {
+    applyPbrMaps(bathTileMat, 'ceramic_tile', {
+      albedo: true,
+      normal: true,
+      roughness: true,
+      normalScale: 0.3,
+      roughnessValue: 0.95,
+      envMapIntensity: 0.7,
+      isDisposed,
+    });
+  }
   const bathWallTileMat = bathWallTravTex
     ? new THREE.MeshStandardMaterial({
         name: 'mat_bath_travertine_wall',
         map: bathWallTravTex,
         roughness: 0.58,
         metalness: 0.02,
+        envMapIntensity: 0.7,
         polygonOffset: true,
         polygonOffsetFactor: -1,
         polygonOffsetUnits: -1,
       })
     : bathTileMat;
-  if (bathWallTileMat !== bathTileMat) disposables.push(bathWallTileMat);
+  if (bathWallTileMat !== bathTileMat) {
+    applyPbrMaps(bathWallTileMat, 'marble_tile', {
+      albedo: false,
+      normal: true,
+      roughness: true,
+      normalScale: 0.22,
+      roughnessValue: 0.85,
+      envMapIntensity: 0.7,
+      isDisposed,
+    });
+    disposables.push(bathWallTileMat);
+  }
   const kitTileMat = new THREE.MeshStandardMaterial({
     name: 'mat_kit_tile',
     map: kitTileTex,
     roughness: 0.58,
     metalness: 0.03,
+    envMapIntensity: 0.7,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
+  });
+  applyPbrMaps(kitTileMat, 'ceramic_tile', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.3,
+    roughnessValue: 0.95,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const kitWallMarbleMat = new THREE.MeshStandardMaterial({
     name: 'mat_kit_wall_marble',
     map: kitWallMarbleTex,
     roughness: 0.32,
     metalness: 0.04,
+    envMapIntensity: 0.85,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
+  });
+  applyPbrMaps(kitWallMarbleMat, 'marble_tile', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.24,
+    roughnessValue: 0.72,
+    envMapIntensity: 0.85,
+    isDisposed,
   });
   const wallNormalMat = new THREE.MeshStandardMaterial({
     name: 'mat_wall_plaster',
@@ -377,6 +456,16 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     color: '#f3efe6',
     roughness: 0.9,
     metalness: 0.01,
+    envMapIntensity: 0.5,
+  });
+  applyPbrMaps(wallNormalMat, 'plaster_wall', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.22,
+    roughnessValue: 1.0,
+    envMapIntensity: 0.5,
+    isDisposed,
   });
   const wallBareMat = new THREE.MeshStandardMaterial({
     name: 'mat_wall_bare',
@@ -384,12 +473,23 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     color: '#cbd5e1',
     roughness: 0.95,
     metalness: 0.02,
+    envMapIntensity: 0.45,
   });
   const woodPartitionMat = new THREE.MeshStandardMaterial({
     name: 'mat_honey_oak',
     color: '#c49268',
     roughness: 0.58,
     metalness: 0.03,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(woodPartitionMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const wallStructHighlightMat = new THREE.MeshStandardMaterial({
     color: '#ef4444',
@@ -430,20 +530,23 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   const aluminumFrameMat = new THREE.MeshStandardMaterial({
     name: 'mat_aluminum_frame',
     color: '#d8dce0',
-    roughness: 0.35,
-    metalness: 0.45,
+    roughness: 0.28,
+    metalness: 0.72,
+    envMapIntensity: 1.05,
   });
   const windowGrilleMat = new THREE.MeshStandardMaterial({
     name: 'mat_window_grille',
     color: '#cfd5dc',
-    roughness: 0.38,
-    metalness: 0.42,
+    roughness: 0.3,
+    metalness: 0.76,
+    envMapIntensity: 1.05,
   });
   const windowHardwareMat = new THREE.MeshStandardMaterial({
     name: 'mat_window_hardware',
     color: '#8c939b',
-    roughness: 0.32,
-    metalness: 0.65,
+    roughness: 0.28,
+    metalness: 0.82,
+    envMapIntensity: 1.05,
   });
   disposables.push(windowGrilleMat, windowHardwareMat);
   const clearGlassMat = new THREE.MeshPhysicalMaterial({
@@ -451,9 +554,13 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     color: '#eef6fc',
     transparent: true,
     opacity: 0.28,
-    roughness: 0.08,
-    metalness: 0.1,
-    reflectivity: 0.9,
+    roughness: 0.06,
+    metalness: 0.08,
+    ior: 1.5,
+    reflectivity: 0.92,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.35,
     side: THREE.DoubleSide,
   });
   const frostedGlassMat = new THREE.MeshPhysicalMaterial({
@@ -461,8 +568,10 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     color: '#e8e4dc',
     transparent: true,
     opacity: 0.72,
-    roughness: 0.65,
+    roughness: 0.62,
     metalness: 0.04,
+    ior: 1.48,
+    envMapIntensity: 0.9,
     side: THREE.DoubleSide,
   });
   const doorWoodMat = new THREE.MeshStandardMaterial({
@@ -470,98 +579,179 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     color: '#f1efea',
     roughness: 0.52,
     metalness: 0.02,
+    envMapIntensity: 0.6,
   });
   const entranceDoorMat = new THREE.MeshStandardMaterial({
     name: 'mat_entrance_door',
     color: '#74787c',
     roughness: 0.55,
     metalness: 0.08,
+    envMapIntensity: 0.65,
   });
   const darkMetalFrameMat = new THREE.MeshStandardMaterial({
     name: 'mat_dark_metal',
     color: '#1c1c1c',
-    roughness: 0.38,
-    metalness: 0.6,
+    roughness: 0.32,
+    metalness: 0.68,
+    envMapIntensity: 1.0,
   });
   const beigeDoorFrameMat = new THREE.MeshStandardMaterial({
     name: 'mat_honey_oak_frame',
     color: '#ba885e',
     roughness: 0.48,
     metalness: 0.08,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(beigeDoorFrameMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const chromeMat = new THREE.MeshStandardMaterial({
     name: 'mat_chrome',
-    color: '#c2c6c9',
-    roughness: 0.24,
-    metalness: 0.85,
+    color: '#d4d8dc',
+    roughness: 0.16,
+    metalness: 0.92,
+    envMapIntensity: 1.25,
   });
   const porcelainMat = new THREE.MeshStandardMaterial({
     name: 'mat_porcelain',
     color: '#f8f8f6',
     roughness: 0.22,
     metalness: 0.04,
+    envMapIntensity: 0.85,
   });
   const cabinetMat = new THREE.MeshStandardMaterial({
     name: 'mat_walnut_wood',
     color: '#694931',
     roughness: 0.56,
     metalness: 0.04,
+    envMapIntensity: 0.75,
+  });
+  applyPbrMaps(cabinetMat, 'walnut_wood', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.88,
+    colorOnLoad: '#926d52',
+    envMapIntensity: 0.75,
+    isDisposed,
   });
   const countertopMat = new THREE.MeshStandardMaterial({
     name: 'mat_countertop_quartz',
     color: '#f7f6f2',
-    roughness: 0.3,
+    roughness: 0.28,
     metalness: 0.05,
+    envMapIntensity: 0.85,
   });
   const espressoCapMat = new THREE.MeshStandardMaterial({
     name: 'mat_espresso_wood',
     color: '#5a3e2a',
     roughness: 0.42,
     metalness: 0.05,
+    envMapIntensity: 0.75,
+  });
+  applyPbrMaps(espressoCapMat, 'walnut_wood', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.88,
+    colorOnLoad: '#7d5a40',
+    envMapIntensity: 0.75,
+    isDisposed,
   });
   const warmOakTrimMat = new THREE.MeshStandardMaterial({
     name: 'mat_honey_oak_trim',
     color: '#ad7d54',
     roughness: 0.52,
     metalness: 0.03,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(warmOakTrimMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const tripleDoorWoodMat = new THREE.MeshStandardMaterial({
     name: 'mat_honey_oak_door',
     color: '#ba8556',
     roughness: 0.48,
     metalness: 0.03,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(tripleDoorWoodMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const tripleTrackMat = new THREE.MeshStandardMaterial({
     name: 'mat_matte_black',
     color: '#1a1a1a',
-    roughness: 0.36,
-    metalness: 0.6,
+    roughness: 0.32,
+    metalness: 0.68,
+    envMapIntensity: 1.0,
   });
   const tripleKickOakMat = new THREE.MeshStandardMaterial({
     name: 'mat_honey_oak_kick',
     color: '#b57e4f',
     roughness: 0.5,
     metalness: 0.03,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(tripleKickOakMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   // Plan C Style 1 — Japandi Travertine & Warm Oak Spa materials
-  // Tuned for clean appearance in WebGL without envMap; Blender Cycles overrides to full physical metalness
+  // Now backed by PMREMGenerator RoomEnvironment IBL for realistic brushed champagne-gold sheen
   const champagneGoldMat = new THREE.MeshStandardMaterial({
     name: 'mat_champagne_gold',
-    color: '#d4b882',
-    roughness: 0.34,
-    metalness: 0.32,
+    color: '#dfc28a',
+    roughness: 0.26,
+    metalness: 0.82,
+    envMapIntensity: 1.2,
   });
   const bathOakDoorMat = new THREE.MeshStandardMaterial({
     name: 'mat_bath_warm_oak',
     color: '#caa074',
     roughness: 0.5,
     metalness: 0.02,
+    envMapIntensity: 0.7,
+  });
+  applyPbrMaps(bathOakDoorMat, 'honey_oak', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.35,
+    roughnessValue: 0.92,
+    envMapIntensity: 0.7,
+    isDisposed,
   });
   const bathWindowFrameMat = new THREE.MeshStandardMaterial({
     name: 'mat_bath_window_champagne',
     color: '#c7baa5',
-    roughness: 0.38,
-    metalness: 0.22,
+    roughness: 0.3,
+    metalness: 0.62,
+    envMapIntensity: 1.05,
   });
 
   disposables.push(
@@ -1350,8 +1540,29 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
   root.add(makeBoxFromMm(227, 4085, 232, 6148, 2, 2400, kitWallMarbleMat, false, true));
 
   // 8. CEILING SLAB & HOUSEKING HK LIGHTING SUITE (soft off-white ceiling, track light, 3 amber pendants, round BR lamps)
-  const ceilMat = new THREE.MeshStandardMaterial({ name: 'mat_ceiling_plaster', color: '#f6f4ee', roughness: 0.92, side: THREE.DoubleSide });
-  const matteBlackTrackMat = new THREE.MeshStandardMaterial({ name: 'mat_matte_black', color: '#1e1e1e', roughness: 0.42, metalness: 0.5 });
+  const ceilMat = new THREE.MeshStandardMaterial({
+    name: 'mat_ceiling_plaster',
+    color: '#f6f4ee',
+    roughness: 0.92,
+    envMapIntensity: 0.5,
+    side: THREE.DoubleSide,
+  });
+  applyPbrMaps(ceilMat, 'plaster_wall', {
+    albedo: true,
+    normal: true,
+    roughness: true,
+    normalScale: 0.18,
+    roughnessValue: 1.0,
+    envMapIntensity: 0.5,
+    isDisposed,
+  });
+  const matteBlackTrackMat = new THREE.MeshStandardMaterial({
+    name: 'mat_matte_black',
+    color: '#1e1e1e',
+    roughness: 0.32,
+    metalness: 0.68,
+    envMapIntensity: 1.0,
+  });
   const espressoBarMat = new THREE.MeshStandardMaterial({ name: 'mat_espresso_wood', color: '#3a2b22', roughness: 0.48, metalness: 0.35 });
   const amberPendantGlassMat = new THREE.MeshStandardMaterial({
     name: 'mat_pendant_amber',
@@ -1535,12 +1746,80 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 
   // 10. NOBLE DESIGN VIDEO FURNITURE LAYER
   const interactiveFurniture: InteractiveFurnitureHandle[] = [];
-  furnitureGroup.add(buildNobleFurniture(disposables, planId, interactiveFurniture));
+  furnitureGroup.add(buildNobleFurniture(disposables, planId, interactiveFurniture, isDisposed));
   root.add(furnitureGroup);
 
-  // 11. DIRECTIONAL SUNLIGHT (True ESE Hong Kong Sun) & AMBIENT LIGHTING
-  const hemiLight = new THREE.HemisphereLight('#dbeafe', '#475569', 0.68);
+  // 11. DIRECTIONAL SUNLIGHT (True ESE Hong Kong Sun), RECT AREA LIGHTS & AMBIENT LIGHTING
+  const hemiLight = new THREE.HemisphereLight('#dbeafe', '#475569', 0.58);
   root.add(hemiLight);
+
+  const addAreaLight = (
+    color: THREE.ColorRepresentation,
+    intensity: number,
+    widthM: number,
+    heightM: number,
+    posMm: [number, number, number],
+    lookAtMm: [number, number, number]
+  ): THREE.RectAreaLight => {
+    const light = new THREE.RectAreaLight(color, intensity, widthM, heightM);
+    light.position.copy(planToWorld(posMm[0], posMm[1], posMm[2]));
+    light.lookAt(planToWorld(lookAtMm[0], lookAtMm[1], lookAtMm[2]));
+    root.add(light);
+    return light;
+  };
+
+  // Daylight Window Sky-Bounce Portals (facing inward from window glass)
+  const windowAreaLights: THREE.RectAreaLight[] = [
+    addAreaLight('#e8f1ff', 1.15, 1.42, 1.4, [6430, 1880, 1625], [4500, 1880, 1450]), // BR3 East Main
+    addAreaLight('#e8f1ff', 1.05, 0.94, 1.4, [6430, 3350, 1625], [4800, 3350, 1450]), // BR2 East Main
+    addAreaLight('#e8f1ff', 0.95, 0.45, 1.35, [4615, 4745, 1650], [4615, 3400, 1450]), // BR1 South Lightwell
+    addAreaLight('#e8f1ff', 1.0, 0.78, 1.3, [1875, 5715, 1675], [800, 5715, 1450]), // Kitchen East
+  ];
+
+  // Warm 3000K Linear Interior Area Lights (track, coves, display, bathroom mirror, kitchen task)
+  const isPlanB = planId === 'planB';
+  const interiorAreaLights: Array<{ light: THREE.RectAreaLight; baseIntensity: number }> = [
+    {
+      light: addAreaLight('#ffebd2', 2.2, 1.7, 0.08, [3350, 1742, 2495], [3350, 1742, 0]),
+      baseIntensity: 2.2,
+    },
+    isPlanB
+      ? {
+          light: addAreaLight('#ffe3be', 1.6, 1.6, 0.08, [3105, 2600, 1990], [3105, 1900, 800]),
+          baseIntensity: 1.6,
+        }
+      : {
+          light: addAreaLight('#ffe3be', 1.6, 1.5, 0.08, [3195, 2600, 2505], [3195, 2100, 600]),
+          baseIntensity: 1.6,
+        },
+    isPlanB
+      ? {
+          light: addAreaLight('#ffe3be', 1.4, 0.1, 1.7, [390, 1350, 1450], [900, 1350, 800]),
+          baseIntensity: 1.4,
+        }
+      : {
+          light: addAreaLight('#ffe3be', 1.4, 0.1, 0.95, [420, 780, 1595], [700, 780, 900]),
+          baseIntensity: 1.4,
+        },
+    isPlanB
+      ? {
+          light: addAreaLight('#ffe7c8', 1.8, 0.55, 0.74, [3300, 3460, 1550], [2400, 3460, 1450]),
+          baseIntensity: 1.8,
+        }
+      : {
+          light: addAreaLight('#ffe7c8', 1.8, 0.6, 0.74, [3145, 2930, 1600], [3145, 4200, 1500]),
+          baseIntensity: 1.8,
+        },
+    isPlanB
+      ? {
+          light: addAreaLight('#fff4e4', 1.6, 0.12, 1.15, [420, 4950, 1620], [600, 4950, 850]),
+          baseIntensity: 1.6,
+        }
+      : {
+          light: addAreaLight('#fff4e4', 1.6, 0.12, 1.35, [450, 5050, 1600], [550, 5050, 850]),
+          baseIntensity: 1.6,
+        },
+  ];
 
   const sunLight = new THREE.DirectionalLight('#fff7ed', 2.2);
   sunLight.position.set(180, 120, 40);
@@ -1635,6 +1914,8 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
       fillLight,
       downlightEmissiveMats,
       interiorPointLights,
+      windowAreaLights,
+      interiorAreaLights,
       skyBgColor: new THREE.Color('#0f172a'),
       sunVisual: {
         group: sunVisualGroup,
@@ -1650,6 +1931,7 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
     planToWorld,
     worldToPlan,
     dispose: () => {
+      sceneDisposed = true;
       root.traverse((obj) => {
         if (obj instanceof THREE.Mesh || obj instanceof THREE.Line) {
           obj.geometry.dispose();
@@ -1661,8 +1943,9 @@ export function buildFlatScene(planId: PlanId = 'planC'): BuiltFlatScene {
 }
 
 /**
- * Updates Hong Kong astronomical sun position, dual-scope shadow frustum (Flat 15 precision vs
- * full estate ground shadows), color temperature, and interior artificial lights.
+ * Updates Hong Kong astronomical sun position, physical sky dome, IBL intensity,
+ * dual-scope shadow frustum (Flat 15 precision vs full estate ground shadows),
+ * color temperature, window sky portals, and interior artificial lights.
  */
 export function updateTimeOfDayLighting(
   lighting: BuiltFlatScene['lighting'],
@@ -1670,7 +1953,9 @@ export function updateTimeOfDayLighting(
   sceneBg: THREE.Color,
   sceneFog?: THREE.Fog | null,
   season: SunSeason = 'equinox',
-  effectiveScope: EffectiveShadowScope = 'flat'
+  effectiveScope: EffectiveShadowScope = 'flat',
+  sky?: Sky | null,
+  scene?: THREE.Scene | null
 ): SolarPositionInfo {
   const h = Math.max(5.5, Math.min(22, hour));
   const solar = computeHongKongSun(h, season);
@@ -1732,8 +2017,23 @@ export function updateTimeOfDayLighting(
 
     // Warm golden light near sunrise/sunset, crisp daylight at higher solar altitude
     const warmth = Math.max(0, 1 - solar.altitudeDeg / 35);
+    const skyWarmth = Math.max(0, 1 - solar.altitudeDeg / 30);
     lighting.sunLight.color.setRGB(1.0, 0.96 - warmth * 0.18, 0.92 - warmth * 0.34);
-    lighting.hemiLight.intensity = 0.45 + 0.48 * Math.pow(elev, 0.75);
+    lighting.hemiLight.intensity = 0.38 + 0.4 * Math.pow(elev, 0.75);
+
+    if (sky) {
+      sky.visible = true;
+      const u = sky.material.uniforms;
+      u.sunPosition.value.copy(solar.dirToSun);
+      u.turbidity.value = 3.2 + skyWarmth * 5.2;
+      u.rayleigh.value = 1.35 + skyWarmth * 1.35;
+      u.mieCoefficient.value = 0.004 + skyWarmth * 0.005;
+      u.mieDirectionalG.value = 0.8 + skyWarmth * 0.08;
+    }
+
+    if (scene) {
+      scene.environmentIntensity = 0.5 + 0.32 * Math.pow(elev, 0.65);
+    }
 
     sv.orbMesh.visible = true;
     sv.haloSprite.visible = true;
@@ -1743,11 +2043,26 @@ export function updateTimeOfDayLighting(
     sv.haloMat.color.setRGB(1.0, 0.88 - warmth * 0.24, 0.56 - warmth * 0.34);
     sv.arcMat.opacity = 0.42;
 
-    sceneBg.setHSL(0.57, 0.44, 0.22 + 0.5 * Math.pow(elev, 0.65));
+    // Blend physical horizon haze between crisp pale blue midday and warm golden-peach low sun
+    const middayHorizon = new THREE.Color('#c7ddf0');
+    const goldenHorizon = new THREE.Color('#e8b896');
+    sceneBg.copy(middayHorizon).lerp(goldenHorizon, skyWarmth * 0.82);
+
+    const winIntensity = 0.35 + 1.15 * Math.pow(elev, 0.7);
+    const winR = 0.92 + skyWarmth * 0.08;
+    const winG = 0.95 - skyWarmth * 0.08;
+    const winB = 1.0 - skyWarmth * 0.28;
+    for (const wl of lighting.windowAreaLights) {
+      wl.intensity = winIntensity;
+      wl.color.setRGB(winR, winG, winB);
+    }
 
     const artBoost = Math.max(0.18, 1 - elev * 0.8);
+    for (const al of lighting.interiorAreaLights) {
+      al.light.intensity = al.baseIntensity * (0.25 + 0.75 * artBoost);
+    }
     lighting.interiorPointLights.forEach((pl, idx) => {
-      const base = idx === 0 ? 0.6 : 0.35;
+      const base = idx === 0 ? 0.42 : 0.25;
       pl.intensity = base * artBoost;
     });
     lighting.downlightEmissiveMats.forEach((m) => {
@@ -1758,14 +2073,26 @@ export function updateTimeOfDayLighting(
     lighting.sunLight.castShadow = false;
     lighting.sunLight.intensity = 0.12;
     lighting.sunLight.color.set('#64748b');
-    lighting.hemiLight.intensity = 0.24;
+    lighting.hemiLight.intensity = 0.2;
+    if (sky) {
+      sky.visible = false;
+    }
+    if (scene) {
+      scene.environmentIntensity = 0.3;
+    }
     sv.orbMesh.visible = false;
     sv.haloSprite.visible = false;
     sv.arcMat.opacity = 0.14;
     sceneBg.set('#0b1324');
 
+    for (const wl of lighting.windowAreaLights) {
+      wl.intensity = 0;
+    }
+    for (const al of lighting.interiorAreaLights) {
+      al.light.intensity = al.baseIntensity * 1.35;
+    }
     lighting.interiorPointLights.forEach((pl, idx) => {
-      pl.intensity = idx === 0 ? 1.15 : 0.75;
+      pl.intensity = idx === 0 ? 0.8 : 0.52;
     });
     lighting.downlightEmissiveMats.forEach((m) => {
       m.emissiveIntensity = 1.4;

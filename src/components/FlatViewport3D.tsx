@@ -1,6 +1,8 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import {
   buildFlatScene,
   planToWorld,
@@ -179,6 +181,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
     const applyShadowsAndLighting = (s: {
       scene: THREE.Scene;
       built: BuiltFlatScene;
+      sky: Sky;
     }) => {
       const castExt = buildingShadowsRef.current;
       for (const m of s.built.exteriorShadowCasters) {
@@ -204,7 +207,9 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         bg,
         fog,
         sunSeasonRef.current,
-        nextScope
+        nextScope,
+        s.sky,
+        s.scene
       );
     };
 
@@ -214,6 +219,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       renderer: THREE.WebGLRenderer;
       orbit: OrbitControls;
       built: BuiltFlatScene;
+      sky: Sky;
       measureGroup: THREE.Group;
       pendingPoint: THREE.Vector3 | null;
       pendingDot: THREE.Mesh | null;
@@ -435,7 +441,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         52,
         container.clientWidth / container.clientHeight,
         0.08,
-        800
+        1000
       );
       camera.position.copy(CAMERA_PRESETS.dollhouse.position);
 
@@ -444,10 +450,25 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMapping = THREE.AgXToneMapping;
+      renderer.toneMappingExposure = 1.0;
       renderer.domElement.style.touchAction = 'none';
       container.appendChild(renderer.domElement);
+
+      // Image-Based Lighting (IBL) via RoomEnvironment for realistic metals, glass & indirect bounce
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const roomEnv = new RoomEnvironment();
+      const envRT = pmrem.fromScene(roomEnv, 0.04);
+      roomEnv.dispose();
+      pmrem.dispose();
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = 0.72;
+
+      // Physical Preetham/Rayleigh-Mie sky dome (kept outside built.root so GLTFExporter skips it)
+      const sky = new Sky();
+      sky.scale.setScalar(700);
+      scene.add(sky);
 
       const orbit = new OrbitControls(camera, renderer.domElement);
       orbit.enableDamping = true;
@@ -500,7 +521,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         }
       }
       scene.add(built.root);
-      applyShadowsAndLighting({ scene, built });
+      applyShadowsAndLighting({ scene, built, sky });
 
       const measureGroup = new THREE.Group();
       scene.add(measureGroup);
@@ -511,6 +532,7 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         renderer,
         orbit,
         built,
+        sky,
         measureGroup,
         pendingPoint: null as THREE.Vector3 | null,
         pendingDot: null as THREE.Mesh | null,
@@ -877,6 +899,10 @@ export const FlatViewport3D = React.forwardRef<Viewport3DHandle, FlatViewport3DP
         window.removeEventListener('pointercancel', onPointerCancel);
         orbit.dispose();
         state.built.dispose();
+        scene.environment = null;
+        envRT.dispose();
+        sky.geometry.dispose();
+        (sky.material as THREE.Material).dispose();
         renderer.dispose();
         if (dom.parentNode === container) {
           container.removeChild(dom);

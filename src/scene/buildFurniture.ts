@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { FLAT_METADATA } from '../data/flat15';
 import type { PlanId } from '../data/plans';
 import type { InteractiveFurnitureHandle } from './buildFlatScene';
-import { createTravertineSlabTexture } from './textures';
+import { applyMeterBoxUVs, applyPbrMaps, createTravertineSlabTexture } from './textures';
 
 const CX = FLAT_METADATA.boundsMm.centerX;
 const CY = FLAT_METADATA.boundsMm.centerY;
@@ -22,11 +22,10 @@ function box(
   castShadow = true,
   receiveShadow = true
 ): THREE.Mesh {
-  const geom = new THREE.BoxGeometry(
-    Math.abs(x2 - x1) / 1000,
-    Math.abs(z2 - z1) / 1000,
-    Math.abs(y2 - y1) / 1000
-  );
+  const w = Math.abs(x2 - x1) / 1000;
+  const h = Math.abs(z2 - z1) / 1000;
+  const d = Math.abs(y2 - y1) / 1000;
+  const geom = applyMeterBoxUVs(new THREE.BoxGeometry(w, h, d), w, h, d);
   const mesh = new THREE.Mesh(geom, mat);
   mesh.position.copy(p2w((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2));
   mesh.castShadow = castShadow;
@@ -127,28 +126,85 @@ function curvedArcStrip(
 export function buildNobleFurniture(
   disposables: Array<{ dispose: () => void }>,
   planId: PlanId = 'planA',
-  interactiveFurniture: InteractiveFurnitureHandle[] = []
+  interactiveFurniture: InteractiveFurnitureHandle[] = [],
+  isDisposed?: () => boolean
 ): THREE.Group {
   const g = new THREE.Group();
 
-  const matteWhite = new THREE.MeshStandardMaterial({ name: 'mat_matte_white', color: '#f1ede5', roughness: 0.48, metalness: 0.02 });
-  const creamPanel = new THREE.MeshStandardMaterial({ name: 'mat_cream_panel', color: '#eae4d8', roughness: 0.52, metalness: 0.02 });
-  const greigeMat = new THREE.MeshStandardMaterial({ name: 'mat_greige_panel', color: '#cfc4b6', roughness: 0.55, metalness: 0.03 });
-  const taupeFabric = new THREE.MeshStandardMaterial({ name: 'mat_taupe_fabric', color: '#c4b6a6', roughness: 0.88, metalness: 0.02 });
-  const beddingLight = new THREE.MeshStandardMaterial({ name: 'mat_linen_bedding', color: '#f3ede3', roughness: 0.85 });
-  const beddingAccent = new THREE.MeshStandardMaterial({ name: 'mat_linen_accent', color: '#d6cbbd', roughness: 0.82 });
-  const lilacWall = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak', color: '#c49268', roughness: 0.58 }); // Warm honey-oak accent wall panel
-  const oakSlatMat = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_slat', color: '#c49268', roughness: 0.55 });
-  const darkBronzeFrame = new THREE.MeshStandardMaterial({ name: 'mat_dark_metal', color: '#1e1e1e', roughness: 0.36, metalness: 0.55 });
-  const darkGreyMetal = new THREE.MeshStandardMaterial({ name: 'mat_dark_metal', color: '#334155', roughness: 0.35, metalness: 0.65 });
-  const blackGlass = new THREE.MeshStandardMaterial({ name: 'mat_black_glass', color: '#0f172a', roughness: 0.15, metalness: 0.45 });
+  const applyHoneyOak = (mat: THREE.MeshStandardMaterial) => {
+    applyPbrMaps(mat, 'honey_oak', {
+      albedo: true,
+      normal: true,
+      roughness: true,
+      normalScale: 0.35,
+      roughnessValue: 0.92,
+      envMapIntensity: 0.7,
+      isDisposed,
+    });
+  };
+  const applyWalnut = (mat: THREE.MeshStandardMaterial, colorOnLoad: string) => {
+    applyPbrMaps(mat, 'walnut_wood', {
+      albedo: true,
+      normal: true,
+      roughness: true,
+      normalScale: 0.35,
+      roughnessValue: 0.88,
+      colorOnLoad,
+      envMapIntensity: 0.75,
+      isDisposed,
+    });
+  };
+  const applySofaFabric = (mat: THREE.MeshPhysicalMaterial) => {
+    applyPbrMaps(mat, 'sofa_fabric', {
+      albedo: true,
+      normal: true,
+      roughness: true,
+      normalScale: 0.5,
+      roughnessValue: 1.0,
+      envMapIntensity: 0.5,
+      isDisposed,
+    });
+  };
+  const applyLinen = (mat: THREE.MeshPhysicalMaterial) => {
+    applyPbrMaps(mat, 'linen_cloth', {
+      albedo: true,
+      normal: true,
+      roughness: true,
+      normalScale: 0.42,
+      roughnessValue: 1.0,
+      envMapIntensity: 0.45,
+      isDisposed,
+    });
+  };
+
+  const matteWhite = new THREE.MeshStandardMaterial({ name: 'mat_matte_white', color: '#f1ede5', roughness: 0.48, metalness: 0.02, envMapIntensity: 0.6 });
+  const creamPanel = new THREE.MeshStandardMaterial({ name: 'mat_cream_panel', color: '#eae4d8', roughness: 0.52, metalness: 0.02, envMapIntensity: 0.6 });
+  const greigeMat = new THREE.MeshStandardMaterial({ name: 'mat_greige_panel', color: '#cfc4b6', roughness: 0.55, metalness: 0.03, envMapIntensity: 0.6 });
+  const taupeFabric = new THREE.MeshPhysicalMaterial({ name: 'mat_taupe_fabric', color: '#c4b6a6', roughness: 0.88, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.65, envMapIntensity: 0.5 });
+  applySofaFabric(taupeFabric);
+  const beddingLight = new THREE.MeshPhysicalMaterial({ name: 'mat_linen_bedding', color: '#f3ede3', roughness: 0.86, metalness: 0.0, sheen: 0.5, sheenRoughness: 0.7, envMapIntensity: 0.45 });
+  applyLinen(beddingLight);
+  const beddingAccent = new THREE.MeshPhysicalMaterial({ name: 'mat_linen_accent', color: '#d6cbbd', roughness: 0.84, metalness: 0.0, sheen: 0.5, sheenRoughness: 0.7, envMapIntensity: 0.45 });
+  applyLinen(beddingAccent);
+  const lilacWall = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak', color: '#c49268', roughness: 0.58, envMapIntensity: 0.7 }); // Warm honey-oak accent wall panel
+  applyHoneyOak(lilacWall);
+  const oakSlatMat = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_slat', color: '#c49268', roughness: 0.55, envMapIntensity: 0.7 });
+  applyHoneyOak(oakSlatMat);
+  const darkBronzeFrame = new THREE.MeshStandardMaterial({ name: 'mat_dark_metal', color: '#1e1e1e', roughness: 0.3, metalness: 0.75, envMapIntensity: 1.05 });
+  const darkGreyMetal = new THREE.MeshStandardMaterial({ name: 'mat_dark_metal', color: '#334155', roughness: 0.28, metalness: 0.78, envMapIntensity: 1.05 });
+  const blackGlass = new THREE.MeshPhysicalMaterial({ name: 'mat_black_glass', color: '#0f172a', roughness: 0.1, metalness: 0.35, clearcoat: 0.85, clearcoatRoughness: 0.08, envMapIntensity: 1.25 });
   const smokedGlass = new THREE.MeshPhysicalMaterial({
     name: 'mat_smoked_glass',
     color: '#262423',
     transparent: true,
     opacity: 0.65,
-    roughness: 0.16,
-    metalness: 0.15,
+    roughness: 0.14,
+    metalness: 0.12,
+    ior: 1.5,
+    reflectivity: 0.9,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.3,
     side: THREE.DoubleSide,
   });
   const clearGlass = new THREE.MeshPhysicalMaterial({
@@ -156,8 +212,13 @@ export function buildNobleFurniture(
     color: '#eef4f8',
     transparent: true,
     opacity: 0.28,
-    roughness: 0.08,
-    metalness: 0.1,
+    roughness: 0.06,
+    metalness: 0.08,
+    ior: 1.5,
+    reflectivity: 0.9,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.3,
     side: THREE.DoubleSide,
   });
   const warmLed = new THREE.MeshStandardMaterial({
@@ -174,17 +235,20 @@ export function buildNobleFurniture(
     emissiveIntensity: 1.05,
     roughness: 0.22,
   });
-  const stoneWhite = new THREE.MeshStandardMaterial({ name: 'mat_stone_white', color: '#f6f5f0', roughness: 0.28, metalness: 0.04 });
-  const chrome = new THREE.MeshStandardMaterial({ name: 'mat_chrome', color: '#c2c6c9', roughness: 0.22, metalness: 0.85 });
-  const ashWood = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_table', color: '#c99d6e', roughness: 0.5, metalness: 0.02 });
-  const bikeCarbon = new THREE.MeshStandardMaterial({ name: 'mat_dogma_matte', color: '#1e293b', roughness: 0.3, metalness: 0.4 });
+  const stoneWhite = new THREE.MeshStandardMaterial({ name: 'mat_stone_white', color: '#f6f5f0', roughness: 0.28, metalness: 0.04, envMapIntensity: 0.85 });
+  const chrome = new THREE.MeshStandardMaterial({ name: 'mat_chrome', color: '#d4d8dc', roughness: 0.16, metalness: 0.92, envMapIntensity: 1.25 });
+  const ashWood = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_table', color: '#c99d6e', roughness: 0.5, metalness: 0.02, envMapIntensity: 0.7 });
+  applyHoneyOak(ashWood);
+  const bikeCarbon = new THREE.MeshStandardMaterial({ name: 'mat_dogma_matte', color: '#1e293b', roughness: 0.3, metalness: 0.4, envMapIntensity: 0.9 });
   const bikeTire = new THREE.MeshStandardMaterial({ name: 'mat_bike_tire', color: '#111827', roughness: 0.85 });
   const bikeAccent = new THREE.MeshStandardMaterial({ name: 'mat_accent_red', color: '#dc2626', roughness: 0.35, metalness: 0.3 });
-  const lgSilver = new THREE.MeshStandardMaterial({ name: 'mat_brushed_metal', color: '#475569', roughness: 0.28, metalness: 0.78 });
-  const oledScreen = new THREE.MeshStandardMaterial({ name: 'mat_oled_screen', color: '#05070b', roughness: 0.06, metalness: 0.25 });
-  const platformOak = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_platform', color: '#c29064', roughness: 0.54, metalness: 0.03 });
-  const platformTrim = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_trim', color: '#a97b55', roughness: 0.56, metalness: 0.03 });
-  const pianoBlack = new THREE.MeshStandardMaterial({ name: 'mat_piano_black', color: '#14161b', roughness: 0.25, metalness: 0.2 });
+  const lgSilver = new THREE.MeshStandardMaterial({ name: 'mat_brushed_metal', color: '#64748b', roughness: 0.26, metalness: 0.85, envMapIntensity: 1.1 });
+  const oledScreen = new THREE.MeshPhysicalMaterial({ name: 'mat_oled_screen', color: '#05070b', roughness: 0.06, metalness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.06, envMapIntensity: 1.25 });
+  const platformOak = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_platform', color: '#c29064', roughness: 0.54, metalness: 0.03, envMapIntensity: 0.7 });
+  applyHoneyOak(platformOak);
+  const platformTrim = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_trim', color: '#a97b55', roughness: 0.56, metalness: 0.03, envMapIntensity: 0.7 });
+  applyHoneyOak(platformTrim);
+  const pianoBlack = new THREE.MeshPhysicalMaterial({ name: 'mat_piano_black', color: '#14161b', roughness: 0.14, metalness: 0.2, clearcoat: 0.85, clearcoatRoughness: 0.08, envMapIntensity: 1.25 });
   const pianoKeys = new THREE.MeshStandardMaterial({ name: 'mat_piano_keys', color: '#f8fafc', roughness: 0.2, metalness: 0.04 });
   const laptopScreenMat = new THREE.MeshStandardMaterial({
     name: 'mat_laptop_screen',
@@ -197,11 +261,14 @@ export function buildNobleFurniture(
   const accentBlue = new THREE.MeshStandardMaterial({ color: '#1d4ed8', roughness: 0.72 });
   const accentGreen = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.72 });
   const accentGold = new THREE.MeshStandardMaterial({ color: '#a16207', roughness: 0.72 });
-  const naggenBeige = new THREE.MeshStandardMaterial({ name: 'mat_taupe_fabric', color: '#c4b6a6', roughness: 0.88, metalness: 0.02 });
-  const pineFrame = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_frame', color: '#c99d6e', roughness: 0.52, metalness: 0.02 });
+  const naggenBeige = new THREE.MeshPhysicalMaterial({ name: 'mat_taupe_fabric', color: '#c4b6a6', roughness: 0.88, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.65, envMapIntensity: 0.5 });
+  applySofaFabric(naggenBeige);
+  const pineFrame = new THREE.MeshStandardMaterial({ name: 'mat_honey_oak_frame', color: '#c99d6e', roughness: 0.52, metalness: 0.02, envMapIntensity: 0.7 });
+  applyHoneyOak(pineFrame);
   const switchBlue = new THREE.MeshStandardMaterial({ color: '#38bdf8', roughness: 0.35, metalness: 0.1 });
   const switchCoral = new THREE.MeshStandardMaterial({ color: '#fb7185', roughness: 0.35, metalness: 0.1 });
-  const soundbarCloth = new THREE.MeshStandardMaterial({ name: 'mat_soundbar_cloth', color: '#1e242b', roughness: 0.78, metalness: 0.12 });
+  const soundbarCloth = new THREE.MeshPhysicalMaterial({ name: 'mat_soundbar_cloth', color: '#1e242b', roughness: 0.82, metalness: 0.04, sheen: 0.55, sheenRoughness: 0.65, envMapIntensity: 0.5 });
+  applySofaFabric(soundbarCloth);
   const purifierOled = new THREE.MeshStandardMaterial({
     name: 'mat_oled_screen',
     color: '#090d14',
@@ -209,8 +276,8 @@ export function buildNobleFurniture(
     emissiveIntensity: 0.55,
     roughness: 0.15,
   });
-  const bissaOak = new THREE.MeshStandardMaterial({ name: 'mat_cream_panel', color: '#f1ede5', roughness: 0.5, metalness: 0.02 });
-  const fridgeSilver = new THREE.MeshStandardMaterial({ name: 'mat_white_appliance', color: '#f2f2f0', roughness: 0.28, metalness: 0.12 });
+  const bissaOak = new THREE.MeshStandardMaterial({ name: 'mat_cream_panel', color: '#f1ede5', roughness: 0.5, metalness: 0.02, envMapIntensity: 0.6 });
+  const fridgeSilver = new THREE.MeshStandardMaterial({ name: 'mat_white_appliance', color: '#f2f2f0', roughness: 0.28, metalness: 0.12, envMapIntensity: 0.85 });
   const shoeLeather = new THREE.MeshStandardMaterial({ color: '#451a03', roughness: 0.7 });
   const shoeWhite = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.65 });
   const rgbCyan = new THREE.MeshStandardMaterial({
@@ -227,22 +294,32 @@ export function buildNobleFurniture(
     emissiveIntensity: 0.95,
     roughness: 0.2,
   });
-  const ceramicCream = new THREE.MeshStandardMaterial({ name: 'mat_porcelain', color: '#fafaf9', roughness: 0.25, metalness: 0.05 });
+  const ceramicCream = new THREE.MeshStandardMaterial({ name: 'mat_porcelain', color: '#fafaf9', roughness: 0.25, metalness: 0.05, envMapIntensity: 0.85 });
   const plantGreen = new THREE.MeshStandardMaterial({ name: 'mat_plant_green', color: '#166534', roughness: 0.78 });
   const dogmaMatteBlack = new THREE.MeshStandardMaterial({ name: 'mat_dogma_matte', color: '#111317', roughness: 0.64, metalness: 0.16 });
-  const dogmaGlossBlack = new THREE.MeshStandardMaterial({ name: 'mat_dogma_gloss', color: '#07090c', roughness: 0.12, metalness: 0.42 });
-  const walnutWood = new THREE.MeshStandardMaterial({ name: 'mat_walnut_wood', color: '#6f4e35', roughness: 0.56, metalness: 0.03 });
-  const espressoCap = new THREE.MeshStandardMaterial({ name: 'mat_espresso_wood', color: '#5a3e2a', roughness: 0.42, metalness: 0.05 });
-  const blushPanel = new THREE.MeshStandardMaterial({ name: 'mat_blush_fabric', color: '#d6b1b3', roughness: 0.85, metalness: 0.02 });
-  const blushBedding = new THREE.MeshStandardMaterial({ name: 'mat_blush_bedding', color: '#e5c2be', roughness: 0.84, metalness: 0.02 });
-  const headboardTaupe = new THREE.MeshStandardMaterial({ name: 'mat_headboard_taupe', color: '#8d837b', roughness: 0.88, metalness: 0.02 });
+  const dogmaGlossBlack = new THREE.MeshPhysicalMaterial({ name: 'mat_dogma_gloss', color: '#07090c', roughness: 0.1, metalness: 0.35, clearcoat: 0.85, clearcoatRoughness: 0.08, envMapIntensity: 1.25 });
+  const walnutWood = new THREE.MeshStandardMaterial({ name: 'mat_walnut_wood', color: '#6f4e35', roughness: 0.56, metalness: 0.03, envMapIntensity: 0.75 });
+  applyWalnut(walnutWood, '#926d52');
+  const espressoCap = new THREE.MeshStandardMaterial({ name: 'mat_espresso_wood', color: '#5a3e2a', roughness: 0.42, metalness: 0.05, envMapIntensity: 0.75 });
+  applyWalnut(espressoCap, '#7d5a40');
+  const blushPanel = new THREE.MeshPhysicalMaterial({ name: 'mat_blush_fabric', color: '#d6b1b3', roughness: 0.86, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.65, envMapIntensity: 0.5 });
+  applySofaFabric(blushPanel);
+  const blushBedding = new THREE.MeshPhysicalMaterial({ name: 'mat_blush_bedding', color: '#e5c2be', roughness: 0.85, metalness: 0.0, sheen: 0.5, sheenRoughness: 0.7, envMapIntensity: 0.45 });
+  applyLinen(blushBedding);
+  const headboardTaupe = new THREE.MeshPhysicalMaterial({ name: 'mat_headboard_taupe', color: '#8d837b', roughness: 0.88, metalness: 0.0, sheen: 0.55, sheenRoughness: 0.65, envMapIntensity: 0.5 });
+  applySofaFabric(headboardTaupe);
   const flutedDarkGlass = new THREE.MeshPhysicalMaterial({
     name: 'mat_fluted_dark_glass',
     color: '#262423',
     transparent: true,
     opacity: 0.72,
-    roughness: 0.18,
-    metalness: 0.25,
+    roughness: 0.16,
+    metalness: 0.2,
+    ior: 1.5,
+    reflectivity: 0.9,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.3,
     side: THREE.DoubleSide,
   });
   const flutedBronzeGlass = new THREE.MeshPhysicalMaterial({
@@ -250,12 +327,17 @@ export function buildNobleFurniture(
     color: '#7b5d47',
     transparent: true,
     opacity: 0.42,
-    roughness: 0.16,
+    roughness: 0.14,
     metalness: 0.12,
+    ior: 1.5,
+    reflectivity: 0.9,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.3,
     side: THREE.DoubleSide,
   });
-  const whiteAppliance = new THREE.MeshStandardMaterial({ name: 'mat_white_appliance', color: '#f2f2f0', roughness: 0.28, metalness: 0.12 });
-  const matteBlack = new THREE.MeshStandardMaterial({ name: 'mat_matte_black', color: '#1b1b1b', roughness: 0.35, metalness: 0.45 });
+  const whiteAppliance = new THREE.MeshStandardMaterial({ name: 'mat_white_appliance', color: '#f2f2f0', roughness: 0.28, metalness: 0.12, envMapIntensity: 0.85 });
+  const matteBlack = new THREE.MeshStandardMaterial({ name: 'mat_matte_black', color: '#1b1b1b', roughness: 0.34, metalness: 0.72, envMapIntensity: 1.05 });
   const acCoolDot = new THREE.MeshStandardMaterial({
     name: 'mat_rgb_cyan',
     color: '#bae6fd',
@@ -263,20 +345,28 @@ export function buildNobleFurniture(
     emissiveIntensity: 0.9,
     roughness: 0.2,
   });
-  const curtainLinen = new THREE.MeshStandardMaterial({
+  const curtainLinen = new THREE.MeshPhysicalMaterial({
     name: 'mat_curtain_linen',
     color: '#ede6da',
-    roughness: 0.92,
+    roughness: 0.9,
     metalness: 0.0,
+    sheen: 0.5,
+    sheenRoughness: 0.7,
+    envMapIntensity: 0.45,
     side: THREE.DoubleSide,
   });
-  const curtainPleat = new THREE.MeshStandardMaterial({
+  applyLinen(curtainLinen);
+  const curtainPleat = new THREE.MeshPhysicalMaterial({
     name: 'mat_curtain_pleat',
     color: '#d8cec0',
-    roughness: 0.95,
+    roughness: 0.92,
     metalness: 0.0,
+    sheen: 0.5,
+    sheenRoughness: 0.7,
+    envMapIntensity: 0.45,
     side: THREE.DoubleSide,
   });
+  applyLinen(curtainPleat);
 
   disposables.push(
     matteWhite,
@@ -2999,30 +3089,46 @@ export function buildNobleFurniture(
       color: '#ffffff',
       roughness: 0.36,
       metalness: 0.03,
+      envMapIntensity: 0.85,
+    });
+    applyPbrMaps(bathTravertineCounter, 'marble_tile', {
+      albedo: false,
+      normal: true,
+      roughness: true,
+      normalScale: 0.18,
+      roughnessValue: 0.68,
+      envMapIntensity: 0.85,
+      isDisposed,
     });
     const bathLightOak = new THREE.MeshStandardMaterial({
       name: 'mat_bath_warm_oak',
       color: '#caa074',
       roughness: 0.5,
       metalness: 0.02,
+      envMapIntensity: 0.7,
     });
+    applyHoneyOak(bathLightOak);
     const bathLightOakFlute = new THREE.MeshStandardMaterial({
       name: 'mat_bath_oak_flute',
       color: '#b58a5e',
       roughness: 0.54,
       metalness: 0.02,
+      envMapIntensity: 0.7,
     });
+    applyHoneyOak(bathLightOakFlute);
     const champagneGold = new THREE.MeshStandardMaterial({
       name: 'mat_champagne_gold',
-      color: '#d4b882',
-      roughness: 0.34,
-      metalness: 0.32,
+      color: '#dfc28a',
+      roughness: 0.26,
+      metalness: 0.82,
+      envMapIntensity: 1.2,
     });
     const bathMirrorMat = new THREE.MeshStandardMaterial({
       name: 'mat_mirror_glass',
-      color: '#e0e6eb',
-      roughness: 0.16,
-      metalness: 0.22,
+      color: '#f0f4f8',
+      roughness: 0.04,
+      metalness: 0.96,
+      envMapIntensity: 1.4,
     });
     const amberBottleMat = new THREE.MeshStandardMaterial({
       name: 'mat_amber_bottle',
