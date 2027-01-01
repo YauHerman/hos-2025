@@ -353,13 +353,30 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
     `<text x="${px(555)}" y="${py(3745)}" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">連頂吊櫃（高2550）</text>`
   );
 
-  // Location C — Small 14.5 cm Deep Cabinet flush with kitchen/bath structural wall (X: 1755..1900, Y: 3665..3995, H850)
-  svgParts.push(
-    `<rect x="${px(1755)}" y="${py(3665)}" width="${sc(145)}" height="${sc(330)}" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`
-  );
-  svgParts.push(
-    `<text x="${px(1827)}" y="${py(3830)}" transform="rotate(-90 ${px(1827)} ${py(3830)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">薄櫃 145</text>`
-  );
+  // Location C — Plan A: Small 14.5 cm Deep Cabinet; Plan C: Fluted Honey-Oak Grab-and-Go Foyer Hook Wall
+  if (!isPlanC) {
+    svgParts.push(
+      `<rect x="${px(1755)}" y="${py(3665)}" width="${sc(145)}" height="${sc(330)}" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`
+    );
+    svgParts.push(
+      `<text x="${px(1827)}" y="${py(3830)}" transform="rotate(-90 ${px(1827)} ${py(3830)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">薄櫃 145</text>`
+    );
+  } else {
+    svgParts.push(
+      `<rect x="${px(1855)}" y="${py(3670)}" width="${sc(45)}" height="${sc(325)}" fill="#d8b384" stroke="#6f4e35" stroke-width="1.4"/>`
+    );
+    for (const hy of [3745, 3832, 3915]) {
+      svgParts.push(
+        `<line x1="${px(1825)}" y1="${py(hy)}" x2="${px(1855)}" y2="${py(hy)}" stroke="#334155" stroke-width="1.6"/>`
+      );
+      svgParts.push(
+        `<circle cx="${px(1825)}" cy="${py(hy)}" r="${sc(12)}" fill="#334155"/>`
+      );
+    }
+    svgParts.push(
+      `<text x="${px(1790)}" y="${py(3830)}" transform="rotate(-90 ${px(1790)} ${py(3830)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">掛牆掛鈎</text>`
+    );
+  }
 
   // U-Shaped Overhead Cabinets Above Kitchen Door & Bathroom Door (dashed, Z: 2070..2550)
   svgParts.push(
@@ -682,6 +699,36 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
   svgParts.push(
     `<rect x="${px(6110)}" y="${py(2165)}" width="${sc(305)}" height="${sc(615)}" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.4"/>`
   );
+  if (isPlanC) {
+    // SE alcove trapdoor dashed outline + west hinge bar
+    svgParts.push(
+      `<rect x="${px(6132)}" y="${py(2190)}" width="${sc(261)}" height="${sc(565)}" fill="#fef3c7" fill-opacity="0.28" stroke="#92400e" stroke-width="1.1" stroke-dasharray="4 3"/>`
+    );
+    svgParts.push(
+      `<line x1="${px(6132)}" y1="${py(2190)}" x2="${px(6132)}" y2="${py(2755)}" stroke="#78350f" stroke-width="2.2"/>`
+    );
+    // Floating platform Qi charger & small bedside lamp icons (north end)
+    svgParts.push(
+      `<circle cx="${px(6225)}" cy="${py(2255)}" r="${sc(46)}" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>`
+    );
+    svgParts.push(
+      `<circle cx="${px(6255)}" cy="${py(2405)}" r="${sc(58)}" fill="#fffbeb" stroke="#a16207" stroke-width="1"/>`
+    );
+    // Ceiling/west-wall clothes hanging rail line (west of curtain X=6398)
+    svgParts.push(
+      `<line x1="${px(6110)}" y1="${py(2475)}" x2="${px(6375)}" y2="${py(2475)}" stroke="#334155" stroke-width="1.6"/>`
+    );
+    svgParts.push(
+      `<circle cx="${px(6375)}" cy="${py(2475)}" r="${sc(14)}" fill="#334155"/>`
+    );
+    // Concise rotated labels inside alcove
+    svgParts.push(
+      `<text x="${px(6212)}" y="${py(2620)}" transform="rotate(-90 ${px(6212)} ${py(2620)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.7" font-weight="800" fill="#334155" text-anchor="middle">掛衣／充電台</text>`
+    );
+    svgParts.push(
+      `<text x="${px(6318)}" y="${py(2620)}" transform="rotate(-90 ${px(6318)} ${py(2620)})" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.6" font-weight="800" fill="#92400e" text-anchor="middle">地台暗門</text>`
+    );
+  }
   // Double Mattress directly on elevated floor (1220 × 1900 mm, flush into east window recess X=6465)
   // Plan C shifts west edge to X=5245 to reserve 65mm curtain pocket between BR3 sliding door (5180) and bed
   const br3mx = isPlanC ? 5245 : 5195;
@@ -1477,7 +1524,7 @@ export function buildFloorPlanSvg(planId: PlanId = 'planA'): string {
           planId === 'planB'
             ? '靠窗雙人床（1220×1980）· 600mm 衣櫃及凹位櫃'
             : planId === 'planC'
-              ? '+350mm 儲物地台（雙抽屜）· 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
+              ? '+350mm 地台（雙抽屜＋凹位暗門）· 掛衣充電台 · 1220×1900 床褥'
               : '+350mm 儲物地台 · 雙人床褥 1220×1900 · 三扇木框玻璃趟門'
         }</text>
 

@@ -90,8 +90,14 @@
 <line x1="411.85" y1="972.15" x2="411.85" y2="1089.15" stroke="#475569" stroke-width="1.1"/>
 <text x="358.23" y="1024.8" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">雪櫃（高1600）</text>
 <text x="358.23" y="1045.28" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#334155" text-anchor="middle">連頂吊櫃（高2550）</text>
-<rect x="592.23" y="1029.68" width="28.28" height="64.35" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
-<text x="606.26" y="1061.85" transform="rotate(-90 606.26 1061.85)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.2" font-weight="800" fill="#334155" text-anchor="middle">薄櫃 145</text>
+<rect x="611.73" y="1030.65" width="8.78" height="63.38" fill="#d8b384" stroke="#6f4e35" stroke-width="1.4"/>
+<line x1="605.88" y1="1045.28" x2="611.73" y2="1045.28" stroke="#334155" stroke-width="1.6"/>
+<circle cx="605.88" cy="1045.28" r="2.34" fill="#334155"/>
+<line x1="605.88" y1="1062.24" x2="611.73" y2="1062.24" stroke="#334155" stroke-width="1.6"/>
+<circle cx="605.88" cy="1062.24" r="2.34" fill="#334155"/>
+<line x1="605.88" y1="1078.43" x2="611.73" y2="1078.43" stroke="#334155" stroke-width="1.6"/>
+<circle cx="605.88" cy="1078.43" r="2.34" fill="#334155"/>
+<text x="599.05" y="1061.85" transform="rotate(-90 599.05 1061.85)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="6.8" font-weight="800" fill="#5a3e2a" text-anchor="middle">掛牆掛鈎</text>
 <rect x="421.6" y="1026.75" width="198.9" height="68.25" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>
 <text x="521.05" y="1055.03" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7" font-weight="800" fill="#334155" text-anchor="middle">廚房門上吊櫃</text>
 <rect x="565.9" y="892.2" width="54.6" height="134.55" fill="#f8fafc" fill-opacity="0.32" stroke="#475569" stroke-width="1.3" stroke-dasharray="5 3"/>
@@ -154,6 +160,14 @@
 <text x="1165.53" y="427.13" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="7.4" font-weight="700" fill="#475569" text-anchor="middle">600×500</text>
 <rect x="1225" y="363.75" width="275.93" height="373.43" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.8"/>
 <rect x="1441.45" y="737.17" width="59.48" height="119.92" fill="#f5ebd9" stroke="#b58d63" stroke-width="1.4"/>
+<rect x="1445.74" y="742.05" width="50.9" height="110.17" fill="#fef3c7" fill-opacity="0.28" stroke="#92400e" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="1445.74" y1="742.05" x2="1445.74" y2="852.23" stroke="#78350f" stroke-width="2.2"/>
+<circle cx="1463.88" cy="754.73" r="8.97" fill="#1e293b" stroke="#64748b" stroke-width="0.9"/>
+<circle cx="1469.73" cy="783.98" r="11.31" fill="#fffbeb" stroke="#a16207" stroke-width="1"/>
+<line x1="1441.45" y1="797.63" x2="1493.13" y2="797.63" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1493.13" cy="797.63" r="2.73" fill="#334155"/>
+<text x="1461.34" y="825.9" transform="rotate(-90 1461.34 825.9)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.7" font-weight="800" fill="#334155" text-anchor="middle">掛衣／充電台</text>
+<text x="1482.01" y="825.9" transform="rotate(-90 1482.01 825.9)" font-family="'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Inter', sans-serif" font-size="5.6" font-weight="800" fill="#92400e" text-anchor="middle">地台暗門</text>
 <polygon points="1272.78,364.73 1500.92,364.73 1500.92,402.75 1510.67,402.75 1510.67,735.23 1272.78,735.23" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
 <rect x="1285.45" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
 <rect x="1398.55" y="376.43" width="93.6" height="48.75" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
@@ -714,7 +728,7 @@
 
         <text x="26" y="138" font-weight="700" fill="#1e293b">睡房 3（主人房 · 沿上窗）</text>
         <text x="509" y="138" font-weight="700" fill="#0f172a" text-anchor="end">3.01 m²（32.4 呎）</text>
-        <text x="26" y="158" font-size="12" fill="#64748b">+350mm 儲物地台（雙抽屜）· 雙人床褥 1220×1900 · 三扇木框玻璃趟門</text>
+        <text x="26" y="158" font-size="12" fill="#64748b">+350mm 地台（雙抽屜＋凹位暗門）· 掛衣充電台 · 1220×1900 床褥</text>
 
         <text x="26" y="192" font-weight="700" fill="#1e293b">睡房 2（靠右大窗）</text>
         <text x="509" y="192" font-weight="700" fill="#0f172a" text-anchor="end">3.06 m²（33 呎）</text>

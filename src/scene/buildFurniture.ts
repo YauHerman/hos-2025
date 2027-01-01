@@ -1475,12 +1475,62 @@ export function buildNobleFurniture(
     });
   }
 
-  // 1d. Location C — Small 15 cm Deep Walnut Cabinet in foyer alcove flush with kitchen/bath structural wall (X = 1755, H = 850 mm)
-  g.add(box(1755, 3665, 1900, 3995, 2, 30, platformTrim)); // Plinth
-  g.add(box(1755, 3665, 1900, 3995, 30, 815, walnutWood)); // Body
-  g.add(box(1748, 3670, 1755, 3990, 36, 810, walnutWood)); // West door fascia
-  g.add(box(1742, 3695, 1748, 3712, 590, 740, matteBlack)); // Handle
-  g.add(box(1746, 3665, 1900, 3995, 815, 850, stoneWhite)); // White quartz countertop flush with kitchen (850 mm)
+  // 1d. Location C — Plan A: Small 15 cm Deep Walnut Cabinet; Plan C: Fluted Honey-Oak Grab-and-Go Foyer Hook Wall
+  if (!isPlanC) {
+    g.add(box(1755, 3665, 1900, 3995, 2, 30, platformTrim)); // Plinth
+    g.add(box(1755, 3665, 1900, 3995, 30, 815, walnutWood)); // Body
+    g.add(box(1748, 3670, 1755, 3990, 36, 810, walnutWood)); // West door fascia
+    g.add(box(1742, 3695, 1748, 3712, 590, 740, matteBlack)); // Handle
+    g.add(box(1746, 3665, 1900, 3995, 815, 850, stoneWhite)); // White quartz countertop flush with kitchen (850 mm)
+  } else {
+    // Finished floor baseboard along structural wall face after removing cabinet
+    g.add(box(1885, 3665, 1900, 3995, 2, 92, creamPanel));
+    // Dark walnut backing board flush on X = 1900 between bathroom and kitchen doors
+    g.add(box(1886, 3672, 1900, 3992, 760, 2058, walnutWood));
+    // 6 evenly spaced vertical honey-oak fluted slats matching the curved shoe cabinet
+    for (let i = 0; i < 6; i++) {
+      const sy = 3682 + i * 53.2;
+      g.add(box(1874, sy, 1886, sy + 34, 770, 2048, oakSlatMat));
+    }
+    // Upper key / EDC catch-all ledge (Z: 1860..1882) with front espresso lip
+    g.add(box(1775, 3680, 1886, 3984, 1860, 1882, walnutWood));
+    g.add(box(1775, 3680, 1783, 3984, 1882, 1896, espressoCap));
+    // Small ceramic & brass catch-all dish centered on key ledge
+    const foyerDishBase = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.014, 20), ceramicCream);
+    foyerDishBase.position.copy(p2w(1830, 3830, 1889));
+    g.add(foyerDishBase);
+    const foyerDishRim = new THREE.Mesh(new THREE.TorusGeometry(0.044, 0.0035, 8, 22), accentGold);
+    foyerDishRim.rotation.x = Math.PI / 2;
+    foyerDishRim.position.copy(p2w(1830, 3830, 1896));
+    g.add(foyerDishRim);
+
+    // Two horizontal matte-black hook rails with protruding J-hooks/pegs
+    g.add(box(1866, 3682, 1876, 3982, 1705, 1742, darkBronzeFrame)); // Upper coat/jacket rail
+    g.add(box(1866, 3682, 1876, 3982, 1325, 1362, darkBronzeFrame)); // Mid backpack/tote rail
+    for (const [hy, hz] of [
+      [3745, 1720],
+      [3910, 1720],
+      [3755, 1340],
+      [3910, 1340],
+    ] as const) {
+      g.add(box(1828, hy - 6, 1866, hy + 6, hz - 6, hz + 6, darkBronzeFrame)); // Horizontal peg stem
+      g.add(box(1824, hy - 6, 1833, hy + 6, hz - 6, hz + 20, darkBronzeFrame)); // Upturned tip
+    }
+
+    // Compact commuter jacket hanging on upper-south hook (Y = 3910, strictly within X: 1772..1868)
+    g.add(box(1816, 3906, 1832, 3914, 1692, 1724, espressoCap)); // Hang loop
+    g.add(box(1772, 3855, 1862, 3985, 1180, 1692, taupeFabric)); // Draped jacket body
+    g.add(box(1770, 3882, 1854, 3958, 1678, 1706, creamPanel)); // Collar accent
+    g.add(box(1770, 3918, 1775, 3924, 1210, 1675, darkGreyMetal)); // Front zip seam
+
+    // Sleek commuter daypack hanging on mid-north hook (Y = 3755, strictly within X: 1758..1868)
+    g.add(box(1818, 3751, 1834, 3759, 1320, 1348, espressoCap)); // Top hang loop onto hook
+    g.add(box(1774, 3682, 1864, 3832, 920, 1320, darkGreyMetal)); // Main pack body
+    g.add(box(1758, 3696, 1774, 3818, 955, 1145, matteBlack)); // Front zip pocket (flush in recess)
+    g.add(box(1756, 3706, 1760, 3808, 1126, 1134, lgSilver)); // Zipper accent
+    g.add(box(1856, 3698, 1868, 3720, 990, 1295, matteBlack)); // Shoulder strap L
+    g.add(box(1856, 3794, 1868, 3816, 990, 1295, matteBlack)); // Shoulder strap R
+  }
 
   // 1e. Foyer U-Shaped Overhead Cabinets Above Kitchen & Bathroom Doors (Z: 2070..2550, handleless matte cream)
   // Above Kitchen Door (X: 880..1900, Y: 3650..4000, connects flush with Fridge Overhead Cab at X=880)
@@ -2595,7 +2645,126 @@ export function buildNobleFurniture(
     }
   }
   g.add(box(6415, 450, 6465, 2610, 2, 350, platformOak)); // Window recess platform
-  g.add(box(6110, 2165, 6415, 2780, 2, 350, platformOak)); // SE alcove platform
+  if (!isPlanC) {
+    g.add(box(6110, 2165, 6415, 2780, 2, 350, platformOak)); // SE alcove platform
+  } else {
+    // Plan C SE Alcove (X: 6110..6415, Y: 2165..2780):
+    // 1. Hollow +350mm floor storage cavity + west-hinged interactive trapdoor
+    g.add(box(6110, 2165, 6415, 2780, 2, 20, matteWhite)); // Cavity bottom floor
+    // Perimeter rim walls (oak outer / top rim, white interior liner)
+    g.add(box(6110, 2165, 6132, 2780, 20, 350, platformOak)); // West structural rim (hinge side)
+    g.add(box(6393, 2165, 6415, 2780, 20, 350, platformOak)); // East rim
+    g.add(box(6132, 2165, 6393, 2190, 20, 350, platformOak)); // North rim
+    g.add(box(6132, 2755, 6393, 2780, 20, 350, platformOak)); // South rim
+    // Subtle dark reveal lip just below lid seat
+    g.add(box(6130, 2188, 6395, 2192, 330, 348, matteBlack));
+    g.add(box(6130, 2753, 6395, 2757, 330, 348, matteBlack));
+    g.add(box(6130, 2192, 6134, 2753, 330, 348, matteBlack));
+    g.add(box(6391, 2192, 6395, 2753, 330, 348, matteBlack));
+    // Packed storage bins inside the cavity (visible when trapdoor opens)
+    g.add(box(6152, 2212, 6372, 2452, 20, 245, taupeFabric)); // North organizer box
+    g.add(box(6164, 2224, 6360, 2440, 245, 262, creamPanel)); // North lid
+    g.add(box(6152, 2480, 6372, 2732, 20, 230, accentGold)); // South travel box
+    g.add(box(6164, 2492, 6360, 2720, 230, 248, creamPanel)); // South lid
+
+    // Interactive West-Hinged Floor Storage Trapdoor (pivots upward ~83° clearing Z=720 platform by >110 mm)
+    {
+      const id = 'br3-alcove-trapdoor';
+      const trapdoorGroup = new THREE.Group();
+      const basePos = p2w(6132, 2472, 350);
+      trapdoorGroup.position.copy(basePos);
+      const hits: THREE.Object3D[] = [];
+      hits.push(addLocalBox(trapdoorGroup, 6132, 2472, 350, 6134, 2192, 6391, 2753, 332, 350, platformOak, id));
+      // Recessed bronze finger-pull handle near east edge
+      hits.push(addLocalBox(trapdoorGroup, 6132, 2472, 350, 6352, 2430, 6378, 2515, 348, 353, darkBronzeFrame, id));
+      hits.push(addLocalBox(trapdoorGroup, 6132, 2472, 350, 6358, 2440, 6372, 2505, 350, 354, matteBlack, id));
+      // Two west-edge hinge knuckles
+      hits.push(addLocalBox(trapdoorGroup, 6132, 2472, 350, 6132, 2270, 6142, 2315, 348, 352, darkBronzeFrame, id));
+      hits.push(addLocalBox(trapdoorGroup, 6132, 2472, 350, 6132, 2630, 6142, 2675, 348, 352, darkBronzeFrame, id));
+      g.add(trapdoorGroup);
+      interactiveFurniture.push({
+        id,
+        name: '睡房 3 凹位地台儲物暗門',
+        hitMeshes: hits,
+        isOpen: false,
+        currentT: 0,
+        targetT: 0,
+        parts: [{ group: trapdoorGroup, kind: 'hingeZ', basePos, closedRotZ: 0, openRotZ: Math.PI * 0.46 }],
+      });
+    }
+
+    // 2. Floating Nightstand / Charging Platform Above Storage Floor (Z: 720..744, clears east curtain X=6398)
+    g.add(box(6110, 2180, 6128, 2765, 696, 720, walnutWood)); // Concealed west wall cleat
+    g.add(box(6128, 2762, 6388, 2780, 696, 720, walnutWood)); // Concealed south wall cleat
+    g.add(box(6110, 2165, 6390, 2780, 720, 744, ashWood)); // Main oak platform slab
+    g.add(box(6128, 2200, 6144, 2740, 714, 720, warmLed, false, false)); // Under-platform warm LED strip
+
+    // 3. Wireless Phone Charger + Smartphone (North/front for bed reach, centered X=6225, Y=2255)
+    const qiPad = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.050, 0.012, 24), pianoBlack);
+    qiPad.position.copy(p2w(6225, 2255, 750));
+    qiPad.castShadow = true;
+    g.add(qiPad);
+    const qiRing = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.0025, 8, 24), lgSilver);
+    qiRing.rotation.x = Math.PI / 2;
+    qiRing.position.copy(p2w(6225, 2255, 756));
+    g.add(qiRing);
+    g.add(box(6221, 2208, 6229, 2214, 754, 758, acCoolDot, false, false)); // Qi status LED dot
+    // Sleek smartphone resting on pad
+    g.add(box(6188, 2212, 6262, 2308, 756, 765, darkGreyMetal)); // Phone body
+    g.add(box(6192, 2217, 6258, 2303, 764, 766, oledScreen, false, false)); // Screen face
+    g.add(tube(6112, 2255, 749, 6178, 2255, 749, 2.6, matteBlack)); // Short USB-C power cord to west wall
+
+    // 4. Small Bedside Japandi Lamp (Mid-north, centered X=6255, Y=2405, height ~255 mm -> Z: 744..1000)
+    const br3LampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.058, 20), espressoCap);
+    br3LampBase.position.copy(p2w(6255, 2405, 773));
+    br3LampBase.castShadow = true;
+    g.add(br3LampBase);
+    const br3LampCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.030, 16), accentGold);
+    br3LampCollar.position.copy(p2w(6255, 2405, 817));
+    g.add(br3LampCollar);
+    const br3LampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 12), warmLed);
+    br3LampBulb.position.copy(p2w(6255, 2405, 885));
+    g.add(br3LampBulb);
+    const br3LampShade = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.068, 0.145, 24), beddingLight);
+    br3LampShade.position.copy(p2w(6255, 2405, 915));
+    br3LampShade.castShadow = true;
+    g.add(br3LampShade);
+    const br3LampFinial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.014, 16), espressoCap);
+    br3LampFinial.position.copy(p2w(6255, 2405, 992));
+    g.add(br3LampFinial);
+
+    // 5. West-Wall Backpack Hook Rail & Hanging Backpack (South half of alcove, above platform)
+    g.add(box(6110, 2495, 6126, 2765, 1355, 1408, oakSlatMat));
+    for (const hy of [2535, 2638]) {
+      g.add(box(6126, hy - 6, 6162, hy + 6, 1368, 1380, darkBronzeFrame));
+      g.add(box(6154, hy - 6, 6163, hy + 6, 1368, 1396, darkBronzeFrame));
+    }
+    // Everyday backpack hanging centered on the south hook (Y=2638)
+    g.add(box(6152, 2634, 6168, 2642, 1352, 1386, espressoCap)); // Top hang loop
+    g.add(box(6132, 2530, 6266, 2745, 930, 1352, darkGreyMetal)); // Main pack body
+    g.add(box(6266, 2548, 6286, 2727, 975, 1175, matteBlack)); // Front zip pocket
+    g.add(box(6284, 2560, 6289, 2715, 1152, 1160, lgSilver)); // Zip pull accent
+    g.add(box(6128, 2560, 6136, 2588, 1010, 1330, matteBlack)); // Shoulder strap L
+    g.add(box(6128, 2686, 6136, 2714, 1010, 1330, matteBlack)); // Shoulder strap R
+
+    // 6. Upper Ceiling-Suspended / West-Wall Clothes Rail & 4 Hanging Garments (strictly west of curtain X=6398)
+    g.add(box(6110, 2445, 6124, 2505, 2250, 2310, darkBronzeFrame)); // West wall mounting flange
+    g.add(box(6350, 2450, 6395, 2500, 2538, 2550, darkBronzeFrame)); // Ceiling flange (west of curtain)
+    g.add(tube(6375, 2475, 2545, 6375, 2475, 2280, 9, darkBronzeFrame)); // Vertical drop suspension rod
+    g.add(tube(6115, 2475, 2280, 6380, 2475, 2280, 11, darkBronzeFrame)); // Horizontal hanging rail
+    const br3Garments = [
+      { x: 6155, zBot: 1510, mat: taupeFabric },
+      { x: 6212, zBot: 1545, mat: beddingLight },
+      { x: 6269, zBot: 1515, mat: darkGreyMetal },
+      { x: 6326, zBot: 1575, mat: accentRust },
+    ] as const;
+    for (const gm of br3Garments) {
+      g.add(tube(gm.x, 2475, 2280, gm.x, 2475, 2252, 3, darkBronzeFrame)); // Hanger hook
+      g.add(tube(gm.x, 2475, 2252, gm.x, 2272, 2210, 3.5, darkBronzeFrame)); // Shoulder bar N
+      g.add(tube(gm.x, 2475, 2252, gm.x, 2678, 2210, 3.5, darkBronzeFrame)); // Shoulder bar S
+      g.add(box(gm.x - 19, 2270, gm.x + 19, 2680, gm.zBot, 2210, gm.mat)); // Draped garment
+    }
+  }
   // Double mattress (1220 × 1900 mm) & vertical-channel taupe headboard placed directly on the +350 mm elevated floor
   // Plan C shifts west edge +50 mm to X=5245 to reserve a 65 mm pocket between BR3 sliding door (X=5180) and bed for privacy curtains
   const br3BedX1 = isPlanC ? 5245 : 5195;

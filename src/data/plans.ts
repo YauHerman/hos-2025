@@ -500,6 +500,7 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
       f.id !== 'foyer-shoe-cabinet' &&
       f.id !== 'foyer-road-bike-bay' &&
       f.id !== 'foyer-bissa-shoe-cabinet' &&
+      f.id !== 'foyer-small-cabinet' &&
       f.id !== 'living-dining-table' &&
       f.id !== 'living-air-purifier' &&
       f.id !== 'living-soundbar-shelf' &&
@@ -740,6 +741,20 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     notes: 'Full-height pleated linen privacy curtains in 65 mm pocket between 3-section sliding door and bed',
   },
   {
+    id: 'foyer-grab-and-go-wall',
+    name: 'Grab-and-Go Foyer Hook Wall (Fluted Honey-Oak + Key Ledge + Jacket & Backpack Hooks)',
+    room: 'foyer',
+    category: 'storage',
+    x1: 1755,
+    y1: 3670,
+    x2: 1900,
+    y2: 3995,
+    zBottom: 750,
+    zTop: 2060,
+    color: '#c49268',
+    notes: 'Replaces small entryway cabinet in Plan C: fluted honey-oak & walnut panel between bathroom and kitchen doors with upper key catch-all ledge (Z: 1,860), jacket hooks (Z: 1,720), and backpack hooks (Z: 1,340)',
+  },
+  {
     id: 'br3-elevated-floor',
     name: 'Full-Room Elevated Storage Floor (+350mm Cabinets)',
     room: 'bedroom3',
@@ -751,7 +766,21 @@ const PLAN_C_FURNITURE: FurnitureItem[] = [
     zBottom: 0,
     zTop: 350,
     color: '#e5d3b8',
-    notes: 'Full-room +350 mm elevated platform with two west-facing pull-out under-bed storage drawers (Y: 768–1,452 & 1,458–2,142)',
+    notes: 'Full-room +350 mm elevated platform with two west-facing pull-out under-bed storage drawers (Y: 768–1,452 & 1,458–2,142) and interactive SE alcove floor storage trapdoor (X: 6,132–6,391, Y: 2,190–2,755)',
+  },
+  {
+    id: 'br3-alcove-storage-station',
+    name: 'Bedroom 3 SE Alcove Hanging Rail, Backpack Hooks, Floating Charging Platform & Floor Trapdoor',
+    room: 'bedroom3',
+    category: 'storage',
+    x1: 6110,
+    y1: 2165,
+    x2: 6415,
+    y2: 2780,
+    zBottom: 0,
+    zTop: 2550,
+    color: '#c29064',
+    notes: '305 × 615 mm SE alcove: ceiling/west-wall clothes rail (Z: 2,280, clearing east curtain), west-wall backpack hook rail (Z: 1,355–1,408), floating oak platform (Z: 720–744) with Qi wireless phone charger & small bedside lamp, and west-hinged floor storage trapdoor (Z: 350)',
   },
   {
     id: 'kit-rice-cooker',
